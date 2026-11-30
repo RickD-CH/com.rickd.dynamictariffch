@@ -256,3 +256,27 @@ test('Einstellungen: SG-Ready und Warmwasser-Programm nennen, dass die Wärmepum
   assert.match(js, /The heat pump stays in charge, independent of these settings/);
   assert.equal((js.match(/esc\(S\.hpBoss\)/g) || []).length, 2, 'in beiden Bereichen');
 });
+
+// Befund 29.11.2026: SG-Ready lief, die Wärmepumpe meldete ihren eigenen Soll 60 °C, die App schrieb mitten im Lauf 48 °C nach.
+test('Soll-Prüfung: solange SG-Ready läuft, wird nicht verglichen und nichts nachgeschrieben; danach beginnt die Wartezeit neu', async () => {
+  const { runner, ref, sent } = make();
+  await runProgram(runner, ref, sent);
+  let sg = true;
+  runner._runSgReady = async () => {
+    runner.sgReadyCurrent = sg ? { state: 'boost', reportedState: 'boost' } : null;
+  };
+  ref.soll = 60; // die Wärmepumpe zeigt während SG-Ready ihren eigenen Soll
+  for (const m of [5, 15, 30, 60, 90]) {
+    await runner.tickCharger(at(22, m));
+    assert.equal(runner.dhwCurrent.setpointCheck.state, 'pending', `${m} min: SG-Ready läuft, abwarten`);
+  }
+  assert.equal(sent.length, 2, 'während SG-Ready nichts nachgeschrieben');
+  sg = false;
+  await runner.tickCharger(at(22, 95));
+  assert.equal(runner.dhwCurrent.setpointCheck.state, 'pending', 'nach SG-Ready: Wartezeit beginnt neu');
+  assert.equal(sent.length, 2);
+  ref.soll = 48; // die Wärmepumpe kehrt von selbst zum Normalwert zurück
+  await runner.tickCharger(at(22, 98));
+  assert.equal(runner.dhwCurrent.setpointCheck.state, 'ok');
+  assert.equal(sent.length, 2, 'ohne Wiederholung');
+});
