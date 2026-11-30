@@ -10,6 +10,7 @@ const { planSchedule } = require('../lib/ems/planner/batterySchedule');
 const { decideBattery } = require('../lib/ems/planner/battery');
 const { normalizeConfig } = require('../lib/ems/Config');
 const { fromLocal } = require('../lib/time');
+const NIGHT_1129 = require('./fixtures/night-2026-11-29.json');
 
 const Q = 900000;
 const at = (d, h, m = 0) => fromLocal(2026, 11, d, h, m).getTime();
@@ -209,4 +210,75 @@ test('Config: Puffer ist standardmässig automatisch mit 3 % bis zur ersten Mess
   assert.equal(normalizeConfig({ battery: { bufferMode: 'fixed', bufferPct: 40 } }).battery.bufferPct, 15);
   assert.equal(normalizeConfig({ battery: { bufferMode: 'fixed', bufferPct: -2 } }).battery.bufferPct, 0);
   assert.equal(normalizeConfig({ battery: { bufferMode: 'quatsch' } }).battery.bufferMode, 'auto');
+});
+
+// Befund Nacht 28./29.11.2026: Laden und Halten wechselten 37 Mal, Ladeblöcke von 5 bis 10 Minuten in teureren
+// Viertelstunden. Ursache: Eine Viertelstunde, die über das Ziel gefüllt hätte, fiel ganz weg; gewählt wurde dann die
+// angebrochene laufende Viertelstunde, weil ihr Rest gerade passte. Nachgespielt mit den echten Preisen, alle 5 Minuten.
+function replayNight(fixture) {
+  const sl = fixture.rows.map((r) => ({ start: r[0], end: r[0] + Q, price: r[1] }));
+  const pv = new Map(fixture.rows.map((r) => [r[0], r[2]]));
+  const ld = new Map(fixture.rows.map((r) => [r[0], r[3]]));
+  const cfg = { ...fixture.cfg, enabled: true };
+  let soc = 26;
+  let prev = null;
+  let last = null;
+  let switches = 0;
+  const charged = [];
+  for (let t = Date.UTC(2026, 10, 28, 21, 50); t <= Date.UTC(2026, 10, 29, 4, 35); t += 5 * 60000) {
+    const d = decideBattery({
+      cfg, soc, slots: sl, prev, nowMs: t, pvKwAt: (x) => pv.get(Math.floor(x / Q) * Q) || 0, loadKwAt: (x) => ld.get(Math.floor(x / Q) * Q) || 1.4, tz: 'Europe/Zurich', feedInRp: 10.2,
+    });
+    const cur = sl.find((s) => s.start <= t && t < s.end);
+    if (d.mode !== last) {
+      switches += 1;
+      last = d.mode;
+    }
+    prev = { mode: d.mode, slotStart: cur.start, target: d.targetEff };
+    if (d.mode === 'charge') {
+      charged.push(cur.price);
+      soc = Math.min(d.targetEff, soc + ((5 * (5 / 60) * Math.sqrt(0.9)) / cfg.capacityKwh) * 100);
+    }
+  }
+  return { switches, charged, soc };
+}
+
+test('Fahrplan: ruhige Nacht ohne Hin und Her, geladen nur in den günstigen Viertelstunden (echte Nacht 28./29.11.)', () => {
+  const n = replayNight(NIGHT_1129);
+  assert.ok(n.switches <= 8, `höchstens 8 Wechsel, waren ${n.switches} (vorher 23 in der Nachrechnung, 37 echt)`);
+  assert.ok(n.charged.length > 0);
+  assert.ok(Math.max(...n.charged) < 18, `nur unter 18 Rp. geladen, teuerste war ${Math.max(...n.charged)}`);
+  assert.ok(n.soc >= 80, `vor dem Morgen genug geladen (${Math.round(n.soc)} %)`);
+});
+
+test('Fahrplan: das Netzladen nutzt eine Viertelstunde teilweise, wenn sie ganz über das Ziel füllen würde', () => {
+  const fx = NIGHT_1129;
+  const sl = fx.rows.map((r) => ({ start: r[0], end: r[0] + Q, price: r[1] }));
+  for (const [now, soc] of [[Date.UTC(2026, 10, 29, 0, 30), 49], [Date.UTC(2026, 10, 29, 0, 35), 49]]) {
+    const r = planSchedule({
+      slots: sl, nowMs: now, soc, c: fx.cfg, pvKwAt: () => 0, loadKwAt: () => 1.4, feedInRp: 10.2,
+    });
+    const i = r.slots.findIndex((s) => s.start <= now && now < s.end);
+    assert.equal(r.charge[i], 0, `${new Date(now).toISOString()}: die laufende Viertelstunde (20.59 Rp.) wird nicht geladen`);
+    assert.ok(r.slots.every((s, k) => r.charge[k] < 1e-3 || s.price < 18), 'nur günstige Viertelstunden');
+    assert.ok((Math.max(...r.energy) / r.cap) * 100 <= fx.cfg.targetSoc + 0.5, 'nie über das Ziel');
+  }
+});
+
+test('decideBattery automatisch: eine begonnene Lade-Viertelstunde wird bis zum Ziel des letzten Laufs zu Ende geladen', () => {
+  const fx = NIGHT_1129;
+  const sl = fx.rows.map((r) => ({ start: r[0], end: r[0] + Q, price: r[1] }));
+  const cfg = { ...fx.cfg, enabled: true };
+  const slot = Date.UTC(2026, 10, 29, 0, 30); // 01:30 MEZ, 20.59 Rp.: der Fahrplan lädt hier nicht
+  const d = (soc, prev) => decideBattery({
+    cfg, soc, slots: sl, prev, nowMs: slot + 10 * 60000, pvKwAt: () => 0, loadKwAt: () => 1.4, tz: 'Europe/Zurich', feedInRp: 10.2,
+  });
+  assert.equal(d(49, null).mode, 'hold', 'ohne Vorgeschichte: halten');
+  const kept = d(49, { mode: 'charge', slotStart: slot, target: 55 });
+  assert.equal(kept.mode, 'charge');
+  assert.equal(kept.reason, 'Ladeviertelstunde zu Ende (bis 55 %)');
+  assert.equal(kept.targetEff, 55);
+  assert.equal(d(55, { mode: 'charge', slotStart: slot, target: 55 }).mode, 'hold', 'Ziel erreicht');
+  assert.equal(d(49, { mode: 'charge', slotStart: slot - Q, target: 55 }).mode, 'hold', 'neue Viertelstunde: neu entscheiden');
+  assert.equal(d(49, { mode: 'charge', slotStart: slot, target: 95 }).targetEff, 90, 'nie über das eingestellte Ziel');
 });

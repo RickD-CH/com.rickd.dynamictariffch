@@ -118,8 +118,9 @@ test('Runner: live (Silent aus, Batterie live) gibt den Befehl «Batterie laden�
   await runner.tick(at(3));
   assert.deepEqual(sent, [], 'erster Lauf beobachtet');
   await runner.tick(at(3, 5));
-  // Ziel 88 statt 90 %: der Fahrplan lädt nur so viel nach, wie die teure Zeit braucht
-  assert.deepEqual(sent.map((x) => [x[0], x[1].power, x[1].target_soc]), [['battery.charge', 5000, 88]]);
+  // Nacht 10 Rp., Tag 25 Rp., Abend 40 Rp.: der Tag braucht die ganze Ladung, der Fahrplan lädt bis zum Ziel (90 %).
+  // Früher 88 %, weil eine Viertelstunde, die über das Ziel gefüllt hätte, ganz wegfiel statt teilweise genutzt zu werden.
+  assert.deepEqual(sent.map((x) => [x[0], x[1].power, x[1].target_soc]), [['battery.charge', 5000, 90]]);
   assert.equal(sent[0][1].title, 'Batterie: aus dem Netz laden');
   assert.equal(runner.batteryEvents[0].live, true);
 });
