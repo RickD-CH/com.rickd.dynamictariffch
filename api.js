@@ -230,10 +230,6 @@ module.exports = {
     return homey.app.ems.importPvHistory(body && body.days);
   },
 
-  async getEmsDeviceCards({ homey, query }) {
-    return homey.app.ems.deviceCards(query && query.id);
-  },
-
   async getCost({ homey }) {
     const device = firstDevice(homey);
     if (!device) return { paired: false };
