@@ -1393,3 +1393,28 @@ test('Runner: von Zwang zurück auf Empfehlung und Zwang in den Einstellungen au
   await runner._sgOutput(relaySg({ allowForced: false }), 'off', true, []);
   assert.deepEqual(calls.map((c) => [c[0], c[2]]), [['rel2', false]], 'danach wird das Zwangs-Relais nicht mehr angefasst');
 });
+
+// Wärmepumpen zeigen den SG-Ready-Soll (z. B. 60 °C aus ihrem Energiemanagement) erst während des Laufs, vorher den normalen Soll (48 °C).
+test('Runner: WW-Soll aus der Wärmepumpe zählt erst während des Laufs, vor dem Start gilt das feste Ziel', async () => {
+  const { runner, calls, tempRef } = makeRunner({
+    targetSource: 'device', targetId: 'wp', targetCapability: 'soll', targetTemp: 58, targetTol: 1, targetHyst: 0, pvBelowTemp: 0,
+  });
+  const soll = { v: 48 };
+  runner.inputs.readNumber = async (id, cap) => (cap === 'soll' ? soll.v : tempRef.v);
+  tempRef.v = 52; // wärmer als der normale Soll (48 °C), aber unter dem festen Ziel
+  await runner.tickCharger(at(10));
+  assert.equal(runner.sgReadyCurrent.state, 'boost', 'startet trotz normalem Soll 48 °C');
+  assert.deepEqual(calls, [['rel2', 'onoff', true, true]]);
+  soll.v = 60; // die Wärmepumpe übernimmt ihren SG-Ready-Soll
+  tempRef.v = 58.5;
+  await runner.tickCharger(at(10) + 60000);
+  assert.equal(runner.sgReadyCurrent.state, 'boost', 'läuft bis zum gelesenen Soll minus Toleranz (59 °C), nicht bis zum festen Ziel');
+  assert.equal(runner.sgReadyCurrent.target, 59);
+  tempRef.v = 59.2;
+  await runner.tickCharger(at(10) + 120000);
+  assert.equal(runner.sgReadyCurrent.state, 'off');
+  assert.deepEqual(calls[1], ['rel2', 'onoff', false, true]);
+  soll.v = 48;
+  await runner.tickCharger(at(13));
+  assert.equal(runner.sgReadyCurrent.state, 'off', 'nach dem Lauf: warm genug für das feste Ziel, kein neuer Start');
+});

@@ -126,7 +126,7 @@
       sgMinSolar: 'Mindest-Solarleistung für Start (W)', sgMinSolarH: 'Ab dieser Leistung darf der Boost starten.',
       sgMinSoc: 'Mindest-Hausakku für Start (%)', sgMinSocH: 'Der Hausakku muss mindestens so voll sein, bevor die Wärmepumpe den Strom bekommt. Ohne Akku egal.',
       sgHyst: 'Akku-Toleranz beim Halten (%)', sgHystH: 'Nach der Mindestlaufzeit darf der Akku so viele Prozent unter die Startschwelle fallen, ohne dass der Boost endet (fängt kurze Wolken ab).',
-      sgTemp: 'Boost beenden ab Warmwasser (°C)', sgTempH: 'Erreicht das Warmwasser diese Temperatur, geht die Steuerung zurück auf Normalbetrieb. Der eigentliche Zielwert steht in der Wärmepumpe selbst (nicht lesbar).',
+      sgTemp: 'Boost beenden ab Warmwasser (°C)', sgTempH: 'Erreicht das Warmwasser diese Temperatur, geht die Steuerung zurück auf Normalbetrieb. Der eigentliche Zielwert steht in der Wärmepumpe selbst (nicht lesbar). Während SG-Ready nutzen viele Wärmepumpen einen eigenen, höheren Warmwasser-Soll (z. B. im Energiemanagement der Wärmepumpe): hier denselben Wert oder etwas weniger eintragen, die Wärmepumpe heizt danach noch etwas nach.', sgTgtFallbackH: 'Gilt vor dem Start und wenn der Wert der Wärmepumpe nicht lesbar ist. Der gelesene WW-Soll zählt erst, wenn SG-Ready läuft: vorher zeigt die Wärmepumpe meist ihren normalen Soll.',
       sgTo: 'Späteste Startzeit (Sonne)', sgToH: 'Nach dieser Uhrzeit startet kein neuer Boost mehr wegen Sonne. Der Preis-Auslöser gilt unabhängig davon.',
       sgStartDelay: 'Einschaltverzögerung (Min.)', sgStartDelayH: 'So lange müssen die Startbedingungen am Stück erfüllt sein, bevor der Boost startet (verhindert Schalten bei kurzen Sonnenspitzen).',
       sgMinRun: 'Mindestlaufzeit (Min.)', sgMinRunH: 'Einmal gestartet läuft der Boost mindestens so lange, auch bei Wolken. Nur Zieltemperatur oder Betriebsart beenden früher.',
@@ -338,7 +338,7 @@
       sgMinSolar: 'Minimum solar power to start (W)', sgMinSolarH: 'The boost may start from this power.',
       sgMinSoc: 'Minimum house battery to start (%)', sgMinSocH: 'The house battery must be at least this full before the heat pump gets the power. Ignored without a battery.',
       sgHyst: 'Battery tolerance while holding (%)', sgHystH: 'After the minimum run time the battery may drop this many percent below the start threshold without ending the boost (absorbs short clouds).',
-      sgTemp: 'End boost at hot water (°C)', sgTempH: 'When the hot water reaches this temperature, control returns to normal operation. The real target is set in the heat pump itself (not readable).',
+      sgTemp: 'End boost at hot water (°C)', sgTempH: 'When the hot water reaches this temperature, control returns to normal operation. The real target is set in the heat pump itself (not readable). During SG-Ready many heat pumps use their own, higher hot water setpoint (e.g. in the energy management of the heat pump): enter the same value or a little less, the heat pump keeps heating a little afterwards.', sgTgtFallbackH: 'Used before the start and when the heat pump value cannot be read. The DHW setpoint read from the heat pump only counts once SG-Ready is running: before that, the heat pump usually shows its normal setpoint.',
       sgTo: 'Latest start time (sun)', sgToH: 'After this time no new boost starts because of sun. The price trigger is independent of it.',
       sgStartDelay: 'Switch-on delay (min)', sgStartDelayH: 'The start conditions must hold this long in a row before the boost starts (avoids switching on short sun peaks).',
       sgMinRun: 'Minimum run time (min)', sgMinRunH: 'Once started, the boost runs at least this long, even with clouds. Only target temperature or operating mode end it earlier.',
@@ -956,7 +956,8 @@
       sgHyst: 'Tolérance de la batterie pendant le maintien (%)',
       sgHystH: 'Après la durée de fonctionnement minimale, la batterie peut descendre d’autant de pour cent sous le seuil de démarrage sans terminer le boost (absorbe les petits nuages).',
       sgTemp: 'Terminer le boost à l’eau chaude (°C)',
-      sgTempH: 'Quand l’eau chaude atteint cette température, le pilotage revient au fonctionnement normal. La vraie cible se règle dans la pompe à chaleur elle-même (non lisible).',
+      sgTempH: 'Quand l’eau chaude atteint cette température, le pilotage revient au fonctionnement normal. La vraie cible se règle dans la pompe à chaleur elle-même (non lisible). Pendant SG-Ready, de nombreuses pompes à chaleur utilisent leur propre consigne d’eau chaude, plus élevée (p. ex. dans la gestion de l’énergie de la pompe à chaleur) : indiquez la même valeur ou un peu moins, la pompe à chaleur chauffe encore un peu après.',
+      sgTgtFallbackH: 'Utilisée avant le démarrage et quand la valeur de la pompe à chaleur ne peut pas être lue. La consigne d’eau chaude lue ne compte qu’une fois SG-Ready en marche : avant, la pompe à chaleur affiche en général sa consigne normale.',
       sgTo: 'Heure de démarrage la plus tardive (soleil)',
       sgToH: 'Après cette heure, aucun nouveau boost ne démarre à cause du soleil. Le déclencheur de prix en est indépendant.',
       sgStartDelay: 'Délai d’enclenchement (min)',
@@ -1832,7 +1833,8 @@
       sgHyst: 'Tolleranza della batteria durante il mantenimento (%)',
       sgHystH: 'Dopo la durata minima di funzionamento la batteria può scendere di altrettante percentuali sotto la soglia di avvio senza terminare il boost (assorbe le brevi nuvole).',
       sgTemp: 'Termina il boost a acqua calda (°C)',
-      sgTempH: 'Quando l’acqua calda raggiunge questa temperatura, il controllo torna al funzionamento normale. Il vero obiettivo si imposta nella pompa di calore stessa (non leggibile).',
+      sgTempH: 'Quando l’acqua calda raggiunge questa temperatura, il controllo torna al funzionamento normale. Il vero obiettivo si imposta nella pompa di calore stessa (non leggibile). Durante SG-Ready molte pompe di calore usano un proprio setpoint dell’acqua calda più alto (ad es. nella gestione dell’energia della pompa di calore): inserisci lo stesso valore o un po’ meno, la pompa di calore riscalda ancora un po’ dopo.',
+      sgTgtFallbackH: 'Usato prima dell’avvio e quando il valore della pompa di calore non può essere letto. Il setpoint dell’acqua calda letto conta solo quando SG-Ready è in funzione: prima la pompa di calore mostra di solito il suo setpoint normale.',
       sgTo: 'Orario di avvio più tardo (sole)',
       sgToH: 'Dopo quest’ora non parte più alcun nuovo boost a causa del sole. Il trigger del prezzo ne è indipendente.',
       sgStartDelay: 'Ritardo di accensione (min)',
@@ -3215,11 +3217,11 @@
     return '<p class="ems-why">' + esc(S.cmdFires) + ' <b>' + esc(cmdName(CMD_OF[id] || id, '')) + '</b></p>';
   }
   // Zieltemperatur: fest oder aus der Wärmepumpe (WW-Soll). Die Wärmepumpe schaltet selbst bei Soll + Hysterese ab - ein festes Ziel darüber würde nie erreicht.
-  function targetBlock(pre, c, manualId, label, manualTip) {
+  function targetBlock(pre, c, manualId, label, manualTip, fallbackTip) {
     var dev = c.targetSource === 'device';
     return '<div class="ems-row"><label class="ems-f ems-wide"><span>' + esc(S.tgtSource) + tipI(pre + '-tgtsrc') + '</span><select id="' + pre + '-tgtsrc" data-ems-sgdev="1"><option value="manual"' + (dev ? '' : ' selected') + '>' + esc(S.tgtManual) + '</option><option value="device"' + (dev ? ' selected' : '') + '>' + esc(S.tgtDevice) + '</option></select></label>' + tipT(pre + '-tgtsrc', S.tgtSrcH) + '</div>'
       + (dev ? sgDevPair(S.tgtDev, pre + '-tgt', c.targetId, c.targetCapability, /^(measure|target)_temperature/) + '<div class="ems-row">' + field(S.tgtHyst, pre + '-tgthyst', c.targetHyst, 'number', ' step="0.5" min="0" max="15"', S.tgtHystH) + field(S.tgtTol, pre + '-tgttol', c.targetTol, 'number', ' step="0.5" min="0" max="10"', S.tgtTolH) + '</div>' : '')
-      + sgFld(dev ? S.tgtFallback : label, manualId, c.targetTemp, 'number', ' step="1" min="20" max="90"', dev ? S.tgtFallbackH : manualTip);
+      + sgFld(dev ? S.tgtFallback : label, manualId, c.targetTemp, 'number', ' step="1" min="20" max="90"', dev ? (fallbackTip || S.tgtFallbackH) : manualTip);
   }
   function syncTarget(pre, manualId, c) {
     c.targetSource = val(pre + '-tgtsrc', c.targetSource) === 'device' ? 'device' : 'manual';
@@ -3240,7 +3242,7 @@
       + sgFld(S.sgMinSolar, 'ems-sg-minsolar', g.minSolarW, 'number', ' step="100" min="0"', S.sgMinSolarH)
       + sgFld(S.sgMinSoc, 'ems-sg-minsoc', g.minSoc, 'number', ' step="1" min="0" max="100"', S.sgMinSocH)
       + sgDevPair(S.sgSensor, 'ems-sg-sensor', g.sensorId, g.tempCapability, /^measure_temperature/, S.sgSensorH)
-      + targetBlock('ems-sg', g, 'ems-sg-temp', S.sgTemp, S.sgTempH)
+      + targetBlock('ems-sg', g, 'ems-sg-temp', S.sgTemp, S.sgTempH, S.sgTgtFallbackH)
       + '<div class="ems-row"><label class="ems-f ems-wide"><span>' + esc(S.sgOutput) + tipI('sg-output') + '</span><select id="ems-sg-output" data-ems-sgdev="1"><option value="relays"' + (flows ? '' : ' selected') + '>' + esc(S.sgOutRelays) + '</option><option value="flows"' + (flows ? ' selected' : '') + '>' + esc(S.sgOutFlows) + '</option></select></label>' + tipT('sg-output', S.sgOutH) + '</div>'
       + (flows
         ? sgFlowSel(S.sgFlowNormal, 'ems-sg-fn', g.flowNormal) + sgFlowSel(S.sgFlowBoost, 'ems-sg-fb', g.flowBoost) + (g.allowForced ? sgFlowSel(S.sgFlowForced, 'ems-sg-ff', g.flowForced) : '')
