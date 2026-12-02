@@ -336,3 +336,22 @@ test('decideBattery automatisch: den Rest einer Viertelstunde nur aufsparen, wen
   assert.equal(d(normal, { holdGainRp: 1 }).mode, 'hold', 'Schwelle 1 Rp.: 1.5 Rp. mehr reicht zum Halten');
   assert.equal(d({ mode: 'hold', slotStart: slot, target: null }).mode, 'hold', 'hält schon: bleibt beim Halten');
 });
+
+// Befund 2.12.2026: Von 21:10 bis 02:30 stand die Batterie auf der Planungs-Untergrenze (10 % plus 9 % Puffer = 19 %),
+// als Grund stand trotzdem «Ladung aufsparen»; und die Planansicht zeigte ein Laden, das wegen des Abstands nicht stattfand.
+test('decideBattery automatisch: auf der Planungs-Untergrenze (mit Puffer) heisst es «Batterie leer», ein ausgelassenes Nachladen steht nicht im Plan', () => {
+  const sl = NIGHT_1201.rows.map((r) => ({ start: r[0], end: r[0] + Q, price: r[1] }));
+  const d = (soc, at, prev = null) => decideBattery({
+    cfg: { ...NIGHT_1201.cfg, enabled: true, bufferPct: 9 }, soc, slots: sl, prev, nowMs: at, pvKwAt: () => 0, loadKwAt: () => 1.4, tz: 'Europe/Zurich', feedInRp: 10.2,
+  });
+  const empty = d(19, Date.UTC(2026, 10, 30, 20, 10)); // 21:10 MEZ, nachts davor
+  assert.equal(empty.mode, 'hold');
+  assert.match(empty.reason, /^Batterie leer bis Nachladen um 0\d:\d\d$/);
+  const slot = Date.UTC(2026, 11, 1, 4, 0); // 05:00 MEZ: der Fahrplan lädt hier noch
+  const skipped = d(89, slot + 5 * 60000, { mode: 'hold', slotStart: slot, target: null });
+  assert.equal(skipped.mode, 'hold');
+  assert.ok(!skipped.chargeSlots.some((x) => x.start === slot), 'die ausgelassene Viertelstunde steht nicht als Ladeviertelstunde im Plan');
+  const started = d(80, slot + 5 * 60000, { mode: 'hold', slotStart: slot, target: null });
+  assert.equal(started.mode, 'charge');
+  assert.ok(started.chargeSlots.some((x) => x.start === slot), 'bei einer echten Ladung bleibt sie im Plan');
+});
