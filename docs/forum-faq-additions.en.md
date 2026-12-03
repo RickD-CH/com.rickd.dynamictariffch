@@ -4,7 +4,7 @@ Not posted yet. Pick the ones you want.
 -->
 
 [details="Where do I get the metering point number and the token?"]
-Your grid operator provides both when you sign up for its dynamic tariff. If you only want to try the app, use the public test credentials (see Pairing); you then get constant dummy prices.
+Your grid operator provides both when you sign up for its dynamic tariff. If you only want to try the app, use the public test credentials (see Pairing); you then get sample prices that are not your tariff.
 [/details]
 
 [details="The Costs tab / widget shows nothing, why?"]

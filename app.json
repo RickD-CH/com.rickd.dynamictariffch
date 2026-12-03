@@ -3530,10 +3530,10 @@
                 }
               ],
               "hint": {
-                "en": "Test uses the public Innostrom test environment with constant prices, useful to verify the connection without a contract.",
-                "de": "Test verwendet die öffentliche Innostrom-Testumgebung mit konstanten Preisen, nützlich um die Verbindung ohne Vertrag zu prüfen.",
-                "fr": "Le test utilise l'environnement de test public d'Innostrom avec des prix constants, utile pour vérifier la connexion sans contrat.",
-                "it": "Il test usa l'ambiente di test pubblico di Innostrom con prezzi costanti, utile per verificare la connessione senza contratto."
+                "en": "Test uses the public Innostrom test environment with sample prices (not your tariff), useful to verify the connection without a contract.",
+                "de": "Test verwendet die öffentliche Innostrom-Testumgebung mit Beispielpreisen (nicht dein Tarif), nützlich um die Verbindung ohne Vertrag zu prüfen.",
+                "fr": "Le test utilise l'environnement de test public d'Innostrom avec des prix d'exemple (pas votre tarif), utile pour vérifier la connexion sans contrat.",
+                "it": "Il test usa l'ambiente di test pubblico di Innostrom con prezzi di esempio (non la tua tariffa), utile per verificare la connessione senza contratto."
               }
             }
           ]

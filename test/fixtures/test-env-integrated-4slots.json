@@ -1,0 +1,101 @@
+{
+ "publication_timestamp": "2026-12-02T13:00:59+01:00",
+ "prices": [
+  {
+   "start_timestamp": "2026-12-03T12:00:00+01:00",
+   "end_timestamp": "2026-12-03T12:15:00+01:00",
+   "integrated_complete": {
+    "tariff_name": "TESTENERGIE + TESTNETZ",
+    "municipality_name": "Testgemeinde",
+    "base": {
+     "unit": "CHF/m",
+     "value": 14
+    },
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": -0.77018
+    },
+    "power": {
+     "unit": "CHF/kW/m",
+     "value": 2
+    },
+    "reactive_energy": {
+     "unit": "CHF/kVarh",
+     "value": 0.04
+    }
+   }
+  },
+  {
+   "start_timestamp": "2026-12-03T12:15:00+01:00",
+   "end_timestamp": "2026-12-03T12:30:00+01:00",
+   "integrated_complete": {
+    "tariff_name": "TESTENERGIE + TESTNETZ",
+    "municipality_name": "Testgemeinde",
+    "base": {
+     "unit": "CHF/m",
+     "value": 14
+    },
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": -0.78982
+    },
+    "power": {
+     "unit": "CHF/kW/m",
+     "value": 2
+    },
+    "reactive_energy": {
+     "unit": "CHF/kVarh",
+     "value": 0.04
+    }
+   }
+  },
+  {
+   "start_timestamp": "2026-12-03T12:30:00+01:00",
+   "end_timestamp": "2026-12-03T12:45:00+01:00",
+   "integrated_complete": {
+    "tariff_name": "TESTENERGIE + TESTNETZ",
+    "municipality_name": "Testgemeinde",
+    "base": {
+     "unit": "CHF/m",
+     "value": 14
+    },
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": -0.80714
+    },
+    "power": {
+     "unit": "CHF/kW/m",
+     "value": 2
+    },
+    "reactive_energy": {
+     "unit": "CHF/kVarh",
+     "value": 0.04
+    }
+   }
+  },
+  {
+   "start_timestamp": "2026-12-03T12:45:00+01:00",
+   "end_timestamp": "2026-12-03T13:00:00+01:00",
+   "integrated_complete": {
+    "tariff_name": "TESTENERGIE + TESTNETZ",
+    "municipality_name": "Testgemeinde",
+    "base": {
+     "unit": "CHF/m",
+     "value": 14
+    },
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": -0.8221
+    },
+    "power": {
+     "unit": "CHF/kW/m",
+     "value": 2
+    },
+    "reactive_energy": {
+     "unit": "CHF/kVarh",
+     "value": 0.04
+    }
+   }
+  }
+ ]
+}

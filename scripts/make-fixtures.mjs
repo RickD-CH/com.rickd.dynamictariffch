@@ -32,7 +32,8 @@ function slotsOfLocalDay(y, m, d) {
   return out;
 }
 
-const price = (value) => [{ value: Math.round(value * 1e5) / 1e5, unit: 'CHF_kWh', component: 'work' }];
+/** Tariftyp im Format der Innostrom API v3: nur der Arbeitspreis (`energy`), CHF/kWh ohne MWST. */
+const price = (value) => ({ tariff_name: 'SYNTHETISCH', energy: { unit: 'CHF/kWh', value: Math.round(value * 1e5) / 1e5 } });
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const bump = (h, center, width) => Math.exp(-(((h - center) / width) ** 2));
 
@@ -45,19 +46,21 @@ function aewLikeSlot(localHour) {
   // Netz (Netzlast): Tag hoch, Nacht tief, Abendspitze
   const g = 0.01 + (0.256 - 0.01) * clamp(
     0.15 + 0.35 * bump(h, 11, 3.5) + 0.6 * bump(h, 18, 1.8) - 0.1 * bump(h, 3, 2), 0, 1);
-  const abgaben = 0.07; // PLATZHALTER für nicht-dynamische Abgaben (SDL, Netzzuschlag, Gemeinde …)
+  const national = 0.06; // PLATZHALTER für nicht-dynamische Abgaben (SDL, Netzzuschlag …)
+  const regional = 0.01; // PLATZHALTER Gemeindeabgabe
   return {
     electricity: price(e),
     grid: price(g),
-    dso: price(g + abgaben),
-    integrated: price(e + g + abgaben),
+    dso: price(g + national),
+    dso_complete: price(g + national + regional),
+    integrated: price(e + g + national),
+    integrated_complete: price(e + g + national + regional),
     feed_in: price(0.06),
   };
 }
 
 function buildDay(y, m, d, publication, fn) {
   return {
-    status: 'ok',
     publication_timestamp: publication,
     prices: slotsOfLocalDay(y, m, d).map(([s, e]) => {
       const iso = toZurichIso(s);
@@ -67,12 +70,7 @@ function buildDay(y, m, d, publication, fn) {
   };
 }
 
-const constant = () => ({
-  electricity: price(0.1), grid: price(0.1), dso: price(0.1), integrated: price(0.2), feed_in: price(0),
-});
-
 const files = {
-  'test-env-all-day.json': buildDay(2026, 9, 25, '2026-09-24T14:00:56.058+02:00', constant),
   'synthetic-aew-day.json': buildDay(2027, 1, 14, '2027-01-13T16:02:11.000+01:00', aewLikeSlot),
   'synthetic-dst-spring.json': buildDay(2026, 3, 29, '2026-03-28T16:00:00.000+01:00', aewLikeSlot),
   'synthetic-dst-autumn.json': buildDay(2026, 10, 25, '2026-10-24T16:00:00.000+02:00', aewLikeSlot),

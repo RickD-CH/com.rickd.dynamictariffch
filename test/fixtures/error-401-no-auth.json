@@ -1,1 +1,3 @@
-{"status":"error","message":"Authorization header must be set."}
+{
+ "error": "Authorization header must be set."
+}

@@ -11,7 +11,7 @@ You need two things from your grid operator: the **metering point number** (33 c
 
 If the token is rejected later, open the device and use **Repair** with the same metering point.
 
-**Test environment:** Innostrom has a public test environment with constant dummy prices. If you pair with the published test metering point and token, the device switches to test automatically. Production credentials do not work there. Constant prices therefore mean you are on the test environment.
+**Test environment:** Innostrom has a public test environment with made-up sample prices (they vary through the day and can be negative). If you pair with the published test metering point and token, the device switches to test automatically. Production credentials do not work there. Odd-looking or negative prices therefore usually mean you are on the test environment.
 
 [SCREENSHOT: pairing screen]
 
@@ -137,7 +137,7 @@ The trigger card gives you the average price and the end time as tokens.
 ## 9. FAQ
 
 - **Which utilities?** Any utility that offers dynamic tariffs via Innostrom. AEW Classic Dynamic (from 1 January 2027) is the first target.
-- **Why are my prices constant?** You are on the test environment (see Pairing).
+- **Why do my prices look odd (even negative)?** You are probably on the test environment (see Pairing): its sample prices are made up.
 - **When are tomorrow's prices there?** Normally around 16:00.
 - **Why does the total differ from my bill?** Fixed fees (base fee, metering fee) are not part of the 15-minute price.
 - **Daylight saving?** Days have 92 or 100 quarter-hours, the app handles that.
@@ -146,7 +146,7 @@ The trigger card gives you the average price and the end time as tokens.
 - **Where is the refresh button?** Gone. Use the Flow card "Reload prices now"; the app reloads missing prices when you open its settings.
 
 [details="Where do I get the metering point number and the token?"]
-Your grid operator provides both when you sign up for its dynamic tariff. If you only want to try the app, use the public test credentials (see Pairing); you then get constant dummy prices.
+Your grid operator provides both when you sign up for its dynamic tariff. If you only want to try the app, use the public test credentials (see Pairing); you then get sample prices that are not your tariff.
 [/details]
 
 [details="The Costs tab / widget shows nothing, why?"]

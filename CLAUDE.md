@@ -3,7 +3,7 @@
 ## Worum es geht
 
 Eine Homey-Pro-App, die die 15-Minuten-Preise des dynamischen Stromtarifs über die **Innostrom API
-v2** (Swisspower) abruft und für Flows bereitstellt. Erster Anwendungsfall: **AEW Classic Dynamic**
+v3** (Swisspower) abruft und für Flows bereitstellt. Erster Anwendungsfall: **AEW Classic Dynamic**
 (AEW Energie AG, Kanton Aargau, ab 1.1.2027).
 
 Entwickler: Richard Dubs (GitHub/Homey-Namespace `com.rickd`, siehe auch die App `com.rickd.devicewatchdog`).
@@ -12,9 +12,9 @@ Kommunikation und UI-Texte: **Deutsch (Schweiz, ohne ß)**, zusätzlich Englisch
 ## Zuerst lesen
 
 1. `docs/SPEC.md` – was gebaut wird (Pairing, Settings, Capabilities, Flow-Karten, Abruf-Planung)
-2. `docs/innostrom-api.md` – API plus **beobachtetes Verhalten** (Ende inklusiv, Zeitzonen, leere
+2. `docs/innostrom-api.md` – API plus **beobachtetes Verhalten** (Zeitfenster, Zeitzonen, leere
    Folgetage)
-3. `docs/innostrom-swagger.json` – offizielle Spec
+3. `docs/innostrom-swagger-v3.json` – offizielle Spec (`innostrom-swagger.json` ist die alte v2)
 4. `lib/` – fertige, getestete Bausteine. **Nicht neu schreiben, sondern verwenden und erweitern.**
 
 ## Was schon fertig ist
@@ -57,8 +57,10 @@ homey app install
   `lib/time.js` mit `Europe/Zurich` rechnen (oder `this.homey.clock.getTimezone()`). Nie
   `new Date().getHours()`.
 - **Nie mit 96 Slots pro Tag rechnen.** Es gibt 92/96/100.
-- **API-Ende ist inklusiv**, angebrochene Slots werden nicht geliefert. Der Client behandelt das
-  bereits. Nicht „reparieren“.
+- **API-Zeitfenster:** v3 liefert Intervalle ab `start` bis zum Intervall, das bei oder nach `end`
+  endet. Der Client sendet `to − 1 s` und filtert zusätzlich. Nicht „reparieren“.
+- **Gesamtpreis = `integrated_complete`** (inkl. Gemeindeabgabe, entspricht dem alten v2-`integrated`),
+  DSO = `dso_complete`. Das Mapping steckt in `lib/InnostromClient.js`.
 - **403 = Token ODER Messpunktnummer falsch.** In der UI beides nennen.
 - **Leerer Folgetag** (`prices: []`) ist normal vor ca. 16:00. Kein Fehler, später nochmals abfragen.
 - **Timer** nur über `this.homey.setTimeout` / `clearTimeout`, damit sie beim Entladen aufgeräumt
@@ -67,7 +69,8 @@ homey app install
   Einzige Ausnahme: `homey-api`, nur für das EMS-Modul (`lib/ems/`, Messwerte lesen und Geräte schalten).
 - **Token ist geheim:** Settings-Typ `password`, nie loggen (höchstens die letzten 4 Zeichen).
 - Preise von der API sind **CHF/kWh exkl. MWST**. Die Anzeige in Rp./kWh ist Schweizer Standard.
-- Die Testumgebung liefert **konstante** Preise. Logik deshalb mit `synthetic-aew-day.json` testen.
+- Die Testumgebung liefert seit Dezember 2026 **dynamische** (auch negative) Testpreise, früher
+  konstante. Für Logik-Tests bleibt `synthetic-aew-day.json` die stabile Grundlage.
 - Neue Logik → Tests in `test/` ergänzen. `npm test` muss grün bleiben.
 - Commits klein halten, Nachrichten auf Englisch.
 

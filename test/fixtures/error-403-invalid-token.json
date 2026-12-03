@@ -1,1 +1,3 @@
-{"status":"error","message":"API token invalid for this request."}
+{
+ "error": "API token invalid for this request."
+}

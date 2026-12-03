@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const time = require('../lib/time');
 const {
-  InnostromClient, InnostromError, normalizeSlot, workPrice,
+  InnostromClient, InnostromError, normalizeSlot, energyPrice,
 } = require('../lib/InnostromClient');
 const { PriceStore } = require('../lib/PriceStore');
 const TEST_CREDENTIALS = require('./test-credentials');
@@ -58,41 +58,97 @@ test('windowAround: gleiche Zeiten = 24h', () => {
 
 // ---------------------------------------------------------------- client
 
-test('workPrice summiert nur work/CHF_kWh', () => {
-  assert.equal(workPrice([{ value: 0.1, unit: 'CHF_kWh', component: 'work' }, { value: 5, unit: 'CHF_kW', component: 'power' }]), 0.1);
-  assert.equal(workPrice(undefined), null);
+test('energyPrice liest nur den Arbeitspreis (energy, CHF/kWh)', () => {
+  const item = {
+    tariff_name: 'X', base: { unit: 'CHF/m', value: 5 }, energy: { unit: 'CHF/kWh', value: 0.1 }, power: { unit: 'CHF/kW/m', value: 2 },
+  };
+  assert.equal(energyPrice(item), 0.1);
+  assert.equal(energyPrice({ tariff_name: 'Messtarif', base: { unit: 'CHF/m', value: 6 } }), null);
+  assert.equal(energyPrice({ energy: { unit: 'CHF/kW/m', value: 1 } }), null);
+  assert.equal(energyPrice(undefined), null);
 });
 
-test('getPrices: URL, Header, Ende inklusiv -1s, Filterung', async () => {
-  const f = fakeFetch(200, fx('test-env-integrated-5slots.json'));
+test('normalizeSlot: Gesamtpreis und DSO MIT Gemeindeabgabe (wie bisher v2), feed_in fehlt → null', () => {
+  const e = (v) => ({ tariff_name: 'T', energy: { unit: 'CHF/kWh', value: v } });
+  const raw = {
+    start_timestamp: '2026-12-03T10:00:00+01:00',
+    end_timestamp: '2026-12-03T10:15:00+01:00',
+    electricity: e(0.1),
+    grid: e(0.2),
+    dso: e(0.3),
+    dso_complete: e(0.31),
+    integrated: e(0.4),
+    integrated_complete: e(0.41),
+  };
+  const s = normalizeSlot(raw);
+  assert.equal(s.integrated, 0.41);
+  assert.equal(s.dso, 0.31);
+  assert.equal(s.feedIn, null);
+  // ohne *_complete (nur der Typ ohne Gemeindeabgabe geliefert) gilt dieser
+  delete raw.integrated_complete;
+  assert.equal(normalizeSlot(raw).integrated, 0.4);
+});
+
+test('Testumgebung v3 (echte Antwort): integrated_complete = Energie + Netz + Abgaben', () => {
+  const s = slotsOf('test-env-all-day.json');
+  assert.equal(s.length, 96);
+  for (const x of s) {
+    assert.ok(Math.abs(x.integrated - (x.electricity + x.dso)) < 1e-9, 'integrated_complete = electricity + dso_complete');
+  }
+});
+
+test('getPrices: v3-URL, Header, Ende = to - 1 s, Typ integrated → integrated_complete', async () => {
+  const f = fakeFetch(200, fx('test-env-integrated-4slots.json'));
   const c = new InnostromClient({ ...TEST_CREDENTIALS, environment: 'test', fetch: f });
-  const from = new Date('2026-09-25T10:00:00Z');
-  const to = new Date('2026-09-25T11:00:00Z');
+  const from = new Date('2026-12-03T11:00:00Z');
+  const to = new Date('2026-12-03T12:00:00Z');
   const { slots, publishedAt } = await c.getPrices({ from, to, tariffType: 'integrated' });
 
   const url = new URL(f.calls[0].url);
-  assert.equal(url.origin + url.pathname, 'https://portal-test.dynamische-stromtarife.ch/api/v2/metering_code');
-  assert.equal(url.searchParams.get('start_timestamp'), '2026-09-25T12:00:00+02:00');
-  assert.equal(url.searchParams.get('end_timestamp'), '2026-09-25T12:59:59+02:00');
-  assert.equal(url.searchParams.get('tariff_type'), 'integrated');
+  assert.equal(url.origin + url.pathname, 'https://portal-test.dynamische-stromtarife.ch/api/v3/customerTariffs');
+  assert.equal(url.searchParams.get('metering_code'), TEST_CREDENTIALS.meteringCode);
+  assert.equal(url.searchParams.get('start_timestamp'), '2026-12-03T12:00:00+01:00');
+  assert.equal(url.searchParams.get('end_timestamp'), '2026-12-03T12:59:59+01:00');
+  assert.equal(url.searchParams.get('tariff_type'), 'integrated_complete');
   assert.equal(f.calls[0].init.headers.Authorization, `Bearer ${TEST_CREDENTIALS.token}`);
-  // Fixture enthält 5 Slots (API liefert Ende inklusiv) → Client schneidet auf 4 zurück
   assert.equal(slots.length, 4);
-  assert.equal(slots[0].integrated, 0.2);
-  assert.equal(publishedAt.toISOString(), '2026-09-24T12:00:55.846Z');
+  assert.equal(slots[0].start.toISOString(), '2026-12-03T11:00:00.000Z');
+  assert.ok(Number.isFinite(slots[0].integrated));
+  assert.ok(publishedAt instanceof Date && !Number.isNaN(publishedAt.getTime()));
+});
+
+test('getPrices: tariffType all → kein tariff_type-Parameter (alle anwendbaren Typen)', async () => {
+  const f = fakeFetch(200, fx('test-env-all-day.json'));
+  const c = new InnostromClient({ ...TEST_CREDENTIALS, environment: 'test', fetch: f });
+  const { slots } = await c.getPrices({ from: new Date('2026-12-02T23:00:00Z'), to: new Date('2026-12-03T23:00:00Z') });
+  assert.equal(new URL(f.calls[0].url).searchParams.has('tariff_type'), false);
+  assert.equal(slots.length, 96);
+});
+
+test('getPrices: zu viele Slots (inklusives Ende wie v2) werden clientseitig abgeschnitten', async () => {
+  const body = JSON.parse(JSON.stringify(fx('test-env-integrated-4slots.json')));
+  const extra = JSON.parse(JSON.stringify(body.prices[3]));
+  extra.start_timestamp = '2026-12-03T13:00:00+01:00';
+  extra.end_timestamp = '2026-12-03T13:15:00+01:00';
+  body.prices.push(extra);
+  const c = new InnostromClient({ ...TEST_CREDENTIALS, fetch: fakeFetch(200, body) });
+  const { slots } = await c.getPrices({ from: new Date('2026-12-03T11:00:00Z'), to: new Date('2026-12-03T12:00:00Z'), tariffType: 'integrated' });
+  assert.equal(slots.length, 4);
 });
 
 test('getPrices: leerer Folgetag ist kein Fehler', async () => {
   const c = new InnostromClient({ ...TEST_CREDENTIALS, fetch: fakeFetch(200, fx('empty-tomorrow.json')) });
-  const { slots } = await c.getPrices({ from: new Date('2026-09-25T22:00:00Z'), to: new Date('2026-09-26T22:00:00Z') });
+  const { slots, publishedAt } = await c.getPrices({ from: new Date('2026-12-03T23:00:00Z'), to: new Date('2026-12-04T23:00:00Z') });
   assert.deepEqual(slots, []);
+  assert.equal(publishedAt, null);
 });
 
 for (const [status, file, code] of [
   [401, 'error-401-no-auth.json', 'AUTH'],
   [403, 'error-403-invalid-token.json', 'AUTH'],
-  [400, 'error-400-missing-params.json', 'BAD_REQUEST'],
-  [500, { status: 'error', message: 'boom' }, 'SERVER'],
+  [400, 'error-400-bad-timestamp.json', 'BAD_REQUEST'],
+  [400, 'error-400-bad-tariff-type.json', 'BAD_REQUEST'],
+  [500, { error: 'boom' }, 'SERVER'],
 ]) {
   test(`getPrices: HTTP ${status} → ${code}`, async () => {
     const body = typeof file === 'string' ? fx(file) : file;
@@ -103,6 +159,11 @@ for (const [status, file, code] of [
     );
   });
 }
+
+test('getPrices: Fehlertext der API (error) wird übernommen', async () => {
+  const c = new InnostromClient({ ...TEST_CREDENTIALS, fetch: fakeFetch(403, fx('error-403-invalid-token.json')) });
+  await assert.rejects(c.getPrices({ from: new Date(0), to: new Date(3600e3) }), (e) => /API token invalid/.test(e.message));
+});
 
 test('getPrices: Netzwerkfehler → NETWORK (retryable)', async () => {
   const c = new InnostromClient({
@@ -197,5 +258,5 @@ test('PriceStore: rank, prune, JSON-Roundtrip', () => {
 test('PriceStore: anderes Feld (electricity)', () => {
   const st = new PriceStore({ field: 'electricity' });
   st.upsert(slotsOf('test-env-all-day.json'));
-  assert.equal(st.value(st.at(new Date('2026-09-25T10:00:00Z'))), 0.1);
+  assert.equal(st.value(st.at(new Date('2026-12-03T09:00:00Z'))), 0.1);
 });

@@ -1,0 +1,536 @@
+{
+  "info": {
+    "title": "Innostrom API v3",
+    "description": "\n---\n⚠ Sie betrachten die Dokumentation für die production-Umgebung.\n\n⚠ Hier funktionieren nur die Produktiv-Zugangsdaten. Zum Testen verwenden Sie bitte die [Testumgebung](https://portal-test.dynamische-stromtarife.ch/docs/apiv3).\n\n---\n\nDie Innostrom API v3 liefert die dynamischen Tarife eines Messpunkts nach der\n[SmartGridReady-Spezifikation für dynamische Tarife, Version 2](https://smartgridready.github.io/docs/_static/swagger/dynamic-tariff-v2.html).\n\n# Tariftypen\n\nDer Parameter `tariff_type` bestimmt, welcher Tariftyp geliefert wird. Ohne Angabe werden alle\nTariftypen geliefert, die für den Messpunkt anwendbar sind.\n\n| `tariff_type` | Inhalt |\n|---|---|\n| `electricity` | Energielieferung |\n| `grid` | Netznutzung inklusive SDL und Leistungstarif |\n| `metering` | Messung |\n| `national_fees` | Nationale Abgaben, z. B. Netzzuschlag und Stromreserve |\n| `regional_fees` | Regionale Abgaben der Gemeinde, z. B. Gemeindeabgabe |\n| `dso` | `grid` + `metering` + `national_fees` |\n| `dso_complete` | `dso` + `regional_fees` |\n| `integrated` | `electricity` + `dso` |\n| `integrated_complete` | `electricity` + `dso_complete` |\n| `feed_in` | Abnahmevergütung |\n| `refund` | Rückvergütung für netzdienliche Speicher |\n\nJeder Tariftyp besteht aus bis zu vier Komponenten:\n\n| Komponente | Einheit | Beschreibung |\n|---|---|---|\n| `base` | `CHF/m` | Grundpreis pro Monat |\n| `energy` | `CHF/kWh` | Arbeitspreis |\n| `power` | `CHF/kW/m` | Leistungspreis pro Monat |\n| `reactive_energy` | `CHF/kVarh` | Blindenergiepreis |\n\nDie zusammengesetzten Tariftypen enthalten pro Komponente die Summe der enthaltenen Tariftypen.\nEine Komponente fehlt, wenn keiner der enthaltenen Tariftypen sie hat.\n\n# Berechnungszeitpunkt\n\nDie Tarifberechnung erfolgt täglich zwischen 13:00 und 16:00 Uhr für den jeweils\nfolgenden Kalendertag. Die Preise des nächsten Tages werden ab 16:00 Uhr ausgeliefert.\n\n# Zeitfenster\n\nFehlen `start_timestamp` und `end_timestamp`, wird der letzte Tag mit veröffentlichten Preisen\ngeliefert. Fehlt einer der beiden, umfasst das Zeitfenster einen Tag. Das erste Intervall\nenthält `start_timestamp`, das letzte endet bei oder nach `end_timestamp`.\n\n# Datumsformate\n\nZeitstempel, die an die API gesendet werden, müssen dem Format `date-time` in\n[RFC3339, Abschnitt 5.6](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6)\nentsprechen und dürfen eine beliebige Zeitzone verwenden. Sie müssen gemäss\n[RFC3986, Abschnitt 2.1](https://datatracker.ietf.org/doc/html/rfc3986#section-2) codiert werden,\ninsbesondere das `+` der Zeitzone als `%2B`.\n\nZeitstempel in der Antwort der API erfolgen in Schweizer Zeit.\n\n# Authentifizierung\n\nEin Energie-Management-System (EMS) authentifiziert sich mit einem OAuth2-Access-Token:\n\n1. Das EMS meldet die Kundin oder den Kunden mit dem OAuth2-Authorization-Code-Flow (mit PKCE) beim\n   Energieversorger an, z. B. `https://enthun.authentik.code-fabrik.ch/application/o/authorize/`, und\n   erhält ein Access Token und ein Refresh Token. Client-ID und -Secret erhalten EMS-Hersteller auf Anfrage.\n2. Das EMS ruft `GET /v3/emsLink` mit dem Access Token, der Kennung seiner Instanz (`ems_instance_id`) und\n   seiner Rücksprungadresse (`redirect_uri`) auf.\n3. Ist der `link_status` `link_required`, leitet das EMS die Kundin oder den Kunden auf die\n   `linking_process_redirect_uri` weiter. Dort wird der Messpunkt gewählt, dessen Tarif das EMS abfragt.\n   Anschliessend führt ein Link zurück zur `redirect_uri`.\n4. Ist der `link_status` `link_established`, ruft das EMS die Tarife über `GET /v3/customerTariffs` mit dem\n   Access Token und dem Parameter `ems_instance_id` ab.\n\nEine Verknüpfung kann jederzeit von der Kundin oder dem Kunden geändert oder vom EMS über\n`DELETE /v3/emsLink` aufgehoben werden. Ein abgelaufenes Access Token wird mit dem Refresh Token erneuert.\n\nStatt des Access Tokens und der `ems_instance_id` kann `GET /v3/customerTariffs` auch mit dem\nkundenspezifischen API-Token und der Messpunktnummer im Parameter `metering_code` abgefragt werden.\n\nDas Token wird in beiden Fällen im Format `Bearer <token>` im `Authorization`-Header übergeben.\n      ",
+    "contact": {
+      "name": "Innostrom"
+    },
+    "version": "0.0.1"
+  },
+  "swagger": "2.0",
+  "produces": [
+    "text/html; charset=UTF-8",
+    "application/json"
+  ],
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header",
+      "description": "OAuth2-Access-Token oder API-Token im Format 'Bearer <token>'."
+    }
+  },
+  "host": "portal.dynamische-stromtarife.ch",
+  "basePath": "/api",
+  "schemes": [
+    "https"
+  ],
+  "tags": [
+    {
+      "name": "dynamic-individual",
+      "description": "Operations about dynamic-individuals"
+    }
+  ],
+  "paths": {
+    "/v3/customerTariffs": {
+      "get": {
+        "description": "Abfrage der Tarife eines Messpunkts",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ems_instance_id",
+            "description": "Kennung der EMS-Instanz, deren verknüpfter Messpunkt abgefragt wird. Nur zusammen mit einem OAuth2-Access-Token.",
+            "type": "string",
+            "required": false,
+            "maxLength": 128,
+            "x-example": "SM-0123456789"
+          },
+          {
+            "in": "query",
+            "name": "metering_code",
+            "description": "Messpunktnummer, deren Tarife abgefragt werden. Nur zusammen mit dem API-Token der Kundin oder des Kunden.",
+            "type": "string",
+            "required": false,
+            "x-example": "CH1018601234500000000000000011642"
+          },
+          {
+            "in": "query",
+            "name": "tariff_type",
+            "description": "Tariftyp, der abgefragt wird. Ohne Angabe werden alle anwendbaren Tariftypen geliefert.",
+            "type": "string",
+            "enum": [
+              "electricity",
+              "grid",
+              "metering",
+              "national_fees",
+              "regional_fees",
+              "dso",
+              "dso_complete",
+              "integrated",
+              "integrated_complete",
+              "feed_in",
+              "refund"
+            ],
+            "required": false,
+            "x-example": "dso"
+          },
+          {
+            "in": "query",
+            "name": "start_timestamp",
+            "description": "Beginn des Abfragezeitfensters. Ohne Angabe ein Tag vor `end_timestamp`.",
+            "type": "string",
+            "format": "date-time",
+            "required": false,
+            "x-example": "2026-01-01T00:00:00+01:00"
+          },
+          {
+            "in": "query",
+            "name": "end_timestamp",
+            "description": "Ende des Abfragezeitfensters. Ohne Angabe ein Tag nach `start_timestamp`. Fehlen beide, wird der letzte Tag mit veröffentlichten Preisen geliefert.",
+            "type": "string",
+            "format": "date-time",
+            "required": false,
+            "x-example": "2026-01-02T00:00:00+01:00"
+          }
+        ],
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Abfrage der Tarife eines Messpunkts",
+            "schema": {
+              "$ref": "#/definitions/V3_TariffResponse"
+            }
+          },
+          "400": {
+            "description": "Ungültige Abfrage",
+            "schema": {
+              "$ref": "#/definitions/V3_Error"
+            }
+          },
+          "401": {
+            "description": "Nicht authentifiziert",
+            "schema": {
+              "$ref": "#/definitions/V3_Error"
+            }
+          },
+          "403": {
+            "description": "Kein Zugriff auf den Messpunkt",
+            "schema": {
+              "$ref": "#/definitions/V3_Error"
+            }
+          },
+          "500": {
+            "description": "Unbekannter Serverfehler",
+            "schema": {
+              "$ref": "#/definitions/V3_Error"
+            }
+          }
+        },
+        "tags": [
+          "dynamic-individual"
+        ],
+        "operationId": "getV3Customertariffs"
+      }
+    },
+    "/v3/emsLink": {
+      "get": {
+        "description": "Abfrage des Verknüpfungsstatus einer EMS-Instanz",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ems_instance_id",
+            "description": "Eindeutige und beständige Kennung der EMS-Instanz, idealerweise ihre Seriennummer.",
+            "type": "string",
+            "required": true,
+            "maxLength": 128,
+            "x-example": "SM-0123456789"
+          },
+          {
+            "in": "query",
+            "name": "redirect_uri",
+            "description": "`https://`-Adresse der EMS-Webanwendung, zu der die Kundin oder der Kunde nach der Verknüpfung zurückkehrt.",
+            "type": "string",
+            "required": true,
+            "maxLength": 600,
+            "x-example": "https://ems.example.com/settings"
+          }
+        ],
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Abfrage des Verknüpfungsstatus einer EMS-Instanz",
+            "schema": {
+              "$ref": "#/definitions/EmsLink"
+            }
+          },
+          "400": {
+            "description": "Ungültige Abfrage",
+            "schema": {
+              "$ref": "#/definitions/V3_Error"
+            }
+          },
+          "401": {
+            "description": "Access Token ungültig",
+            "schema": {
+              "$ref": "#/definitions/V3_Error"
+            }
+          },
+          "500": {
+            "description": "Unbekannter Serverfehler",
+            "schema": {
+              "$ref": "#/definitions/V3_Error"
+            }
+          }
+        },
+        "tags": [
+          "dynamic-individual"
+        ],
+        "operationId": "getV3Emslink"
+      },
+      "delete": {
+        "description": "Aufheben der Verknüpfung einer EMS-Instanz",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ems_instance_id",
+            "description": "Kennung der EMS-Instanz, deren Verknüpfung aufgehoben wird.",
+            "type": "string",
+            "required": true,
+            "maxLength": 128,
+            "x-example": "SM-0123456789"
+          }
+        ],
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Aufheben der Verknüpfung einer EMS-Instanz",
+            "schema": {
+              "$ref": "#/definitions/EmsUnlink"
+            }
+          },
+          "400": {
+            "description": "Ungültige Abfrage",
+            "schema": {
+              "$ref": "#/definitions/V3_Error"
+            }
+          },
+          "401": {
+            "description": "Access Token ungültig",
+            "schema": {
+              "$ref": "#/definitions/V3_Error"
+            }
+          },
+          "500": {
+            "description": "Unbekannter Serverfehler",
+            "schema": {
+              "$ref": "#/definitions/V3_Error"
+            }
+          }
+        },
+        "tags": [
+          "dynamic-individual"
+        ],
+        "operationId": "deleteV3Emslink"
+      }
+    }
+  },
+  "definitions": {
+    "V3_TariffResponse": {
+      "type": "object",
+      "properties": {
+        "publication_timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "example": "2026-01-31T16:00:00+01:00",
+          "description": "Zeitstempel der Veröffentlichung. `null`, wenn noch keine Preise veröffentlicht wurden."
+        },
+        "prices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/V3_TariffPriceItem"
+          },
+          "description": "Die Preise der Intervalle im angefragten Zeitfenster."
+        }
+      },
+      "required": [
+        "publication_timestamp",
+        "prices"
+      ],
+      "description": "V3_TariffResponse model"
+    },
+    "V3_TariffPriceItem": {
+      "type": "object",
+      "properties": {
+        "start_timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "example": "2026-02-01T00:00:00+01:00",
+          "description": "Beginn des Intervalls."
+        },
+        "end_timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "example": "2026-02-01T00:15:00+01:00",
+          "description": "Ende des Intervalls."
+        },
+        "electricity": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffTypeItem"
+            }
+          ],
+          "description": "Energielieferung. Fehlt, wenn der Tariftyp für den Messpunkt nicht anwendbar ist."
+        },
+        "grid": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffTypeItem"
+            }
+          ],
+          "description": "Netznutzung inklusive SDL. Fehlt, wenn der Tariftyp für den Messpunkt nicht anwendbar ist."
+        },
+        "metering": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffTypeItem"
+            }
+          ],
+          "description": "Messung. Fehlt, wenn der Tariftyp für den Messpunkt nicht anwendbar ist."
+        },
+        "national_fees": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffTypeItem"
+            }
+          ],
+          "description": "Nationale Abgaben, z. B. Netzzuschlag und Stromreserve. Fehlt, wenn der Tariftyp für den Messpunkt nicht anwendbar ist."
+        },
+        "regional_fees": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffTypeItem"
+            }
+          ],
+          "description": "Regionale Abgaben der Gemeinde, z. B. Gemeindeabgabe. Fehlt, wenn der Tariftyp für den Messpunkt nicht anwendbar ist."
+        },
+        "dso": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffTypeItem"
+            }
+          ],
+          "description": "`grid` + `metering` + `national_fees`. Fehlt, wenn der Tariftyp für den Messpunkt nicht anwendbar ist."
+        },
+        "dso_complete": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffTypeItem"
+            }
+          ],
+          "description": "`dso` + `regional_fees`. Fehlt, wenn der Tariftyp für den Messpunkt nicht anwendbar ist."
+        },
+        "integrated": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffTypeItem"
+            }
+          ],
+          "description": "`electricity` + `dso`. Fehlt, wenn der Tariftyp für den Messpunkt nicht anwendbar ist."
+        },
+        "integrated_complete": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffTypeItem"
+            }
+          ],
+          "description": "`electricity` + `dso_complete`. Fehlt, wenn der Tariftyp für den Messpunkt nicht anwendbar ist."
+        },
+        "feed_in": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffTypeItem"
+            }
+          ],
+          "description": "Abnahmevergütung (ein positiver Wert wird der Kundin oder dem Kunden vergütet). Fehlt, wenn der Tariftyp für den Messpunkt nicht anwendbar ist."
+        },
+        "refund": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffTypeItem"
+            }
+          ],
+          "description": "Rückvergütung für netzdienliche Speicher (ein positiver Wert wird der Kundin oder dem Kunden vergütet). Fehlt, wenn der Tariftyp für den Messpunkt nicht anwendbar ist."
+        }
+      },
+      "required": [
+        "start_timestamp",
+        "end_timestamp"
+      ]
+    },
+    "V3_TariffTypeItem": {
+      "type": "object",
+      "properties": {
+        "tariff_name": {
+          "type": "string",
+          "example": "Haushalt Netz",
+          "description": "Die Namen der dynamischen Tarife, aus denen sich der Tariftyp zusammensetzt, oder die Namen seiner Abgaben, wenn er keinen dynamischen Tarif enthält."
+        },
+        "canton_name": {
+          "type": "string",
+          "example": "Zürich",
+          "description": "Der Kanton der Gemeinde. Nur bei `regional_fees`, `dso_complete` und `integrated_complete`."
+        },
+        "municipality_number": {
+          "type": "integer",
+          "format": "int32",
+          "example": 12389,
+          "description": "Die BFS-Nummer der Gemeinde. Nur bei `regional_fees`, `dso_complete` und `integrated_complete`."
+        },
+        "municipality_name": {
+          "type": "string",
+          "example": "Menzingen",
+          "description": "Der Name der Gemeinde. Nur bei `regional_fees`, `dso_complete` und `integrated_complete`."
+        },
+        "base": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffComponent"
+            }
+          ],
+          "description": "Der Grundpreis in CHF pro Monat."
+        },
+        "energy": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffComponent"
+            }
+          ],
+          "description": "Der Arbeitspreis in CHF pro kWh."
+        },
+        "power": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffComponent"
+            }
+          ],
+          "description": "Der Leistungspreis in CHF pro kW und Monat."
+        },
+        "reactive_energy": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/V3_TariffComponent"
+            }
+          ],
+          "description": "Der Blindenergiepreis in CHF pro kVarh."
+        }
+      },
+      "required": [
+        "tariff_name"
+      ]
+    },
+    "V3_TariffComponent": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "string",
+          "enum": [
+            "CHF/m",
+            "CHF/kWh",
+            "CHF/kW/m",
+            "CHF/kVarh"
+          ],
+          "example": "CHF/kWh",
+          "description": "Die Einheit des Preises: `CHF/m` für den Grundpreis pro Monat, `CHF/kWh` für den Arbeitspreis, `CHF/kW/m` für den Leistungspreis pro Monat und `CHF/kVarh` für den Blindenergiepreis."
+        },
+        "value": {
+          "type": "number",
+          "format": "float",
+          "example": 0.083,
+          "description": "Der Preis ohne Mehrwertsteuer."
+        }
+      },
+      "required": [
+        "unit",
+        "value"
+      ]
+    },
+    "V3_Error": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string",
+          "example": "start_timestamp is invalid",
+          "description": "Eine Nachricht, die den aufgetretenen Fehler beschreibt."
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "description": "V3_Error model"
+    },
+    "EmsLink": {
+      "type": "object",
+      "properties": {
+        "link_status": {
+          "type": "string",
+          "enum": [
+            "link_unavailable",
+            "link_required",
+            "link_established"
+          ],
+          "example": "link_required",
+          "description": "`link_established`, wenn die EMS-Instanz mit einem Messpunkt verknüpft ist, `link_required`, wenn die Kundin oder der Kunde noch einen Messpunkt wählen muss, und `link_unavailable`, wenn keine Messpunkte zur Auswahl stehen."
+        },
+        "linking_process_redirect_uri": {
+          "type": "string",
+          "example": "https://portal.dynamische-stromtarife.ch/ems_link/new?ems_access_token=eyJ...&ems_instance_id=SM-0123456789&redirect_uri=https%3A%2F%2Fems.example.com%2Fsettings",
+          "description": "Die Seite, auf der die Kundin oder der Kunde den Messpunkt für die EMS-Instanz wählt. Enthält das Access Token im Parameter `ems_access_token`, das beim Aufruf der Seite noch gültig sein muss."
+        }
+      },
+      "required": [
+        "link_status",
+        "linking_process_redirect_uri"
+      ],
+      "description": "EmsLink model"
+    },
+    "EmsUnlink": {
+      "type": "object",
+      "properties": {
+        "unlink_status": {
+          "type": "string",
+          "enum": [
+            "link_not_found",
+            "link_removed"
+          ],
+          "example": "link_removed",
+          "description": "`link_removed`, wenn die Verknüpfung aufgehoben wurde, `link_not_found`, wenn keine bestand."
+        }
+      },
+      "required": [
+        "unlink_status"
+      ],
+      "description": "EmsUnlink model"
+    }
+  }
+}

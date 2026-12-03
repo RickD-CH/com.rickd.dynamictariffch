@@ -1,3906 +1,5305 @@
 {
- "status": "ok",
  "publication_timestamp": "2026-10-24T16:00:00.000+02:00",
  "prices": [
   {
    "start_timestamp": "2026-10-25T00:00:00+02:00",
    "end_timestamp": "2026-10-25T00:15:00+02:00",
-   "electricity": [
-    {
-     "value": 0.08722,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08722
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04431,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04431
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11431,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10431
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.20154,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11431
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19154
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20154
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T00:15:00+02:00",
    "end_timestamp": "2026-10-25T00:30:00+02:00",
-   "electricity": [
-    {
-     "value": 0.08672,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08672
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04319,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04319
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11319,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10319
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.19991,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11319
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18991
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19991
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T00:30:00+02:00",
    "end_timestamp": "2026-10-25T00:45:00+02:00",
-   "electricity": [
-    {
-     "value": 0.08601,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08601
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04175,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04175
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11175,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10175
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.19776,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11175
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18776
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19776
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T00:45:00+02:00",
    "end_timestamp": "2026-10-25T01:00:00+02:00",
-   "electricity": [
-    {
-     "value": 0.08506,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08506
     }
-   ],
-   "grid": [
-    {
-     "value": 0.03998,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.03998
     }
-   ],
-   "dso": [
-    {
-     "value": 0.10998,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09998
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.19504,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10998
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18504
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19504
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T01:00:00+02:00",
    "end_timestamp": "2026-10-25T01:15:00+02:00",
-   "electricity": [
-    {
-     "value": 0.08385,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08385
     }
-   ],
-   "grid": [
-    {
-     "value": 0.03787,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.03787
     }
-   ],
-   "dso": [
-    {
-     "value": 0.10787,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09787
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.19172,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10787
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18172
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19172
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T01:15:00+02:00",
    "end_timestamp": "2026-10-25T01:30:00+02:00",
-   "electricity": [
-    {
-     "value": 0.08235,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08235
     }
-   ],
-   "grid": [
-    {
-     "value": 0.0355,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.0355
     }
-   ],
-   "dso": [
-    {
-     "value": 0.1055,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.0955
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.18784,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1055
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17784
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18784
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T01:30:00+02:00",
    "end_timestamp": "2026-10-25T01:45:00+02:00",
-   "electricity": [
-    {
-     "value": 0.08057,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08057
     }
-   ],
-   "grid": [
-    {
-     "value": 0.03294,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.03294
     }
-   ],
-   "dso": [
-    {
-     "value": 0.10294,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09294
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.1835,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10294
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1735
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1835
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T01:45:00+02:00",
    "end_timestamp": "2026-10-25T02:00:00+02:00",
-   "electricity": [
-    {
-     "value": 0.07855,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07855
     }
-   ],
-   "grid": [
-    {
-     "value": 0.03033,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.03033
     }
-   ],
-   "dso": [
-    {
-     "value": 0.10033,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09033
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.17888,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10033
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16888
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17888
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T02:00:00+02:00",
    "end_timestamp": "2026-10-25T02:15:00+02:00",
-   "electricity": [
-    {
-     "value": 0.07638,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07638
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02786,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02786
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09786,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08786
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.17423,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09786
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16423
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17423
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T02:15:00+02:00",
    "end_timestamp": "2026-10-25T02:30:00+02:00",
-   "electricity": [
-    {
-     "value": 0.07416,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07416
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02569,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02569
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09569,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08569
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.16986,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09569
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15986
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16986
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T02:30:00+02:00",
    "end_timestamp": "2026-10-25T02:45:00+02:00",
-   "electricity": [
-    {
-     "value": 0.07204,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07204
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02403,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02403
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09403,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08403
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.16607,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09403
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15607
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16607
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T02:45:00+02:00",
    "end_timestamp": "2026-10-25T02:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07018,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07018
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02301,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02301
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09301,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08301
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.16319,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09301
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15319
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16319
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T02:00:00+01:00",
    "end_timestamp": "2026-10-25T02:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07638,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07638
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02786,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02786
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09786,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08786
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.17423,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09786
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16423
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17423
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T02:15:00+01:00",
    "end_timestamp": "2026-10-25T02:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07416,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07416
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02569,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02569
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09569,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08569
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.16986,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09569
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15986
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16986
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T02:30:00+01:00",
    "end_timestamp": "2026-10-25T02:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07204,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07204
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02403,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02403
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09403,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08403
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.16607,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09403
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15607
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16607
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T02:45:00+01:00",
    "end_timestamp": "2026-10-25T03:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07018,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07018
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02301,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02301
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09301,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08301
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.16319,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09301
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15319
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16319
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T03:00:00+01:00",
    "end_timestamp": "2026-10-25T03:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.06871,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06871
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02276,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02276
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09276,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08276
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.16148,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09276
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15148
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16148
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T03:15:00+01:00",
    "end_timestamp": "2026-10-25T03:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.06778,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06778
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02332,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02332
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09332,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08332
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.1611,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09332
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1511
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1611
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T03:30:00+01:00",
    "end_timestamp": "2026-10-25T03:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.06747,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06747
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02466,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02466
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09466,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08466
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.16214,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09466
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15214
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16214
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T03:45:00+01:00",
    "end_timestamp": "2026-10-25T04:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.06782,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06782
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02671,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02671
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09671,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08671
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.16452,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09671
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15452
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16452
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T04:00:00+01:00",
    "end_timestamp": "2026-10-25T04:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.0688,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.0688
     }
-   ],
-   "grid": [
-    {
-     "value": 0.02932,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.02932
     }
-   ],
-   "dso": [
-    {
-     "value": 0.09932,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08932
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.16812,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09932
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15812
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16812
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T04:15:00+01:00",
    "end_timestamp": "2026-10-25T04:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07037,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07037
     }
-   ],
-   "grid": [
-    {
-     "value": 0.03234,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.03234
     }
-   ],
-   "dso": [
-    {
-     "value": 0.10234,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09234
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.17271,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10234
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16271
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17271
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T04:30:00+01:00",
    "end_timestamp": "2026-10-25T04:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07243,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07243
     }
-   ],
-   "grid": [
-    {
-     "value": 0.03562,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.03562
     }
-   ],
-   "dso": [
-    {
-     "value": 0.10562,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09562
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.17805,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10562
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16805
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17805
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T04:45:00+01:00",
    "end_timestamp": "2026-10-25T05:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07492,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07492
     }
-   ],
-   "grid": [
-    {
-     "value": 0.03901,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.03901
     }
-   ],
-   "dso": [
-    {
-     "value": 0.10901,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09901
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.18392,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10901
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17392
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18392
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T05:00:00+01:00",
    "end_timestamp": "2026-10-25T05:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07777,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07777
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04241,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04241
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11241,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10241
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.19017,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11241
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18017
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19017
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T05:15:00+01:00",
    "end_timestamp": "2026-10-25T05:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08098,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08098
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04575,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04575
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11575,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10575
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.19674,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11575
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18674
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19674
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T05:30:00+01:00",
    "end_timestamp": "2026-10-25T05:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08463,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08463
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04903,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04903
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11903,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10903
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.20366,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11903
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19366
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20366
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T05:45:00+01:00",
    "end_timestamp": "2026-10-25T06:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.0888,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.0888
     }
-   ],
-   "grid": [
-    {
-     "value": 0.05226,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.05226
     }
-   ],
-   "dso": [
-    {
-     "value": 0.12226,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11226
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.21106,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12226
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20106
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21106
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T06:00:00+01:00",
    "end_timestamp": "2026-10-25T06:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.09363,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09363
     }
-   ],
-   "grid": [
-    {
-     "value": 0.05549,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.05549
     }
-   ],
-   "dso": [
-    {
-     "value": 0.12549,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11549
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.21912,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12549
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20912
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21912
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T06:15:00+01:00",
    "end_timestamp": "2026-10-25T06:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.09917,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09917
     }
-   ],
-   "grid": [
-    {
-     "value": 0.05879,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.05879
     }
-   ],
-   "dso": [
-    {
-     "value": 0.12879,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11879
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.22797,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12879
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21797
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22797
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T06:30:00+01:00",
    "end_timestamp": "2026-10-25T06:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.10539,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10539
     }
-   ],
-   "grid": [
-    {
-     "value": 0.06223,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06223
     }
-   ],
-   "dso": [
-    {
-     "value": 0.13223,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12223
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.23762,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13223
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22762
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23762
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T06:45:00+01:00",
    "end_timestamp": "2026-10-25T07:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.11206,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11206
     }
-   ],
-   "grid": [
-    {
-     "value": 0.06588,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06588
     }
-   ],
-   "dso": [
-    {
-     "value": 0.13588,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12588
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.24794,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13588
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23794
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24794
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T07:00:00+01:00",
    "end_timestamp": "2026-10-25T07:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.1188,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1188
     }
-   ],
-   "grid": [
-    {
-     "value": 0.06977,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06977
     }
-   ],
-   "dso": [
-    {
-     "value": 0.13977,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12977
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.25857,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13977
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24857
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25857
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T07:15:00+01:00",
    "end_timestamp": "2026-10-25T07:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.12503,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12503
     }
-   ],
-   "grid": [
-    {
-     "value": 0.07395,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07395
     }
-   ],
-   "dso": [
-    {
-     "value": 0.14395,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13395
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.26898,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14395
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25898
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.26898
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T07:30:00+01:00",
    "end_timestamp": "2026-10-25T07:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.13012,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13012
     }
-   ],
-   "grid": [
-    {
-     "value": 0.07842,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07842
     }
-   ],
-   "dso": [
-    {
-     "value": 0.14842,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13842
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.27854,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14842
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.26854
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.27854
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T07:45:00+01:00",
    "end_timestamp": "2026-10-25T08:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.13348,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13348
     }
-   ],
-   "grid": [
-    {
-     "value": 0.08317,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08317
     }
-   ],
-   "dso": [
-    {
-     "value": 0.15317,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14317
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.28665,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15317
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.27665
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28665
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T08:00:00+01:00",
    "end_timestamp": "2026-10-25T08:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.13468,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13468
     }
-   ],
-   "grid": [
-    {
-     "value": 0.08815,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08815
     }
-   ],
-   "dso": [
-    {
-     "value": 0.15815,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14815
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.29283,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15815
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28283
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.29283
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T08:15:00+01:00",
    "end_timestamp": "2026-10-25T08:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.13357,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13357
     }
-   ],
-   "grid": [
-    {
-     "value": 0.09332,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09332
     }
-   ],
-   "dso": [
-    {
-     "value": 0.16332,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15332
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.29688,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16332
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28688
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.29688
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T08:30:00+01:00",
    "end_timestamp": "2026-10-25T08:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.13031,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13031
     }
-   ],
-   "grid": [
-    {
-     "value": 0.09858,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09858
     }
-   ],
-   "dso": [
-    {
-     "value": 0.16858,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15858
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.29889,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16858
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28889
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.29889
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T08:45:00+01:00",
    "end_timestamp": "2026-10-25T09:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.12535,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12535
     }
-   ],
-   "grid": [
-    {
-     "value": 0.10385,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10385
     }
-   ],
-   "dso": [
-    {
-     "value": 0.17385,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16385
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.2992,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17385
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.2892
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.2992
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T09:00:00+01:00",
    "end_timestamp": "2026-10-25T09:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.11928,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11928
     }
-   ],
-   "grid": [
-    {
-     "value": 0.10901,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10901
     }
-   ],
-   "dso": [
-    {
-     "value": 0.17901,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16901
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.2983,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17901
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.2883
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.2983
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T09:15:00+01:00",
    "end_timestamp": "2026-10-25T09:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.11277,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11277
     }
-   ],
-   "grid": [
-    {
-     "value": 0.11395,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11395
     }
-   ],
-   "dso": [
-    {
-     "value": 0.18395,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17395
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.29672,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18395
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28672
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.29672
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T09:30:00+01:00",
    "end_timestamp": "2026-10-25T09:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.10636,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10636
     }
-   ],
-   "grid": [
-    {
-     "value": 0.11855,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11855
     }
-   ],
-   "dso": [
-    {
-     "value": 0.18855,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17855
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.29491,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18855
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28491
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.29491
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T09:45:00+01:00",
    "end_timestamp": "2026-10-25T10:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.10045,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10045
     }
-   ],
-   "grid": [
-    {
-     "value": 0.12269,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12269
     }
-   ],
-   "dso": [
-    {
-     "value": 0.19269,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18269
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.29314,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19269
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28314
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.29314
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T10:00:00+01:00",
    "end_timestamp": "2026-10-25T10:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.09524,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09524
     }
-   ],
-   "grid": [
-    {
-     "value": 0.12625,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12625
     }
-   ],
-   "dso": [
-    {
-     "value": 0.19625,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18625
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.29149,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19625
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28149
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.29149
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T10:15:00+01:00",
    "end_timestamp": "2026-10-25T10:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.09074,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09074
     }
-   ],
-   "grid": [
-    {
-     "value": 0.12914,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12914
     }
-   ],
-   "dso": [
-    {
-     "value": 0.19914,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18914
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.28988,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19914
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.27988
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28988
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T10:30:00+01:00",
    "end_timestamp": "2026-10-25T10:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08682,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08682
     }
-   ],
-   "grid": [
-    {
-     "value": 0.13126,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13126
     }
-   ],
-   "dso": [
-    {
-     "value": 0.20126,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19126
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.28808,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20126
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.27808
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28808
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T10:45:00+01:00",
    "end_timestamp": "2026-10-25T11:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08331,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08331
     }
-   ],
-   "grid": [
-    {
-     "value": 0.13256,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13256
     }
-   ],
-   "dso": [
-    {
-     "value": 0.20256,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19256
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.28588,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20256
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.27588
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28588
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T11:00:00+01:00",
    "end_timestamp": "2026-10-25T11:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08005,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08005
     }
-   ],
-   "grid": [
-    {
-     "value": 0.133,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.133
     }
-   ],
-   "dso": [
-    {
-     "value": 0.203,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.193
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.28305,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.203
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.27305
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28305
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T11:15:00+01:00",
    "end_timestamp": "2026-10-25T11:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07689,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07689
     }
-   ],
-   "grid": [
-    {
-     "value": 0.13256,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13256
     }
-   ],
-   "dso": [
-    {
-     "value": 0.20256,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19256
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.27945,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20256
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.26945
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.27945
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T11:30:00+01:00",
    "end_timestamp": "2026-10-25T11:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07381,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07381
     }
-   ],
-   "grid": [
-    {
-     "value": 0.13126,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13126
     }
-   ],
-   "dso": [
-    {
-     "value": 0.20126,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19126
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.27507,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20126
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.26507
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.27507
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T11:45:00+01:00",
    "end_timestamp": "2026-10-25T12:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07085,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07085
     }
-   ],
-   "grid": [
-    {
-     "value": 0.12914,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12914
     }
-   ],
-   "dso": [
-    {
-     "value": 0.19914,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18914
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.26998,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19914
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25998
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.26998
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T12:00:00+01:00",
    "end_timestamp": "2026-10-25T12:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.0681,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.0681
     }
-   ],
-   "grid": [
-    {
-     "value": 0.12625,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12625
     }
-   ],
-   "dso": [
-    {
-     "value": 0.19625,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18625
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.26435,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19625
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25435
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.26435
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T12:15:00+01:00",
    "end_timestamp": "2026-10-25T12:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.06571,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06571
     }
-   ],
-   "grid": [
-    {
-     "value": 0.12269,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12269
     }
-   ],
-   "dso": [
-    {
-     "value": 0.19269,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18269
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.25841,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19269
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24841
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25841
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T12:30:00+01:00",
    "end_timestamp": "2026-10-25T12:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.06386,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06386
     }
-   ],
-   "grid": [
-    {
-     "value": 0.11857,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11857
     }
-   ],
-   "dso": [
-    {
-     "value": 0.18857,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17857
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.25243,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18857
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24243
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25243
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T12:45:00+01:00",
    "end_timestamp": "2026-10-25T13:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.06269,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06269
     }
-   ],
-   "grid": [
-    {
-     "value": 0.11398,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11398
     }
-   ],
-   "dso": [
-    {
-     "value": 0.18398,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17398
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.24668,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18398
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23668
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24668
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T13:00:00+01:00",
    "end_timestamp": "2026-10-25T13:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.0623,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.0623
     }
-   ],
-   "grid": [
-    {
-     "value": 0.10908,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10908
     }
-   ],
-   "dso": [
-    {
-     "value": 0.17908,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16908
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.24138,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17908
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23138
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24138
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T13:15:00+01:00",
    "end_timestamp": "2026-10-25T13:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.06273,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06273
     }
-   ],
-   "grid": [
-    {
-     "value": 0.10399,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10399
     }
-   ],
-   "dso": [
-    {
-     "value": 0.17399,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16399
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.23672,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17399
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22672
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23672
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T13:30:00+01:00",
    "end_timestamp": "2026-10-25T13:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.06395,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06395
     }
-   ],
-   "grid": [
-    {
-     "value": 0.09888,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09888
     }
-   ],
-   "dso": [
-    {
-     "value": 0.16888,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15888
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.23283,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16888
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22283
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23283
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T13:45:00+01:00",
    "end_timestamp": "2026-10-25T14:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.06587,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06587
     }
-   ],
-   "grid": [
-    {
-     "value": 0.0939,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.0939
     }
-   ],
-   "dso": [
-    {
-     "value": 0.1639,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1539
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.22977,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1639
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21977
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22977
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T14:00:00+01:00",
    "end_timestamp": "2026-10-25T14:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.06837,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06837
     }
-   ],
-   "grid": [
-    {
-     "value": 0.08926,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08926
     }
-   ],
-   "dso": [
-    {
-     "value": 0.15926,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14926
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.22762,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15926
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21762
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22762
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T14:15:00+01:00",
    "end_timestamp": "2026-10-25T14:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07128,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07128
     }
-   ],
-   "grid": [
-    {
-     "value": 0.08518,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08518
     }
-   ],
-   "dso": [
-    {
-     "value": 0.15518,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14518
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.22645,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15518
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21645
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22645
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T14:30:00+01:00",
    "end_timestamp": "2026-10-25T14:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07447,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07447
     }
-   ],
-   "grid": [
-    {
-     "value": 0.08194,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08194
     }
-   ],
-   "dso": [
-    {
-     "value": 0.15194,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14194
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.22641,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15194
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21641
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22641
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T14:45:00+01:00",
    "end_timestamp": "2026-10-25T15:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.07783,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07783
     }
-   ],
-   "grid": [
-    {
-     "value": 0.07988,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07988
     }
-   ],
-   "dso": [
-    {
-     "value": 0.14988,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13988
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.22772,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14988
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21772
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22772
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T15:00:00+01:00",
    "end_timestamp": "2026-10-25T15:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08133,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08133
     }
-   ],
-   "grid": [
-    {
-     "value": 0.0794,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.0794
     }
-   ],
-   "dso": [
-    {
-     "value": 0.1494,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1394
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.23072,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1494
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22072
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23072
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T15:15:00+01:00",
    "end_timestamp": "2026-10-25T15:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08495,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08495
     }
-   ],
-   "grid": [
-    {
-     "value": 0.08091,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08091
     }
-   ],
-   "dso": [
-    {
-     "value": 0.15091,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14091
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.23586,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15091
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22586
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23586
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T15:30:00+01:00",
    "end_timestamp": "2026-10-25T15:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08877,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08877
     }
-   ],
-   "grid": [
-    {
-     "value": 0.08483,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08483
     }
-   ],
-   "dso": [
-    {
-     "value": 0.15483,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14483
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.2436,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15483
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.2336
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.2436
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T15:45:00+01:00",
    "end_timestamp": "2026-10-25T16:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.09289,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09289
     }
-   ],
-   "grid": [
-    {
-     "value": 0.09149,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09149
     }
-   ],
-   "dso": [
-    {
-     "value": 0.16149,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15149
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.25438,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16149
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24438
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25438
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T16:00:00+01:00",
    "end_timestamp": "2026-10-25T16:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.09742,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09742
     }
-   ],
-   "grid": [
-    {
-     "value": 0.10103,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10103
     }
-   ],
-   "dso": [
-    {
-     "value": 0.17103,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16103
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.26845,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17103
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25845
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.26845
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T16:15:00+01:00",
    "end_timestamp": "2026-10-25T16:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.10243,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10243
     }
-   ],
-   "grid": [
-    {
-     "value": 0.11333,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11333
     }
-   ],
-   "dso": [
-    {
-     "value": 0.18333,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17333
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.28577,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18333
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.27577
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28577
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T16:30:00+01:00",
    "end_timestamp": "2026-10-25T16:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.10796,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10796
     }
-   ],
-   "grid": [
-    {
-     "value": 0.12789,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12789
     }
-   ],
-   "dso": [
-    {
-     "value": 0.19789,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18789
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.30586,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19789
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.29586
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.30586
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T16:45:00+01:00",
    "end_timestamp": "2026-10-25T17:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.11395,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11395
     }
-   ],
-   "grid": [
-    {
-     "value": 0.14382,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14382
     }
-   ],
-   "dso": [
-    {
-     "value": 0.21382,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20382
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.32777,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21382
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.31777
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.32777
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T17:00:00+01:00",
    "end_timestamp": "2026-10-25T17:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.12022,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12022
     }
-   ],
-   "grid": [
-    {
-     "value": 0.15986,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15986
     }
-   ],
-   "dso": [
-    {
-     "value": 0.22986,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21986
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.35008,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22986
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.34008
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.35008
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T17:15:00+01:00",
    "end_timestamp": "2026-10-25T17:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.1265,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1265
     }
-   ],
-   "grid": [
-    {
-     "value": 0.17453,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17453
     }
-   ],
-   "dso": [
-    {
-     "value": 0.24453,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23453
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.37103,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24453
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.36103
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.37103
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T17:30:00+01:00",
    "end_timestamp": "2026-10-25T17:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.13245,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13245
     }
-   ],
-   "grid": [
-    {
-     "value": 0.18628,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18628
     }
-   ],
-   "dso": [
-    {
-     "value": 0.25628,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24628
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.38873,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25628
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.37873
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.38873
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T17:45:00+01:00",
    "end_timestamp": "2026-10-25T18:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.13766,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13766
     }
-   ],
-   "grid": [
-    {
-     "value": 0.19377,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19377
     }
-   ],
-   "dso": [
-    {
-     "value": 0.26377,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25377
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.40142,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.26377
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.39142
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.40142
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T18:00:00+01:00",
    "end_timestamp": "2026-10-25T18:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.14172,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14172
     }
-   ],
-   "grid": [
-    {
-     "value": 0.19608,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19608
     }
-   ],
-   "dso": [
-    {
-     "value": 0.26608,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25608
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.4078,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.26608
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.3978
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.4078
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T18:15:00+01:00",
    "end_timestamp": "2026-10-25T18:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.14432,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14432
     }
-   ],
-   "grid": [
-    {
-     "value": 0.19286,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19286
     }
-   ],
-   "dso": [
-    {
-     "value": 0.26286,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25286
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.40718,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.26286
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.39718
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.40718
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T18:30:00+01:00",
    "end_timestamp": "2026-10-25T18:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.14522,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14522
     }
-   ],
-   "grid": [
-    {
-     "value": 0.18441,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18441
     }
-   ],
-   "dso": [
-    {
-     "value": 0.25441,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24441
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.39963,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25441
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.38963
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.39963
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T18:45:00+01:00",
    "end_timestamp": "2026-10-25T19:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.14434,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14434
     }
-   ],
-   "grid": [
-    {
-     "value": 0.17162,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17162
     }
-   ],
-   "dso": [
-    {
-     "value": 0.24162,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23162
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.38595,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24162
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.37595
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.38595
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T19:00:00+01:00",
    "end_timestamp": "2026-10-25T19:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.14177,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14177
     }
-   ],
-   "grid": [
-    {
-     "value": 0.15577,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15577
     }
-   ],
-   "dso": [
-    {
-     "value": 0.22577,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21577
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.36754,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22577
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.35754
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.36754
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T19:15:00+01:00",
    "end_timestamp": "2026-10-25T19:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.13775,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13775
     }
-   ],
-   "grid": [
-    {
-     "value": 0.13836,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13836
     }
-   ],
-   "dso": [
-    {
-     "value": 0.20836,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19836
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.34611,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20836
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.33611
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.34611
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T19:30:00+01:00",
    "end_timestamp": "2026-10-25T19:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.13261,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13261
     }
-   ],
-   "grid": [
-    {
-     "value": 0.12084,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12084
     }
-   ],
-   "dso": [
-    {
-     "value": 0.19084,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.18084
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.32345,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19084
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.31345
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.32345
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T19:45:00+01:00",
    "end_timestamp": "2026-10-25T20:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.12679,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12679
     }
-   ],
-   "grid": [
-    {
-     "value": 0.10442,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10442
     }
-   ],
-   "dso": [
-    {
-     "value": 0.17442,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.16442
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.30121,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.17442
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.29121
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.30121
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T20:00:00+01:00",
    "end_timestamp": "2026-10-25T20:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.12069,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12069
     }
-   ],
-   "grid": [
-    {
-     "value": 0.08996,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08996
     }
-   ],
-   "dso": [
-    {
-     "value": 0.15996,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14996
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.28065,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.15996
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.27065
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.28065
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T20:15:00+01:00",
    "end_timestamp": "2026-10-25T20:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.11472,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11472
     }
-   ],
-   "grid": [
-    {
-     "value": 0.07792,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.07792
     }
-   ],
-   "dso": [
-    {
-     "value": 0.14792,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13792
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.26264,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.14792
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.25264
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.26264
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T20:30:00+01:00",
    "end_timestamp": "2026-10-25T20:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.10918,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10918
     }
-   ],
-   "grid": [
-    {
-     "value": 0.0684,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.0684
     }
-   ],
-   "dso": [
-    {
-     "value": 0.1384,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1284
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.24758,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1384
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23758
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.24758
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T20:45:00+01:00",
    "end_timestamp": "2026-10-25T21:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.10428,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10428
     }
-   ],
-   "grid": [
-    {
-     "value": 0.06124,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06124
     }
-   ],
-   "dso": [
-    {
-     "value": 0.13124,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12124
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.23552,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.13124
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22552
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.23552
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T21:00:00+01:00",
    "end_timestamp": "2026-10-25T21:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.10015,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10015
     }
-   ],
-   "grid": [
-    {
-     "value": 0.0561,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.0561
     }
-   ],
-   "dso": [
-    {
-     "value": 0.1261,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1161
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.22625,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.1261
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21625
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.22625
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T21:15:00+01:00",
    "end_timestamp": "2026-10-25T21:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.09681,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09681
     }
-   ],
-   "grid": [
-    {
-     "value": 0.05258,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.05258
     }
-   ],
-   "dso": [
-    {
-     "value": 0.12258,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11258
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.21939,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12258
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20939
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21939
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T21:30:00+01:00",
    "end_timestamp": "2026-10-25T21:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.09421,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09421
     }
-   ],
-   "grid": [
-    {
-     "value": 0.05028,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.05028
     }
-   ],
-   "dso": [
-    {
-     "value": 0.12028,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11028
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.21448,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.12028
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20448
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21448
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T21:45:00+01:00",
    "end_timestamp": "2026-10-25T22:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.09226,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09226
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04883,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04883
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11883,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10883
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.21109,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11883
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20109
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.21109
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T22:00:00+01:00",
    "end_timestamp": "2026-10-25T22:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.09086,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.09086
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04796,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04796
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11796,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10796
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.20882,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11796
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19882
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20882
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T22:15:00+01:00",
    "end_timestamp": "2026-10-25T22:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08989,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08989
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04746,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04746
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11746,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10746
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.20735,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11746
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19735
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20735
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T22:30:00+01:00",
    "end_timestamp": "2026-10-25T22:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08924,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08924
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04719,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04719
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11719,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10719
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.20643,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11719
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19643
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20643
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T22:45:00+01:00",
    "end_timestamp": "2026-10-25T23:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08882,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08882
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04704,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04704
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11704,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10704
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.20586,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11704
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19586
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20586
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T23:00:00+01:00",
    "end_timestamp": "2026-10-25T23:15:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08856,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08856
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04697,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04697
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11697,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10697
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.20552,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11697
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19552
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20552
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T23:15:00+01:00",
    "end_timestamp": "2026-10-25T23:30:00+01:00",
-   "electricity": [
-    {
-     "value": 0.0884,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.0884
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04693,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04693
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11693,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10693
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.20533,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11693
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19533
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20533
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T23:30:00+01:00",
    "end_timestamp": "2026-10-25T23:45:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08831,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08831
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04691,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04691
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11691,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10691
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.20522,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11691
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19522
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20522
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   },
   {
    "start_timestamp": "2026-10-25T23:45:00+01:00",
    "end_timestamp": "2026-10-26T00:00:00+01:00",
-   "electricity": [
-    {
-     "value": 0.08825,
-     "unit": "CHF_kWh",
-     "component": "work"
+   "electricity": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.08825
     }
-   ],
-   "grid": [
-    {
-     "value": 0.04691,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "grid": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.04691
     }
-   ],
-   "dso": [
-    {
-     "value": 0.11691,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.10691
     }
-   ],
-   "integrated": [
-    {
-     "value": 0.20516,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "dso_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.11691
     }
-   ],
-   "feed_in": [
-    {
-     "value": 0.06,
-     "unit": "CHF_kWh",
-     "component": "work"
+   },
+   "integrated": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.19516
     }
-   ]
+   },
+   "integrated_complete": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.20516
+    }
+   },
+   "feed_in": {
+    "tariff_name": "SYNTHETISCH",
+    "energy": {
+     "unit": "CHF/kWh",
+     "value": 0.06
+    }
+   }
   }
  ]
 }

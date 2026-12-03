@@ -4,12 +4,12 @@ Any Swiss utility that offers its dynamic tariff via Innostrom (Swisspower). AEW
 [/details]
 
 [details="Where do I get the metering point number and the token?"]
-Your grid operator provides both when you sign up for its dynamic tariff. To just try the app, use the public test credentials (see Pairing): you get constant dummy prices.
+Your grid operator provides both when you sign up for its dynamic tariff. To just try the app, use the public test credentials (see Pairing): you get sample prices that are not your tariff.
 
 [/details]
 
-[details="Why are my prices constant?"]
-You are on the Innostrom test environment (see Pairing). Real prices only come with your operator's credentials.
+[details="Why do my prices look odd (even negative)?"]
+You are probably on the Innostrom test environment (see Pairing): its sample prices are made up and can even be negative. Real prices only come with your operator's credentials.
 
 [/details]
 
