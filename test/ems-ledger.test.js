@@ -112,7 +112,7 @@ test('EMS-Daten löschen (Go-live): Wallbox-Protokoll, Franken-Auswertung, Proto
   assert.deepEqual(ctrl.runner.consumerEvents, []);
   assert.deepEqual(ctrl.runner.batteryEvents, []);
   assert.deepEqual(ctrl.runner.fuseEvents, []);
-  assert.deepEqual(saved.map((x) => x[0]).sort(), ['batteryEvents', 'consumerEvents', 'fuseEvents']);
+  assert.deepEqual(saved.map((x) => x[0]).sort(), ['batteryEvents', 'consumerEvents', 'fuseEvents', 'hwEvents']);
   assert.equal(load.kwAt(at(14, 7)), 1.5, 'gelernter Verbrauch bleibt');
   assert.deepEqual(new DecisionLedger(store, 'Europe/Zurich').summary().days, [], 'auch nach Neustart leer');
 });

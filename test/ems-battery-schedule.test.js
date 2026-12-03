@@ -62,7 +62,7 @@ test('decideBattery automatisch: Entscheid je Tageszeit mit verständlichem Grun
   assert.equal(evening.reason, 'teure Zeit: entladen');
   const night = d(at(13, 2, 5), 10);
   assert.equal(night.mode, 'hold');
-  assert.equal(night.reason, 'Batterie leer bis Nachladen um 04:00');
+  assert.equal(night.reason, 'Reserve erreicht (10 %), nächstes Laden um 04:00');
   const charge = d(at(13, 4, 5), 10);
   assert.equal(charge.mode, 'charge');
   assert.match(charge.reason, /^günstig laden bis \d+ % für teure Zeit ab 0[5-7]:\d\d$/);
@@ -339,14 +339,16 @@ test('decideBattery automatisch: den Rest einer Viertelstunde nur aufsparen, wen
 
 // Befund 2.12.2026: Von 21:10 bis 02:30 stand die Batterie auf der Planungs-Untergrenze (10 % plus 9 % Puffer = 19 %),
 // als Grund stand trotzdem «Ladung aufsparen»; und die Planansicht zeigte ein Laden, das wegen des Abstands nicht stattfand.
-test('decideBattery automatisch: auf der Planungs-Untergrenze (mit Puffer) heisst es «Batterie leer», ein ausgelassenes Nachladen steht nicht im Plan', () => {
+test('decideBattery automatisch: auf der Planungs-Untergrenze (mit Puffer) heisst es «Reserve erreicht», ein ausgelassenes Nachladen steht nicht im Plan', () => {
   const sl = NIGHT_1201.rows.map((r) => ({ start: r[0], end: r[0] + Q, price: r[1] }));
   const d = (soc, at, prev = null) => decideBattery({
     cfg: { ...NIGHT_1201.cfg, enabled: true, bufferPct: 9 }, soc, slots: sl, prev, nowMs: at, pvKwAt: () => 0, loadKwAt: () => 1.4, tz: 'Europe/Zurich', feedInRp: 10.2,
   });
   const empty = d(19, Date.UTC(2026, 10, 30, 20, 10)); // 21:10 MEZ, nachts davor
   assert.equal(empty.mode, 'hold');
-  assert.match(empty.reason, /^Batterie leer bis Nachladen um 0\d:\d\d$/);
+  assert.match(empty.reason, /^Reserve erreicht \(19 %\), nächstes Laden um 0\d:\d\d$/);
+  const near = d(21, Date.UTC(2026, 10, 30, 22, 30)); // 23:30 MEZ: 2 % über der Reserve (Befund 3.12.)
+  assert.match(near.reason, /^Reserve erreicht/);
   const slot = Date.UTC(2026, 11, 1, 4, 0); // 05:00 MEZ: der Fahrplan lädt hier noch
   const skipped = d(89, slot + 5 * 60000, { mode: 'hold', slotStart: slot, target: null });
   assert.equal(skipped.mode, 'hold');
