@@ -1,13 +1,13 @@
 # Swiss Dynamic Tariff & EMS (Homey Pro app)
 
-Homey Pro app for Swiss dynamic 15-minute electricity tariffs on the Innostrom platform of Swisspower
+Homey Pro app for Swiss dynamic 15-minute electricity tariffs on the InnoStrom platform of Swisspower
 (for example AEW Classic Dynamic from 1 January 2027). It provides the prices to Flows and dashboard
 widgets, and has an optional energy management module (EV charger, home battery, heat pump, appliances).
 The price part works on its own; the energy management is off by default and starts as a dry run.
 
 App ID: `com.rickd.dynamictariffch` · Support: Homey Community forum, topic 160031 · Issues: GitHub issues
 
-Deutsch: Homey-Pro-App für dynamische Schweizer Stromtarife (Innostrom/Swisspower) mit optionalem
+Deutsch: Homey-Pro-App für dynamische Schweizer Stromtarife (InnoStrom/Swisspower) mit optionalem
 Energiemanagement. Preise für Flows und Widgets funktionieren auch ohne Energiemanagement.
 
 ## Development
