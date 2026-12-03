@@ -3,7 +3,7 @@ Draft to replace the text of post 1 in the community thread (keeps the title and
 Not posted yet. Add a screenshot of the three widgets where marked.
 -->
 
-Swiss dynamic electricity tariffs change their price every 15 minutes instead of once a year. This app brings those prices into Homey, using the Innostrom API from Swisspower, so your heat pump, EV, boiler or battery can run when electricity is cheapest. AEW is introducing its "Classic Dynamic" tariff in 2027 and the app was built for it. It works with any Swiss utility on the same Innostrom platform.
+Swiss dynamic electricity tariffs change their price every 15 minutes instead of once a year. This app brings those prices into Homey, using the InnoStrom API from Swisspower, so your heat pump, EV, boiler or battery can run when electricity is cheapest. AEW is introducing its "Classic Dynamic" tariff in 2027 and the app was built for it. It works with any Swiss utility on the same InnoStrom platform.
 
 ## What can it do?
 
@@ -42,4 +42,4 @@ Overview with live values and status, curve or hourly table, a Costs tab (page t
 You need the **metering point number** (EAN) and the **API token** from your grid operator. Both are entered when you add the device; the token stays on your Homey and is never logged. The settings guide further down this thread explains every setting, with example Flows.
 
 ## About this app
-Homey Pro only, no special permissions, no cloud beyond the Innostrom API. The app only provides prices, Flow cards and calculations; it does not control any device by itself. Source code and issues: [GitHub](https://github.com/RickD-CH/com.rickd.dynamictariffch). Feedback and questions are welcome right here in the thread.
+Homey Pro only, no cloud beyond the InnoStrom API. The prices, Flow cards and cost comparison need no special permissions and control nothing by themselves. The optional energy management (version 0.3 and later, off by default and starting in dry-run mode) reads your devices through the Homey API and is the only part that can send commands. Source code and issues: [GitHub](https://github.com/RickD-CH/com.rickd.dynamictariffch). Feedback and questions are welcome right here in the thread.

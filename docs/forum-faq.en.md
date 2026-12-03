@@ -1,7 +1,7 @@
 ### FAQ
 
 [details="Which utilities?"]
-Any Swiss utility that offers its dynamic tariff via Innostrom (Swisspower). AEW Classic Dynamic (from 1 January 2027) is the first target.
+Any Swiss utility that offers its dynamic tariff via InnoStrom (Swisspower). In 2027 these include AEW (Classic Dynamic from 1 January 2027), IB Brugg, Energie Thun, Alpen Energie Meiringen, EW Höfe and Elektra Aettenschwil; ewb, ESB and EnBAG are running pilot projects.
 
 [/details]
 
@@ -11,7 +11,7 @@ Your grid operator provides both when you sign up for its dynamic tariff. To jus
 [/details]
 
 [details="Why do my prices look odd (even negative)?"]
-You are probably on the Innostrom test environment (see Pairing): its sample prices are made up and can even be negative. Real prices only come with your operator's credentials.
+You are probably on the InnoStrom test environment (see Pairing): its sample prices are made up and can even be negative. Real prices only come with your operator's credentials.
 
 [/details]
 
@@ -21,7 +21,7 @@ A wrong token and a wrong metering point number both return 403, so check both. 
 [/details]
 
 [details="Requirements?"]
-Homey Pro, no special permissions, no cloud access beyond the Innostrom API. The token stays on your Homey and is never logged or part of a backup.
+Homey Pro, no cloud access beyond the InnoStrom API. The prices, Flow cards and cost comparison need no special permissions and control nothing. The optional energy management (version 0.3 and later, off by default and starting in dry-run mode) reads your devices through the Homey API and is the only part that can send commands. The token stays on your Homey and is never logged or part of a backup.
 
 [/details]
 
