@@ -66,7 +66,7 @@ async function emsDiag(homey) {
       add(e.ts, `Batterie ${e.mode}${e.live ? '' : ' (simuliert)'}: ${e.reason || ''}${e.error ? ` | FEHLER ${e.error}` : ''}`);
     });
     (r.consumerEvents || []).forEach((e) => add(e.ts, `${e.name} ${e.cmd}${e.live ? '' : ' (simuliert)'}: ${e.reason || ''}`));
-    (r.hwEvents || []).forEach((e) => add(e.ts, `${e.src === 'sg' ? 'SG-Ready' : 'Warmwasser-Programm'} ${e.state}${e.live ? '' : ' (simuliert)'}: ${e.reason || ''}${Number.isFinite(e.minutes) ? ` (${e.minutes} min)` : ''}`));
+    (r.hwEvents || []).forEach((e) => add(e.ts, `${e.src === 'sg' ? 'SG-Ready' : (e.src === 'delay' ? 'Warmwasser verzögern' : 'Warmwasser-Programm')} ${e.state}${e.live ? '' : ' (simuliert)'}: ${e.reason || ''}${Number.isFinite(e.minutes) ? ` (${e.minutes} min)` : ''}`));
     (r.fuseEvents || []).forEach((e) => add(e.ts, `Hausanschluss ${e.action}${e.name ? ` ${e.name}` : ''}${e.phase ? ` Phase ${e.phase}` : ''}${e.maxA !== null && e.maxA !== undefined ? ` ${e.maxA} A` : ''}${e.live ? '' : ' (simuliert)'}${e.error ? ` | FEHLER ${e.error}` : ''}`));
   }
   ((sh.charger && sh.charger.events) || []).forEach((e) => add(e.ts, `Wallbox ${typeof e.mine === 'string' ? e.mine : ((e.mine && e.mine.mode) || '?')}: ${e.reason || (e.mine && e.mine.reason) || ''}`));

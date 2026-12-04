@@ -3,6 +3,7 @@
 const Homey = require('homey');
 const { InnostromClient, InnostromError } = require('../../lib/InnostromClient');
 const { PriceStore } = require('../../lib/PriceStore');
+const { shouldRetryTomorrow, DAILY_FETCH_TIME } = require('../../lib/FetchSchedule');
 const {
   CostTracker, normalizeRefs, refForDay, refImportPrice,
 } = require('../../lib/CostTracker');
@@ -24,8 +25,6 @@ const BACKOFF_MINUTES = [1, 2, 5, 10, 15];
 const BACKOFF_MAX_TRIES = 6;
 // If tomorrow's prices still aren't complete, keep polling every 15 min until this local
 // cut-off, then give up for the day (alarm_no_tomorrow / fallback price takes over).
-const DAILY_RETRY_CUTOFF = { hour: 23, minute: 45 };
-const DAILY_FETCH_TIME = { hour: 16, minute: 5 };
 const NO_TOMORROW_ALARM_TIME = { hour: 18, minute: 30 };
 // A day counts as "published" once this share of it has prices, not only at exactly
 // 100%: a supplier that permanently drops a single slot must not be hunted forever and
@@ -274,16 +273,19 @@ class InnostromDevice extends Homey.Device {
     }
 
     if (this.priceStore.hasFullDay(tomorrow, { ratio: TOMORROW_COVERAGE_RATIO })) {
+      this.log('Tagesabruf: Folgetag vollständig');
       const tomorrowKey = localDateKey(tomorrow, this.tz);
       if (this._tomorrowAnnouncedFor !== tomorrowKey) {
         this._tomorrowAnnouncedFor = tomorrowKey;
         await this._fireTomorrowAvailable(tomorrow);
       }
       this._scheduleDailyFetch();
-    } else if (!isAtOrAfterLocal(new Date(), this.tz, DAILY_RETRY_CUTOFF)) {
+    } else if (shouldRetryTomorrow(new Date(), this.tz)) {
+      this.log('Tagesabruf: Folgetag fehlt noch, neuer Versuch in 15 Min.');
       this._retryTimer = this.homey.setTimeout(() => this._runDailyFetch(), 15 * 60 * 1000);
       this._status.nextPlanned = Date.now() + 15 * 60 * 1000;
     } else {
+      this.log('Tagesabruf: Folgetag fehlt, nächster Versuch zum Tagesabruf (16:05)');
       this._scheduleDailyFetch();
     }
 

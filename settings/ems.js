@@ -50,7 +50,7 @@
       brNoGap: 'nicht nötig, vor der Sonne (ab {sun}) gibt es keine teuren Stunden.', brNoSun: 'keine Sonne in Sicht.', brOff: 'zurzeit nicht nötig: die Solar-Grenze greift nicht, es wird normal aus dem Netz geladen.', brHowLearned: 'gelernt', brHowFixed: 'fest',
       batCtlPower: 'Ladeleistung beim Netzladen (kW)', batCtlTarget: 'Ziel-Ladestand beim Netzladen (%)', batCtlNormal: 'Normale Entladeleistung (W)', batCtlRepeat: 'Befehl wiederholen alle (min)',
       batModeCharge: 'Laden', batModeHold: 'Halten', batModeNormal: 'Normal',       batRow: 'Batterie', batRowNone: 'noch nichts gesendet', batSent: 'zuletzt',
-      logTitle: 'PROTOKOLL', logNone: 'Noch keine Einträge.', logAll: 'Alle', logCar: 'E-Auto', logWallbox: 'Wallbox', logBat: 'Batterie', logCons: 'Verbraucher', logFuse: 'Hausanschluss', logHw: 'Warmwasser', logSgOn: 'SG-Ready ein', logSgForced: 'SG-Ready Zwang', logSgOff: 'SG-Ready aus', logDhwOn: 'Warmwasser-Programm ein', logDhwOff: 'Warmwasser-Programm aus', logWw: 'Warmwasser', logTarget: 'Ziel', logMin: 'Min.', logMore: 'Mehr anzeigen', logLess: 'Weniger anzeigen', logToday: 'Heute', logYesterday: 'Gestern',
+      logTitle: 'PROTOKOLL', logNone: 'Noch keine Einträge.', logAll: 'Alle', logCar: 'E-Auto', logWallbox: 'Wallbox', logBat: 'Batterie', logCons: 'Verbraucher', logFuse: 'Hausanschluss', logHw: 'Warmwasser', logSgOn: 'SG-Ready ein', logSgForced: 'SG-Ready Zwang', logSgOff: 'SG-Ready aus', logDhwOn: 'Warmwasser-Programm ein', logDhwOff: 'Warmwasser-Programm aus', logDelayStart: 'Warmwasser verzögert', logDelayEnd: 'Warmwasser freigegeben', logDelayBack: 'Warmwasser-Soll wieder normal', logDelayRetry: 'Warmwasser-Soll nachgesetzt', logDelayErr: 'Warmwasser verzögern: Fehler', logWw: 'Warmwasser', logTarget: 'Ziel', logMin: 'Min.', logMore: 'Mehr anzeigen', logLess: 'Weniger anzeigen', logToday: 'Heute', logYesterday: 'Gestern',
       secCar: 'E-AUTO', secWallbox: 'WALLBOX', secBat: 'HAUSBATTERIE',
       carWaiting: 'Daten folgen mit dem nächsten Lauf', autoCharge: 'Automatisch laden', autoChargeOff: 'Aus: die Wallbox läuft wie bisher (eigene App oder Flows)', autoChargeNoCar: 'Kein Auto angesteckt',
       cnLimit: 'Grenze', cnNone: 'bis zum Abstecken', cnNoneManual: 'bis ausgeschaltet', cnSoc: 'bis Ladestand (%)', cnKwh: 'bis Energie (kWh)', cnUntil: 'bis', cnNow: 'jetzt', cnLoaded: 'geladen', cnHint: 'Sofort laden lädt mit voller Leistung, egal zu welchem Preis, und geht bei der Grenze von selbst aus.',
@@ -262,7 +262,7 @@
       brNoGap: 'not needed, there are no expensive hours before the sun (from {sun}).', brNoSun: 'no sun in sight.', brOff: 'not needed at the moment: the solar limit does not apply, normal grid charging.', brHowLearned: 'learned', brHowFixed: 'fixed',
       batCtlPower: 'Charge power when charging from the grid (kW)', batCtlTarget: 'Target charge when charging from the grid (%)', batCtlNormal: 'Normal discharge power (W)', batCtlRepeat: 'Repeat command every (min)',
       batModeCharge: 'Charge', batModeHold: 'Hold', batModeNormal: 'Normal',       batRow: 'Battery', batRowNone: 'nothing sent yet', batSent: 'last',
-      logTitle: 'LOG', logNone: 'No entries yet.', logAll: 'All', logCar: 'EV', logWallbox: 'EV charger', logBat: 'Battery', logCons: 'Devices', logFuse: 'House connection', logHw: 'Hot water', logSgOn: 'SG-Ready on', logSgForced: 'SG-Ready forced', logSgOff: 'SG-Ready off', logDhwOn: 'Hot water program on', logDhwOff: 'Hot water program off', logWw: 'Hot water', logTarget: 'target', logMin: 'min', logMore: 'Show more', logLess: 'Show less', logToday: 'Today', logYesterday: 'Yesterday',
+      logTitle: 'LOG', logNone: 'No entries yet.', logAll: 'All', logCar: 'EV', logWallbox: 'EV charger', logBat: 'Battery', logCons: 'Devices', logFuse: 'House connection', logHw: 'Hot water', logSgOn: 'SG-Ready on', logSgForced: 'SG-Ready forced', logSgOff: 'SG-Ready off', logDhwOn: 'Hot water program on', logDhwOff: 'Hot water program off', logDelayStart: 'Hot water delayed', logDelayEnd: 'Hot water released', logDelayBack: 'Hot water setpoint back to normal', logDelayRetry: 'Hot water setpoint re-sent', logDelayErr: 'Hot water delay: error', logWw: 'Hot water', logTarget: 'target', logMin: 'min', logMore: 'Show more', logLess: 'Show less', logToday: 'Today', logYesterday: 'Yesterday',
       secCar: 'EV', secWallbox: 'EV CHARGER', secBat: 'HOME BATTERY',
       carWaiting: 'Data follows with the next run', autoCharge: 'Charge automatically', autoChargeOff: 'Off: the charger works as before (own app or flows)', autoChargeNoCar: 'No car plugged in',
       cnLimit: 'Limit', cnNone: 'until unplugged', cnNoneManual: 'until switched off', cnSoc: 'up to charge level (%)', cnKwh: 'up to energy (kWh)', cnUntil: 'up to', cnNow: 'now', cnLoaded: 'charged', cnHint: 'Charge now charges at full power regardless of the price and switches itself off at the limit.',
@@ -616,7 +616,7 @@
       logSgForced: 'SG-Ready forcé',
       logSgOff: 'SG-Ready désactivé',
       logDhwOn: 'Programme eau chaude activé',
-      logDhwOff: 'Programme eau chaude désactivé',
+      logDhwOff: 'Programme eau chaude désactivé', logDelayStart: 'Eau chaude retardée', logDelayEnd: 'Eau chaude libérée', logDelayBack: 'Consigne eau chaude revenue à la normale', logDelayRetry: 'Consigne eau chaude renvoyée', logDelayErr: 'Retard eau chaude : erreur',
       logWw: 'Eau chaude',
       logTarget: 'cible',
       logMin: 'min',
@@ -1502,7 +1502,7 @@
       logSgForced: 'SG-Ready forzato',
       logSgOff: 'SG-Ready disattivato',
       logDhwOn: 'Programma acqua calda attivo',
-      logDhwOff: 'Programma acqua calda disattivato',
+      logDhwOff: 'Programma acqua calda disattivato', logDelayStart: 'Acqua calda ritardata', logDelayEnd: 'Acqua calda sbloccata', logDelayBack: 'Setpoint acqua calda tornato normale', logDelayRetry: 'Setpoint acqua calda rinviato', logDelayErr: 'Ritardo acqua calda: errore',
       logWw: 'Acqua calda',
       logTarget: 'obiettivo',
       logMin: 'min',
@@ -3798,7 +3798,8 @@
       rows.push({ kind: 'bat', icon: 'battery', cmd: true, ts: e.ts, text: batModeLabel(e.mode) + tag(e.live) + (e.error ? ' - ' + S.error : ''), reason: e.reason });
     });
     (state.hwEvents || []).forEach(function (e) {
-      var label = e.src === 'sg' ? (e.state === 'boost' ? S.logSgOn : (e.state === 'forced' ? S.logSgForced : S.logSgOff)) : (e.state === 'off' ? S.logDhwOff : S.logDhwOn);
+      var delayLabels = { start: S.logDelayStart, end: S.logDelayEnd, back: S.logDelayBack, retry: S.logDelayRetry, error: S.logDelayErr };
+      var label = e.src === 'delay' ? (delayLabels[e.state] || S.logDelayErr) : (e.src === 'sg' ? (e.state === 'boost' ? S.logSgOn : (e.state === 'forced' ? S.logSgForced : S.logSgOff)) : (e.state === 'off' ? S.logDhwOff : S.logDhwOn));
       var extra = [];
       if (e.state !== 'off') {
         if (e.temp !== null && e.temp !== undefined) extra.push(S.logWw + ' ' + e.temp + ' °C');
