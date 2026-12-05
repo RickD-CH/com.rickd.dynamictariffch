@@ -14,7 +14,7 @@ const CostBackup = require('../../lib/CostBackup');
 const StatusRules = require('../../lib/StatusRules');
 const DailyDigest = require('../../lib/DailyDigest');
 const {
-  SLOT_MS, localParts, localDateKey, startOfLocalDay, addLocalDays, floorToSlot, windowAround, fromLocal, parseHHMM,
+  SLOT_MS, localParts, localDateKey, startOfLocalDay, addLocalDays, floorToSlot, windowAround, nextLocalTime, parseHHMM,
 } = require('../../lib/time');
 
 // Backoff steps for a failed daily fetch (network/server errors) - see SPEC "Fehler".
@@ -45,9 +45,7 @@ function formatDateTime(date, tz) {
 // otherwise tomorrow. Unlike windowAround this has no "from" side to wrap around.
 function resolveUntil(now, toHHMM, tz) {
   const t = parseHHMM(toHHMM);
-  const bp = localParts(now, tz);
-  const today = fromLocal(bp.year, bp.month, bp.day, t.hour, t.minute, tz);
-  return today > now ? today : addLocalDays(today, 1, tz);
+  return nextLocalTime(now, t.hour, t.minute, tz);
 }
 
 function isAtOrAfterLocal(now, tz, { hour, minute }) {
@@ -585,9 +583,7 @@ class InnostromDevice extends Homey.Device {
     }
 
     const now = new Date();
-    const p = localParts(now, this.tz);
-    let target = fromLocal(p.year, p.month, p.day, DAILY_FETCH_TIME.hour, DAILY_FETCH_TIME.minute, this.tz);
-    if (target <= now) target = addLocalDays(target, 1, this.tz);
+    const target = nextLocalTime(now, DAILY_FETCH_TIME.hour, DAILY_FETCH_TIME.minute, this.tz);
 
     this._status.nextPlanned = target.getTime();
     this._dailyTimer = this.homey.setTimeout(() => {
@@ -1112,10 +1108,7 @@ class InnostromDevice extends Homey.Device {
       delay = 90 * 1000;
     } else {
       const now = new Date();
-      const p = localParts(now, this.tz);
-      let target = fromLocal(p.year, p.month, p.day, 3, 30, this.tz);
-      if (target <= now) target = addLocalDays(target, 1, this.tz);
-      delay = target.getTime() - now.getTime();
+      delay = nextLocalTime(now, 3, 30, this.tz).getTime() - now.getTime();
     }
     this._backupTimer = this.homey.setTimeout(() => {
       this.writeBackup()
