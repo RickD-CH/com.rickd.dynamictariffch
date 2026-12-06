@@ -371,8 +371,7 @@ Warum: Solange das andere EMS die echte Batterie steuert, sieht unser Planer der
   ein einziger Start-Befehl statt Dauerschalten. `mode === 'program'`, reine Logik in
   `lib/ems/planner/program.js` (`decideProgram`), läuft in `EmsRunner._runProgram` statt `evaluateConsumer`
   (kein Ein/Aus, kein Akku-/Feuchte-Block).
-- **Ablauf pro Tag:** genug PV-Überschuss (`minSurplusW`, `startSustainS` am Stück) startet sofort. Sonst gilt ab
-  `windowFrom` ein Zeitfenster von `maxWaitH` Stunden: darin wird der **günstigste zusammenhängende Block der Programmdauer**
+- **Ablauf pro Tag:** genug PV-Überschuss (`minSurplusW`, `startSustainS` am Stück) startet sofort. Sonst gilt ab dem Einschalten der Automatik (frühestens `windowFrom`, falls gesetzt) ein Zeitfenster von `maxWaitH` Stunden (Standard 8 h; im Widget pro Lauf wählbar): darin wird der **günstigste zusammenhängende Block der Programmdauer**
   (`durationH`, Standard 3 h) gewählt (siehe unten), am Fensterende wird notfalls gestartet (Preis-Sicherheitsnetz, egal zu welchem
   Preis). Höchstens einmal pro Tag (`st.programDay`/`st.programStartedAt`, übersteht einen Neustart der App). Das Gerät managt seine
   Laufzeit selbst; `durationH` bestimmt die Blocklänge der Preiswahl und die Abkühlpause.

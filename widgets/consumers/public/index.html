@@ -190,7 +190,7 @@
       if (c.startedToday) extra.push(esc(fill(Homey.__('consumersWidget.startedToday'), { time: c.startedAtHm })));
       if (c.isProgram && c.armed && c.deadlineHm) extra.push(esc(fill(Homey.__('consumersWidget.autoInfoOn'), { time: c.deadlineHm })));
       else if (c.armed && c.deadlineHm) extra.push(esc(fill(Homey.__('consumersWidget.untilTime'), { time: c.deadlineHm })));
-      else if (c.isProgram && c.live) extra.push('<span data-autoinfo="' + esc(c.id) + '">' + esc(fill(Homey.__('consumersWidget.autoInfoOff'), { h: waitChoice[c.id] || c.maxWaitH || 4 })) + '</span>');
+      else if (c.isProgram && c.live) extra.push('<span data-autoinfo="' + esc(c.id) + '">' + esc(fill(Homey.__('consumersWidget.autoInfoOff'), { h: waitChoice[c.id] || c.maxWaitH || 8 })) + '</span>');
       if (c.durationH) extra.push(esc(fill(Homey.__('consumersWidget.durationInfo'), { h: c.durationH })));
       var btn = '';
       var auto = '';
@@ -203,7 +203,7 @@
         // Wartezeit für diesen Lauf (nur solange die Automatik aus ist): gilt ab dem Einschalten, z. B. abends 8 h für einen Start um 04:00
         var waitSel = '';
         if (!c.armed) {
-          var curW = waitChoice[c.id] || c.maxWaitH || 4;
+          var curW = waitChoice[c.id] || c.maxWaitH || 8;
           var opts = [1, 2, 4, 6, 8, 10, 12];
           if (opts.indexOf(curW) < 0) { opts.push(curW); opts.sort(function (a, b) { return a - b; }); }
           waitSel = '<select class="wait" data-wait="' + esc(c.id) + '" title="' + esc(Homey.__('consumersWidget.waitTitle')) + '">'

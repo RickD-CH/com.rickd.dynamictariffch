@@ -191,7 +191,9 @@ test('Kein Tages-Limit: nach Ablauf der Abkühlpause (durationH) darf das Gerät
 });
 
 test('Automatik gilt über Mitternacht: abends eingeschaltet, startet sie im günstigsten Block um 04:00 (Wartezeit 8 h, vom Einschalten an gerechnet)', () => {
-  const p = normalizeProgram({ maxWaitH: 4, durationH: 1, minSurplusW: 2000, startSustainS: 0 });
+  const p = normalizeProgram({
+    maxWaitH: 4, durationH: 1, minSurplusW: 2000, startSustainS: 0,
+  });
   const st = { programArmed: true, armedAt: at(22), armWaitH: 8 };
   const day1 = (h, m = 0) => at(22) + ((h * 60 + m) - 22 * 60) * 60000; // h in [22, 30): 30 = 06:00 am nächsten Tag
   const all = slots(at(22), at(22) + 9 * 3600000, (t) => (t >= day1(28) && t < day1(29) ? 5 : 20)); // 04:00-05:00 günstig
@@ -220,7 +222,9 @@ test('Das Fenster beginnt beim Einschalten (mittags startet es nicht erst um 18:
 });
 
 test('Jeder automatische Start beendet die Automatik (Überschuss, günstiger Block, Frist) und der manuelle ebenfalls; für den nächsten Lauf wieder einschalten', () => {
-  const base = (over) => normalizeProgram({ maxWaitH: 4, durationH: 1, minSurplusW: 2000, startSustainS: 0, ...over });
+  const base = (over) => normalizeProgram({
+    maxWaitH: 4, durationH: 1, minSurplusW: 2000, startSustainS: 0, ...over,
+  });
   const run = (p, st, o) => decideProgram({
     cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: [], nowMs: at(12), tz: TZ, ...o,
   });
@@ -567,7 +571,9 @@ test('Runner: setProgramArmed merkt Einschaltzeit und gewählte Wartezeit (1 bis
 }));
 
 test('Runner: läuft die Automatik ohne Start ab, wird der Rückruf «Automatik abgelaufen» einmal aufgerufen und der Startversuch bleibt aus', () => withFixedNow(at(19), async () => {
-  const { runner, started } = makeRunner({ armed: false, gridW: 0, state: 'Running', stateIdleValue: 'Ready to Start' });
+  const { runner, started } = makeRunner({
+    armed: false, gridW: 0, state: 'Running', stateIdleValue: 'Ready to Start',
+  });
   const expired = [];
   runner.onProgramExpired = (e) => expired.push(e);
   runner.setProgramArmed('gwa', true, 2);
@@ -584,7 +590,9 @@ test('Runner: läuft die Automatik ohne Start ab, wird der Rückruf «Automatik 
 
 test('Runner: Fernbedienung und Tür als eigene Angabe (auch wenn der Status zuerst abweist); unbekannt ist null; ohne Capability nichts', async () => {
   // Maschine aus (Status «Off»), Fernbedienung aus, Tür offen: der Grund nennt den Status, die Angaben zeigen alle drei Punkte
-  const a = makeRunner({ remote: 'Disabled', door: 'Open', state: 'Off', stateIdleValue: 'Ready to Start' });
+  const a = makeRunner({
+    remote: 'Disabled', door: 'Open', state: 'Off', stateIdleValue: 'Ready to Start',
+  });
   await a.runner.tickCharger(at(19));
   const row = a.runner.consumerCurrent[0];
   assert.equal(row.blocked, 'state');
@@ -611,4 +619,68 @@ test('Status «Ready To Start» (Gerät) gilt als bereit, auch wenn «Ready to S
   assert.notEqual(run('  ready to start ').blocked, 'state');
   assert.equal(run('Off').blocked, 'state');
   assert.equal(run(null).blocked, 'state');
+});
+
+test('Läuft das Gerät bei eingeschalteter Automatik plötzlich (von Hand gestartet), geht die Automatik aus und startet später nicht noch einmal', () => {
+  const p = normalizeProgram({
+    maxWaitH: 6, durationH: 3, stateCapability: 'measure_applianceState', stateIdleValue: 'Ready to Start', windowFrom: '18:00',
+  });
+  const st = { programArmed: true, armedAt: at(13, 15), armWaitH: 6 };
+  const all = slots(at(18), at(18) + 12 * 3600000, () => 20);
+  const ready = decideProgram({
+    cfg: p, st, stateValue: 'Ready to Start', remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(16), tz: TZ,
+  });
+  assert.equal(ready.start, false);
+  assert.equal(st.programArmed, true, 'bereit gesehen: Automatik bleibt an und wartet');
+  const running = decideProgram({
+    cfg: p, st, stateValue: 'Running', remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(18, 10), tz: TZ,
+  });
+  assert.equal(running.start, false);
+  assert.equal(running.disarmed, true, 'meldet die Abschaltung (Protokoll, Auslöser «Automatik abgelaufen»)');
+  assert.match(running.reason, /läuft schon.*Automatik ausgeschaltet/);
+  assert.equal(st.programArmed, false);
+  assert.equal(st.armedAt, null);
+  // Maschine ist fertig, ausgeräumt, Tür zu: bereit. Ohne Automatik kein Start, auch nicht zum alten Fristende.
+  const later = decideProgram({
+    cfg: p, st, stateValue: 'Ready to Start', remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(24, 5), tz: TZ,
+  });
+  assert.equal(later.start, false);
+  assert.equal(later.blocked, 'armed');
+});
+
+test('Andere Nicht-bereit-Zustände (z. B. Off) schalten die Automatik nicht aus', () => {
+  const p = normalizeProgram({ stateCapability: 'measure_applianceState', stateIdleValue: 'Ready to Start' });
+  const st = { programArmed: true, armedAt: at(20), armWaitH: 6 };
+  const r = decideProgram({
+    cfg: p, st, stateValue: 'Off', remoteValue: null, doorValue: null, exportW: 0, slots: [], nowMs: at(21), tz: TZ,
+  });
+  assert.equal(r.start, false);
+  assert.equal(r.blocked, 'state');
+  assert.equal(st.programArmed, true, 'Automatik bleibt: das Gerät kann noch eingeschaltet werden');
+  assert.ok(!r.disarmed);
+});
+
+test('Lief das Gerät schon beim Einschalten der Automatik (nie bereit gesehen), bleibt die Automatik an und wartet', () => {
+  const p = normalizeProgram({ stateCapability: 'measure_applianceState', stateIdleValue: 'Ready to Start' });
+  const st = { programArmed: true, armedAt: at(20), armWaitH: 6 };
+  const r = decideProgram({
+    cfg: p, st, stateValue: 'Running', remoteValue: null, doorValue: null, exportW: 0, slots: [], nowMs: at(21), tz: TZ,
+  });
+  assert.equal(r.blocked, 'state');
+  assert.equal(st.programArmed, true);
+  assert.ok(!r.disarmed);
+});
+
+test('Standard-Wartezeit ist 8 Stunden, ohne «frühestens ab» zählt sie ab dem Einschalten (mittags einschalten, bis abends den günstigsten Block)', () => {
+  const p = normalizeProgram({});
+  assert.equal(p.maxWaitH, 8);
+  assert.equal(p.windowFrom, '');
+  assert.deepEqual(windowOf(p, at(13, 15), TZ, { armedAt: at(13, 15) }), { fromMs: at(13, 15), toMs: at(21, 15) });
+  const all = slots(at(13), at(24), (t) => (t >= at(15) && t < at(18) ? 10 : 30)); // 15-18 Uhr günstig
+  const st = { programArmed: true, armedAt: at(13, 15) };
+  const r = decideProgram({
+    cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(13, 15), tz: TZ,
+  });
+  assert.equal(r.start, false);
+  assert.equal(r.plannedStartMs, at(15), 'günstigster Block über Mittag/Nachmittag, nicht erst am Abend');
 });

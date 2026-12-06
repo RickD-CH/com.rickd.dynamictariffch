@@ -1,6 +1,6 @@
 # Go-live-Checkliste (eigenes Energiemanagement übernimmt)
 
-Stand 27.11.2026. Ziel: **Ende Dezember 2026 live**. Der Vergleich mit dem anderen Energiemanagement ist entfernt (Ansicht, Code, Berechtigung), der Test läuft mit dem eigenen EMS im Live-Betrieb weiter. Das Gerät des anderen Energiemanagements ist in Homey gelöscht (26.11.2026), die Flows, die davon abhingen, ebenso.
+Stand 05.12.2026. **0.3.0 ist im Store freigegeben** (Athom, 05.12.2026). **0.3.1 ist eingereicht** (Build 18, 05.12.2026, in der Prüfung): API v3 (die bisherige Version wird 2027 abgeschaltet), ruhigeres Batterie-Laden, SG-Ready/Warmwasser-Fixes, Protokoll für SG-Ready und Warmwasser, korrigierte Zeitpläne (Abruf, Kostensicherung). Danach kommen Korrekturen als 0.3.2 usw. Ziel: **Ende Dezember 2026 live**. Der Vergleich mit dem anderen Energiemanagement ist entfernt (Ansicht, Code, Berechtigung), der Test läuft mit dem eigenen EMS im Live-Betrieb weiter. Das Gerät des anderen Energiemanagements ist in Homey gelöscht (26.11.2026), die Flows, die davon abhingen, ebenso.
 
 ## Stand heute (Live-Betrieb im Test)
 
