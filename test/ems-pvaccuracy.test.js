@@ -114,3 +114,44 @@ test('Import früherer Tagesbilanzen: übernimmt gültige Tage, lässt vorhanden
   assert.deepEqual(acc.importDays(list), { added: 0, skipped: 12 }, 'zweiter Import ändert nichts');
   assert.deepEqual(acc.importDays(null), { added: 0, skipped: 0 });
 });
+
+test('Rückrechnung der Rechenfenster: fällt die Sonne, überschätzt das lange Fenster mehr als das kurze; Tag zählt nur mit dem Wissen davor', () => {
+  const acc = new PvAccuracy(null, TZ);
+  // Verhältnis fällt von 1.0 auf 0.3 (Herbst): rohe Prognose 20 kWh, gemessen 20 * Verhältnis (10 h mal kw)
+  for (let d = 1; d <= 29; d++) day(acc, d, { rawKwh: 20, kw: 2 * (1 - (0.7 * (d - 1)) / 28) });
+  const c = acc.view(at(30, 8)).compare;
+  assert.deepEqual(c.windows.map((w) => w.n), [30, 14, 7]);
+  assert.equal(c.windows[0].active, true, 'das 30-Tage-Fenster ist das aktive');
+  assert.equal(c.windows[1].active, false);
+  assert.ok(c.days >= 15, 'gemeinsame Tage');
+  const [w30, w14, w7] = c.windows;
+  assert.ok(w30.biasPct > w14.biasPct && w14.biasPct > w7.biasPct, `Überschätzung sinkt mit kürzerem Fenster: ${w30.biasPct} > ${w14.biasPct} > ${w7.biasPct}`);
+  assert.ok(w30.biasPct > 0 && w7.biasPct >= 0, 'bei fallender Sonne wird überschätzt, nie unterschätzt');
+  assert.ok(w30.errKwh > w7.errKwh, 'auch der Fehler je Tag sinkt bei klarem Trend');
+  assert.ok(w7.factorNow < w14.factorNow && w14.factorNow < w30.factorNow, 'kurzes Fenster liegt näher an der aktuellen Sonne');
+  assert.equal(c.from > '2026-11-01', true, 'die ersten Tage haben noch keinen Faktor');
+});
+
+test('Rückrechnung: gleiche Tage für alle Fenster, zu wenige Tage ergeben keinen Vergleich, Tage mit Messlücke zählen nicht', () => {
+  const few = new PvAccuracy(null, TZ);
+  for (let d = 1; d <= 4; d++) day(few, d, { rawKwh: 20, kw: 1.6 });
+  const none = few.view(at(6, 8)).compare;
+  assert.equal(none.days, 0);
+  assert.equal(none.from, null);
+  assert.equal(none.windows[0].errKwh, null);
+  assert.equal(none.windows[0].factorNow, null);
+  // konstantes Verhältnis 0.8: alle Fenster liefern 0.8 und keine Abweichung
+  const flat = new PvAccuracy(null, TZ);
+  for (let d = 1; d <= 20; d++) day(flat, d, { rawKwh: 20, kw: 1.6 });
+  const c = flat.view(at(22, 8)).compare;
+  for (const w of c.windows) {
+    assert.equal(w.factorNow, 0.8);
+    assert.equal(w.biasPct, 0);
+    assert.equal(w.errKwh, 0);
+  }
+  // ein Tag mit grosser Messlücke fällt aus der Rückrechnung
+  const gap = new PvAccuracy(null, TZ);
+  for (let d = 1; d <= 20; d++) day(gap, d, { rawKwh: 20, kw: 1.6 });
+  gap.days['2026-11-10'].gap = 3 * 3600000;
+  assert.equal(gap.view(at(22, 8)).compare.days, c.days - 1);
+});

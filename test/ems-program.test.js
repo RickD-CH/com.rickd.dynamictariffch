@@ -432,6 +432,26 @@ test('Status-Capability: "bereit" erlaubt den normalen Ablauf, ohne Capability w
   assert.equal(r.start, true, 'ohne gewählte Capability spielt der Ist-Zustand keine Rolle');
 });
 
+test('Nicht verfügbares Gerät: veralteter Status «Running» wird als aus/Ruhezustand erklärt, bleibt aber gesperrt', () => {
+  const p = normalizeProgram({
+    stateCapability: 'measure_applianceState', stateIdleValue: 'Ready To Start', minSurplusW: 100, startSustainS: 0,
+  });
+  const args = {
+    cfg: p, remoteValue: null, doorValue: null, stateValue: 'Running', exportW: 5000, slots: [], nowMs: at(20), tz: TZ,
+  };
+  const off = decideProgram({ ...args, st: { programArmed: true, armedAt: at(19) }, deviceAvailable: false });
+  assert.equal(off.start, false);
+  assert.equal(off.blocked, 'state');
+  assert.match(off.reason, /nicht verfügbar.*Ruhezustand.*Running/);
+  const on = decideProgram({ ...args, st: { programArmed: true, armedAt: at(19) }, deviceAvailable: true });
+  assert.match(on.reason, /nicht bereit \(Status: Running\)/);
+  const unknown = decideProgram({ ...args, st: { programArmed: true, armedAt: at(19) } });
+  assert.match(unknown.reason, /nicht bereit/, 'ohne Angabe gilt das Gerät als verfügbar');
+  // Meldet es sich wieder bereit, startet es ganz normal
+  const ready = decideProgram({ ...args, stateValue: 'Ready To Start', st: { programArmed: true, armedAt: at(19) }, deviceAvailable: true });
+  assert.equal(ready.start, true);
+});
+
 test('Runner: liest die gewählte Status-Capability vom echten Gerät und sperrt, solange es läuft', async () => {
   const { runner, started } = makeRunner({ state: 'Running', stateIdleValue: 'Idle' });
   await runner.tickCharger(at(19));

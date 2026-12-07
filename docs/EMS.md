@@ -767,11 +767,12 @@ Die Reihenfolge der Verbraucher mit «Bei Überschuss» in den Einstellungen ist
 
 ### Solarprognose: Genauigkeit und Empfehlung für den Korrekturfaktor
 
-Die App führt eine Tagesbilanz (`lib/ems/PvAccuracy.js`, Speicher `pvAccuracy`, die letzten 100 Tage):
+Die App führt eine Tagesbilanz (`lib/ems/PvAccuracy.js`, Speicher `pvAccuracy`, die letzten 400 Tage, damit sich Herbst und Frühling vergleichen lassen):
 - **Morgens** (ab 06:00, nur wenn der Tag schon seit dem Morgen beobachtet wurde) wird die Prognose des ganzen Tages festgehalten, samt dem damals angewendeten Faktor.
 - **Tagsüber** wird die Solarproduktion aus den Leistungsmesswerten aufsummiert (ein Messwert zählt höchstens 15 Minuten; mehr als 1 Stunde Messlücke macht den Tag unbrauchbar).
 - **Empfehlung:** Median von (gemessen ÷ Prognose ohne Faktor) über die letzten 30 vollständigen Tage mit mindestens 2 kWh Prognose, erst ab 7 solchen Tagen, begrenzt auf 0.3 bis 2. Der Faktor der Prognose von damals wird herausgerechnet, die Empfehlung ist also immer ein absoluter Faktor.
 - **Einstellungen → Solarprognose:** Empfehlung mit Streuung (25-75 %-Bereich), Knopf «Übernehmen» und der Verlauf der letzten 14 Tage.
+- **Vergleich der Rechenfenster (7.12.2026, nur Anzeige):** `PvAccuracy.compare()` rechnet rückwirkend für die Fenster 30 (aktiv), 14 und 7 Tage: Für jeden Tag zählt nur, was davor bekannt war; aus der rohen Prognose des Tages und dem Faktor des Fensters entsteht eine Vorhersage, die mit dem Gemessenen verglichen wird (Fehler je Tag in kWh, Abweichung gesamt in %, plus = Sonne überschätzt). Verglichen werden nur Tage, für die alle drei Fenster einen Faktor hatten. Erste Messung (42 Tage, 25.10. bis 06.12., fallende Sonne): Fehler je Tag 3.15 / 3.13 / 3.15 kWh, Abweichung +26 / +17 / +8 %. Der Tagesfehler ändert sich kaum (Wetter), die systematische Überschätzung sinkt mit kürzerem Fenster. Nur eine Jahreszeitenrichtung gesehen: im März (steigende Sonne) neu beurteilen, dann entscheiden, ob die Automatik das kürzere Fenster nehmen soll. Anzeige: Einstellungen, Solarprognose, «Vergleich der Rechenfenster».
 - **«Korrekturfaktor automatisch»:** trägt die Empfehlung einmal pro Tag (und beim Einschalten) selbst als Faktor ein, wenn sie mindestens 0.03 abweicht. Das Feld zeigt dann den aktuellen Wert.
 
 ## Plan-Genauigkeit (Lernbericht) (17.11.2026)
