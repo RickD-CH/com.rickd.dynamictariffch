@@ -150,11 +150,12 @@ test('Protokoll: «nur Schaltungen» blendet Warte-Wechsel der Wallbox aus; Verb
   const now = Date.now();
   const u = uiEnv({
     chargerEvents: [
-      { ts: now - 50000, mine: 'idle', reason: 'a' },
-      { ts: now - 40000, mine: 'battery_priority', reason: 'b' },
-      { ts: now - 30000, mine: 'solar_ev', reason: 'c' },
-      { ts: now - 20000, mine: 'instant_ev', reason: 'd' },
-      { ts: now - 10000, mine: 'holding', reason: 'e' },
+      { ts: now - 60000, mine: 'holding', connected: false, reason: 'ohne Auto' },
+      { ts: now - 50000, mine: 'idle', connected: true, reason: 'a' },
+      { ts: now - 40000, mine: 'battery_priority', connected: true, reason: 'b' },
+      { ts: now - 30000, mine: 'solar_ev', connected: true, reason: 'c' },
+      { ts: now - 20000, mine: 'instant_ev', connected: true, reason: 'd' },
+      { ts: now - 10000, mine: 'holding', connected: true, reason: 'e' },
     ],
     events: [
       { ts: now - 5000, id: 'dry', name: 'Entfeuchter', cmd: 'on', live: false, reason: 'x' },
@@ -163,7 +164,8 @@ test('Protokoll: «nur Schaltungen» blendet Warte-Wechsel der Wallbox aus; Verb
   });
   await u.init();
   const count = () => (u.main().match(/class="pl-time"/g) || []).length;
-  assert.equal(count(), 7);
+  assert.equal(count(), 7, 'der Wartezustand ohne angestecktes Auto fehlt');
+  assert.doesNotMatch(u.main(), /ohne Auto/);
   u.click('data-ems-logcmd', '1');
   assert.match(u.main(), /log-chip on" data-ems-logcmd="1">nur Schaltungen/);
   assert.equal(count(), 4, 'Wallbox: Start (solar) und Ende (holding), dazu zwei Verbraucher');
@@ -176,6 +178,28 @@ test('Protokoll: «nur Schaltungen» blendet Warte-Wechsel der Wallbox aus; Verb
   assert.match(u.main(), /Boiler ein/);
   u.click('data-ems-logdev', '*');
   assert.equal(count(), 2);
+});
+
+test('Protokoll: Wallbox-Wartezustände nur mit angestecktem Auto; Fehler und Laden immer; ältere Einträge ohne Angabe gelten als ohne Auto', async () => {
+  const now = Date.now();
+  const u = uiEnv({
+    chargerEvents: [
+      { ts: now - 60000, mine: 'idle', reason: 'alt ohne Angabe' },
+      { ts: now - 50000, mine: 'battery_priority', connected: false, reason: '69% < 70%' },
+      { ts: now - 40000, mine: 'error', connected: false, reason: 'Wallbox antwortet nicht' },
+      { ts: now - 30000, mine: 'holding', connected: false, reason: 'wartet' },
+      { ts: now - 20000, mine: 'solar_ev', connected: true, reason: 'Sonne' },
+      { ts: now - 10000, mine: 'holding', connected: true, reason: 'wartet am Auto' },
+    ],
+  });
+  await u.init();
+  u.click('data-ems-logf', 'car');
+  const html = u.main();
+  assert.equal((html.match(/class="pl-time"/g) || []).length, 3);
+  assert.match(html, /Wallbox antwortet nicht/);
+  assert.match(html, /Sonne/);
+  assert.match(html, /wartet am Auto/);
+  assert.doesNotMatch(html, /69% < 70%|alt ohne Angabe/);
 });
 
 test('Protokoll: Filter erscheinen für eingerichtete Bereiche auch ohne Einträge, «nur Schaltungen» immer', async () => {
@@ -192,11 +216,11 @@ test('Protokoll: Wechsel nur des Vergleichs-EMS erzeugen keine Wallbox-Einträge
   const now = Date.now();
   const u = uiEnv({
     chargerEvents: [
-      { ts: now - 50000, mine: 'battery_priority', other: 'idle', reason: '17% < 50%' },
-      { ts: now - 40000, mine: 'battery_priority', other: 'holding', reason: '17% < 50%' },
-      { ts: now - 30000, mine: 'battery_priority', other: 'idle', reason: '18% < 50%' },
-      { ts: now - 20000, mine: 'idle', other: 'idle', reason: 'kein Überschuss' },
-      { ts: now - 10000, mine: 'idle', other: 'holding', reason: 'kein Überschuss' },
+      { ts: now - 50000, mine: 'battery_priority', connected: true, other: 'idle', reason: '17% < 50%' },
+      { ts: now - 40000, mine: 'battery_priority', connected: true, other: 'holding', reason: '17% < 50%' },
+      { ts: now - 30000, mine: 'battery_priority', connected: true, other: 'idle', reason: '18% < 50%' },
+      { ts: now - 20000, mine: 'idle', connected: true, other: 'idle', reason: 'kein Überschuss' },
+      { ts: now - 10000, mine: 'idle', connected: true, other: 'holding', reason: 'kein Überschuss' },
     ],
   });
   await u.init();
@@ -211,7 +235,7 @@ test('Verbraucher-Symbol: in der Config geprüft, im Protokoll verwendet; Wallbo
   const u = uiEnv({
     cfg: { car: { deviceId: 'car', capacityKwh: 60 }, consumers: [{ id: 'dry', name: 'Entfeuchter' }, { id: 'boil', name: 'eBike', icon: 'bike' }] },
     events: [{ ts: now - 5000, id: 'boil', name: 'eBike', cmd: 'on', live: false, reason: 'x' }],
-    chargerEvents: [{ ts: now - 9000, mine: 'idle', reason: 'a' }],
+    chargerEvents: [{ ts: now - 9000, mine: 'idle', connected: true, reason: 'a' }],
   });
   await u.init();
   const html = u.main();

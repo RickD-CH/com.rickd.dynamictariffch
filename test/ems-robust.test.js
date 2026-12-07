@@ -22,6 +22,19 @@ function countingStore() {
   return { get: (k) => m.get(k), set: (k, v) => { sets += 1; m.set(k, JSON.parse(JSON.stringify(v))); }, sets: () => sets, m };
 }
 
+test('ShadowLog: merkt sich, ob ein Auto angesteckt war (überlebt den Neustart); ältere Einträge und fehlende Angabe bleiben ohne Angabe', () => {
+  const store = countingStore();
+  const log = new ShadowLog(store, 'Europe/Zurich', 'charger');
+  log.record({ nowMs: T0, soc: 60, price: null, mine: { mode: 'idle', reason: 'x' }, connected: false });
+  log.record({ nowMs: T0 + 1000, soc: 60, price: null, mine: { mode: 'solar_ev', reason: 'y' }, connected: true });
+  log.record({ nowMs: T0 + 2000, soc: 60, price: null, mine: { mode: 'holding', reason: 'z' } });
+  assert.deepEqual(log.events.map((e) => e.connected), [false, true, null]);
+  log.flush(T0 + 3000);
+  assert.deepEqual(new ShadowLog(store, 'Europe/Zurich', 'charger').events.map((e) => e.connected), [false, true, null]);
+  store.m.set('shadowEvents_charger', [{ ts: T0, mine: 'idle', reason: 'alt' }]);
+  assert.equal(new ShadowLog(store, 'Europe/Zurich', 'charger').events[0].connected, null, 'älterer Eintrag ohne Angabe');
+});
+
 test('ShadowLog: speichert sofort bei einem Wechsel, sonst nichts (kein Schreiben bei jedem 15-s-Lauf)', () => {
   const store = countingStore();
   const log = new ShadowLog(store, 'Europe/Zurich', 'charger');

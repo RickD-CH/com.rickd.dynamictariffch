@@ -183,6 +183,77 @@
     "autoInfoOff": "Auto: parte con il sole o nel blocco più conveniente, al più tardi dopo {h} h",
     "autoInfoOn": "Auto attivo, parte al più tardi alle {time}"
   },
+  "protocolWidget": {
+    "loading": "Caricamento…",
+    "loadFailed": "Impossibile caricare il registro.",
+    "noEms": "La gestione dell’energia non è configurata.",
+    "test": "Modalità test",
+    "none": "Ancora nessuna voce.",
+    "allSim": "Modalità test: tutte le voci sono simulate.",
+    "sim": "simulato",
+    "all": "Tutto",
+    "car": "Auto",
+    "wallbox": "Wallbox",
+    "bat": "Batteria",
+    "cons": "Dispositivi",
+    "hw": "Acqua calda",
+    "fuse": "Allacciamento",
+    "pv": "Sole",
+    "pvRest": "Resto della giornata {from} → {to} kWh",
+    "cmdOnly": "solo commutazioni",
+    "more": "Mostra di più",
+    "less": "Mostra meno",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "min": "min",
+    "ww": "Acqua calda",
+    "target": "obiettivo",
+    "phase": "Fase",
+    "error": "Errore",
+    "ev": {
+      "cons": {
+        "on": "{name} acceso",
+        "off": "{name} spento",
+        "program": "{name} avviato"
+      },
+      "bat": {
+        "charge": "Carica",
+        "hold": "Mantenimento",
+        "normal": "Normale"
+      },
+      "hw": {
+        "delay_start": "Acqua calda ritardata",
+        "delay_end": "Acqua calda sbloccata",
+        "delay_back": "Setpoint acqua calda tornato normale",
+        "delay_retry": "Setpoint acqua calda rinviato",
+        "delay_error": "Ritardo acqua calda: errore",
+        "sg_on": "SG-Ready attivo",
+        "sg_forced": "SG-Ready forzato",
+        "sg_off": "SG-Ready disattivato",
+        "dhw_on": "Programma acqua calda attivo",
+        "dhw_off": "Programma acqua calda disattivato"
+      },
+      "fuse": {
+        "over": "limite superato",
+        "shed": "{name} spento",
+        "throttle": "Wallbox limitata a {a} A",
+        "throttle_end": "Wallbox non più limitata",
+        "release": "rilasciato"
+      },
+      "pv": {
+        "nowcast": "Previsione adeguata: sole {pct} % della previsione"
+      },
+      "car": {
+        "disabled": "Spento",
+        "idle": "In attesa",
+        "holding": "In attesa di eccedenza",
+        "solar_ev": "Carica da solare",
+        "instant_ev": "Carica a piena potenza",
+        "battery_priority": "Prima la batteria",
+        "error": "Errore"
+      }
+    }
+  },
   "refs": {
     "title": "Controlla i riferimenti",
     "warnShort": "Eliminato",

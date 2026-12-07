@@ -67,6 +67,7 @@ async function emsDiag(homey) {
     });
     (r.consumerEvents || []).forEach((e) => add(e.ts, `${e.name} ${e.cmd}${e.live ? '' : ' (simuliert)'}: ${e.reason || ''}`));
     (r.hwEvents || []).forEach((e) => add(e.ts, `${e.src === 'sg' ? 'SG-Ready' : (e.src === 'delay' ? 'Warmwasser verzögern' : 'Warmwasser-Programm')} ${e.state}${e.live ? '' : ' (simuliert)'}: ${e.reason || ''}${Number.isFinite(e.minutes) ? ` (${e.minutes} min)` : ''}`));
+    (r.sunEvents || []).forEach((e) => add(e.ts, `Sonne: Prognose tagsüber nachgeführt auf ${Math.round(e.ratio * 100)} % (Rest ${e.restBase} -> ${e.restNow} kWh)`));
     (r.fuseEvents || []).forEach((e) => add(e.ts, `Hausanschluss ${e.action}${e.name ? ` ${e.name}` : ''}${e.phase ? ` Phase ${e.phase}` : ''}${e.maxA !== null && e.maxA !== undefined ? ` ${e.maxA} A` : ''}${e.live ? '' : ' (simuliert)'}${e.error ? ` | FEHLER ${e.error}` : ''}`));
   }
   ((sh.charger && sh.charger.events) || []).forEach((e) => add(e.ts, `Wallbox ${typeof e.mine === 'string' ? e.mine : ((e.mine && e.mine.mode) || '?')}: ${e.reason || (e.mine && e.mine.reason) || ''}`));
@@ -223,7 +224,7 @@ module.exports = {
   async getEmsConsumers({ homey }) {
     const r = homey.app.ems.runner;
     return {
-      current: r ? r.consumerCurrent : [], events: r ? r.consumerEvents.slice(-60).reverse() : [], batteryEvents: r && r.batteryEvents ? r.batteryEvents.slice(-50).reverse() : [], fuseEvents: r && r.fuseEvents ? r.fuseEvents.slice(-50).reverse() : [], hwEvents: r && r.hwEvents ? r.hwEvents.slice(-50).reverse() : [],
+      current: r ? r.consumerCurrent : [], events: r ? r.consumerEvents.slice(-60).reverse() : [], batteryEvents: r && r.batteryEvents ? r.batteryEvents.slice(-50).reverse() : [], fuseEvents: r && r.fuseEvents ? r.fuseEvents.slice(-50).reverse() : [], hwEvents: r && r.hwEvents ? r.hwEvents.slice(-50).reverse() : [], sunEvents: r && r.sunEvents ? r.sunEvents.slice(-30).reverse() : [],
     };
   },
 

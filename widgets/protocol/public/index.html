@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --pw-text: #1a1a1a; --pw-muted: #767676; --pw-bg: #ffffff; --pw-chip: #f2f2f2; --pw-on: #1a1a1a; --pw-on-text: #ffffff;
+      --pw-bad: #c0392b; --pw-test-bg: #fff4e0; --pw-test: #9a5b00; --pw-line: #ececec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --pw-text: #f2f2f2; --pw-muted: #a0a0a0; --pw-bg: #1e1e20; --pw-chip: #2f2f32; --pw-on: #f2f2f2; --pw-on-text: #1a1a1a;
+        --pw-bad: #ef5350; --pw-test-bg: #3a2c12; --pw-test: #ffc46b; --pw-line: #2c2c2f;
+      }
+    }
+    .homey-dark-mode {
+      --pw-text: #f2f2f2; --pw-muted: #a0a0a0; --pw-bg: #1e1e20; --pw-chip: #2f2f32; --pw-on: #f2f2f2; --pw-on-text: #1a1a1a;
+      --pw-bad: #ef5350; --pw-test-bg: #3a2c12; --pw-test: #ffc46b; --pw-line: #2c2c2f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px; color: var(--pw-text); background: var(--pw-bg); padding: 8px 12px 10px;
+    }
+    .fl { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .chip {
+      font: inherit; font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; border: 0;
+      background: var(--pw-chip); color: var(--pw-text); cursor: pointer;
+    }
+    .chip.on { background: var(--pw-on); color: var(--pw-on-text); }
+    .chip.test { background: var(--pw-test-bg); color: var(--pw-test); cursor: default; margin-left: auto; }
+    .note { margin: 0 0 4px; font-size: 10.5px; color: var(--pw-muted); }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 3px 0; vertical-align: top; border-bottom: 1px solid var(--pw-line); }
+    tr:last-child td { border-bottom: 0; }
+    tr.day td { padding: 8px 0 2px; font-size: 10.5px; font-weight: 700; color: var(--pw-muted); text-transform: uppercase; letter-spacing: .03em; border-bottom: 0; }
+    td.t { width: 38px; color: var(--pw-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.w { line-height: 1.35; }
+    .ic { display: inline-block; vertical-align: -2px; margin-right: 5px; color: var(--pw-muted); }
+    .ic svg { width: 13px; height: 13px; }
+    .why { color: var(--pw-muted); }
+    .bad { color: var(--pw-bad); }
+    .more { margin-top: 6px; }
+    .msg { text-align: center; color: var(--pw-muted); font-size: 12px; padding: 16px 6px; line-height: 1.4; }
+    .msg.err { color: var(--pw-bad); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/javascript">
+    var ICONS = {
+      bolt: 'M13 3 4 14h7l-1 7 9-11h-7z',
+      sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+      car: 'M5 17H3v-5l2-5h14l2 5v5h-2M9 17h6M3 12h18M7 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM17 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+      battery: 'M4 8h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM21 11v2M8 11v2',
+      charger: 'M8 3v5M16 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3',
+      heatpump: 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM10 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0zM14 8.5v7M10.5 12h7M5.5 9v6',
+      plug: 'M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5',
+      bike: 'M2 16.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0zM15 16.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0zM5.5 16.5 9 9h6l3.5 7.5M12 16.5 9 9M8 6.5h3M15 9l-1-3h2.5',
+      dishwasher: 'M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 7h16M7.5 5h1M11.5 5h1M7 11.5h10M7 15.5h10',
+      boiler: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM6 8h12M12 11.5s2.5 2.3 2.5 4a2.5 2.5 0 0 1-5 0c0-1.7 2.5-4 2.5-4z',
+      washer: 'M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 7.5h16M7.5 5.2h1.5M8.5 14a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0z',
+      tumbler: 'M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 7h16M8 5h1.5M11.5 5h1.5M8.5 14.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0zM10 15.3c0-1 .9-1.8 1.9-1.8s1.9.8 1.9 1.8',
+      fan: 'M10.5 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0zM12 10.5C11 6 12 3 14.5 3c2 0 2.5 3-1 7M13.5 12c4.5-1 7.5 0 7.5 2.5 0 2-3 2.5-7-1M12 13.5c1 4.5 0 7.5-2.5 7.5-2 0-2.5-3 1-7M10.5 12C6 13 3 12 3 9.5c0-2 3-2.5 7 1',
+      dehumidifier: 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 6.5h8M8 9h8M12 12c1.6 2 2.7 3.1 2.7 4.4a2.7 2.7 0 0 1-5.4 0C9.3 15.1 10.4 14 12 12z',
+      pool: 'M2 15c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0M2 20c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0M8 4v9M16 4v9M8 7.5h8M8 11h8',
+      ac: 'M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5M9.5 4.5 12 6.5l2.5-2M9.5 19.5 12 17.5l2.5 2',
+      heater: 'M12 3c.8 3.2 4.5 4.6 4.5 8.5a4.5 4.5 0 0 1-9 0c0-1.7.7-2.9 1.8-4 .1 1.3.8 2.2 1.7 2.6-.3-2.6.1-5 1-7.1z',
+      sauna: 'M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4M16 3c-1 1.5 1 2.5 0 4M3 12h18M5 12v8M19 12v8M7 16h10',
+      freezer: 'M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 10h16M8 6v1.5M8 13v3',
+      pump: 'M12 8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 8V4h5M7 13H3M10 11l4 4M14 11l-4 4',
+      light: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',
+      mower: 'M3 15a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3H3zM7 13c0-2 1-4 5-4s5 2 5 4M5.5 20.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0zM15.5 20.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0z',
+      purifier: 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 9h8M8 12h8M8 15h8M9 18h2',
+      aquarium: 'M3 6h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM6 14c2-3 5-3 7 0-2 3-5 3-7 0zM13 14l3-2v4zM16 9h.01M18 11h.01',
+    };
+    var LIMIT = 12;
+    var MAX = 60;
+    var lastJson = null;
+    var lastData = null;
+    var HomeyRef = null;
+    var ui = { filter: 'all', cmdOnly: false, dev: '', more: false };
+
+    function esc(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function fill(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined && o[k] !== null ? o[k] : m; }); }
+    function icon(name) {
+      var d = ICONS[name] || ICONS.plug;
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
+    }
+    function fit() {
+      try { if (HomeyRef) HomeyRef.setHeight(Math.min(900, document.body.scrollHeight + 2)); } catch (e) { /* älteres Homey */ }
+    }
+
+    /** Text zu einer Kennung, in der Sprache des Nutzers; fehlt er, bleibt der letzte Teil der Kennung stehen. */
+    function label(Homey, key, fallback) {
+      var t = Homey.__(key);
+      return typeof t === 'string' && t && t !== key && t.charAt(0) !== '«' ? t : fallback;
+    }
+
+    function rowText(Homey, r) {
+      var code = r.code || '';
+      var what = fill(label(Homey, 'protocolWidget.ev.' + code, code.split('.').pop()), { name: r.dev, a: r.amps, pct: r.pct });
+      if (r.error) what += ' - ' + Homey.__('protocolWidget.error');
+      if (r.sim) what += ' (' + Homey.__('protocolWidget.sim') + ')';
+      var why = [];
+      if (r.reason) why.push(r.reason);
+      var extra = [];
+      if (r.temp !== null && r.temp !== undefined) extra.push(Homey.__('protocolWidget.ww') + ' ' + r.temp + ' °C');
+      if (r.target !== null && r.target !== undefined) extra.push(Homey.__('protocolWidget.target') + ' ' + r.target + ' °C');
+      if (r.minutes !== null && r.minutes !== undefined) extra.push(r.minutes + ' ' + Homey.__('protocolWidget.min'));
+      if (r.kind === 'fuse' && r.maxA !== null && r.maxA !== undefined) extra.push(Homey.__('protocolWidget.phase') + ' ' + r.phase + ': ' + r.maxA + ' A');
+      if (r.kind === 'pv') extra.push(fill(Homey.__('protocolWidget.pvRest'), { from: r.restBase, to: r.restNow }));
+      if (extra.length) why.push(extra.join(', '));
+      return { what: what, why: why.join(' · ') };
+    }
+
+    function dayLabel(Homey, day) {
+      if (day === 0) return Homey.__('protocolWidget.today');
+      if (day === 1) return Homey.__('protocolWidget.yesterday');
+      return day;
+    }
+
+    function render(Homey, d) {
+      var root = document.getElementById('root');
+      if (!d.ems) { root.innerHTML = '<div class="msg">' + esc(Homey.__('protocolWidget.noEms')) + '</div>'; return fit(); }
+      var kinds = [['all', Homey.__('protocolWidget.all')]].concat((d.kinds || []).map(function (k) {
+        return [k, Homey.__('protocolWidget.' + (k === 'car' ? (d.hasCar ? 'car' : 'wallbox') : k))];
+      }));
+      var f = kinds.some(function (k) { return k[0] === ui.filter; }) ? ui.filter : 'all';
+      var devs = d.devices || [];
+      var dv = f === 'cons' && devs.indexOf(ui.dev) >= 0 ? ui.dev : '';
+      var shown = (d.rows || []).filter(function (r) {
+        return (f === 'all' || r.kind === f) && (!ui.cmdOnly || r.cmd) && (!dv || r.dev === dv);
+      });
+      var html = '<div class="fl">' + kinds.map(function (k) {
+        return '<button class="chip' + (k[0] === f ? ' on' : '') + '" data-f="' + esc(k[0]) + '">' + esc(k[1]) + '</button>';
+      }).join('') + '<button class="chip' + (ui.cmdOnly ? ' on' : '') + '" data-cmd="1">' + esc(Homey.__('protocolWidget.cmdOnly')) + '</button>'
+        + (d.silent ? '<span class="chip test">' + esc(Homey.__('protocolWidget.test')) + '</span>' : '') + '</div>';
+      if (f === 'cons' && devs.length > 1) {
+        html += '<div class="fl">' + [''].concat(devs).map(function (n) {
+          return '<button class="chip' + (n === dv ? ' on' : '') + '" data-dev="' + esc(n || '*') + '">' + esc(n || Homey.__('protocolWidget.all')) + '</button>';
+        }).join('') + '</div>';
+      }
+      if (!shown.length) {
+        html += '<div class="msg">' + esc(Homey.__('protocolWidget.none')) + '</div>';
+      } else {
+        if (d.silent) html += '<p class="note">' + esc(Homey.__('protocolWidget.allSim')) + '</p>';
+        var limit = ui.more ? MAX : LIMIT;
+        var last = null;
+        html += '<table><tbody>' + shown.slice(0, limit).map(function (r) {
+          var head = r.day !== last ? '<tr class="day"><td colspan="2">' + esc(dayLabel(Homey, r.day)) + '</td></tr>' : '';
+          last = r.day;
+          var t = rowText(Homey, r);
+          return head + '<tr><td class="t">' + esc(r.time) + '</td><td class="w"><span class="ic">' + icon(r.icon) + '</span>'
+            + '<span class="' + (r.error ? 'bad' : '') + '">' + esc(t.what) + '</span>' + (t.why ? ' <span class="why">' + esc(t.why) + '</span>' : '') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+        if (shown.length > LIMIT) {
+          html += '<div class="more"><button class="chip" data-more="1">' + esc(Homey.__(ui.more ? 'protocolWidget.less' : 'protocolWidget.more')) + ' (' + Math.min(shown.length, MAX) + ')</button></div>';
+        }
+      }
+      root.innerHTML = html;
+      fit();
+    }
+
+    function onClick(Homey, ev) {
+      var t = ev && ev.target;
+      while (t && t.getAttribute && !(t.getAttribute('data-f') || t.getAttribute('data-cmd') || t.getAttribute('data-dev') || t.getAttribute('data-more'))) t = t.parentNode;
+      if (!t || !t.getAttribute) return;
+      if (t.getAttribute('data-f')) { ui.filter = t.getAttribute('data-f'); ui.dev = ''; ui.more = false; }
+      else if (t.getAttribute('data-cmd')) { ui.cmdOnly = !ui.cmdOnly; ui.more = false; }
+      else if (t.getAttribute('data-dev')) { var v = t.getAttribute('data-dev'); ui.dev = v === '*' ? '' : v; ui.more = false; }
+      else if (t.getAttribute('data-more')) ui.more = !ui.more;
+      if (lastData) render(Homey, lastData);
+    }
+
+    function load(Homey) {
+      return Homey.api('GET', '/protocol')
+        .then(function (d) {
+          var json = JSON.stringify(d);
+          if (json === lastJson) return;
+          lastJson = json;
+          lastData = d;
+          render(Homey, d);
+        })
+        .catch(function (err) {
+          console.error(err);
+          lastJson = null;
+          document.getElementById('root').innerHTML = '<div class="msg err">' + esc(Homey.__('protocolWidget.loadFailed')) + '</div>';
+          fit();
+        });
+    }
+
+    function onHomeyReady(Homey) {
+      HomeyRef = Homey;
+      try {
+        try {
+          var s = Homey.getSettings && Homey.getSettings();
+          if (s && typeof s.filter === 'string') ui.filter = s.filter;
+        } catch (e) { /* Einstellung nicht lesbar: «Alle» */ }
+        document.getElementById('root').innerHTML = '<div class="msg">' + esc(Homey.__('protocolWidget.loading')) + '</div>';
+        Homey.ready({ height: 320 });
+        document.getElementById('root').addEventListener('click', function (ev) { onClick(Homey, ev); });
+        load(Homey);
+        // Die Planung schreibt höchstens alle paar Minuten einen neuen Eintrag, jede halbe Minute fragen reicht
+        setInterval(function () { load(Homey); }, 30000);
+      } catch (err) {
+        document.getElementById('root').innerHTML = '<div class="msg err">Widget error: ' + esc(err && err.message ? err.message : err) + '</div>';
+        try { Homey.ready({ height: 320 }); } catch (e2) { /* nichts mehr zu tun */ }
+      }
+    }
+  </script>
+</body>
+</html>

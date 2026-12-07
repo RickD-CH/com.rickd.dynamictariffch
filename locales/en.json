@@ -183,6 +183,77 @@
     "autoInfoOff": "Auto: starts on solar surplus or in the cheapest block, at the latest after {h} h",
     "autoInfoOn": "Auto on, starts at the latest at {time}"
   },
+  "protocolWidget": {
+    "loading": "Loading…",
+    "loadFailed": "Could not load the log.",
+    "noEms": "Energy management is not set up.",
+    "test": "Test mode",
+    "none": "No entries yet.",
+    "allSim": "Test mode: all entries are simulated.",
+    "sim": "simulated",
+    "all": "All",
+    "car": "EV",
+    "wallbox": "EV charger",
+    "bat": "Battery",
+    "cons": "Devices",
+    "hw": "Hot water",
+    "fuse": "House connection",
+    "pv": "Sun",
+    "pvRest": "Rest of the day {from} → {to} kWh",
+    "cmdOnly": "switching only",
+    "more": "Show more",
+    "less": "Show less",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "min": "min",
+    "ww": "Hot water",
+    "target": "target",
+    "phase": "Phase",
+    "error": "Error",
+    "ev": {
+      "cons": {
+        "on": "{name} on",
+        "off": "{name} off",
+        "program": "{name} started"
+      },
+      "bat": {
+        "charge": "Charge",
+        "hold": "Hold",
+        "normal": "Normal"
+      },
+      "hw": {
+        "delay_start": "Hot water delayed",
+        "delay_end": "Hot water released",
+        "delay_back": "Hot water setpoint back to normal",
+        "delay_retry": "Hot water setpoint re-sent",
+        "delay_error": "Hot water delay: error",
+        "sg_on": "SG-Ready on",
+        "sg_forced": "SG-Ready forced",
+        "sg_off": "SG-Ready off",
+        "dhw_on": "Hot water program on",
+        "dhw_off": "Hot water program off"
+      },
+      "fuse": {
+        "over": "limit exceeded",
+        "shed": "{name} switched off",
+        "throttle": "EV charger throttled to {a} A",
+        "throttle_end": "EV charger no longer throttled",
+        "release": "released"
+      },
+      "pv": {
+        "nowcast": "Forecast adjusted: sun {pct} % of the forecast"
+      },
+      "car": {
+        "disabled": "Off",
+        "idle": "Idle",
+        "holding": "Waiting for surplus",
+        "solar_ev": "Charging from solar",
+        "instant_ev": "Charging at full power",
+        "battery_priority": "Battery first",
+        "error": "Error"
+      }
+    }
+  },
   "refs": {
     "title": "Check references",
     "warnShort": "Deleted",

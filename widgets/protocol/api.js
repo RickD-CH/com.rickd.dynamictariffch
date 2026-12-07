@@ -1,0 +1,23 @@
+'use strict';
+
+const { protocolWidget } = require('../../lib/WidgetData');
+
+module.exports = {
+
+  async getProtocol({ homey }) {
+    const ems = homey.app && homey.app.ems;
+    if (!ems || !ems.hasDevice()) return { ems: false };
+    const r = ems.runner;
+    return protocolWidget({
+      cfg: ems.getConfig(),
+      consumerEvents: r ? r.consumerEvents : [],
+      batteryEvents: r ? r.batteryEvents : [],
+      hwEvents: r ? r.hwEvents : [],
+      fuseEvents: r ? r.fuseEvents : [],
+      sunEvents: r ? r.sunEvents : [],
+      chargerEvents: ems.chargerLog ? ems.chargerLog.events : [],
+      tz: homey.clock.getTimezone(),
+    });
+  },
+
+};

@@ -183,6 +183,77 @@
     "autoInfoOff": "Auto : démarre avec le soleil ou dans le bloc le moins cher, au plus tard après {h} h",
     "autoInfoOn": "Auto activé, démarre au plus tard à {time}"
   },
+  "protocolWidget": {
+    "loading": "Chargement…",
+    "loadFailed": "Impossible de charger le journal.",
+    "noEms": "La gestion de l’énergie n’est pas configurée.",
+    "test": "Mode test",
+    "none": "Aucune entrée pour l’instant.",
+    "allSim": "Mode test : toutes les entrées sont simulées.",
+    "sim": "simulé",
+    "all": "Tout",
+    "car": "Voiture",
+    "wallbox": "Wallbox",
+    "bat": "Batterie",
+    "cons": "Appareils",
+    "hw": "Eau chaude",
+    "fuse": "Raccordement",
+    "pv": "Soleil",
+    "pvRest": "Reste de la journée {from} → {to} kWh",
+    "cmdOnly": "commutations uniquement",
+    "more": "Afficher plus",
+    "less": "Afficher moins",
+    "today": "Aujourd’hui",
+    "yesterday": "Hier",
+    "min": "min",
+    "ww": "Eau chaude",
+    "target": "cible",
+    "phase": "Phase",
+    "error": "Erreur",
+    "ev": {
+      "cons": {
+        "on": "{name} marche",
+        "off": "{name} arrêt",
+        "program": "{name} démarré"
+      },
+      "bat": {
+        "charge": "Charge",
+        "hold": "Maintien",
+        "normal": "Normal"
+      },
+      "hw": {
+        "delay_start": "Eau chaude retardée",
+        "delay_end": "Eau chaude libérée",
+        "delay_back": "Consigne eau chaude revenue à la normale",
+        "delay_retry": "Consigne eau chaude renvoyée",
+        "delay_error": "Retard eau chaude : erreur",
+        "sg_on": "SG-Ready activé",
+        "sg_forced": "SG-Ready forcé",
+        "sg_off": "SG-Ready désactivé",
+        "dhw_on": "Programme eau chaude activé",
+        "dhw_off": "Programme eau chaude désactivé"
+      },
+      "fuse": {
+        "over": "limite dépassée",
+        "shed": "{name} coupé",
+        "throttle": "Wallbox bridée à {a} A",
+        "throttle_end": "Wallbox plus bridée",
+        "release": "libéré"
+      },
+      "pv": {
+        "nowcast": "Prévision ajustée : soleil {pct} % de la prévision"
+      },
+      "car": {
+        "disabled": "Désactivé",
+        "idle": "Au repos",
+        "holding": "En attente de surplus",
+        "solar_ev": "Charge solaire",
+        "instant_ev": "Charge à pleine puissance",
+        "battery_priority": "Batterie d’abord",
+        "error": "Erreur"
+      }
+    }
+  },
   "refs": {
     "title": "Vérifier les références",
     "warnShort": "Supprimé",

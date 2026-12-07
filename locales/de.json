@@ -183,6 +183,77 @@
     "autoInfoOff": "Auto: startet bei Sonne oder im günstigsten Block, spätestens nach {h} h",
     "autoInfoOn": "Auto an, Start spätestens {time}"
   },
+  "protocolWidget": {
+    "loading": "Lädt…",
+    "loadFailed": "Protokoll konnte nicht geladen werden.",
+    "noEms": "Energiemanagement nicht eingerichtet.",
+    "test": "Testmodus",
+    "none": "Noch keine Einträge.",
+    "allSim": "Testmodus: alle Einträge sind simuliert.",
+    "sim": "simuliert",
+    "all": "Alle",
+    "car": "E-Auto",
+    "wallbox": "Wallbox",
+    "bat": "Batterie",
+    "cons": "Verbraucher",
+    "hw": "Warmwasser",
+    "fuse": "Hausanschluss",
+    "pv": "Sonne",
+    "pvRest": "Rest des Tages {from} → {to} kWh",
+    "cmdOnly": "nur Schaltungen",
+    "more": "Mehr anzeigen",
+    "less": "Weniger anzeigen",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "min": "Min.",
+    "ww": "Warmwasser",
+    "target": "Ziel",
+    "phase": "Phase",
+    "error": "Fehler",
+    "ev": {
+      "cons": {
+        "on": "{name} ein",
+        "off": "{name} aus",
+        "program": "{name} gestartet"
+      },
+      "bat": {
+        "charge": "Laden",
+        "hold": "Halten",
+        "normal": "Normal"
+      },
+      "hw": {
+        "delay_start": "Warmwasser verzögert",
+        "delay_end": "Warmwasser freigegeben",
+        "delay_back": "Warmwasser-Soll wieder normal",
+        "delay_retry": "Warmwasser-Soll nachgesetzt",
+        "delay_error": "Warmwasser verzögern: Fehler",
+        "sg_on": "SG-Ready ein",
+        "sg_forced": "SG-Ready Zwang",
+        "sg_off": "SG-Ready aus",
+        "dhw_on": "Warmwasser-Programm ein",
+        "dhw_off": "Warmwasser-Programm aus"
+      },
+      "fuse": {
+        "over": "Grenze überschritten",
+        "shed": "{name} ausgeschaltet",
+        "throttle": "Wallbox gedrosselt auf {a} A",
+        "throttle_end": "Wallbox nicht mehr gedrosselt",
+        "release": "freigegeben"
+      },
+      "pv": {
+        "nowcast": "Prognose nachgeführt: Sonne {pct} % der Prognose"
+      },
+      "car": {
+        "disabled": "Aus",
+        "idle": "Bereit",
+        "holding": "Wartet auf Überschuss",
+        "solar_ev": "Lädt mit Solarstrom",
+        "instant_ev": "Lädt mit voller Leistung",
+        "battery_priority": "Batterie hat Vorrang",
+        "error": "Fehler"
+      }
+    }
+  },
   "refs": {
     "title": "Verweise prüfen",
     "warnShort": "Gelöscht",

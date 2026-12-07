@@ -3939,6 +3939,100 @@
       },
       "id": "prices",
       "settings": []
+    },
+    "protocol": {
+      "name": {
+        "en": "Log",
+        "de": "Protokoll",
+        "fr": "Journal",
+        "it": "Registro"
+      },
+      "height": 320,
+      "settings": [
+        {
+          "id": "filter",
+          "type": "dropdown",
+          "value": "all",
+          "title": {
+            "en": "Start with",
+            "de": "Beginnen mit",
+            "fr": "Commencer par",
+            "it": "Inizia con"
+          },
+          "values": [
+            {
+              "id": "all",
+              "label": {
+                "en": "All",
+                "de": "Alle",
+                "fr": "Tout",
+                "it": "Tutto"
+              }
+            },
+            {
+              "id": "car",
+              "label": {
+                "en": "EV / EV charger",
+                "de": "E-Auto / Wallbox",
+                "fr": "Voiture / Wallbox",
+                "it": "Auto / Wallbox"
+              }
+            },
+            {
+              "id": "bat",
+              "label": {
+                "en": "Battery",
+                "de": "Batterie",
+                "fr": "Batterie",
+                "it": "Batteria"
+              }
+            },
+            {
+              "id": "cons",
+              "label": {
+                "en": "Devices",
+                "de": "Verbraucher",
+                "fr": "Appareils",
+                "it": "Dispositivi"
+              }
+            },
+            {
+              "id": "hw",
+              "label": {
+                "en": "Hot water",
+                "de": "Warmwasser",
+                "fr": "Eau chaude",
+                "it": "Acqua calda"
+              }
+            },
+            {
+              "id": "fuse",
+              "label": {
+                "en": "House connection",
+                "de": "Hausanschluss",
+                "fr": "Raccordement",
+                "it": "Allacciamento"
+              }
+            },
+            {
+              "id": "pv",
+              "label": {
+                "en": "Sun",
+                "de": "Sonne",
+                "fr": "Soleil",
+                "it": "Sole"
+              }
+            }
+          ]
+        }
+      ],
+      "api": {
+        "getProtocol": {
+          "method": "GET",
+          "path": "/protocol"
+        }
+      },
+      "id": "protocol"
     }
   },
   "capabilities": {

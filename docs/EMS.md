@@ -470,6 +470,26 @@ Ersetzt die früheren Regeln «Automatik bis Mitternacht» und «Zeitplan-Starts
   erlaubt maximal 8 Widgets pro Dashboard).
 - Daten über `WidgetData.consumersWidget()`, API-Routen `getConsumers`/`postStart`/`postArm`.
 
+## Widget «Protokoll» (07.12.2026, 0.3.2)
+
+- Siebtes Widget (`widgets/protocol/`): das Protokoll aus den Einstellungen («Heute») als Liste auf dem Dashboard, nach Tagen gruppiert
+  (heute, gestern, Datum), neueste zuerst: Uhrzeit, Symbol, Aktion, Grund. Zuerst 12 Einträge, «Mehr anzeigen» bis 60.
+- **Filter:** Alle, E-Auto/Wallbox, Batterie, Verbraucher, Warmwasser, Hausanschluss, Sonne (Nachführung der Prognose, nur mit Einträgen; nur eingerichtete Bereiche oder solche mit Einträgen),
+  dazu «nur Schaltungen» und bei Verbraucher die Wahl des Geräts. Die Einstellung «Beginnen mit» pro Widget legt den Startfilter fest
+  (zwei Widgets mit verschiedenem Startfilter sind möglich); die Chips schalten danach nur in dieser Ansicht um.
+- **Daten:** `WidgetData.protocolWidget()` führt die Ereignisse zusammen (`consumerEvents`, `batteryEvents`, `hwEvents`, `fuseEvents`,
+  Wallbox-`ShadowLog`), je Bereich die neuesten 40 (rund 17 kB beim Live-Stand). Die Zeilen tragen nur Kennungen (`code`, z. B. `bat.hold`,
+  `fuse.shed`) und Werte, das Widget beschriftet sie aus `locales/*.json` (`protocolWidget.ev.*`, vier Sprachen). Der Grund kommt wie in den
+  Einstellungen von der Planung. Gleiche Regeln wie dort: Wiederholungen der Batterie und Wechsel zwischen Warte-Zuständen der Wallbox sind keine
+  eigenen Einträge. Der Protokoll-Code der Einstellungen (`settings/ems.js`, `protocolHtml`) bleibt unverändert, die Logik steht also zweimal da.
+- **Wallbox ohne Auto (07.12.2026):** Wartezustände (`idle`, `holding`, `battery_priority`) stehen nur im Protokoll, wenn ein Auto angesteckt war.
+  `ShadowLog` speichert dafür `connected` je Eintrag; Einträge ohne Angabe (älter als diese Änderung) zählen als «ohne Auto». Fehler und Laden
+  (`solar_ev`, `instant_ev`) stehen immer. Die Regel gilt im Widget (`WidgetData.protocolWidget`) und in den Einstellungen (`protocolHtml`).
+  Der Stand für «Schaltung» (`cmd`) wird über ausgeblendete Wechsel hinweg nachgeführt.
+- Im Silent-Modus steht der Chip «Testmodus» und der Hinweis, dass alle Einträge simuliert sind; sonst trägt nur ein nicht live gesendeter
+  Eintrag «(simuliert)». API-Route `getProtocol`, Aktualisierung alle 30 s.
+- Tests: `test/widgets-protocol.test.js` (Datenfunktion, Seite mit Klicks, Texte in vier Sprachen).
+
 ## Programm starten: Abkühlpause statt Tages-Limit (13.11.2026)
 
 - **Korrektur:** Richard will z. B. den Geschirrspüler auch mehrmals am Tag automatisch starten können - "heute
@@ -783,7 +803,16 @@ Ziel: nur die Werte lernen, die einen Plan besser machen, und zuerst messen, wel
 - **Solar:** Um 06:00 und um 10:30 wird die Rest-Prognose festgehalten. Das Verhältnis gemessen/prognostiziert von 06:00 bis 10:30 (auf 0.3 bis 2 begrenzt) wird auf den Rest des Tages angewendet («Nowcast»). Verglichen wird der Fehler der unveränderten Rest-Prognose mit dem Fehler der korrigierten. Es zählen nur Tage mit mindestens 0.5 kWh Prognose am Morgen und 1 kWh Rest.
 - **Fehlermass:** Summe der Abweichungen geteilt durch die Summe des Gemessenen (in %); Verzerrung = Summe (Prognose - gemessen) / Summe gemessen. Ein Urteil gibt es ab 5 Tagen, und eine Methode gilt erst als besser, wenn ihr Fehler um mindestens 10 % kleiner ist.
 - **LoadProfile:** speichert jetzt 14 statt 7 Tage (für den Vergleich Werktag/Wochenende). Der Durchschnitt `kwAt` und die Anzeige-Werte rechnen weiter nur über die letzten 7 Tage plus heute, das Verhalten des Planers ist unverändert. `kwAtRobust` wird nur mitgemessen, der Planer nutzt es nicht.
-- **Noch nicht gebaut:** Übernehmen der besseren Methode (Konfiguration, Umschalter im Planer), Wirkungsgrad und Leistung der Batterie einmalig messen. Erst entscheiden, wenn die Messung genug Tage hat.
+- **Noch nicht gebaut:** Übernehmen der besseren Verbrauchs-Methode (Konfiguration, Umschalter im Planer), Wirkungsgrad und Leistung der Batterie einmalig messen. Erst entscheiden, wenn die Messung genug Tage hat.
+
+### Solar-Prognose tagsüber nachführen («Nowcast» im Planer, 07.12.2026, 0.3.2)
+
+- Die Messung oben läuft weiter, der Solar-Nowcast ist jetzt zusätzlich **im Planer aktiv**. Schalter `pv.nowcast` (Einstellungen: Prognose-Quelle, Box «Empfehlung aus den letzten Tagen», «Prognose tagsüber nachführen»), **standardmässig an**, auch bei Neuinstallation; nur ein ausdrückliches `false` schaltet aus.
+- Ab 10:30 (sobald `PlanAccuracy.nowcastToday()` ein Verhältnis liefert: Prognose 06:00 bis 10:30 mindestens 0.5 kWh, Messung vorhanden, keine Messlücke über 60 min) skaliert `PvFeed.setNowcast({ratio, fromMs, toMs})` den **Rest des heutigen Tages** mit dem Verhältnis (0.3 bis 2). Morgen und später bleiben unverändert, der 30-Tage-Korrekturfaktor ist weiter die Grundlage (die Nachführung kommt obendrauf). Alle Planer lesen `PvFeed.slots` und damit die nachgeführten Werte, das gilt auch für Entscheide mit «Rest des Tages» (z. B. Warmwasser «nicht starten, wenn die Sonne reicht»).
+- **Die Messung bleibt unverändert:** Plan-Genauigkeit (`planAccuracy.record`) und Tagesfaktor (`pvAccuracy.record`) lesen `remainingTodayBaseKwh` (Slots ohne Nachführung), sonst würde der Vergleich «unverändert gegen nachgeführt» sein eigenes Ergebnis lesen.
+- Pro Tag **ein Protokolleintrag** (`runner.sunEvents`, max. 60, Schlüssel `sunEvents`, wird mit «EMS-Daten löschen» geleert): «Prognose nachgeführt: Sonne 40 % der Prognose», Grund «Rest des Tages 3.0 → 1.2 kWh». Bereich «Sonne» im Protokoll der Einstellungen und im Protokoll-Widget. Die Shadow-Antwort trägt `pvNowcast` (heute aktiv: ratio, morningFc, morningAct, restBase, restNow), die Einstellungen zeigen daraus die Statuszeile.
+- Ohne Messung der Solarleistung oder ohne Prognose passiert nichts. Risiko: Nebel am Morgen, der sich auflöst, macht den Rest zu pessimistisch (der Planer lädt dann eher zu viel aus dem Netz). Ältere Messung über 16 Tage: Fehler 52 % unverändert gegen 33 % nachgeführt.
+- Tests: `test/ems-nowcast.test.js`.
 
 ## Fahrplan: Netzladen nie über das Ziel (18.11.2026)
 

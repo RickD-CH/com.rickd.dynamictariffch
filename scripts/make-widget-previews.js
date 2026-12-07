@@ -77,6 +77,16 @@ function consumersSvg(t) {
     + row(658, 240, GRAY);
 }
 
+function protocolSvg(t) {
+  const chips = pill(160, 252, 90, 40, t.ink) + pill(264, 252, 130, 40, t.panel) + pill(408, 252, 120, 40, t.panel) + pill(542, 252, 150, 40, t.panel);
+  const day = (y, w) => pill(160, y, w, 16, t.soft);
+  const row = (y, w, color, w2) => pill(160, y + 2, 64, 18, t.soft) + `<rect x="244" y="${y}" width="24" height="24" rx="7" fill="${color}"/>` + pill(284, y + 2, w, 20, t.ink) + pill(284 + w + 14, y + 4, w2, 16, t.soft);
+  return chips + day(330, 90)
+    + row(374, 220, GREEN, 230) + row(436, 180, ORANGE, 300) + row(498, 250, PURPLE, 180)
+    + day(574, 110)
+    + row(618, 200, GRAY, 280) + row(680, 240, GREEN, 200);
+}
+
 function page(svgInner, t, cardY, cardH) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}</style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
@@ -92,8 +102,11 @@ const jobs = [
   ['plan', planSvg, 222, 540],
   ['fuse', fuseSvg, 242, 440],
   ['consumers', consumersSvg, 222, 540],
+  ['protocol', protocolSvg, 222, 540],
 ];
+const only = process.argv[2];
 for (const [w, fn, y, h] of jobs) {
+  if (only && w !== only) continue;
   for (const [name, t] of Object.entries(THEMES)) {
     const html = path.join(tmp, `${w}-${name}.html`);
     fs.writeFileSync(html, page(fn(t), t, y, h));

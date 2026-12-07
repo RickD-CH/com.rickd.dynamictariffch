@@ -116,7 +116,7 @@ test('Hauptseite der Einstellungen: T_FR und T_IT kennen jeden Text von T_EN; di
 
 test('Die Verbraucher-Symbole haben in allen Sprachen einen Namen und die Widgets nutzen nur vorhandene Schlüssel', () => {
   const widgetKeys = new Set();
-  for (const f of ['widgets/plan/public/index.html', 'widgets/consumers/public/index.html', 'widgets/fuse/public/index.html', 'widgets/cost/public/index.html', 'widgets/price/public/index.html', 'widgets/prices/public/index.html']) {
+  for (const f of ['widgets/plan/public/index.html', 'widgets/consumers/public/index.html', 'widgets/fuse/public/index.html', 'widgets/cost/public/index.html', 'widgets/price/public/index.html', 'widgets/prices/public/index.html', 'widgets/protocol/public/index.html']) {
     if (!fs.existsSync(path.join(root, f))) continue;
     for (const m of read(f).matchAll(/Homey\.__\('([\w.]+)'\)/g)) widgetKeys.add(m[1]);
   }
