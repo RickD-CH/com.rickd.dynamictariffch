@@ -34,7 +34,7 @@ class InnostromDriver extends Homey.Driver {
       if (!credentials) throw new Error('Not logged in');
       const { meteringCode, token, environment } = credentials;
       return [{
-        name: `Innostrom ${meteringCode.slice(-8)}`,
+        name: `InnoStrom ${meteringCode.slice(-8)}`,
         data: { id: meteringCode },
         settings: {
           metering_code: meteringCode,

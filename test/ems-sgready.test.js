@@ -1418,3 +1418,13 @@ test('Runner: WW-Soll aus der Wärmepumpe zählt erst während des Laufs, vor de
   await runner.tickCharger(at(13));
   assert.equal(runner.sgReadyCurrent.state, 'off', 'nach dem Lauf: warm genug für das feste Ziel, kein neuer Start');
 });
+
+test('Warmwasser verzögern: das Ziel des Programms bleibt der normale Soll (nicht der abgesenkte), «Zieltemperatur erreicht» steht nicht wegen der Verzögerung da', async () => {
+  const t = delayRunner();
+  await t.runner.tickCharger(at(7));
+  assert.equal(t.runner.dhwDelay.active, true);
+  await t.runner.tickCharger(at(9)); // das Gerät meldet jetzt den abgesenkten Soll 30
+  assert.equal(t.runner.dhwCurrent.soll, 30);
+  assert.equal(t.runner.dhwCurrent.target, 51, 'Ziel aus dem normalen Soll 48 + Hysterese 4 - Toleranz 1');
+  assert.doesNotMatch(t.runner.dhwCurrent.reason, /Zieltemperatur erreicht/, 'Wasser 43 °C ist unter dem Ziel');
+});

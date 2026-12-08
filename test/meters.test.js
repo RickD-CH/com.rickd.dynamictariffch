@@ -76,7 +76,7 @@ test('Nicht lesbarer Zähler: Fehler im Status, die anderen werden trotzdem geme
   assert.match(st.export.error, /Kein Wert/);
 });
 
-test('Kein Innostrom-Gerät gekoppelt: kein Absturz, Fehler im Status', async () => {
+test('Kein InnoStrom-Gerät gekoppelt: kein Absturz, Fehler im Status', async () => {
   const { reader, reported } = makeApp({
     device: null,
     stored: { enabled: true, sources: { import: { deviceId: 'em', capability: 'meter_power' } } },
@@ -84,7 +84,7 @@ test('Kein Innostrom-Gerät gekoppelt: kein Absturz, Fehler im Status', async ()
   });
   const st = await reader.readOnce(1000);
   assert.deepEqual(reported, []);
-  assert.match(st.import.error, /Kein Innostrom-Gerät/);
+  assert.match(st.import.error, /Kein InnoStrom-Gerät/);
 });
 
 test('Zeitplan: nur wenn eingeschaltet, auf die nächste Viertelstunde (kein setInterval)', () => {
