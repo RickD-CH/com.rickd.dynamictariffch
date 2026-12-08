@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verbunden</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 2rem 1.5rem; color: #1a1a1a; background: #f6f6f4; }
+  main { max-width: 32rem; margin: 3rem auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+  p { font-size: 1.1rem; line-height: 1.5; }
+  .ok { font-size: 3rem; color: #2e8b57; }
+</style>
+</head>
+<body>
+<main>
+  <div class="ok" aria-hidden="true">&#10003;</div>
+  <h1 id="title">Verbunden</h1>
+  <p id="text">Schliesse dieses Fenster mit dem &times; oben links und kehre zur Homey-App zurück.</p>
+</main>
+<script>
+  var t = {
+    de: ['Verbunden', 'Schliesse dieses Fenster mit dem \u00d7 oben links und kehre zur Homey-App zur\u00fcck.'],
+    en: ['Connected', 'Close this window with the \u00d7 at the top left and go back to the Homey app.'],
+    fr: ['Connect\u00e9', 'Fermez cette fen\u00eatre avec le \u00d7 en haut \u00e0 gauche et revenez \u00e0 l\u2019application Homey.'],
+    it: ['Collegato', 'Chiudi questa finestra con la \u00d7 in alto a sinistra e torna all\u2019app Homey.']
+  };
+  var lang = (navigator.language || 'de').slice(0, 2).toLowerCase();
+  var v = t[lang] || t.en;
+  document.documentElement.lang = t[lang] ? lang : 'en';
+  document.title = v[0];
+  document.getElementById('title').textContent = v[0];
+  document.getElementById('text').textContent = v[1];
+</script>
+</body>
+</html>
