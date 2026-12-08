@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hinweis": "Liste der Netzbetreiber fuer die Anmeldung der App. Kennung = Teil des Login-Servers <kennung>.authentik.code-fabrik.ch (nur Kleinbuchstaben und Ziffern).",
+  "utilities": [
+    { "id": "aewaargau", "name": "AEW" },
+    { "id": "egaettenschwil", "name": "EGA" },
+    { "id": "ewhoefe", "name": "EW Höfe" },
+    { "id": "enthun", "name": "Energie Thun" },
+    { "id": "ibbrugg", "name": "IBB" },
+    { "id": "swisspower", "name": "Swisspower" }
+  ]
+}
