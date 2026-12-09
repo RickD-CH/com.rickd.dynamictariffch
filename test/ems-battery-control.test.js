@@ -223,3 +223,76 @@ test('Protokoll: Wiederholungen (alle 10 min) erzeugen keine Einträge, nur Wech
   });
   assert.deepEqual(r2.batteryEvents.map((e) => e.ts), [1, 3], 'Wiederholung ohne Fehler weg');
 });
+
+// ---------------------------------------------------------------- Wirkungsprüfung (folgt die Batterie dem Befehl?)
+
+async function tickFrom(runner, startH, startM, n, readings) {
+  for (let i = 0; i < n; i++) {
+    const t = at(startH, startM + i * 5);
+    const r = readings(i);
+    runner.inputs.battery = async () => ({ soc: r.soc, capacityKwh: 10, powerW: r.powerW });
+    await runner.tick(t);
+  }
+}
+
+const followEvents = (runner) => runner.batteryEvents.filter((e) => e.follow);
+
+test('Wirkungsprüfung: Ladebefehl live, Ladestand und Leistung bleiben -> ein Eintrag «folgt nicht», nicht bei jedem Lauf', async () => {
+  const { runner, sent } = setup({ silent: false, live: true });
+  await tickFrom(runner, 3, 0, 12, () => ({ soc: 20, powerW: 0 })); // 3:00 .. 3:55
+  assert.ok(sent.some((x) => x[0] === 'battery.charge'), 'Befehl ging raus');
+  const ev = followEvents(runner);
+  assert.equal(ev.length, 1, 'genau ein Eintrag je Vorfall');
+  assert.equal(ev[0].follow, 'deviates');
+  assert.equal(ev[0].mode, 'charge');
+  assert.equal(runner.batteryControl.follow.state, 'deviates');
+  assert.equal(runner.batteryControl.follow.kind, 'charge');
+});
+
+test('Wirkungsprüfung: lädt die Batterie wirklich, gibt es keinen Eintrag', async () => {
+  const { runner } = setup({ silent: false, live: true });
+  await tickFrom(runner, 3, 0, 12, (i) => ({ soc: 20 + i * 2, powerW: 4800 }));
+  assert.equal(followEvents(runner).length, 0);
+  assert.equal(runner.batteryControl.follow.state, 'ok');
+});
+
+test('Wirkungsprüfung: danach folgt die Batterie wieder -> Eintrag «folgt wieder»', async () => {
+  const { runner } = setup({ silent: false, live: true });
+  await tickFrom(runner, 3, 0, 10, () => ({ soc: 20, powerW: 0 }));
+  assert.equal(followEvents(runner).length, 1);
+  runner.inputs.battery = async () => ({ soc: 22, capacityKwh: 10, powerW: 4500 });
+  await runner.tick(at(3, 50));
+  const ev = followEvents(runner);
+  assert.deepEqual(ev.map((e) => e.follow), ['deviates', 'ok']);
+});
+
+test('Wirkungsprüfung: nur beobachten (Silent oder nicht live) prüft nichts', async () => {
+  const quiet = setup({ silent: true, live: true });
+  await tickFrom(quiet.runner, 3, 0, 12, () => ({ soc: 20, powerW: 0 }));
+  assert.equal(followEvents(quiet.runner).length, 0);
+  assert.equal(quiet.runner.batteryControl.follow.state, 'off');
+});
+
+test('Wirkungsprüfung: Batterie ohne Leistung und ohne Ladestand gibt keinen Fehlalarm', async () => {
+  const { runner } = setup({ silent: false, live: true });
+  await tickFrom(runner, 3, 0, 12, () => ({ soc: null, powerW: null }));
+  assert.equal(followEvents(runner).length, 0);
+});
+
+test('Wirkungsprüfung im Protokoll-Widget: eigene Codes, kein Befehl', () => {
+  const { protocolWidget } = require('../lib/WidgetData');
+  const out = protocolWidget({
+    cfg: { battery: { control: { enabled: true } } },
+    batteryEvents: [
+      { ts: at(3, 5), mode: 'charge', live: true, reason: 'x', cards: [] },
+      { ts: at(3, 30), mode: 'charge', live: true, reason: 'y', why: 'Wirkungsprüfung', cards: [], follow: 'deviates' },
+      { ts: at(3, 50), mode: 'charge', live: true, reason: 'z', why: 'Wirkungsprüfung', cards: [], follow: 'ok' },
+    ],
+    tz: 'Europe/Zurich', nowMs: at(4),
+  });
+  const rows = (out.rows || out.items || []).filter((r) => r.kind === 'bat');
+  assert.deepEqual(rows.map((r) => r.code).sort(), ['bat.charge', 'bat.follow', 'bat.follow_ok']);
+  const f = rows.find((r) => r.code === 'bat.follow');
+  assert.equal(f.cmd, false);
+  assert.equal(f.error, true);
+});

@@ -1,0 +1,120 @@
+<style>
+  .box { padding: 4px 8px; font-size: 16px; }
+  button { font-size: 18px; padding: 14px 16px; margin: 12px 0; display: block; width: 100%; }
+  ol { padding-left: 1.2em; line-height: 1.5; }
+  .err { color: #b00020; }
+  .hidden { display: none; }
+</style>
+<div class="box">
+  <p id="intro"></p>
+  <ol id="steps" class="hidden">
+    <li id="s1"></li>
+    <li id="s2"></li>
+    <li id="s3"></li>
+  </ol>
+  <p id="msg"></p>
+  <button id="open" class="hidden"></button>
+  <button id="retry" class="hidden"></button>
+</div>
+<script>
+  var TIMEOUT_MS = 2 * 60 * 1000;
+  var POLL_MS = 3000;
+  var FALLBACK = {
+    'pair.linkIntro': 'You are signed in. Now connect the app to your metering point:',
+    'pair.linkStep1': 'Tap "Connect metering point" below.',
+    'pair.linkStep2': 'Tap your metering point (circle on the right) and tap "Connect".',
+    'pair.linkStep3': 'A page "Connected" appears. Tap the × at the top left there.',
+    'pair.linkOpen': 'Connect metering point',
+    'pair.linkPreparing': 'Preparing …',
+    'pair.linkWaiting': 'Waiting for the connection …',
+    'pair.linkConnected': 'Connected.',
+    'pair.linkTimeout': 'The connection was not completed. Please try again.',
+    'pair.linkFailed': 'The connection could not be prepared. Please try again.',
+    'pair.linkRetry': 'Try again'
+  };
+  // Texte vom Treiber; Homey.__ wird in Pair-Seiten nicht benutzt (siehe choose.html).
+  var TEXTS = {};
+  function tr(key) { return TEXTS[key] || FALLBACK[key]; }
+  // Nicht «$» nennen: Homey nutzt auf der Seite selbst jQuery, ein eigenes $ bricht Homey.showView.
+  function byId(id) { return document.getElementById(id); }
+  function show(id, on) { byId(id).className = byId(id).className.replace(/\s*hidden/g, '') + (on ? '' : ' hidden'); }
+  function say(text, isError) { byId('msg').className = isError ? 'err' : ''; byId('msg').textContent = text; }
+
+  function fill() {
+    byId('intro').textContent = tr('pair.linkIntro');
+    byId('s1').textContent = tr('pair.linkStep1');
+    byId('s2').textContent = tr('pair.linkStep2');
+    byId('s3').textContent = tr('pair.linkStep3');
+    byId('open').textContent = tr('pair.linkOpen');
+    byId('retry').textContent = tr('pair.linkRetry');
+  }
+
+  var url = null;
+  var timer = null;
+  var giveUp = null;
+  var busy = false;
+  var done = false;
+
+  function stop() { clearInterval(timer); clearTimeout(giveUp); timer = null; giveUp = null; }
+
+  function advance() {
+    if (done) return;
+    done = true;
+    stop();
+    say(tr('pair.linkConnected'), false);
+    // Beim Pairing geht es weiter zur Geräteliste, bei der Reparatur übernimmt der Treiber die neue
+    // Anmeldung und schliesst die Reparatur ab.
+    Homey.emit('link_done').then(function (r) {
+      if (r && r.done) Homey.done(); else Homey.showView('list_devices');
+    }).catch(function (e) { done = false; fail(String(e && e.message ? e.message : e)); });
+  }
+
+  function fail(text) {
+    stop();
+    say(text, true);
+    show('retry', true);
+    show('open', false);
+    show('steps', false);
+  }
+
+  function poll() {
+    if (busy || done) return;
+    busy = true;
+    Homey.emit('check_link').then(function (r) {
+      busy = false;
+      if (r && r.status === 'link_established') advance();
+    }).catch(function () { busy = false; });
+  }
+
+  // Kommt der Kunde aus dem Popup zurück, sofort nachsehen statt auf den nächsten Takt zu warten.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && timer) poll();
+  });
+
+  function prepare() {
+    show('retry', false);
+    say(tr('pair.linkPreparing'), false);
+    Homey.emit('prepare_link').then(function (r) {
+      if (r && r.status === 'link_established') { advance(); return; }
+      url = r && r.url;
+      if (!url) { fail(tr('pair.linkFailed')); return; }
+      say('', false);
+      show('steps', true);
+      show('open', true);
+    }).catch(function () { fail(tr('pair.linkFailed')); });
+  }
+
+  byId('open').onclick = function () {
+    Homey.popup(url);
+    say(tr('pair.linkWaiting'), false);
+    stop();
+    timer = setInterval(poll, POLL_MS);
+    giveUp = setTimeout(function () { if (!done) fail(tr('pair.linkTimeout')); }, TIMEOUT_MS);
+  };
+  byId('retry').onclick = prepare;
+
+  Homey.emit('texts').then(function (t) { TEXTS = t || {}; }).catch(function () { /* Rückfalltexte */ }).then(function () {
+    fill();
+    prepare();
+  });
+</script>

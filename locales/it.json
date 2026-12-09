@@ -12,7 +12,10 @@
     "kindImport": "prelievo dalla rete",
     "kindExport": "immissione in rete",
     "kindBatteryCharge": "carica della batteria",
-    "kindBatteryDischarge": "scarica della batteria"
+    "kindBatteryDischarge": "scarica della batteria",
+    "unavailableReauth": "L'accesso con il gestore di rete è scaduto. Collega di nuovo il dispositivo tramite «Ripara».",
+    "unavailableNotLinked": "Il collegamento con il punto di misura non esiste più. Ricollega il dispositivo tramite «Ripara».",
+    "reauthNotification": "InnoStrom: l'accesso con il gestore di rete è scaduto. Collega di nuovo il dispositivo tramite «Ripara», altrimenti non verranno più caricati i prezzi."
   },
   "repair": {
     "meteringCodeMismatch": "Questo numero del punto di misura non corrisponde al dispositivo esistente. Associa invece un nuovo dispositivo per passare a un altro punto di misura."
@@ -21,7 +24,6 @@
     "loading": "Caricamento…",
     "loadFailed": "Impossibile caricare i prezzi.",
     "noDevice": "Nessun dispositivo associato.",
-    "current": "Adesso",
     "next": "Prossimo quarto d’ora",
     "rank": "Posizione oggi",
     "min": "Più basso",
@@ -39,7 +41,6 @@
     "negative": "Prezzo negativo",
     "cheapBlock": "Blocco di 2 h più conveniente",
     "tomorrow": "domani",
-    "inHours": "tra",
     "importToggle": "Prelievo"
   },
   "costWidget": {
@@ -69,17 +70,10 @@
     "today": "Oggi",
     "tomorrow": "Domani",
     "tomorrowPending": "I prezzi di domani non sono ancora pubblicati.",
-    "hour": "Ora",
     "price": "Rp./kWh",
-    "cheapBlock": "blocco più conveniente",
-    "priciestBlock": "blocco più caro",
-    "cheapTag": "blocco conveniente",
-    "priceyTag": "blocco di punta",
-    "now": "adesso",
     "tapHint": "Tocca un’ora per vedere i quarti d’ora",
     "blockLine": "2 h più convenienti",
     "peakLine": "2 h più care",
-    "updated": "Aggiornato:",
     "legend": "Tocca un’ora per i quarti d’ora · bordo verde/rosso = blocco conveniente/di punta",
     "fromNowLine": "2 h più convenienti da adesso"
   },
@@ -219,7 +213,9 @@
       "bat": {
         "charge": "Carica",
         "hold": "Mantenimento",
-        "normal": "Normale"
+        "normal": "Normale",
+        "follow": "Non segue",
+        "follow_ok": "Segue di nuovo"
       },
       "hw": {
         "delay_start": "Acqua calda ritardata",
@@ -305,7 +301,35 @@
       "fuseShed": "Protezione dell’allacciamento: {{name}} spento (fase {{phase}} a {{amps}} A).",
       "sgMismatch": "SG Ready: la pompa di calore segnala «{{reported}}» invece dello stato inviato. Controlla il collegamento e le impostazioni della pompa di calore.",
       "dhwSetpoint": "Acqua calda: il setpoint è a {{actual}} °C invece di {{expected}} °C e non è stato possibile ripristinarlo. Controlla la pompa di calore.",
+      "batteryFollowCharge": "Batteria: il comando di carica non ha effetto (stato di carica e potenza non cambiano). Cause possibili: controllo remoto presso il produttore, limite di potenza del dispositivo o connessione interrotta. Controlla la batteria e il Flow.",
+      "batteryFollowLock": "Batteria: la batteria si scarica nonostante il blocco di scarica inviato. Cause possibili: controllo remoto presso il produttore, limite di potenza del dispositivo o connessione interrotta. Controlla la batteria e il Flow.",
       "refs": "Gestione dell’energia: {{n}} riferimento/i a dispositivi o Flow eliminati. Controlla le impostazioni dell’app in Gestione dell’energia."
     }
+  },
+  "pair": {
+    "chooseTitle": "Come vuoi collegarti?",
+    "chooseLogin": "Accedi con il numero del punto di misura",
+    "chooseLoginHint": "Accedi presso il tuo gestore di rete. Il numero del punto di misura è riportato sulla fattura. Prima dell'accesso Homey mostra «Stai lasciando l'app Homey»: tocca «Continua».",
+    "chooseToken": "Con token API",
+    "chooseTokenHint": "Numero del punto di misura e token API ricevuti dal tuo gestore di rete.",
+    "pendingTitle": "Trovato un collegamento incompleto",
+    "pendingText": "Hai iniziato un collegamento poco fa. Puoi continuarlo o ricominciare.",
+    "pendingResume": "Continua",
+    "pendingRestart": "Ricomincia",
+    "linkTitle": "Collega il punto di misura",
+    "linkIntro": "Hai effettuato l'accesso. Ora collega l'app al tuo punto di misura:",
+    "linkStep1": "Tocca in basso «Collega il punto di misura».",
+    "linkStep2": "Tocca il tuo punto di misura (cerchio a destra) e poi «Collega».",
+    "linkStep3": "Compare una pagina «Collegato». Tocca la × in alto a sinistra.",
+    "linkOpen": "Collega il punto di misura",
+    "linkPreparing": "Preparazione …",
+    "linkWaiting": "In attesa del collegamento …",
+    "linkConnected": "Collegato.",
+    "linkTimeout": "Il collegamento non è stato completato. Riprova.",
+    "linkFailed": "Non è stato possibile preparare il collegamento. Riprova.",
+    "linkRetry": "Riprova",
+    "loginFailed": "L'accesso non è riuscito. Riprova.",
+    "chooseUtility": "Gestore di rete",
+    "chooseUtilityPlaceholder": "Seleziona"
   }
 }

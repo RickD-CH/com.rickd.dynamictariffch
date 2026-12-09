@@ -12,7 +12,10 @@
     "kindImport": "Netzbezug",
     "kindExport": "Einspeisung",
     "kindBatteryCharge": "Batterie laden",
-    "kindBatteryDischarge": "Batterie entladen"
+    "kindBatteryDischarge": "Batterie entladen",
+    "unavailableReauth": "Anmeldung beim Netzbetreiber abgelaufen. Bitte das Gerät unter «Reparieren» neu anmelden.",
+    "unavailableNotLinked": "Die Verbindung zum Messpunkt besteht nicht mehr. Bitte das Gerät unter «Reparieren» neu verbinden.",
+    "reauthNotification": "InnoStrom: Die Anmeldung beim Netzbetreiber ist abgelaufen. Bitte das Gerät unter «Reparieren» neu anmelden, sonst werden keine Preise mehr geladen."
   },
   "repair": {
     "meteringCodeMismatch": "Diese Messpunktnummer stimmt nicht mit dem bestehenden Gerät überein. Für einen anderen Messpunkt bitte neu koppeln statt reparieren."
@@ -21,7 +24,6 @@
     "loading": "Lädt…",
     "loadFailed": "Preise konnten nicht geladen werden.",
     "noDevice": "Kein Gerät gekoppelt.",
-    "current": "Aktuell",
     "next": "Nächste Viertelstunde",
     "rank": "Rang heute",
     "min": "Tiefster",
@@ -39,7 +41,6 @@
     "negative": "Negativer Preis",
     "cheapBlock": "Günstigster 2-h-Block",
     "tomorrow": "morgen",
-    "inHours": "in",
     "importToggle": "Bezug"
   },
   "costWidget": {
@@ -69,17 +70,10 @@
     "today": "Heute",
     "tomorrow": "Morgen",
     "tomorrowPending": "Die Preise für morgen sind noch nicht veröffentlicht.",
-    "hour": "Stunde",
     "price": "Rp./kWh",
-    "cheapBlock": "günstigster Block",
-    "priciestBlock": "teuerster Block",
-    "cheapTag": "günstig",
-    "priceyTag": "Spitze",
-    "now": "jetzt",
     "tapHint": "Stunde antippen für Viertelstunden",
     "blockLine": "Günstigster 2-h-Block",
     "peakLine": "Teuerster 2-h-Block",
-    "updated": "Aktualisiert:",
     "legend": "Stunde antippen für Viertelstunden · grüner/roter Rand = günstiger/teurer Block",
     "fromNowLine": "Günstigster 2-h-Block ab jetzt"
   },
@@ -219,7 +213,9 @@
       "bat": {
         "charge": "Laden",
         "hold": "Halten",
-        "normal": "Normal"
+        "normal": "Normal",
+        "follow": "Folgt nicht",
+        "follow_ok": "Folgt wieder"
       },
       "hw": {
         "delay_start": "Warmwasser verzögert",
@@ -305,7 +301,35 @@
       "fuseShed": "Hausanschluss-Schutz: {{name}} ausgeschaltet (Phase {{phase}} bei {{amps}} A).",
       "sgMismatch": "SG-Ready: Die Wärmepumpe meldet «{{reported}}» statt des gesendeten Zustands. Bitte Anschluss und Einstellung der Wärmepumpe prüfen.",
       "dhwSetpoint": "Warmwasser: Der Soll steht bei {{actual}} °C statt {{expected}} °C und liess sich nicht zurückstellen. Bitte an der Wärmepumpe prüfen.",
+      "batteryFollowCharge": "Batterie: Der Ladebefehl zeigt keine Wirkung (Ladestand und Leistung ändern sich nicht). Mögliche Ursachen: Fernsteuerung beim Hersteller, Leistungsgrenze des Geräts oder unterbrochene Verbindung. Bitte Batterie und Flow prüfen.",
+      "batteryFollowLock": "Batterie: Die Batterie entlädt trotz gesendeter Entladesperre. Mögliche Ursachen: Fernsteuerung beim Hersteller, Leistungsgrenze des Geräts oder unterbrochene Verbindung. Bitte Batterie und Flow prüfen.",
       "refs": "Energiemanagement: {{n}} Verweis(e) auf gelöschte Geräte oder Flows. Bitte in den App-Einstellungen unter Energiemanagement prüfen."
     }
+  },
+  "pair": {
+    "chooseTitle": "Wie möchtest du dich verbinden?",
+    "chooseLogin": "Anmelden mit Messpunktnummer",
+    "chooseLoginHint": "Du meldest dich bei deinem Netzbetreiber an. Die Messpunktnummer steht auf deiner Abrechnung. Homey zeigt vor dem Login den Hinweis «Du verlässt die Homey-App»: dort auf «Fortfahren» tippen.",
+    "chooseToken": "Mit API-Token",
+    "chooseTokenHint": "Messpunktnummer und API-Token, die du von deinem Netzbetreiber erhalten hast.",
+    "pendingTitle": "Angefangene Verbindung gefunden",
+    "pendingText": "Du hast vorhin eine Verbindung begonnen. Du kannst sie fortsetzen oder neu beginnen.",
+    "pendingResume": "Fortsetzen",
+    "pendingRestart": "Neu beginnen",
+    "linkTitle": "Messpunkt verbinden",
+    "linkIntro": "Du bist angemeldet. Jetzt verbindest du die App mit deinem Messpunkt:",
+    "linkStep1": "Unten auf «Mit Messpunkt verbinden» tippen.",
+    "linkStep2": "Den Messpunkt antippen (Kreis rechts) und auf «Verbinden» tippen.",
+    "linkStep3": "Es erscheint eine Seite «Verbunden». Dort oben links auf das × tippen.",
+    "linkOpen": "Mit Messpunkt verbinden",
+    "linkPreparing": "Vorbereiten …",
+    "linkWaiting": "Warte auf die Verbindung …",
+    "linkConnected": "Verbunden.",
+    "linkTimeout": "Die Verbindung wurde nicht abgeschlossen. Bitte nochmals versuchen.",
+    "linkFailed": "Die Verbindung konnte nicht vorbereitet werden. Bitte nochmals versuchen.",
+    "linkRetry": "Nochmals versuchen",
+    "loginFailed": "Die Anmeldung hat nicht geklappt. Bitte nochmals versuchen.",
+    "chooseUtility": "Netzbetreiber",
+    "chooseUtilityPlaceholder": "Bitte wählen"
   }
 }

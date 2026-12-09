@@ -231,7 +231,6 @@
     var chosen = !!(devId && cap);
     var dev = findDevice(devId);
     var how; var cls = 'mt-ok';
-    var autoRecent = !!seen.auto;
     var flowRecent = !!seen.flow;
     if (chosen && c.enabled && flowRecent) how = S.feedBoth;
     else if (chosen && c.enabled) how = S.feedAuto;

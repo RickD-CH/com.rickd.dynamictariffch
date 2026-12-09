@@ -56,3 +56,31 @@ test('Timeline: ausgeschaltet schreibt nichts', async () => {
   await new Promise((res) => setImmediate(res));
   assert.deepEqual(on.sent, ['Energiemanagement: Wallbox nicht lesbar']);
 });
+
+test('Timeline: Batterie folgt dem Befehl nicht - je Vorfall einmal, erster Lauf nur Stand, Text je Art', async () => {
+  const { ctl, sent } = fakeCtl();
+  const r = { fuseEvents: [], sgReadyCurrent: null, dhwCurrent: null, batteryControl: { follow: { state: 'deviates', kind: 'charge' } } };
+  ctl._timelineEvents(r);
+  assert.equal(sent.length, 0, 'beim ersten Lauf nach dem Start nur den Stand übernehmen');
+  r.batteryControl = { follow: { state: 'ok', kind: 'charge' } };
+  ctl._timelineEvents(r);
+  r.batteryControl = { follow: { state: 'deviates', kind: 'charge' } };
+  ctl._timelineEvents(r);
+  ctl._timelineEvents(r);
+  await new Promise((res) => setImmediate(res));
+  assert.equal(sent.length, 1, 'einmal je Vorfall');
+  assert.match(sent[0], /Ladebefehl zeigt keine Wirkung/);
+  r.batteryControl = { follow: { state: 'ok', kind: 'lock' } };
+  ctl._timelineEvents(r);
+  r.batteryControl = { follow: { state: 'deviates', kind: 'lock' } };
+  ctl._timelineEvents(r);
+  await new Promise((res) => setImmediate(res));
+  assert.equal(sent.length, 2);
+  assert.match(sent[1], /entlädt trotz gesendeter Entladesperre/);
+  r.batteryControl = null;
+  ctl._timelineEvents(r);
+  r.batteryControl = { follow: { state: 'deviates', kind: 'charge' } };
+  ctl._timelineEvents(r);
+  await new Promise((res) => setImmediate(res));
+  assert.equal(sent.length, 3, 'nach dem Ende der Steuerung zählt ein neuer Vorfall wieder');
+});

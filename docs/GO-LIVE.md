@@ -44,3 +44,8 @@ Offen für die Einreichung zur Prüfung (Store für alle):
 - Begründung für die Berechtigung `homey:manager:api` beim Einreichen schreiben (Argumente liegen bereit).
 - Einreichen, sobald die Testversion ein paar Tage ohne Probleme läuft. Wegen der gründlicheren Prüfung und der Feiertage nicht zu spät: spätestens etwa Mitte Dezember.
 - Versionsnummer bleibt unverändert, bis veröffentlicht wird; Korrekturen aus dem Auto-Test kommen als 0.3.1.
+
+## C. Veröffentlichung von 0.4.0 (Anmeldung beim Netzbetreiber)
+
+- **Vor `homey app publish` (und vor `homey app install` für andere) die Produktiv-`env.json` prüfen.** Die Datei im App-Ordner muss `"ENVIRONMENT": "production"` enthalten und die Produktiv-Client-ID und das Produktiv-Secret (Sicherung: Dropbox, Ordner `Innostrom\outh\`, Datei `env.json (prod, App-Format).json`). Die Homey-CLI packt `env.json` nicht ins App-Paket, sondern schickt sie beim Veröffentlichen separat mit: Mit der Preview-Datei würden alle Nutzer gegen die Testumgebung anmelden. Werte nie ausgeben und die Datei nie committen (steht in `.gitignore`).
+- Nach einem Test mit der Preview-Datei (Wegwerf-App `_tmp-preview`) die Datei der echten App **nicht** ersetzt haben: Die Wegwerf-App hat ihre eigene Kopie.

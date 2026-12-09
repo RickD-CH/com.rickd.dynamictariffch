@@ -1,9 +1,10 @@
 'use strict';
 
-// First paired innostrom device, same simplification as the other widgets.
+const { getPriceDevice } = require('../../lib/PriceDevice');
+
+// The price device chosen in the settings (default: the first paired innostrom device).
 function firstDevice(homey) {
-  const devices = homey.drivers.getDriver('innostrom').getDevices();
-  return devices[0] || null;
+  return getPriceDevice(homey);
 }
 
 module.exports = {

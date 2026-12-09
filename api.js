@@ -5,16 +5,23 @@ const { addPlan } = require('./lib/ShadowPlan');
 const { normalizeHourlyOutput, parseHourlyOutput } = require('./lib/HourlyOutput');
 const { normalizeHours, GRID_KINDS } = require('./lib/StatusRules');
 const { diagLog, makeRedactor, buildReport } = require('./lib/Diagnostics');
+const PriceDevice = require('./lib/PriceDevice');
 
 /** All four grid kinds as booleans (missing = on). */
 const monitorKinds = (v) => Object.fromEntries(GRID_KINDS.map((k) => [k, !(v && typeof v === 'object' && v[k] === false)]));
 
 const pick = (o, path) => path.split('.').reduce((x, k) => (x && typeof x === 'object' ? x[k] : undefined), o);
 
-// Shows the first paired innostrom device - same simplification as the widget's api.js.
+// The price device chosen in the settings (default: the first paired innostrom device).
 function firstDevice(homey) {
-  const devices = homey.drivers.getDriver('innostrom').getDevices();
-  return devices[0] || null;
+  return PriceDevice.getPriceDevice(homey);
+}
+
+/** Auswahl des Preis-Geräts für die Einstellungsseite: `selected` ist das geltende Gerät (Standard: das erste). */
+function priceDeviceInfo(homey) {
+  const all = PriceDevice.allPriceDevices(homey);
+  const current = PriceDevice.pickPriceDevice(all, homey.settings.get(PriceDevice.SETTING_KEY));
+  return { selected: current ? PriceDevice.deviceId(current) : null, devices: PriceDevice.listPriceDevices(all) };
 }
 
 const DIAG_HOURS = 48;
@@ -63,6 +70,7 @@ async function emsDiag(homey) {
   if (r) {
     (r.batteryEvents || []).forEach((e) => {
       if (e.why === 'Wiederholung' && !e.error) return;
+      if (e.follow) { add(e.ts, `Batterie Wirkungsprüfung ${e.follow === 'deviates' ? 'folgt dem Befehl nicht' : 'folgt wieder'} (${e.mode}): ${e.reason || ''}`); return; }
       add(e.ts, `Batterie ${e.mode}${e.live ? '' : ' (simuliert)'}: ${e.reason || ''}${e.error ? ` | FEHLER ${e.error}` : ''}`);
     });
     (r.consumerEvents || []).forEach((e) => add(e.ts, `${e.name} ${e.cmd}${e.live ? '' : ' (simuliert)'}: ${e.reason || ''}`));
@@ -122,6 +130,7 @@ module.exports = {
         if (settings.token) secrets.push(String(settings.token), String(settings.token).slice(-4));
         const code = d.getData() && d.getData().id;
         if (code) secrets.push(String(code));
+        if (settings.metering_code) secrets.push(String(settings.metering_code));
         add(d.getName(), 'Preis-Gerät');
         priceDevices.push({ settings });
       }
@@ -301,6 +310,12 @@ module.exports = {
     return { paired: true, name: device.getName(), ...device.getPriceTable() };
   },
 
+  async getPriceHistory({ homey }) {
+    const device = firstDevice(homey);
+    if (!device) return { paired: false, days: [] };
+    return { paired: true, days: device.getPriceHistory() };
+  },
+
   async getShadow({ homey }) {
     const device = firstDevice(homey);
     if (!device) return { paired: false };
@@ -340,6 +355,7 @@ module.exports = {
       monitorNotify: homey.settings.get('monitor_notify') !== false,
       monitorKinds: monitorKinds(homey.settings.get('monitor_kinds')),
       monitorConsumers: Array.isArray(homey.settings.get('monitor_consumers')) ? homey.settings.get('monitor_consumers') : [],
+      priceDevice: priceDeviceInfo(homey),
     };
   },
 
@@ -380,6 +396,12 @@ module.exports = {
       if (!['reference', 'api'].includes(body.feedInMode)) throw new Error('Invalid mode');
       homey.settings.set('feed_in_mode', body.feedInMode);
       out.feedInMode = body.feedInMode;
+    }
+    if (body && body.priceDeviceId !== undefined) {
+      const id = body.priceDeviceId === null || body.priceDeviceId === '' ? '' : String(body.priceDeviceId);
+      if (id && !PriceDevice.allPriceDevices(homey).some((d) => PriceDevice.deviceId(d) === id)) throw new Error('Unknown price device');
+      homey.settings.set(PriceDevice.SETTING_KEY, id);
+      out.priceDevice = priceDeviceInfo(homey);
     }
     if (body && body.battery) {
       const cap = Number(body.battery.capacityKwh);

@@ -1,6 +1,6 @@
 {
   "id": "com.rickd.dynamictariffch",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -150,6 +150,10 @@
     "getPrices": {
       "method": "get",
       "path": "/prices"
+    },
+    "getPriceHistory": {
+      "method": "get",
+      "path": "/price-history"
     },
     "getCostChart": {
       "method": "get",

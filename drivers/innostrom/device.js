@@ -2,7 +2,10 @@
 
 const Homey = require('homey');
 const { InnostromClient, InnostromError } = require('../../lib/InnostromClient');
+const { OAuthSession } = require('../../lib/OAuthSession');
+const { loadOAuthConfig } = require('../../lib/OAuthConfig');
 const { PriceStore } = require('../../lib/PriceStore');
+const { PriceHistory } = require('../../lib/PriceHistory');
 const { shouldRetryTomorrow, DAILY_FETCH_TIME } = require('../../lib/FetchSchedule');
 const {
   CostTracker, normalizeRefs, refForDay, refImportPrice,
@@ -63,6 +66,12 @@ class InnostromDevice extends Homey.Device {
 
     this.priceStore = PriceStore.fromJSON(this.getStoreValue('slots') || [], { field: this._priceField, tz: this.tz });
 
+    this.priceHistory = PriceHistory.fromJSON(this.getStoreValue('dayStats')); // Tagesliste (min/Mittel/max, Verteilung der Preisstufen) als Datenbasis
+    try {
+      if (this.priceHistory.recordAround(this.priceStore, new Date(), this._levelThresholds)) await this.setStoreValue('dayStats', this.priceHistory.toJSON());
+    } catch (err) {
+      this.error('Tagesliste:', err.message);
+    }
     this.costTracker = CostTracker.fromJSON(this.getStoreValue('cost'), { tz: this.tz });
     this._costTimer = null;
     this._backupTimer = null;
@@ -151,6 +160,12 @@ class InnostromDevice extends Homey.Device {
   async onDeleted() {
     this.homey.settings.removeListener('set', this._onAppSetting);
     this._clearTimers();
+    // Anmeldung beim Netzbetreiber: Verbindung trennen und Token widerrufen, damit beim Netzbetreiber
+    // nichts Totes zurückbleibt. Fehler (kein Netz o. Ä.) sind nicht schlimm, nur ins Log.
+    if (this.isOAuth && this.client) {
+      await this.client.unlink().catch((err) => this.error('Trennen beim Löschen fehlgeschlagen:', err && err.message));
+      await this._oauthSession.revoke().catch(() => {});
+    }
     // Last chance to keep the cost data: the app-level backup survives removing the device.
     await this.writeBackup().catch((err) => this.error('Sicherung beim Löschen fehlgeschlagen:', err));
   }
@@ -178,12 +193,59 @@ class InnostromDevice extends Homey.Device {
       veryExpensive: (Number(settings.level_very_expensive_percent) || 125) / 100,
     };
 
-    this.client = new InnostromClient({
-      meteringCode: this.getData().id,
-      token: settings.token,
-      environment: this._environment,
-      tz: this.tz,
-    });
+    this.client = this._buildClient(settings);
+  }
+
+  /** Gerät mit Anmeldung beim Netzbetreiber (Tokens im Store) statt Messpunktnummer und API-Token. */
+  get isOAuth() {
+    return !!this.getStoreValue('oauth');
+  }
+
+  _buildClient(settings) {
+    if (!this.isOAuth) {
+      return new InnostromClient({
+        meteringCode: this.getData().id,
+        token: settings.token,
+        environment: this._environment,
+        tz: this.tz,
+      });
+    }
+    const stored = this.getStoreValue('oauth');
+    const config = loadOAuthConfig(Homey.env);
+    if (!config) {
+      this.error('[oauth] env.json fehlt (Homey.env), Anmeldung beim Netzbetreiber nicht möglich');
+      return null;
+    }
+    // Eine einzige Sitzung pro Gerät: der Refresh-Token ist rotierend, zwei parallele Erneuerungen
+    // würden sich gegenseitig ungültig machen.
+    if (!this._oauthSession) {
+      this._oauthSession = new OAuthSession({
+        clientId: config.clientId,
+        clientSecret: config.clientSecret,
+        utility: stored.utility,
+        environment: stored.environment,
+        tokens: stored.tokens,
+        // Jede Erneuerung sofort speichern: der alte Refresh-Token ist danach ungültig.
+        onTokens: async (tokens) => {
+          await this.setStoreValue('oauth', { ...this.getStoreValue('oauth'), tokens });
+        },
+      });
+    }
+    return new InnostromClient({ emsInstanceId: stored.emsInstanceId, session: this._oauthSession, tz: this.tz });
+  }
+
+  /** Neue Tokens nach erneuter Anmeldung (Reparatur): Sitzung ersetzen und Hinweis zurücksetzen. */
+  async adoptOAuth(oauth) {
+    // Alte Verbindung beim Netzbetreiber nach Möglichkeit aufräumen (meist ist sie schon ungültig).
+    if (this.client) await this.client.unlink().catch(() => {});
+    this._oauthSession = null;
+    await this.setStoreValue('oauth', oauth);
+    await this.unsetStoreValue('reauthNotified').catch(() => {});
+    await this.onCredentialsUpdated();
+  }
+
+  async onAdded() {
+    if (this.isOAuth) this.driver.oauthDeviceAdded();
   }
 
   // VAT is an app-wide setting (settings page). Devices paired before that still have the
@@ -292,10 +354,16 @@ class InnostromDevice extends Homey.Device {
 
   /** Fetches [from, to), stores the slots and persists. Throws InnostromError on failure. */
   async _fetchRange(from, to) {
+    if (!this.client) throw new InnostromError('Anmeldung beim Netzbetreiber nicht verfügbar (env.json fehlt, Homey.env)', 'AUTH');
     const { slots } = await this.client.getPrices({ from, to, tariffType: 'all' });
     this.priceStore.upsert(slots);
     this.priceStore.prune(startOfLocalDay(addLocalDays(new Date(), -1, this.tz), this.tz));
     await this.setStoreValue('slots', this.priceStore.toJSON());
+    try {
+      if (this.priceHistory.recordAround(this.priceStore, new Date(), this._levelThresholds)) await this.setStoreValue('dayStats', this.priceHistory.toJSON());
+    } catch (err) {
+      this.error('Tagesliste:', err.message); // reine Statistik, darf den Abruf nie stören
+    }
     await this._setCapabilitySafe('last_update', formatDateTime(new Date(), this.tz));
     await this._recordFetch(null);
   }
@@ -303,6 +371,17 @@ class InnostromDevice extends Homey.Device {
   /** @returns {Promise<'auth'|'retrying'|'gave-up'>} */
   async _handleFetchError(err, retryFn) {
     await this._recordFetch(err);
+    if (this.isOAuth && err instanceof InnostromError && (err.code === 'AUTH' || err.code === 'NOT_LINKED')) {
+      // Neue Anmeldung nötig (Refresh-Token abgelaufen/widerrufen) bzw. Verbindung beim Netzbetreiber
+      // gelöscht. Keine Wiederholung, bis der Kunde unter «Reparieren» neu anmeldet; einmal benachrichtigen.
+      await this.setUnavailable(this.homey.__(err.code === 'NOT_LINKED' ? 'device.unavailableNotLinked' : 'device.unavailableReauth'));
+      if (!this.getStoreValue('reauthNotified')) {
+        await this.setStoreValue('reauthNotified', true);
+        Promise.resolve(this.homey.notifications.createNotification({ excerpt: this.homey.__('device.reauthNotification') }))
+          .catch((e) => this.error('Benachrichtigung fehlgeschlagen:', e && e.message));
+      }
+      return 'auth';
+    }
     if (err instanceof InnostromError && err.code === 'AUTH') {
       await this.setUnavailable(this.homey.__('device.unavailableAuth'));
       return 'auth';
@@ -945,6 +1024,11 @@ class InnostromDevice extends Homey.Device {
   }
 
   /** Hourly price table for today and tomorrow (price list widget and overview table). */
+  /** Tagesliste der Preise (siehe lib/PriceHistory.js). */
+  getPriceHistory() {
+    return this.priceHistory.toJSON();
+  }
+
   getPriceTable() {
     const now = new Date();
     const todayStart = startOfLocalDay(now, this.tz);
@@ -1057,7 +1141,7 @@ class InnostromDevice extends Homey.Device {
   }
 
   _meteringHint() {
-    const id = String(this.getData().id || '');
+    const id = String((this.isOAuth ? this.getSetting('metering_code') : this.getData().id) || '');
     return id ? `…${id.slice(-4)}` : null;
   }
 

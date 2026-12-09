@@ -31,8 +31,10 @@ Die Testumgebung liefert seit Dezember 2026 **dynamische** Testpreise (auch nega
 
 **Produktiv-Zugangsdaten:** Token und Messpunktnummer kommen vom Netzbetreiber. Swisspower bestätigt:
 Der Weg mit kundenspezifischem API-Token und `metering_code` ist in v3 weiter dokumentiert. Zusätzlich
-gibt es für EMS-Hersteller den OAuth2-Weg (`/v3/emsLink`, Client-ID auf Anfrage). Den nutzt die App
-nicht.
+gibt es für EMS-Hersteller den OAuth2-Weg (`/v3/emsLink`, Client-ID auf Anfrage). Den nutzt die App ab
+0.4.0 als zweiten Weg beim Koppeln («Anmelden mit Messpunktnummer»): Login beim Netzbetreiber, Verbindung per
+`emsLink`, Preise mit `ems_instance_id` statt `metering_code`. Ablauf, Messungen und Stolperfallen:
+[OAUTH.md](OAUTH.md).
 
 ## Endpunkt
 

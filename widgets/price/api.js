@@ -1,10 +1,11 @@
 'use strict';
 
 // Shows the first paired innostrom device - fine for the common single-metering-point
-// case. A device picker (like Flow cards' device arg) would be needed to support more.
+const { getPriceDevice } = require('../../lib/PriceDevice');
+
+// The price device chosen in the settings (default: the first paired innostrom device).
 function firstDevice(homey) {
-  const devices = homey.drivers.getDriver('innostrom').getDevices();
-  return devices[0] || null;
+  return getPriceDevice(homey);
 }
 
 module.exports = {

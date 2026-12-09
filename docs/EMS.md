@@ -190,6 +190,20 @@ Wallbox-Wechsel). Scharf schalten = Silent aus und das Gerät auf live.
 - **Live** nur mit Silent aus **und** Schalter «Batterie» auf live (`/ems/toggle` mit `target: 'battery'`).
 - **Nur ein System pro Batterie:** vor live die Batterie-Steuerung im anderen Energiemanagement und eigene Batterie-Flows ausschalten.
 - Offen: Vorlagen für andere Batterien (oder freie Karten-Auswahl je Modus).
+- **Batterieleistung lesen (0.4.0, `lib/ems/planner/batteryPower.js`, Einrichten → Hausbatterie → «Batterieleistung lesen»):** Das EMS rechnet überall mit
+  einer Messung: `powerW` (+ lädt, - entlädt) und `direction` (lädt / entlädt / ruht). Quelle laut Einstellung `battery.power`:
+  - **Automatisch** (Standard): `measure_power` (die Homey-Regel für Batterien: + lädt, - entlädt), sonst `battery_charging_state`
+    (charging / discharging / idle, ohne Vorzeichen). Mit «Vorzeichen umkehren» für Apps, die gegen die Regel liegen.
+  - **Zwei Werte**: je ein Feld für Laden und Entladen (Beträge), Leistung = Laden minus Entladen. Für Apps mit getrennten Feldern (`measure_power.*`).
+  - Die Einstellungen zeigen die letzte Messung («-2400 W, entlädt»), damit man sofort sieht, ob die Wahl stimmt. Ohne lesbaren Wert bleibt die
+    Wirkungsprüfung bei «unbekannt». Tests: `test/ems-battery-power.test.js`.
+- **Wirkungsprüfung (0.4.0, `lib/ems/planner/batteryFollow.js`):** Folgt die Batterie dem Befehl? Nur bei live gesendeten Befehlen, herstellerneutral
+  (gelesen werden nur Ladestand und die Batterieleistung oder -richtung, siehe oben). «Laden»: Ladestand steigt um mindestens 1 % in 30 Minuten
+  oder Leistung ab 150 W, Anlaufzeit 20 Minuten, Ziel erreicht oder fast voll (ab 95 %, eine fast volle Batterie nimmt weniger an) zählt als erfüllt. «Halten» und «Normal mit gesperrter Entladung»: keine Entladung über 200 W
+  während 10 Minuten (Anlaufzeit 10 Minuten, braucht die Batterieleistung). Steigt bei «Halten» der Ladestand, obwohl die Leistung «entlädt» sagt, widerspricht das sich (Vorzeichen vertauscht?): «unbekannt», kein Alarm. Freies «Normal» wird nicht geprüft. Ohne brauchbare Messwerte bleibt es bei
+  «unbekannt», nie ein Fehlalarm. Bei Abweichung: ein Eintrag im Batterie-Protokoll («Folgt nicht», danach «Folgt wieder») und **eine** Timeline-Meldung je
+  Vorfall (`ems.notify.batteryFollowCharge` / `batteryFollowLock`, nach einem Neustart nicht nochmals). Gedacht für Ursachen wie abgeschaltete Fernsteuerung,
+  Leistungsgrenze oder unterbrochene Verbindung, ohne dass die App Hersteller-Register kennt. Tests: `test/ems-battery-follow.test.js`, `test/ems-battery-control.test.js`, `test/ems-timeline.test.js`.
 
 ## E-Auto: Wochenkalender und «Nächste Abfahrt» (11.11.2026)
 

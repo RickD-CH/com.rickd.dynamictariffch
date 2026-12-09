@@ -1,0 +1,119 @@
+<style>
+  .box { padding: 4px 8px; font-size: 16px; }
+  button.way { font-size: 18px; padding: 14px 16px; margin: 12px 0 4px; display: block; width: 100%; }
+  .hint { font-size: 14px; opacity: .7; margin: 0 0 14px; line-height: 1.4; }
+  .h { margin: 6px 0 8px; font-weight: bold; font-size: 18px; }
+  .err { color: #b00020; }
+  .lab { display: block; margin: 8px 0 4px; font-size: 14px; opacity: .7; }
+  .sel { width: 100%; font-size: 18px; padding: 12px 8px; }
+  button:disabled { opacity: .45; }
+  .hidden { display: none; }
+</style>
+<div class="box">
+  <div id="c_pending" class="hidden">
+    <p class="h" id="c_pendingTitle"></p>
+    <p id="c_pendingText"></p>
+    <button class="way" id="c_resume"></button>
+    <button class="way" id="c_restart"></button>
+  </div>
+  <div id="c_ways" class="hidden">
+    <p class="h" id="c_chooseTitle"></p>
+    <div id="c_utilityBox" class="hidden">
+      <label class="lab" id="c_utilityLabel" for="c_utility"></label>
+      <select id="c_utility" class="sel"></select>
+    </div>
+    <button class="way" id="c_login"></button>
+    <p class="hint" id="c_loginHint"></p>
+    <button class="way" id="c_token"></button>
+    <p class="hint" id="c_tokenHint"></p>
+  </div>
+  <p id="c_msg" class="err"></p>
+</div>
+<script>
+  // Texte kommen vom Treiber (Homey.emit('texts')). Homey.__ wird hier bewusst nicht benutzt:
+  // (Eine selbst definierte Funktion «$» auf der Seite brach Homey.showView: Homey nutzt dort jQuery.)
+  var FALLBACK = {
+    'pair.chooseTitle': 'How do you want to connect?',
+    'pair.chooseUtility': 'Grid operator',
+    'pair.chooseUtilityPlaceholder': 'Please choose',
+    'pair.chooseLogin': 'Sign in with metering point number',
+    'pair.chooseLoginHint': 'You sign in with your utility. Before the login, Homey shows "You are leaving the Homey app": tap "Continue" there.',
+    'pair.chooseToken': 'With API token',
+    'pair.chooseTokenHint': 'Metering point number and API token that you received from your utility.',
+    'pair.pendingTitle': 'Unfinished connection found',
+    'pair.pendingText': 'You started a connection earlier. You can continue it or start over.',
+    'pair.pendingResume': 'Continue',
+    'pair.pendingRestart': 'Start over'
+  };
+  var TEXTS = {};
+  function tr(key) { return TEXTS[key] || FALLBACK[key]; }
+  // Nicht «$» nennen: Homey nutzt auf der Seite selbst jQuery, ein eigenes $ bricht Homey.showView.
+  function byId(id) { return document.getElementById(id); }
+  function show(id, on) { byId(id).className = byId(id).className.replace(/\s*hidden/g, '') + (on ? '' : ' hidden'); }
+  function fail(e) { byId('c_msg').textContent = String(e && e.message ? e.message : e); }
+
+  function fill() {
+    byId('c_pendingTitle').textContent = tr('pair.pendingTitle');
+    byId('c_pendingText').textContent = tr('pair.pendingText');
+    byId('c_resume').textContent = tr('pair.pendingResume');
+    byId('c_restart').textContent = tr('pair.pendingRestart');
+    byId('c_chooseTitle').textContent = tr('pair.chooseTitle');
+    byId('c_utilityLabel').textContent = tr('pair.chooseUtility');
+    byId('c_login').textContent = tr('pair.chooseLogin');
+    byId('c_loginHint').textContent = tr('pair.chooseLoginHint');
+    byId('c_token').textContent = tr('pair.chooseToken');
+    byId('c_tokenHint').textContent = tr('pair.chooseTokenHint');
+  }
+
+  var needsUtility = false;
+  function syncLogin() { byId('c_login').disabled = needsUtility && !byId('c_utility').value; }
+  byId('c_utility').onchange = syncLogin;
+  byId('c_login').onclick = function () {
+    var go = function () { try { Homey.showView('login_oauth2'); } catch (e) { fail(e); } };
+    if (!needsUtility) { go(); return; }
+    Homey.emit('choose_utility', byId('c_utility').value).then(go).catch(fail);
+  };
+  byId('c_token').onclick = function () { try { Homey.showView('login_credentials'); } catch (e) { fail(e); } };
+  byId('c_resume').onclick = function () {
+    Homey.emit('resume').then(function (r) {
+      if (r && r.view) Homey.showView(r.view); else { show('c_pending', false); show('c_ways', true); }
+    }).catch(fail);
+  };
+  byId('c_restart').onclick = function () {
+    Homey.emit('discard').then(function () { show('c_pending', false); show('c_ways', true); }).catch(fail);
+  };
+
+  function init() {
+  Homey.emit('texts').then(function (t) { TEXTS = t || {}; }).catch(function () { /* Rückfalltexte */ }).then(function () {
+    fill();
+    return Homey.emit('config');
+  }).then(function (cfg) {
+    if (cfg && cfg.oauth && cfg.utilities && cfg.utilities.length) {
+      needsUtility = true;
+      var sel = byId('c_utility');
+      var first = document.createElement('option');
+      first.value = ''; first.textContent = tr('pair.chooseUtilityPlaceholder');
+      sel.appendChild(first);
+      cfg.utilities.forEach(function (u) {
+        var o = document.createElement('option');
+        o.value = u.id; o.textContent = u.name;
+        sel.appendChild(o);
+      });
+      if (cfg.selected) sel.value = cfg.selected;
+      show('c_utilityBox', true);
+      syncLogin();
+    }
+    if (!cfg || !cfg.oauth) {
+      // Neuer Weg nicht verfügbar: nur der Weg mit Token. Direkt weiter; der Knopf bleibt als Reserve.
+      show('c_ways', true);
+      show('c_login', false); show('c_loginHint', false);
+      setTimeout(function () { try { Homey.showView('login_credentials'); } catch (e) { fail(e); } }, 0);
+      return null;
+    }
+    return Homey.emit('pending_info').then(function (info) {
+      if (info && info.pending) show('c_pending', true); else show('c_ways', true);
+    });
+  }).catch(function (e) { show('c_ways', true); fail(e); });
+  }
+  init();
+</script>

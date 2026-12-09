@@ -1,0 +1,10 @@
+<div style="padding:4px 8px;font-size:16px"><p id="msg"></p></div>
+<script>
+  // Welcher Weg: Geräte mit Anmeldung beim Netzbetreiber melden sich neu an, Geräte mit API-Token
+  // geben den Token neu ein.
+  Homey.emit('repair_mode').then(function (r) {
+    Homey.showView(r && r.mode === 'oauth' ? 'login_oauth2' : 'login_credentials');
+  }).catch(function (e) {
+    document.getElementById('msg').textContent = String(e && e.message ? e.message : e);
+  });
+</script>

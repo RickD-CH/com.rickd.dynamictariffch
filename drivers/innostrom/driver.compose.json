@@ -34,6 +34,16 @@
   },
   "pair": [
     {
+      "id": "choose"
+    },
+    {
+      "id": "login_oauth2",
+      "template": "login_oauth2"
+    },
+    {
+      "id": "link"
+    },
+    {
       "id": "login_credentials",
       "template": "login_credentials",
       "options": {
@@ -74,6 +84,16 @@
     }
   ],
   "repair": [
+    {
+      "id": "start"
+    },
+    {
+      "id": "login_oauth2",
+      "template": "login_oauth2"
+    },
+    {
+      "id": "link"
+    },
     {
       "id": "login_credentials",
       "template": "login_credentials",
@@ -130,7 +150,13 @@
             "fr": "Jeton API",
             "it": "Token API"
           },
-          "value": ""
+          "value": "",
+          "hint": {
+            "en": "Only for devices connected with an API token. Leave empty if you signed in with your metering point number.",
+            "de": "Nur für Geräte, die mit einem API-Token verbunden sind. Leer lassen, wenn du dich mit der Messpunktnummer angemeldet hast.",
+            "fr": "Uniquement pour les appareils connectés avec un jeton API. Laisser vide si vous vous êtes connecté avec le numéro du point de mesure.",
+            "it": "Solo per i dispositivi collegati con un token API. Lascia vuoto se hai effettuato l'accesso con il numero del punto di misura."
+          }
         },
         {
           "id": "environment",

@@ -12,7 +12,10 @@
     "kindImport": "grid import",
     "kindExport": "grid export",
     "kindBatteryCharge": "battery charge",
-    "kindBatteryDischarge": "battery discharge"
+    "kindBatteryDischarge": "battery discharge",
+    "unavailableReauth": "Sign-in with the grid operator has expired. Please sign in again via “Repair” on the device.",
+    "unavailableNotLinked": "The connection to the metering point no longer exists. Please reconnect the device via “Repair”.",
+    "reauthNotification": "InnoStrom: The sign-in with the grid operator has expired. Please sign in again via “Repair” on the device, otherwise no prices will be loaded."
   },
   "repair": {
     "meteringCodeMismatch": "This metering point number doesn't match the existing device. Pair a new device instead to switch to a different metering point."
@@ -21,7 +24,6 @@
     "loading": "Loading…",
     "loadFailed": "Could not load prices.",
     "noDevice": "No device paired.",
-    "current": "Now",
     "next": "Next quarter-hour",
     "rank": "Rank today",
     "min": "Lowest",
@@ -39,7 +41,6 @@
     "negative": "Negative price",
     "cheapBlock": "Cheapest 2 h block",
     "tomorrow": "tomorrow",
-    "inHours": "in",
     "importToggle": "Grid import"
   },
   "costWidget": {
@@ -69,17 +70,10 @@
     "today": "Today",
     "tomorrow": "Tomorrow",
     "tomorrowPending": "Tomorrow's prices are not published yet.",
-    "hour": "Hour",
     "price": "Rp./kWh",
-    "cheapBlock": "cheapest block",
-    "priciestBlock": "most expensive block",
-    "cheapTag": "cheap block",
-    "priceyTag": "peak block",
-    "now": "now",
     "tapHint": "Tap an hour for quarter-hours",
     "blockLine": "Cheapest 2 h",
     "peakLine": "Most expensive 2 h",
-    "updated": "Updated:",
     "legend": "Tap an hour for quarter-hours · green/red edge = cheap/peak block",
     "fromNowLine": "Cheapest 2 h from now"
   },
@@ -219,7 +213,9 @@
       "bat": {
         "charge": "Charge",
         "hold": "Hold",
-        "normal": "Normal"
+        "normal": "Normal",
+        "follow": "Not following",
+        "follow_ok": "Following again"
       },
       "hw": {
         "delay_start": "Hot water delayed",
@@ -305,7 +301,35 @@
       "fuseShed": "House connection protection: {{name}} switched off (phase {{phase}} at {{amps}} A).",
       "sgMismatch": "SG Ready: the heat pump reports \"{{reported}}\" instead of the state sent. Please check the wiring and the heat pump settings.",
       "dhwSetpoint": "Hot water: the setpoint is at {{actual}} °C instead of {{expected}} °C and could not be reset. Please check the heat pump.",
+      "batteryFollowCharge": "Battery: the charge command has no effect (state of charge and power do not change). Possible causes: remote control at the manufacturer, a power limit of the device or a lost connection. Please check the battery and the flow.",
+      "batteryFollowLock": "Battery: the battery keeps discharging although the discharge lock was sent. Possible causes: remote control at the manufacturer, a power limit of the device or a lost connection. Please check the battery and the flow.",
       "refs": "Energy management: {{n}} reference(s) to deleted devices or flows. Please check the app settings under energy management."
     }
+  },
+  "pair": {
+    "chooseTitle": "How do you want to connect?",
+    "chooseLogin": "Sign in with metering point number",
+    "chooseLoginHint": "You sign in with your utility. Your metering point number is on your bill. Before the login, Homey shows \"You are leaving the Homey app\": tap \"Continue\" there.",
+    "chooseToken": "With API token",
+    "chooseTokenHint": "Metering point number and API token that you received from your utility.",
+    "pendingTitle": "Unfinished connection found",
+    "pendingText": "You started a connection earlier. You can continue it or start over.",
+    "pendingResume": "Continue",
+    "pendingRestart": "Start over",
+    "linkTitle": "Connect metering point",
+    "linkIntro": "You are signed in. Now connect the app to your metering point:",
+    "linkStep1": "Tap \"Connect metering point\" below.",
+    "linkStep2": "Tap your metering point (circle on the right) and tap \"Connect\".",
+    "linkStep3": "A page \"Connected\" appears. Tap the × at the top left there.",
+    "linkOpen": "Connect metering point",
+    "linkPreparing": "Preparing …",
+    "linkWaiting": "Waiting for the connection …",
+    "linkConnected": "Connected.",
+    "linkTimeout": "The connection was not completed. Please try again.",
+    "linkFailed": "The connection could not be prepared. Please try again.",
+    "linkRetry": "Try again",
+    "loginFailed": "Signing in did not work. Please try again.",
+    "chooseUtility": "Grid operator",
+    "chooseUtilityPlaceholder": "Please choose"
   }
 }

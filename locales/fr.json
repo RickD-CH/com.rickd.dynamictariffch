@@ -12,7 +12,10 @@
     "kindImport": "soutirage au réseau",
     "kindExport": "injection dans le réseau",
     "kindBatteryCharge": "charge de la batterie",
-    "kindBatteryDischarge": "décharge de la batterie"
+    "kindBatteryDischarge": "décharge de la batterie",
+    "unavailableReauth": "La connexion avec le gestionnaire de réseau a expiré. Veuillez reconnecter l'appareil via « Réparer ».",
+    "unavailableNotLinked": "La liaison avec le point de mesure n'existe plus. Veuillez relier à nouveau l'appareil via « Réparer ».",
+    "reauthNotification": "InnoStrom : la connexion avec le gestionnaire de réseau a expiré. Veuillez reconnecter l'appareil via « Réparer », sinon plus aucun prix ne sera chargé."
   },
   "repair": {
     "meteringCodeMismatch": "Ce numéro de point de mesure ne correspond pas à l'appareil existant. Couplez plutôt un nouvel appareil pour passer à un autre point de mesure."
@@ -21,7 +24,6 @@
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger les prix.",
     "noDevice": "Aucun appareil couplé.",
-    "current": "Maintenant",
     "next": "Prochain quart d’heure",
     "rank": "Rang aujourd’hui",
     "min": "Le plus bas",
@@ -39,7 +41,6 @@
     "negative": "Prix négatif",
     "cheapBlock": "Bloc de 2 h le moins cher",
     "tomorrow": "demain",
-    "inHours": "dans",
     "importToggle": "Soutirage"
   },
   "costWidget": {
@@ -69,17 +70,10 @@
     "today": "Aujourd’hui",
     "tomorrow": "Demain",
     "tomorrowPending": "Les prix de demain ne sont pas encore publiés.",
-    "hour": "Heure",
     "price": "Rp./kWh",
-    "cheapBlock": "bloc le moins cher",
-    "priciestBlock": "bloc le plus cher",
-    "cheapTag": "bloc bon marché",
-    "priceyTag": "bloc de pointe",
-    "now": "maintenant",
     "tapHint": "Touchez une heure pour voir les quarts d’heure",
     "blockLine": "2 h les moins chères",
     "peakLine": "2 h les plus chères",
-    "updated": "Mis à jour :",
     "legend": "Touchez une heure pour les quarts d’heure · bord vert/rouge = bloc bon marché/de pointe",
     "fromNowLine": "2 h les moins chères à partir de maintenant"
   },
@@ -219,7 +213,9 @@
       "bat": {
         "charge": "Charge",
         "hold": "Maintien",
-        "normal": "Normal"
+        "normal": "Normal",
+        "follow": "Ne suit pas",
+        "follow_ok": "Suit à nouveau"
       },
       "hw": {
         "delay_start": "Eau chaude retardée",
@@ -305,7 +301,35 @@
       "fuseShed": "Protection du raccordement : {{name}} désactivé (phase {{phase}} à {{amps}} A).",
       "sgMismatch": "SG Ready : la pompe à chaleur indique « {{reported}} » au lieu de l’état envoyé. Veuillez vérifier le raccordement et les réglages de la pompe à chaleur.",
       "dhwSetpoint": "Eau chaude : la consigne est à {{actual}} °C au lieu de {{expected}} °C et n’a pas pu être rétablie. Veuillez vérifier la pompe à chaleur.",
+      "batteryFollowCharge": "Batterie : la commande de charge reste sans effet (l’état de charge et la puissance ne changent pas). Causes possibles : pilotage à distance chez le fabricant, limite de puissance de l’appareil ou connexion interrompue. Veuillez vérifier la batterie et le Flow.",
+      "batteryFollowLock": "Batterie : la batterie se décharge malgré le blocage de décharge envoyé. Causes possibles : pilotage à distance chez le fabricant, limite de puissance de l’appareil ou connexion interrompue. Veuillez vérifier la batterie et le Flow.",
       "refs": "Gestion de l’énergie : {{n}} référence(s) à des appareils ou Flows supprimés. Veuillez vérifier les réglages de l’app sous Gestion de l’énergie."
     }
+  },
+  "pair": {
+    "chooseTitle": "Comment souhaitez-vous vous connecter ?",
+    "chooseLogin": "Se connecter avec le numéro du point de mesure",
+    "chooseLoginHint": "Vous vous connectez auprès de votre gestionnaire de réseau. Le numéro du point de mesure figure sur votre facture. Avant la connexion, Homey affiche « Vous quittez l'application Homey » : appuyez sur « Continuer ».",
+    "chooseToken": "Avec un jeton API",
+    "chooseTokenHint": "Numéro du point de mesure et jeton API reçus de votre gestionnaire de réseau.",
+    "pendingTitle": "Connexion inachevée trouvée",
+    "pendingText": "Vous avez commencé une connexion tout à l'heure. Vous pouvez la poursuivre ou recommencer.",
+    "pendingResume": "Poursuivre",
+    "pendingRestart": "Recommencer",
+    "linkTitle": "Relier le point de mesure",
+    "linkIntro": "Vous êtes connecté. Reliez maintenant l'application à votre point de mesure :",
+    "linkStep1": "Appuyez en bas sur « Relier le point de mesure ».",
+    "linkStep2": "Appuyez sur votre point de mesure (cercle à droite), puis sur « Relier ».",
+    "linkStep3": "Une page « Connecté » s'affiche. Appuyez sur le × en haut à gauche.",
+    "linkOpen": "Relier le point de mesure",
+    "linkPreparing": "Préparation …",
+    "linkWaiting": "En attente de la liaison …",
+    "linkConnected": "Connecté.",
+    "linkTimeout": "La liaison n'a pas été terminée. Veuillez réessayer.",
+    "linkFailed": "La liaison n'a pas pu être préparée. Veuillez réessayer.",
+    "linkRetry": "Réessayer",
+    "loginFailed": "La connexion n'a pas abouti. Veuillez réessayer.",
+    "chooseUtility": "Gestionnaire de réseau",
+    "chooseUtilityPlaceholder": "Veuillez choisir"
   }
 }
