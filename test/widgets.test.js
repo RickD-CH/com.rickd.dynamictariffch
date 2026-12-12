@@ -47,6 +47,25 @@ const cfg = {
   enabled: true, silent: true, battery: { deviceId: 'bat' }, charger: { enabled: true, id: 'wb', maxAmps: 16 }, fuse: { enabled: true },
 };
 
+test('Widget «Energieplan»: die PV-Kurve bleibt im Bild, ein trüber Tag bleibt flach', () => {
+  // wie das Widget: y = 100 - v / Massstab * 92, unter 0 liegt ausserhalb des Bilds
+  const draw = (kw) => {
+    const plan = makePlan();
+    plan.days.forEach((day) => day.slots.forEach((s, i) => { s.pvKw = i % 2 ? kw : 0; }));
+    const d = planWidget({ plan, shadow: { deviceExists: true, config: cfg }, tz: TZ, nowMs: NOW });
+    return { d, top: d.pvScaleKw ? 100 - Math.round(kw / d.pvScaleKw * 92) : null };
+  };
+  const dim = draw(0.24);
+  assert.equal(dim.d.pvMaxKw, 0.2, 'Beschriftung gerundet');
+  assert.equal(dim.d.pvScaleKw, 1);
+  assert.equal(dim.top, 78, 'flache Kurve');
+  const sunny = draw(6.44);
+  assert.equal(sunny.d.pvScaleKw, 6.44);
+  assert.equal(sunny.top, 8, 'grösster Wert knapp unter dem Rand, nicht darüber');
+  assert.equal(draw(0.03).d.pvScaleKw, 1, 'sehr kleine Werte verschwinden nicht');
+  assert.equal(draw(0).d.pvScaleKw, null, 'ohne PV keine Kurve');
+});
+
 test('Widget «Energieplan»: 24 h ab jetzt über Mitternacht, Batteriemodus und Ladefenster, Testmodus', () => {
   const d = planWidget({
     plan: makePlan(),

@@ -154,11 +154,11 @@
       var mid = midIdx > 0 ? '<div class="mid" style="left:' + (midIdx / n * 100).toFixed(2) + '%"><span>' + esc(Homey.__('planWidget.tomorrow')) + '</span></div>' : '';
       html += '<div class="blbl" style="margin-top:8px">' + esc(Homey.__('planWidget.priceTitle')) + '</div><div class="chart" id="chart">' + bars + mid + '<div class="scale"><span>' + f1(d.max) + '</span><span>' + f1(d.min) + '</span></div></div>';
 
-      if (d.pvMaxKw) {
+      if (d.pvScaleKw) {
         var pts = ['0,100'];
         d.slots.forEach(function (s, i) {
           var v = typeof s.pvKw === 'number' ? s.pvKw : 0;
-          pts.push((i + 0.5) + ',' + (100 - Math.round(v / d.pvMaxKw * 92)));
+          pts.push((i + 0.5) + ',' + (100 - Math.round(v / d.pvScaleKw * 92)));
         });
         pts.push(n + ',100');
         html += '<div class="pv"><svg viewBox="0 0 ' + n + ' 100" preserveAspectRatio="none"><polygon points="' + pts.join(' ') + '" fill="var(--pw-pv)" fill-opacity=".28" stroke="var(--pw-pv)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>'
