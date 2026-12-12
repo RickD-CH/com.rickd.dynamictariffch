@@ -9,7 +9,7 @@
 
   var STR = {
     de: {
-      tab: 'Ausblick', subMain: 'Betrieb',             noDevice: 'Das Energiemanagement ist noch nicht eingerichtet. Füge in Homey unter «Geräte» → «+» → «Dynamischer Stromtarif CH & EMS» das Gerät «Energiemanagement» hinzu.',
+      tab: 'Ausblick', subMain: 'Betrieb',             emsHead: 'Energiemanagement', noDevice: 'Das Energiemanagement ist noch nicht eingerichtet. Es ist freiwillig und nutzt die Preise, um Wallbox, Batterie und Verbraucher zu steuern, zuerst im Testmodus ohne zu schalten. Füge in Homey unter «Geräte» → «+» → «Dynamischer Stromtarif CH & EMS» das Gerät «Energiemanagement» hinzu.',
       devicesSec: 'Energiemanagement einrichten', sources: 'DATENQUELLEN', consumers: 'VERBRAUCHER',
       stOff: 'Energiemanagement ausgeschaltet', stTest: 'Läuft, aber noch kein Gerät ist zum Steuern freigegeben', stLive: 'Läuft und steuert',
       stWarn: 'Läuft mit Warnung', switchHint: 'Schalter ein: das Energiemanagement steuert dieses Gerät. Aus: es lässt das Gerät in Ruhe. Solange der Testmodus an ist, wird nur simuliert.',
@@ -222,7 +222,7 @@
       targetSoc: 'Ziel-SoC (%)', reserve: 'Reserve (Stunden)', solarLimit: 'Solar-Schwelle (kWh)',
     },
     en: {
-      tab: 'Outlook', subMain: 'Operation',             noDevice: 'Energy management is not set up yet. In Homey go to Devices → "+" → "Swiss Dynamic Tariff & EMS" and add the "Energy management" device.',
+      tab: 'Outlook', subMain: 'Operation',             emsHead: 'Energy management', noDevice: 'Energy management is not set up yet. It is optional and uses the prices to control wallbox, battery and consumers, at first in test mode without switching anything. In Homey go to Devices → "+" → "Swiss Dynamic Tariff & EMS" and add the "Energy management" device.',
       devicesSec: 'Set up energy management', sources: 'DATA SOURCES', consumers: 'CONSUMERS',
       stOff: 'Energy management switched off', stTest: 'Running, but no device is released for control yet', stLive: 'Running and controlling',
       stWarn: 'Running with a warning', switchHint: 'Switch on: the energy management controls this device. Off: it leaves the device alone. While test mode is on, everything is only simulated.',
@@ -437,7 +437,7 @@
     fr: {
       tab: 'Aperçu',
       subMain: 'Fonctionnement',
-      noDevice: 'La gestion de l’énergie n’est pas encore configurée. Dans Homey, allez à Appareils → « + » → « Tarif dynamique CH & EMS » et ajoutez l’appareil « Gestion de l’énergie ».',
+      emsHead: 'Gestion de l’énergie', noDevice: 'La gestion de l’énergie n’est pas encore configurée. Elle est facultative et utilise les prix pour piloter la borne, la batterie et les consommateurs, d’abord en mode test sans rien commuter. Dans Homey, allez à Appareils → « + » → « Tarif dynamique CH & EMS » et ajoutez l’appareil « Gestion de l’énergie ».',
       devicesSec: 'Configurer la gestion de l’énergie',
       sources: 'SOURCES DE DONNÉES',
       consumers: 'CONSOMMATEURS',
@@ -1329,7 +1329,7 @@
     it: {
       tab: 'Previsione',
       subMain: 'Funzionamento',
-      noDevice: 'La gestione dell’energia non è ancora configurata. In Homey vai su Dispositivi → «+» → «Tariffa dinamica CH & EMS» e aggiungi il dispositivo «Gestione dell’energia».',
+      emsHead: 'Gestione dell’energia', noDevice: 'La gestione dell’energia non è ancora configurata. È facoltativa e usa i prezzi per comandare wallbox, batteria e consumatori, all’inizio in modalità test senza commutare nulla. In Homey vai su Dispositivi → «+» → «Tariffa dinamica CH & EMS» e aggiungi il dispositivo «Gestione dell’energia».',
       devicesSec: 'Configura la gestione dell’energia',
       sources: 'FONTI DI DATI',
       consumers: 'CONSUMATORI',
@@ -3661,8 +3661,10 @@
       }
     }
     var head = $('h2-emsdev');
+    var intro = $('p-setup-ems');
+    if (intro) intro.hidden = noDevice(); // ohne Gerät genügt der Hinweis unten
     if (noDevice()) {
-      host.innerHTML = '<p class="warn amber">' + esc(S.noDevice) + '</p>';
+      host.innerHTML = '<p class="sub">' + esc(S.noDevice) + '</p>';
       if (head) head.innerHTML = '<span class="st-open"></span>' + esc(S.devicesSec);
       return;
     }
@@ -4063,7 +4065,7 @@
       if (cfg.charger && cfg.charger.id && si && si.pct !== null && si.pct !== undefined) vals.push(S.shareVal.replace('{pct}', si.pct) + (si.shift > 0 ? ' (' + S.shareBonusTitle + ' −' + si.shift + ')' : ''));
       if (ch.carSoc !== null && ch.carSoc !== undefined) vals.push(S.carSocLbl + ' ' + Math.round(ch.carSoc) + ' %');
     }
-    var head = '<div class="card"><div class="ems-st"><span class="ems-dot" style="background:' + dot + '"></span><b>' + esc(title) + '</b>'
+    var head = '<h2 class="ems-title">' + esc(S.emsHead) + '</h2><div class="card"><div class="ems-st"><span class="ems-dot" style="background:' + dot + '"></span><b>' + esc(title) + '</b>'
       + '<span class="swt"><input class="sw" id="ems-enabled" type="checkbox" data-ems-enable="1"' + (cfg.enabled ? ' checked' : '') + '><i></i></span></div>'
       + (cfg.enabled && ch ? '<div class="ems-st" style="margin-top:8px"><span class="ems-chip' + (modeErr ? ' bad' : '') + '">' + esc(modeLabel(ch.mine.mode)) + '</span><span class="sub" style="margin:0">' + esc(ch.mine.reason) + '</span></div>' : '')
       + (vals.length ? '<div class="ems-vals">' + vals.map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('') + '</div>' : '')

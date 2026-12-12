@@ -332,12 +332,15 @@
 
   function onDevChange(t) {
     var id = t.getAttribute('data-mt-dev'); // z. B. mt-import oder mt-c0
+    var hadSource = KINDS.some(function (k) { return state.cfg.sources[k].deviceId; });
     syncToState();
     var dev = findDevice(val(id + '-dev', ''));
     var m = /^mt-(import|export|battery_charge|battery_discharge)$/.exec(id);
     if (m) {
       var src = state.cfg.sources[m[1]];
       src.capability = dev ? pickCap(dev, m[1], '') : '';
+      // Beim ersten gewählten Zähler das automatische Lesen mit einschalten (abwählbar).
+      if (dev && !hadSource) state.cfg.enabled = true;
     } else {
       var ci = /^mt-c(\d+)$/.exec(id);
       if (ci) {
@@ -387,6 +390,7 @@
         state.cfg = r.config; state.consumers = r.config.consumers.slice(); state.status = r.status || {}; state.seen = r.seen || {};
         setMsg(S.saved);
         render();
+        if (typeof window.onMetersSaved === 'function') window.onMetersSaved();
         // Der erste Lesevorgang läuft im Hintergrund; Status kurz danach holen.
         setTimeout(refreshStatus, 3000);
       }).catch(function (e) { setMsg(S.error + ': ' + (e && e.message || e)); });

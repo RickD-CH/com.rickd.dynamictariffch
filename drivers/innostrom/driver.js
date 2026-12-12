@@ -166,10 +166,17 @@ class InnostromDriver extends Homey.Driver {
    * Messpunktnummer): So lässt sich dieselbe Messpunktnummer parallel zu einem Gerät mit API-Token
    * betreiben, und jede Verbindung hat ihr eigenes Gerät. Die Messpunktnummer steht in den Einstellungen.
    */
+  // Name des Netzbetreibers; sonst wie bisher ein Stück der Messpunktnummer oder Kennung.
+  _deviceSuffix(o) {
+    const list = this.pairing.utilities ? this.pairing.utilities() : [];
+    const found = list.find((u) => u.id === o.utility);
+    return found ? found.name : String(o.meteringCode || o.emsInstanceId).slice(-8);
+  }
+
   _oauthDeviceList() {
     const o = this.pairing.peek();
     return [{
-      name: `InnoStrom ${(o.meteringCode || o.emsInstanceId).slice(-8)}`,
+      name: `InnoStrom ${this._deviceSuffix(o)}`,
       data: { id: o.emsInstanceId },
       settings: { metering_code: o.meteringCode || '', token: '', environment: 'production' },
       store: {

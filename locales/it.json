@@ -15,7 +15,8 @@
     "kindBatteryDischarge": "scarica della batteria",
     "unavailableReauth": "L'accesso con il gestore di rete è scaduto. Collega di nuovo il dispositivo tramite «Ripara».",
     "unavailableNotLinked": "Il collegamento con il punto di misura non esiste più. Ricollega il dispositivo tramite «Ripara».",
-    "reauthNotification": "InnoStrom: l'accesso con il gestore di rete è scaduto. Collega di nuovo il dispositivo tramite «Ripara», altrimenti non verranno più caricati i prezzi."
+    "reauthNotification": "InnoStrom: l'accesso con il gestore di rete è scaduto. Collega di nuovo il dispositivo tramite «Ripara», altrimenti non verranno più caricati i prezzi.",
+    "setupNotification": "InnoStrom: i prezzi sono attivi. Per costi e risparmio: impostazioni dell’app → «Setup»."
   },
   "repair": {
     "meteringCodeMismatch": "Questo numero del punto di misura non corrisponde al dispositivo esistente. Associa invece un nuovo dispositivo per passare a un altro punto di misura."
@@ -59,7 +60,7 @@
     "setupRef": "Inserisci la tua tariffa di riferimento",
     "setupMeters": "Comunica le letture dei contatori da un Flow",
     "setupWait": "I valori compaiono dopo la seconda lettura",
-    "setupWhere": "Impostazioni dell’app → scheda «Impostazioni» (guida inclusa)",
+    "setupWhere": "Impostazioni dell’app → scheda «Setup» → «Prezzi»",
     "legendDyn": "Dinamica",
     "legendRef": "Riferimento",
     "curveTitle": "Costo netto oggi",
@@ -310,8 +311,8 @@
   },
   "pair": {
     "chooseTitle": "Come vuoi collegarti?",
-    "chooseLogin": "Accedi con il numero del punto di misura",
-    "chooseLoginHint": "Consigliato. Accedi presso il tuo gestore di rete. Il numero del punto di misura è riportato sulla fattura. Prima dell'accesso Homey mostra «Stai lasciando l'app Homey»: tocca «Continua».",
+    "chooseLogin": "Accedere presso il gestore di rete",
+    "chooseLoginHint": "Consigliato. Tieni pronta la bolletta: a seconda del gestore servono il numero del punto di misura o altri dati. Homey avvisa prima che stai lasciando l’app Homey: tocca «Continua».",
     "chooseToken": "Con token API",
     "chooseTokenHint": "Numero del punto di misura e token API ricevuti dal tuo gestore di rete.",
     "pendingTitle": "Trovato un collegamento incompleto",

@@ -145,8 +145,7 @@ test('index.html: Platz, Skript, Aufruf und neue Checkliste ohne Flow-Zwang', ()
   assert.match(indexHtml, /<script[^>]+src="meters\.js"/);
   assert.match(indexHtml, /MetersUi\.init\(apiCall, LANG\)/);
   assert.ok(indexHtml.indexOf('/homey.js') < indexHtml.indexOf('meters.js'));
-  assert.match(indexHtml, /Zähler wählen/);
-  assert.match(indexHtml, /Choose your meters/);
+  assert.match(indexHtml, /<script[^>]+src="setup\.js"/, 'Schritt «Zähler wählen» kommt aus setup.js');
   assert.doesNotMatch(indexHtml, /t: 'Zählerstände per Flow melden'/);
 });
 

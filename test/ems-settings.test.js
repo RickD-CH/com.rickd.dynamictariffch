@@ -160,7 +160,7 @@ test('Setup: kein Block "Empfohlene Einstellungen" mehr', () => {
 });
 
 
-test('Setup: drei Ansichten Allgemein / Preis-App / EMS, Hilfe und Funktionsliste nur einmal', () => {
+test('Setup: drei Ansichten Preise / EMS / App, Hilfe und Funktionsliste nur einmal', () => {
   const at = (s) => indexHtml.indexOf(s);
   const bar = at('id="setup-sub"');
   const general = at('id="setup-view-general"');
@@ -172,15 +172,17 @@ test('Setup: drei Ansichten Allgemein / Preis-App / EMS, Hilfe und Funktionslist
   const g = at('data-setup-sub="general"');
   const p = at('data-setup-sub="price"');
   const e = at('data-setup-sub="ems"');
-  assert.ok(g > bar && g < p && p < e, 'Reihenfolge der Knöpfe');
+  assert.ok(p > bar && p < e && e < g, 'Preise zuerst, dann EMS, dann App');
   assert.match(indexHtml, /class="subtabs three" id="setup-sub"/);
   assert.doesNotMatch(indexHtml, /setup-view-cmp|data-setup-sub="cmp"/, 'kein Vergleich mehr');
-  assert.match(indexHtml, /id="setup-sub-ems">EMS<\/button>/, 'Knopf heisst EMS');
+  assert.match(indexHtml, /id="setup-sub-ems">EMS \(optional\)<\/button>/, 'EMS ist als Zusatz benannt');
   assert.match(indexHtml, /id="setup-view-general" hidden/);
   assert.match(indexHtml, /id="setup-view-ems" hidden/);
   assert.doesNotMatch(indexHtml, /id="setup-view-price" hidden/);
   const inRange = (id, from, to) => { const x = at('id="' + id + '"'); return x > from && x < to; };
-  for (const id of ['h2-setup', 'h2-general', 'h2-ref', 'h2-meters', 'h2-hourly', 'h2-battery', 'h2-monitor', 'h2-flowtest']) assert.ok(inRange(id, price, ems), id + ' in Preis-App');
+  for (const id of ['h2-setup', 'h2-general', 'h2-ref', 'h2-meters', 'h2-hourly', 'h2-battery', 'h2-monitor', 'h2-flowtest']) assert.ok(inRange(id, price, ems), id + ' bei den Preisen');
+  const sections = ['h2-setup', 'h2-meters', 'h2-ref', 'h2-general', 'h3-advanced', 'h2-battery', 'h2-monitor', 'h2-hourly', 'h2-flowtest'].map((s) => at('id="' + s + '"'));
+  assert.ok(sections.every((v, i, arr) => v > 0 && (i === 0 || v > arr[i - 1])), 'Reihenfolge bei den Preisen ' + sections.join(','));
   assert.ok(inRange('ems-view-devices', ems, general), 'Datenquellen in EMS');
   const order = ['h2-appearance', 'h2-manage', 'h2-helpsec'].map((s) => at('id="' + s + '"'));
   assert.ok(order.every((v, i, arr) => v > general && v < emsPanel && (i === 0 || v > arr[i - 1])), 'Reihenfolge in Allgemein ' + order.join(','));
@@ -212,7 +214,7 @@ test('Reiter: Heute | Ausblick | Kosten | Einrichten - Zahlen und Betrieb unter 
   assert.doesNotMatch(indexHtml, /id="ems-sub"/, 'kein Betrieb/Vergleich-Umschalter mehr');
 });
 
-test('SetupNav: Allgemein, Preis-App und EMS schalten um, Texte in vier Sprachen', () => {
+test('SetupNav: Preise, EMS und App schalten um, Texte in vier Sprachen', () => {
   const src = fs.readFileSync(path.join(__dirname, '../settings/setupnav.js'), 'utf8');
   const els = new Map();
   const handlers = {};
@@ -224,9 +226,9 @@ test('SetupNav: Allgemein, Preis-App und EMS schalten um, Texte in vier Sprachen
   vm.createContext(ctx);
   vm.runInContext(src, ctx);
   ctx.window.SetupNav.init('de');
-  assert.equal(el('setup-sub-general').textContent, 'Allgemein');
-  assert.equal(el('setup-sub-price').textContent, 'Preis-App');
-  assert.equal(el('setup-sub-ems').textContent, 'EMS');
+  assert.equal(el('setup-sub-general').textContent, 'App');
+  assert.equal(el('setup-sub-price').textContent, 'Preise');
+  assert.equal(el('setup-sub-ems').textContent, 'EMS (optional)');
   assert.ok(el('p-setup-ems').textContent.includes('unter «Heute», den Plan unter «Ausblick»'));
   const click = handlers['setup-sub:click'];
   const mk = (w) => ({ target: { getAttribute: (n) => (n === 'data-setup-sub' ? w : null) } });
@@ -242,7 +244,7 @@ test('SetupNav: Allgemein, Preis-App und EMS schalten um, Texte in vier Sprachen
   assert.equal(el('setup-view-price').hidden, false);
   click({ target: { getAttribute: () => null } });
   assert.equal(el('setup-view-price').hidden, false, 'fremdes Ziel ändert nichts');
-  for (const [lang, labels] of [['en', ['General', 'Price app', 'EMS']], ['fr', ['Général', 'App tarifs', 'EMS']], ['it', ['Generale', 'App prezzi', 'EMS']]]) {
+  for (const [lang, labels] of [['en', ['App', 'Prices', 'EMS (optional)']], ['fr', ['App', 'Prix', 'EMS (option)']], ['it', ['App', 'Prezzi', 'EMS (opzionale)']]]) {
     ctx.window.SetupNav.init(lang);
     assert.equal(JSON.stringify([el('setup-sub-general').textContent, el('setup-sub-price').textContent, el('setup-sub-ems').textContent]), JSON.stringify(labels));
   }

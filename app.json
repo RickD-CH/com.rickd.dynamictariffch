@@ -3456,6 +3456,18 @@
               "de": "API-Token",
               "fr": "Jeton API",
               "it": "Token API"
+            },
+            "usernamePlaceholder": {
+              "en": "CH… (33 characters)",
+              "de": "CH… (33 Zeichen)",
+              "fr": "CH… (33 caractères)",
+              "it": "CH… (33 caratteri)"
+            },
+            "passwordPlaceholder": {
+              "en": "Token from your utility",
+              "de": "Token vom Netzbetreiber",
+              "fr": "Token du fournisseur",
+              "it": "Token del gestore"
             }
           }
         },
@@ -3507,6 +3519,18 @@
               "de": "API-Token",
               "fr": "Jeton API",
               "it": "Token API"
+            },
+            "usernamePlaceholder": {
+              "en": "CH… (33 characters)",
+              "de": "CH… (33 Zeichen)",
+              "fr": "CH… (33 caractères)",
+              "it": "CH… (33 caratteri)"
+            },
+            "passwordPlaceholder": {
+              "en": "Token from your utility",
+              "de": "Token vom Netzbetreiber",
+              "fr": "Token du fournisseur",
+              "it": "Token del gestore"
             }
           }
         }

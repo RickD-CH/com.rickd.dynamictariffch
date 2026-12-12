@@ -15,7 +15,8 @@
     "kindBatteryDischarge": "battery discharge",
     "unavailableReauth": "Sign-in with the grid operator has expired. Please sign in again via “Repair” on the device.",
     "unavailableNotLinked": "The connection to the metering point no longer exists. Please reconnect the device via “Repair”.",
-    "reauthNotification": "InnoStrom: The sign-in with the grid operator has expired. Please sign in again via “Repair” on the device, otherwise no prices will be loaded."
+    "reauthNotification": "InnoStrom: The sign-in with the grid operator has expired. Please sign in again via “Repair” on the device, otherwise no prices will be loaded.",
+    "setupNotification": "InnoStrom: prices are running. For costs and savings: app settings → Set up."
   },
   "repair": {
     "meteringCodeMismatch": "This metering point number doesn't match the existing device. Pair a new device instead to switch to a different metering point."
@@ -59,7 +60,7 @@
     "setupRef": "Enter your reference tariff",
     "setupMeters": "Choose your meters, the app reads them itself",
     "setupWait": "Values appear after the second reading",
-    "setupWhere": "App settings → Set up → Price app",
+    "setupWhere": "App settings → Set up → Prices",
     "legendDyn": "Dynamic",
     "legendRef": "Reference",
     "curveTitle": "Net cost today",
@@ -310,8 +311,8 @@
   },
   "pair": {
     "chooseTitle": "How do you want to connect?",
-    "chooseLogin": "Sign in with metering point number",
-    "chooseLoginHint": "Recommended. You sign in with your utility. Your metering point number is on your bill. Before the login, Homey shows \"You are leaving the Homey app\": tap \"Continue\" there.",
+    "chooseLogin": "Sign in with your utility",
+    "chooseLoginHint": "Recommended. Have your electricity bill ready: depending on the utility you need the metering point number or other details. Homey first says \"You are leaving the Homey app\", tap \"Continue\".",
     "chooseToken": "With API token",
     "chooseTokenHint": "Metering point number and API token that you received from your utility.",
     "pendingTitle": "Unfinished connection found",

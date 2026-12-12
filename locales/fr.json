@@ -15,7 +15,8 @@
     "kindBatteryDischarge": "décharge de la batterie",
     "unavailableReauth": "La connexion avec le gestionnaire de réseau a expiré. Veuillez reconnecter l'appareil via « Réparer ».",
     "unavailableNotLinked": "La liaison avec le point de mesure n'existe plus. Veuillez relier à nouveau l'appareil via « Réparer ».",
-    "reauthNotification": "InnoStrom : la connexion avec le gestionnaire de réseau a expiré. Veuillez reconnecter l'appareil via « Réparer », sinon plus aucun prix ne sera chargé."
+    "reauthNotification": "InnoStrom : la connexion avec le gestionnaire de réseau a expiré. Veuillez reconnecter l'appareil via « Réparer », sinon plus aucun prix ne sera chargé.",
+    "setupNotification": "InnoStrom : les prix sont là. Pour les coûts et les économies : réglages de l’app → « Setup »."
   },
   "repair": {
     "meteringCodeMismatch": "Ce numéro de point de mesure ne correspond pas à l'appareil existant. Couplez plutôt un nouvel appareil pour passer à un autre point de mesure."
@@ -59,7 +60,7 @@
     "setupRef": "Saisissez votre tarif de référence",
     "setupMeters": "Transmettez des relevés de compteurs depuis un Flow",
     "setupWait": "Les valeurs apparaissent après le deuxième relevé",
-    "setupWhere": "Réglages de l’app → onglet « Réglages » (guide inclus)",
+    "setupWhere": "Réglages de l’app → onglet « Setup » → « Prix »",
     "legendDyn": "Dynamique",
     "legendRef": "Référence",
     "curveTitle": "Coût net aujourd’hui",
@@ -310,8 +311,8 @@
   },
   "pair": {
     "chooseTitle": "Comment souhaitez-vous vous connecter ?",
-    "chooseLogin": "Se connecter avec le numéro du point de mesure",
-    "chooseLoginHint": "Recommandé. Vous vous connectez auprès de votre gestionnaire de réseau. Le numéro du point de mesure figure sur votre facture. Avant la connexion, Homey affiche « Vous quittez l'application Homey » : appuyez sur « Continuer ».",
+    "chooseLogin": "Se connecter auprès du fournisseur",
+    "chooseLoginHint": "Recommandé. Gardez votre facture d’électricité à portée de main : selon le fournisseur, il vous faut le numéro du point de mesure ou d’autres indications. Homey signale d’abord que vous quittez l’application Homey : touchez « Continuer ».",
     "chooseToken": "Avec un jeton API",
     "chooseTokenHint": "Numéro du point de mesure et jeton API reçus de votre gestionnaire de réseau.",
     "pendingTitle": "Connexion inachevée trouvée",

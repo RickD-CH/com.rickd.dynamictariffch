@@ -253,6 +253,7 @@ class InnostromDevice extends Homey.Device {
 
   async onAdded() {
     if (this.isOAuth) this.driver.oauthDeviceAdded();
+    await this._notifySetupOnce().catch((err) => this.error('Hinweis zur Einrichtung:', err && err.message));
   }
 
   // VAT is an app-wide setting (settings page). Devices paired before that still have the
@@ -1370,9 +1371,30 @@ class InnostromDevice extends Homey.Device {
       consumersTotal: t.consumerSummary('0000-01-01', '9999-12-31', ref),
       days: t.daily(dayFrom, today, ref),
       reports: t.lastReports(),
+      setup: this._setupState(now),
       chart: this.getCostChart(0),
       chartYesterday: this.getCostChart(1),
     };
+  }
+
+  // Für die Einrichtung: sind Netzzähler gewählt (und das Lesen ein), und wann wird wieder gelesen?
+  _setupState(now) {
+    const meters = this.homey.app && this.homey.app.meters;
+    const cfg = meters ? meters.getConfig() : null;
+    const chosen = Boolean(cfg && cfg.enabled && (cfg.sources.import.deviceId || cfg.sources.export.deviceId));
+    if (!chosen) return { meters: false, nextReadAt: null };
+    const step = cfg.intervalMin * 60 * 1000;
+    return { meters: true, nextReadAt: Math.floor(now.getTime() / step) * step + step };
+  }
+
+  // Einmalig nach dem ersten Koppeln sagen, wo es weitergeht. Nicht bei einem zweiten Gerät
+  // und nicht, wenn Zähler oder Referenztarif schon eingerichtet sind.
+  async _notifySetupOnce() {
+    if (this.homey.settings.get('setup_notified')) return;
+    this.homey.settings.set('setup_notified', true);
+    if (this.driver.getDevices().length > 1) return;
+    if (this._refPeriods().length || this._setupState(new Date()).meters) return;
+    await this.homey.notifications.createNotification({ excerpt: this.homey.__('device.setupNotification') });
   }
 
   /**

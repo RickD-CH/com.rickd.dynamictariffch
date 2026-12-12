@@ -15,7 +15,8 @@
     "kindBatteryDischarge": "Batterie entladen",
     "unavailableReauth": "Anmeldung beim Netzbetreiber abgelaufen. Bitte das Gerät unter «Reparieren» neu anmelden.",
     "unavailableNotLinked": "Die Verbindung zum Messpunkt besteht nicht mehr. Bitte das Gerät unter «Reparieren» neu verbinden.",
-    "reauthNotification": "InnoStrom: Die Anmeldung beim Netzbetreiber ist abgelaufen. Bitte das Gerät unter «Reparieren» neu anmelden, sonst werden keine Preise mehr geladen."
+    "reauthNotification": "InnoStrom: Die Anmeldung beim Netzbetreiber ist abgelaufen. Bitte das Gerät unter «Reparieren» neu anmelden, sonst werden keine Preise mehr geladen.",
+    "setupNotification": "InnoStrom: Preise laufen. Für Kosten und Ersparnis: App-Einstellungen → Einrichten."
   },
   "repair": {
     "meteringCodeMismatch": "Diese Messpunktnummer stimmt nicht mit dem bestehenden Gerät überein. Für einen anderen Messpunkt bitte neu koppeln statt reparieren."
@@ -59,7 +60,7 @@
     "setupRef": "Referenztarif eintragen",
     "setupMeters": "Zähler wählen, die App liest sie selbst",
     "setupWait": "Werte erscheinen ab der zweiten Meldung",
-    "setupWhere": "App-Einstellungen → Einrichten → Preis-App",
+    "setupWhere": "App-Einstellungen → Einrichten → Preise",
     "legendDyn": "Dynamisch",
     "legendRef": "Referenz",
     "curveTitle": "Nettokosten heute",
@@ -310,8 +311,8 @@
   },
   "pair": {
     "chooseTitle": "Wie möchtest du dich verbinden?",
-    "chooseLogin": "Anmelden mit Messpunktnummer",
-    "chooseLoginHint": "Empfohlen. Du meldest dich bei deinem Netzbetreiber an. Die Messpunktnummer steht auf deiner Abrechnung. Homey zeigt vor dem Login den Hinweis «Du verlässt die Homey-App»: dort auf «Fortfahren» tippen.",
+    "chooseLogin": "Beim Netzbetreiber anmelden",
+    "chooseLoginHint": "Empfohlen. Halte deine Stromrechnung bereit: Je nach Netzbetreiber brauchst du die Messpunktnummer oder andere Angaben. Homey meldet vorher «Du verlässt die Homey-App», dort auf «Fortfahren» tippen.",
     "chooseToken": "Mit API-Token",
     "chooseTokenHint": "Messpunktnummer und API-Token, die du von deinem Netzbetreiber erhalten hast.",
     "pendingTitle": "Angefangene Verbindung gefunden",
