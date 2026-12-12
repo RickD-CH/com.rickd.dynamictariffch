@@ -147,3 +147,67 @@ test('Uhrzeit am Tag der Zeitumstellung stimmt', () => {
   const p = localParts(new Date(localTimeOn(ref, '10:00', tz)), tz);
   assert.equal(p.hour, 10);
 });
+
+// ---------------------------------------------------------------- Nachprüfung (Code-Review 12.12.2026)
+
+test('Zugangsdaten abgelehnt: der Tagesabruf wird gestoppt, ein erfolgreicher Abruf plant ihn wieder', async () => {
+  const { dev } = makeDevice();
+  const cleared = [];
+  Object.assign(dev, {
+    homey: { clearTimeout: (t) => cleared.push(t) },
+    _scheduleDailyFetch() { this._dailyTimer = 'T'; },
+    _fetchRange: async () => { throw new Error('403'); },
+    _handleFetchError: async () => 'auth',
+    _status: {},
+  });
+  await dev._runDailyFetch();
+  assert.equal(dev._dailyTimer, null);
+  assert.deepEqual(cleared, ['T']);
+  assert.equal(dev._status.nextPlanned, null);
+
+  // Neue Zugangsdaten bzw. Reparatur: _initialFetch gelingt und plant den Tagesabruf wieder
+  Object.assign(dev, { _fetchRange: async () => {}, setAvailable: async () => {}, _updateCapabilities: async () => {} });
+  await dev._initialFetch();
+  assert.equal(dev._dailyTimer, 'T');
+});
+
+test('MWST-Wechsel: die Tagespreise vergangener Tage bleiben erhalten und werden umgerechnet', () => {
+  const { dev } = makeDevice();
+  const t = new CostTracker({ tz });
+  t.report('import', 0, at(9, 1), costAt(0), []);
+  t.report('import', 10, at(9, 2), costAt(0), []);
+  t.report('import', 20, at(10, 2), costAt(0), []);
+  Object.assign(dev, {
+    costTracker: t,
+    homey: { settings: { get: () => null } },
+    _markCostDirty: () => {},
+    _refPeriods: () => [{ from: '', price: 26, feedIn: 9 }],
+    _vatPercent: 8.1,
+  });
+  assert.ok(t.shadowDayKeys('2026-12-11').includes('2026-12-10'));
+  dev._refreshDayPrices(1.081);
+  assert.ok(t.shadowDayKeys('2026-12-11').includes('2026-12-10'), 'Tag bleibt im Batterie-Potenzial');
+  const rows = t.dayPriceRows('2026-12-10');
+  assert.equal(rows.length, 96);
+  assert.equal(rows[8].price, 28.11);
+  assert.equal(rows[8].feedIn, 9, 'Vergütung wie Referenztarif');
+});
+
+test('Tagespreise: was der Preisspeicher noch kennt, kommt frisch von dort', () => {
+  const { dev } = makeDevice();
+  const t = new CostTracker({ tz });
+  t.report('import', 0, at(10, 1), costAt(0), []);
+  t.report('import', 10, at(10, 2), costAt(0), []);
+  fill(dev.priceStore, 10, 11, () => 0.2);
+  Object.assign(dev, {
+    costTracker: t,
+    homey: { settings: { get: (k) => (k === 'feed_in_mode' ? 'api' : null) } },
+    _markCostDirty: () => {},
+    _refPeriods: () => [],
+    _vatPercent: 0,
+  });
+  dev._refreshDayPrices(1.081);
+  const rows = t.dayPriceRows('2026-12-10');
+  assert.equal(rows[8].price, 20, 'aus dem Preisspeicher, nicht umgerechnet');
+  assert.equal(rows[8].feedIn, 0, 'API ohne Einspeisepreis');
+});

@@ -281,3 +281,73 @@ test('Hausanschluss-Schutz ohne Phasenströme: die blinde Zeit wird gezählt', a
   assert.equal(runner.fuseCurrent.blindMin, 6);
   assert.match(runner.fuseCurrent.error, /Phasenströme/);
 });
+
+// ---------------------------------------------------------------- Nachprüfung (Code-Review 12.12.2026)
+
+test('Wallbox: eigenes Laden ist nach 10 Minuten ohne Leistung vorbei, ein späteres Laden von Hand bleibt nach Neustart unberührt', async () => {
+  const cmds = [];
+  const store = memStore();
+  store.set('chargerSent', {
+    id: 'wb', amps: 16, phases: 3, at: at(9),
+  });
+  let inp = {
+    gridW: -500, pvW: 0, houseW: 300, batterySoc: null, batteryW: null, chargerRead: true, chargerConnected: true, chargerPowerW: 0,
+  };
+  const opts = () => ({
+    config: base({ charger: { enabled: true, id: 'wb', live: true } }),
+    store,
+    inputs: { chargerInputs: async () => inp },
+    actuators: { charger: async (id, c) => { cmds.push(c); return { cmd: c.type, live: true }; } },
+  });
+  await makeRunner(opts()).runner.tickCharger(at(10)); // Auto voll, Wallbox hat selbst beendet
+  assert.equal(store.get('chargerSent'), null);
+
+  // Am Morgen: Laden von Hand, dann Neustart und Netzzähler weg
+  inp = { ...inp, gridW: null, chargerPowerW: 11000 };
+  const { runner } = makeRunner(opts());
+  await runner.tickCharger(at(11));
+  await runner.tickCharger(at(11, 2));
+  await runner.tickCharger(at(11, 6));
+  assert.deepEqual(cmds, []);
+});
+
+test('Wallbox: kurz nach dem eigenen Befehl ohne Leistung (Auto wacht auf) bleibt das eigene Laden gemerkt', async () => {
+  const store = memStore();
+  store.set('chargerSent', {
+    id: 'wb', amps: 16, phases: 3, at: at(9, 55),
+  });
+  const { runner } = makeRunner({
+    config: base({ charger: { enabled: true, id: 'wb', live: true } }),
+    store,
+    inputs: {
+      chargerInputs: async () => ({
+        gridW: -500, pvW: 0, houseW: 300, batterySoc: null, batteryW: null, chargerRead: true, chargerConnected: true, chargerPowerW: 0,
+      }),
+    },
+    actuators: { charger: async (id, c) => ({ cmd: c.type, live: true }) },
+  });
+  await runner.tickCharger(at(10));
+  assert.equal(store.get('chargerSent').amps, 16);
+});
+
+test('Wallbox: der Merker einer anderen Wallbox löst keinen Notfallschutz aus', async () => {
+  const cmds = [];
+  const store = memStore();
+  store.set('chargerSent', {
+    id: 'alt', amps: 16, phases: 3, at: at(9),
+  });
+  const { runner } = makeRunner({
+    config: base({ charger: { enabled: true, id: 'wb', live: true } }),
+    store,
+    inputs: {
+      chargerInputs: async () => ({
+        gridW: null, pvW: null, houseW: null, batterySoc: null, batteryW: null, chargerRead: true, chargerConnected: true, chargerPowerW: 11000,
+      }),
+    },
+    actuators: { charger: async (id, c) => { cmds.push(c); return { cmd: c.type, live: true }; } },
+  });
+  await runner.tickCharger(at(10));
+  await runner.tickCharger(at(10, 2));
+  await runner.tickCharger(at(10, 6));
+  assert.deepEqual(cmds, []);
+});

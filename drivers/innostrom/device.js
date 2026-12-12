@@ -98,8 +98,9 @@ class InnostromDevice extends Homey.Device {
       this._vatPercent = this._readVat(this.getSettings());
       // Wechsel zwischen «mit» und «ohne MWST» gilt auch für die erfassten Tage (ein neuer Satz nur ab jetzt)
       if ((before === 0) !== (this._vatPercent === 0)) {
-        this.costTracker.rescaleDynamic((1 + this._vatPercent / 100) / (1 + before / 100));
-        this._refreshDayPrices();
+        const factor = (1 + this._vatPercent / 100) / (1 + before / 100);
+        this.costTracker.rescaleDynamic(factor);
+        this._refreshDayPrices(factor);
       }
       this._updateCapabilities(new Date()).catch((err) => this.error('MWST-Update fehlgeschlagen:', err));
     };
@@ -278,9 +279,18 @@ class InnostromDevice extends Homey.Device {
     this.costTracker.feedInFromRef = this.homey.settings.get('feed_in_mode') !== 'api';
   }
 
-  /** Gespeicherte Tagespreise nach geänderten Einstellungen neu aufbauen. */
-  _refreshDayPrices() {
-    this.costTracker.dayPrices = {};
+  /**
+   * Gespeicherte Tagespreise nach geänderten Einstellungen neu rechnen. Vergangene Tage bleiben: was der Preisspeicher
+   * nicht mehr kennt, wird mit `dynFactor` umgerechnet (MWST-Wechsel); bei «Vergütung wie Referenztarif» kommt die
+   * Vergütung aus dem Referenztarif des jeweiligen Tages.
+   */
+  _refreshDayPrices(dynFactor = 1) {
+    const known = (st) => {
+      const slot = this.priceStore.slots.get(st.getTime());
+      return slot && typeof slot.integrated === 'number' && Number.isFinite(slot.integrated) ? this._costPricesAt(st) : null;
+    };
+    const refMode = this.homey.settings.get('feed_in_mode') !== 'api';
+    this.costTracker.refreshDayPrices(known, { dynFactor, feedInAt: refMode ? (st) => this._feedInRp(st, {}) : null });
     const now = new Date();
     this.costTracker.ensureDayPrices(localDateKey(now, this.tz), now, (st) => this._costPricesAt(st));
     this._markCostDirty();
@@ -330,6 +340,8 @@ class InnostromDevice extends Homey.Device {
       await this._handleFetchError(err, () => this._initialFetch());
       return;
     }
+    // Nach abgelehnten Zugangsdaten (Tagesabruf gestoppt) und neuen Zugangsdaten bzw. Reparatur: Tagesabruf wieder planen
+    if (!this._dailyTimer) this._scheduleDailyFetch();
     await this._updateCapabilities(new Date());
   }
 
@@ -348,9 +360,9 @@ class InnostromDevice extends Homey.Device {
     } catch (err) {
       const outcome = await this._handleFetchError(err, () => this._runDailyFetch());
       // AUTH already means "no retry of any kind until Settings change" (see SPEC), so the
-      // daily job must stay dead too. Any other give-up still needs tomorrow's attempt armed,
+      // daily job armed above must stay dead too. Any other give-up keeps tomorrow's attempt,
       // otherwise a permanently failing fetch would silently kill the recurring job for good.
-      if (outcome === 'gave-up') this._scheduleDailyFetch();
+      if (outcome === 'auth') this._stopDailyFetch();
       return;
     }
 
@@ -387,6 +399,13 @@ class InnostromDevice extends Homey.Device {
     }
     await this._setCapabilitySafe('last_update', formatDateTime(new Date(), this.tz));
     await this._recordFetch(null);
+  }
+
+  /** Zugangsdaten abgelehnt: kein Tagesabruf mehr, bis die Einstellungen geändert oder das Gerät repariert wird. */
+  _stopDailyFetch() {
+    if (this._dailyTimer) this.homey.clearTimeout(this._dailyTimer);
+    this._dailyTimer = null;
+    this._status.nextPlanned = null;
   }
 
   /** Genau eine Wiederholung gleichzeitig. */

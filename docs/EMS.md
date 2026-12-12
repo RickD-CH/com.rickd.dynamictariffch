@@ -915,7 +915,9 @@ Befehle aus, ein Flow des Nutzers führt die Karte seines Geräts aus (jede Mark
 - **Netzzähler nicht lesbar:** Der Überschuss gilt als unbekannt. Kein neuer Start (Verbraucher, Programme), ein laufender Überschuss-Verbraucher geht nach der Karenz aus.
 - **Programmstart scheitert:** Automatik bleibt an, neuer Versuch nach 5 Minuten, nach drei Fehlschlägen aus; Auslöser «Ein Fehler ist aufgetreten».
 - **Test → live:** SG-Ready und Warmwasser geben den aktuellen Zustand nochmals wirklich aus.
-- **Neustart:** Gespeichert sind zusätzlich der zuletzt gesendete Batterie-Modus und das selbst gestartete Wallbox-Laden; Freigabe und Notfallschutz wirken damit auch danach.
+- **Neustart:** Gespeichert sind zusätzlich der zuletzt gesendete Batterie-Modus und das selbst gestartete Wallbox-Laden (mit Wallbox-ID); Freigabe und Notfallschutz wirken damit auch danach. Das eigene Laden gilt als beendet, sobald kein Auto mehr steckt, eine andere Wallbox gewählt ist oder die Wallbox seit dem letzten eigenen Befehl 10 Minuten keine Leistung zieht (sonst würde ein später von Hand gestartetes Laden gestoppt).
+- **Zugangsdaten abgelehnt:** Auch der Tagesabruf ruht, bis ein Abruf mit neuen Zugangsdaten (Einstellungen, Reparieren) gelingt; dann wird er wieder geplant.
+- **MWST-, Referenztarif- oder Vergütungswechsel:** Die gespeicherten Viertelstundenpreise vergangener Tage bleiben erhalten (Batterie-Potenzial, Tagesansichten) und werden umgerechnet.
 - **Hausanschluss-Schutz ohne Phasenströme:** nach 5 Minuten Meldung über den Fehler-Auslöser.
 - Läufe derselben Art (Batterie bzw. Wallbox und Verbraucher) laufen nacheinander, auch wenn Zeitplan, Widget und Flow gleichzeitig kommen.
 
