@@ -10,9 +10,9 @@
       hint: 'Wähle pro Zähler das Gerät und den kumulierten kWh-Wert (der immer weiter hochzählt, nicht die Leistung in W und nicht "heute"). Die App liest die Werte alle 15 Minuten selbst, ein Flow ist nicht nötig.',
       enable: 'Zählerstände automatisch lesen',
       import: 'Netzbezug', export: 'Einspeisung', battery_charge: 'Batterie laden', battery_discharge: 'Batterie entladen',
-      device: 'Gerät', value: 'Wert', pick: '- Gerät wählen -', none: '- nicht verwendet -', pickFirst: '- zuerst Gerät wählen -',
+      device: 'Gerät', value: 'Wert', pick: '- Gerät wählen -', none: '- nicht verwendet -', lost: '(Gerät nicht gefunden)', pickFirst: '- zuerst Gerät wählen -',
       consumers: 'Verbraucher (optional)', consumerHint: 'Zum Beispiel Auto oder Wärmepumpe: zeigt, zu welchem Preis sie liefen. Höchstens 12.',
-      name: 'Name', add: 'Verbraucher hinzufügen', remove: 'Entfernen', save: 'Speichern und jetzt lesen', saved: 'Gespeichert',
+      name: 'Name', add: 'Verbraucher hinzufügen', remove: 'Entfernen', save: 'Speichern und jetzt lesen', saved: 'Gespeichert', unsaved: 'Noch nicht gespeichert',
       error: 'Fehler', last: 'zuletzt', ago: 'vor', min: 'min', sec: 's', kwh: 'kWh', never: 'noch nicht gelesen',
       flowNote: 'Alternativ kannst du die Werte weiter per Flow melden (unten unter «Alternativ: Werte per Flow melden»). Beides zusammen ist unproblematisch.',
       managedHint: 'Deine Verbraucher mit ihren Zählern verwaltest du unter Einrichten → EMS → Verbraucher.',
@@ -28,9 +28,9 @@
       hint: 'Choose the device and the cumulative kWh value for each meter (the one that keeps counting up, not the power in W and not "today"). The app reads the values itself every 15 minutes, no Flow needed.',
       enable: 'Read meter readings automatically',
       import: 'Grid import', export: 'Grid export', battery_charge: 'Battery charge', battery_discharge: 'Battery discharge',
-      device: 'Device', value: 'Value', pick: '- choose device -', none: '- not used -', pickFirst: '- choose a device first -',
+      device: 'Device', value: 'Value', pick: '- choose device -', none: '- not used -', lost: '(device not found)', pickFirst: '- choose a device first -',
       consumers: 'Consumers (optional)', consumerHint: 'For example car or heat pump: shows at what price they ran. At most 12.',
-      name: 'Name', add: 'Add consumer', remove: 'Remove', save: 'Save and read now', saved: 'Saved',
+      name: 'Name', add: 'Add consumer', remove: 'Remove', save: 'Save and read now', saved: 'Saved', unsaved: 'Not saved yet',
       error: 'Error', last: 'last', ago: 'ago', min: 'min', sec: 's', kwh: 'kWh', never: 'not read yet',
       flowNote: 'Alternatively you can keep reporting the values with a Flow (below under «Alternative: report values with a Flow»). Both together is fine.',
       managedHint: 'You manage your consumers and their meters under Setup → EMS → Consumers.',
@@ -52,7 +52,7 @@
       device: 'Appareil',
       value: 'Valeur',
       pick: '- choisir un appareil -',
-      none: '- non utilisé -',
+      none: '- non utilisé -', lost: '(appareil introuvable)',
       pickFirst: '- choisir d’abord un appareil -',
       consumers: 'Consommateurs (facultatif)',
       consumerHint: 'Par exemple voiture ou pompe à chaleur : montre à quel prix ils ont fonctionné. Au maximum 12.',
@@ -60,7 +60,7 @@
       add: 'Ajouter un consommateur',
       remove: 'Supprimer',
       save: 'Enregistrer et lire maintenant',
-      saved: 'Enregistré',
+      saved: 'Enregistré', unsaved: 'Pas encore enregistré',
       error: 'Erreur',
       last: 'dernier',
       ago: 'il y a',
@@ -105,7 +105,7 @@
       device: 'Dispositivo',
       value: 'Valore',
       pick: '- scegli un dispositivo -',
-      none: '- non utilizzato -',
+      none: '- non utilizzato -', lost: '(dispositivo non trovato)',
       pickFirst: '- scegli prima un dispositivo -',
       consumers: 'Consumatori (facoltativo)',
       consumerHint: 'Ad esempio auto o pompa di calore: mostra a quale prezzo hanno funzionato. Al massimo 12.',
@@ -113,7 +113,7 @@
       add: 'Aggiungi un consumatore',
       remove: 'Rimuovi',
       save: 'Salva e leggi ora',
-      saved: 'Salvato',
+      saved: 'Salvato', unsaved: 'Non ancora salvato',
       error: 'Errore',
       last: 'ultimo',
       ago: 'fa',
@@ -169,7 +169,8 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function val(id, fb) { var e = $(id); return e && e.value !== undefined && e.value !== '' ? e.value : fb; }
+  // Leer ist eine gültige Wahl («nicht verwendet»); der Ersatzwert gilt nur, wenn es das Feld nicht gibt
+  function val(id, fb) { var e = $(id); return e && e.value !== undefined ? e.value : fb; }
 
   function findDevice(id) {
     for (var i = 0; i < state.devices.length; i++) if (state.devices[i].id === id) return state.devices[i];
@@ -197,7 +198,8 @@
   }
 
   function deviceOptions(current) {
-    return '<option value="">' + esc(S.none) + '</option>' + state.devices.filter(function (d) {
+    var lost = current && !findDevice(current) ? '<option value="' + esc(current) + '" selected>' + esc(S.lost) + '</option>' : '';
+    return '<option value="">' + esc(S.none) + '</option>' + lost + state.devices.filter(function (d) {
       return d.id === current || meterCaps(d).length;
     }).map(function (d) {
       return '<option value="' + esc(d.id) + '"' + (d.id === current ? ' selected' : '') + '>' + esc(d.name) + '</option>';
@@ -205,7 +207,7 @@
   }
   function capOptions(devId, current) {
     var d = findDevice(devId);
-    if (!d) return '<option value="">' + esc(S.pickFirst) + '</option>';
+    if (!d) return devId && current ? '<option value="' + esc(current) + '" selected>' + esc(current) + '</option>' : '<option value="">' + esc(S.pickFirst) + '</option>';
     var caps = meterCaps(d);
     if (current && caps.indexOf(current) < 0) caps.push(current);
     return caps.map(function (c) {
@@ -276,6 +278,22 @@
     return '<div class="mt-row"><label class="mt-f"><span>' + esc(S.interval) + '</span><select id="mt-interval">' + opts + '</select></label></div><p class="sub">' + esc(S.intervalHint) + '</p>';
   }
 
+  // Speichern-Knopf zweimal (unter den Netzzählern und ganz unten); farbig, solange etwas nicht gespeichert ist
+  function saveRow(suffix) {
+    return '<p><button class="btn' + (state.dirty ? ' mt-dirty' : '') + '" id="mt-save' + suffix + '" data-mt-save="1">' + esc(S.save) + '</button> '
+      + '<span class="sub" id="mt-msg' + suffix + '">' + esc(state.dirty ? S.unsaved : (state.msg || '')) + '</span></p>';
+  }
+
+  function markDirty() {
+    state.dirty = true;
+    ['', '-top'].forEach(function (suffix) {
+      var b = $('mt-save' + suffix);
+      if (b) b.className = 'btn mt-dirty';
+      var m = $('mt-msg' + suffix);
+      if (m) m.textContent = S.unsaved;
+    });
+  }
+
   function render() {
     var host = $('meters-auto');
     if (!host || !state.cfg) return;
@@ -291,16 +309,19 @@
       + '.mt-feed{padding:6px 0;border-bottom:1px solid var(--st-border);font-size:13px}.mt-feed:last-child{border-bottom:none}'
       + '.mt-feed-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.mt-feed-n{font-weight:600}.mt-feed-h{font-size:12px;font-weight:600}.mt-feed-h.mt-ok{color:var(--st-cheap)}.mt-feed-h.mt-warn{color:#b9770e}'
       + '.mt-feed-l{margin-left:auto;font-size:11px;color:var(--st-muted)}.mt-feed-d{font-size:11px;color:var(--st-muted);overflow-wrap:anywhere;word-break:break-word;margin-top:1px}'
+      // Homey gestaltet Knöpfe selbst, darum !important
+      + '.mt-dirty{background:#d98a1a !important;border-color:#d98a1a !important;color:#fff !important}'
       + '</style>'
       + feedTable()
       + '<h3>' + esc(S.title) + '</h3><p class="sub">' + esc(S.hint) + '</p>'
       + '<label class="mt-c"><span class="swt"><input class="sw" id="mt-enabled" type="checkbox"' + (c.enabled ? ' checked' : '') + '><i></i></span> <span>' + esc(S.enable) + '</span></label>'
       + intervalRow()
       + rows
+      + saveRow('-top')
       + (state.managed
         ? '<h3>' + esc(S.consumers) + '</h3><p class="sub">' + esc(S.managedHint) + '</p>'
         : '<h3>' + esc(S.consumers) + '</h3><p class="sub">' + esc(S.consumerHint) + '</p>' + cons + '<p><button class="btn" data-mt-add="1">' + esc(S.add) + '</button></p>')
-      + '<p><button class="btn" data-mt-save="1">' + esc(S.save) + '</button> <span class="sub" id="mt-msg">' + esc(state.msg || '') + '</span></p>'
+      + saveRow('')
       + '<p class="sub">' + esc(S.flowNote) + '</p>';
   }
 
@@ -353,8 +374,10 @@
 
   function setMsg(text) {
     state.msg = text;
-    var el = $('mt-msg');
-    if (el) el.textContent = text;
+    ['', '-top'].forEach(function (suffix) {
+      var el = $('mt-msg' + suffix);
+      if (el) el.textContent = text;
+    });
   }
 
   function onClick(ev) {
@@ -363,10 +386,12 @@
     if (t.getAttribute('data-mt-add')) {
       syncToState();
       if (state.consumers.length < MAX_CONSUMERS) state.consumers.push({ name: '', deviceId: '', capability: '' });
+      state.dirty = true;
       render();
     } else if (t.getAttribute('data-mt-remove') !== null && t.getAttribute('data-mt-remove') !== undefined) {
       syncToState();
       state.consumers.splice(Number(t.getAttribute('data-mt-remove')), 1);
+      state.dirty = true;
       render();
     } else if (t.getAttribute('data-mt-run')) {
       state.feedMsg = S.feedRunning;
@@ -388,6 +413,7 @@
       setMsg('...');
       api('PUT', '/meters', body).then(function (r) {
         state.cfg = r.config; state.consumers = r.config.consumers.slice(); state.status = r.status || {}; state.seen = r.seen || {};
+        state.dirty = false;
         setMsg(S.saved);
         render();
         if (typeof window.onMetersSaved === 'function') window.onMetersSaved();
@@ -399,6 +425,7 @@
 
   function onChange(ev) {
     var t = ev.target;
+    markDirty();
     if (t && t.getAttribute && t.getAttribute('data-mt-dev') !== null && t.getAttribute('data-mt-dev') !== undefined) onDevChange(t);
   }
 
@@ -421,6 +448,7 @@
     if (host) {
       host.addEventListener('click', onClick);
       host.addEventListener('change', onChange);
+      host.addEventListener('input', markDirty);
     }
     return Promise.all([
       api('GET', '/meters'),
@@ -434,5 +462,5 @@
     });
   }
 
-  window.MetersUi = { init: init, _collect: collect, _state: state, _pickCap: pickCap };
+  window.MetersUi = { init: init, _render: render, _collect: collect, _state: state, _pickCap: pickCap };
 })();

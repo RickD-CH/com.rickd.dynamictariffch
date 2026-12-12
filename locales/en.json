@@ -63,8 +63,7 @@
     "setupWhere": "App settings → Set up → Prices",
     "legendDyn": "Dynamic",
     "legendRef": "Reference",
-    "curveTitle": "Net cost today",
-    "baseFee": "of which base fee: CHF {f}"
+    "curveTitle": "Net cost today"
   },
   "priceList": {
     "loading": "Loading…",

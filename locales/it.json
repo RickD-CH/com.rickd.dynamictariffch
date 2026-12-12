@@ -63,8 +63,7 @@
     "setupWhere": "Impostazioni dell’app → scheda «Setup» → «Prezzi»",
     "legendDyn": "Dinamica",
     "legendRef": "Riferimento",
-    "curveTitle": "Costo netto oggi",
-    "baseFee": "di cui tassa base: CHF {f}"
+    "curveTitle": "Costo netto oggi"
   },
   "priceList": {
     "loading": "Caricamento…",

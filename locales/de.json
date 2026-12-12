@@ -63,8 +63,7 @@
     "setupWhere": "App-Einstellungen → Einrichten → Preise",
     "legendDyn": "Dynamisch",
     "legendRef": "Referenz",
-    "curveTitle": "Nettokosten heute",
-    "baseFee": "davon Grundgebühr: CHF {f}"
+    "curveTitle": "Nettokosten heute"
   },
   "priceList": {
     "loading": "Lädt…",

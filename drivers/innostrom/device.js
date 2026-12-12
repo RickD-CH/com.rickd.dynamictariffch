@@ -1043,10 +1043,12 @@ class InnostromDevice extends Homey.Device {
   _markCostDirty() {
     this._updateCostCapabilities(new Date()).catch((err) => this.error('Kosten-Werte fehlgeschlagen:', err));
     if (this._costTimer) return;
+    // Kurz bündeln (ein Lesedurchgang meldet mehrere Werte). Länger warten hiesse: ein Neustart oder
+    // App-Update verwirft die letzten Werte, weil er nicht sicher auf onUninit wartet.
     this._costTimer = this.homey.setTimeout(() => {
       this._costTimer = null;
       this._flushCost().catch((err) => this.error('Kosten speichern fehlgeschlagen:', err));
-    }, 5 * 60 * 1000);
+    }, 30 * 1000);
   }
 
   async _flushCost() {
@@ -1371,7 +1373,8 @@ class InnostromDevice extends Homey.Device {
       consumersTotal: t.consumerSummary('0000-01-01', '9999-12-31', ref),
       days: t.daily(dayFrom, today, ref),
       reports: t.lastReports(),
-      setup: this._setupState(now),
+      // ref: eingetragen heisst nicht verglichen; verglichen wird erst ab der zweiten Ablesung
+      setup: { ...this._setupState(now), ref: ref.some((p) => p.price > 0) },
       chart: this.getCostChart(0),
       chartYesterday: this.getCostChart(1),
     };

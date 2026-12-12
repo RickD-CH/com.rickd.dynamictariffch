@@ -230,7 +230,7 @@
       if (!configured || !hasData) {
         var reported = Object.keys(data.reports || {}).some(function (k) { return data.reports[k]; });
         var steps = [
-          [configured, Homey.__('costWidget.setupRef')],
+          [configured || Boolean(data.setup && data.setup.ref), Homey.__('costWidget.setupRef')],
           [reported, Homey.__('costWidget.setupMeters')],
           [hasData, Homey.__('costWidget.setupWait')],
         ];
@@ -247,8 +247,6 @@
         '<div class="top"><div>' +
           '<div class="big ' + bigCls + '">' + (bigRp == null ? '–' : 'CHF ' + chf(bigRp, configured)) + '</div>' +
           '<div class="cap">' + escapeHtml(bigCap) + '</div>' +
-          (configured && Math.abs(today.fixedCostDiff || 0) >= 0.5
-            ? '<div class="cap">' + escapeHtml(Homey.__('costWidget.baseFee').replace('{f}', chf(-today.fixedCostDiff, true))) + '</div>' : '') +
         '</div></div>' +
         '<div class="stats">' +
           '<div class="chip"><div class="num ' + (configured ? tone(month.savings) : '') + '">' + (configured ? chf(month.savings, true) : chf(month.netCostDyn)) + '</div><div class="lbl">' + Homey.__('costWidget.month') + ' (CHF)</div></div>' +

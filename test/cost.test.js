@@ -136,15 +136,14 @@ test('Batterie aus dem Netz: Import derselben Viertelstunde wird zum Bezugspreis
   assert.equal(s.batteryBenefit, 30);
 });
 
-test('Fixkosten-Differenz läuft pro Kalendertag seit Beginn und senkt die Ersparnis', () => {
+test('Ein früher gespeicherter Grundgebühr-Unterschied wird nicht mehr abgezogen', () => {
   const t = new CostTracker({ tz: TZ });
-  const refs = [{ from: '', price: 30, fixedDiff: 3.65 }]; // 3.65 CHF/month = 0.12 CHF/day
+  const refs = [{ from: '', price: 30, fixedDiff: 3.65 }];
   t.report('import', 0, at(10, 0), flat(20), refs);
   t.report('import', 1, at(10, 15), flat(20), refs);
   const s = t.summary('2027-01-14', '2027-01-14', refs);
-  assert.equal(Math.round(s.fixedCostDiff * 100) / 100, 12); // Rp.
-  assert.equal(Math.round(s.savings * 100) / 100, 10 - 12);
-  assert.equal(t.summary('2027-01-14', '2027-01-14', [{ price: 30 }]).fixedCostDiff, 0);
+  assert.equal(Math.round(s.savings * 100) / 100, 10);
+  assert.equal(s.fixedCostDiff, undefined);
 });
 
 test('negative Preise werden gezählt', () => {

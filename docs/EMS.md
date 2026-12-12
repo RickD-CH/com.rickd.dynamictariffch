@@ -167,7 +167,7 @@ einmal beim Speichern und über den Knopf «Jetzt lesen und aktualisieren» (`PO
 
 ## Testmodus und Batteriesteuerung (11.11.2026)
 
-**Testmodus** (`silent`, Standard **an**): globaler Schalter unter «Heute». Solange er an ist, wird nichts geschaltet, egal wie die Schalter je
+**Testmodus** (`silent`, Standard **an**): globaler Schalter zuoberst unter «Einrichten» → EMS; solange er an ist, zeigen «Heute» und «Ausblick» eine orange Zeile mit Sprung dorthin. Solange er an ist, wird nichts geschaltet, egal wie die Schalter je
 Gerät stehen (Wallbox, Verbraucher, Batterie). Alle Entscheide werden berechnet und protokolliert («Protokoll», `batteryEvents`, `consumerEvents`,
 Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
 

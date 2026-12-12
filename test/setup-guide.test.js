@@ -138,3 +138,20 @@ test('Gerät: Hinweis nach dem Koppeln kommt genau einmal und nur, wenn noch nic
     assert.deepEqual(other.sent, [], JSON.stringify(Object.keys(opts)));
   }
 });
+
+test('Einrichtung: ein eingetragener Referenztarif zählt sofort, nicht erst nach dem ersten verglichenen Tag', () => {
+  const g = guide();
+  const fresh = { setup: { meters: true, ref: true }, total: { configured: false } };
+  assert.equal(g.state(fresh).ref, true);
+  assert.doesNotMatch(g.costRefButtonHtml('de', g.state(fresh)), /data-setup-go="ref"/);
+  assert.equal(g.state({ setup: { ref: false }, total: {} }).ref, false);
+});
+
+test('Kostendaten werden nach einer Ablesung innert einer Minute gesichert', () => {
+  const { device } = priceDevice();
+  let delay = null;
+  device.homey.setTimeout = (fn, ms) => { delay = ms; return 1; };
+  device._updateCostCapabilities = async () => {};
+  device._markCostDirty();
+  assert.ok(delay > 0 && delay <= 60 * 1000, String(delay));
+});

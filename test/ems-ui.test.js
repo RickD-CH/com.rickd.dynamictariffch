@@ -306,9 +306,13 @@ test('Betrieb: Statuskopf mit Farbe, grossem Schalter, Modus, Werten', async () 
   const env = await start(scenario({ cfg: fullCfg, meters: fullMeters }));
   const html = main(env);
   assert.match(html, /Energiemanagement ein: es wird nur simuliert/, 'Standard: Silent-Modus an');
-  assert.match(html, /id="ems-silent" type="checkbox" data-ems-silent="1" checked/);
+  // Der Schalter steht nur in der Einrichtung; «Heute» und «Ausblick» zeigen die orange Zeile
+  assert.doesNotMatch(html, /id="ems-silent"/);
+  assert.match(setup(env), /id="ems-testmode"[\s\S]*id="ems-silent" type="checkbox" data-ems-silent="1" checked/);
+  for (const id of ['ems-testnote-overview', 'ems-testnote-plan']) assert.match(env.els.get(id).innerHTML, /Testmodus: es wird nichts geschaltet[\s\S]*data-ems-gotest="1"/);
   const test = await start(scenario({ cfg: { ...fullCfg, silent: false }, meters: fullMeters }));
   assert.match(main(test), /Läuft, aber noch kein Gerät ist zum Steuern freigegeben/);
+  assert.equal(test.els.get('ems-testnote-overview').innerHTML, '', 'ohne Testmodus keine Zeile');
   assert.match(html, /<span class="swt"><input class="sw" id="ems-enabled" type="checkbox" data-ems-enable="1" checked><i><\/i><\/span>/);
   assert.match(html, /ems-chip">Bereit/);
   assert.match(html, /PV 514 W/);

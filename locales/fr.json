@@ -63,8 +63,7 @@
     "setupWhere": "Réglages de l’app → onglet « Setup » → « Prix »",
     "legendDyn": "Dynamique",
     "legendRef": "Référence",
-    "curveTitle": "Coût net aujourd’hui",
-    "baseFee": "dont taxe de base : CHF {f}"
+    "curveTitle": "Coût net aujourd’hui"
   },
   "priceList": {
     "loading": "Chargement…",

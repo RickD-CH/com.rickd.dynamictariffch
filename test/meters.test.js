@@ -371,3 +371,32 @@ test('MetersUi: Takt wählbar und gespeichert, Knopf liest sofort und füllt die
   env.els.get('mt-interval').value = '30';
   assert.equal(env.ctx.window.MetersUi._collect().intervalMin, 30);
 });
+
+test('MetersUi: zwei Speichern-Knöpfe, farbig mit «Noch nicht gespeichert» nach einer Änderung', async () => {
+  const env = makeUi(baseResponses);
+  await env.ctx.window.MetersUi.init(env.api, 'de');
+  const html = () => env.els.get('meters-auto').innerHTML;
+  assert.equal((html().match(/data-mt-save="1"/g) || []).length, 2);
+  assert.ok(html().indexOf('id="mt-save-top"') > html().indexOf('id="mt-battery_discharge-dev"'), 'unter den vier Zählern');
+  assert.doesNotMatch(html(), /class="btn mt-dirty"|Noch nicht gespeichert/);
+  env.ctx.window.MetersUi._state.dirty = true;
+  env.ctx.window.MetersUi._render();
+  assert.match(html(), /class="btn mt-dirty"/);
+  assert.match(html(), /Noch nicht gespeichert/);
+});
+
+test('MetersUi: «nicht verwendet» lässt sich wieder wählen; ein fehlendes Gerät geht nicht verloren', async () => {
+  const cfg = { ...emptyCfg, enabled: true, sources: { ...emptyCfg.sources, battery_charge: { deviceId: 'weg', capability: 'meter_power.charged' } } };
+  const env = makeUi({ ...baseResponses, 'GET /meters': { config: cfg, status: {} } });
+  await env.ctx.window.MetersUi.init(env.api, 'de');
+  assert.match(env.els.get('meters-auto').innerHTML, /value="weg" selected>\(Gerät nicht gefunden\)/);
+  const field = (id, value) => env.els.set(id, { id, value });
+  field('mt-battery_charge-dev', 'weg');
+  field('mt-battery_charge-cap', 'meter_power.charged');
+  assert.equal(env.ctx.window.MetersUi._collect().sources.battery_charge.deviceId, 'weg');
+  field('mt-battery_charge-dev', '');
+  field('mt-battery_charge-cap', '');
+  const off = env.ctx.window.MetersUi._collect().sources.battery_charge;
+  assert.equal(off.deviceId, '', 'abgewählt');
+  assert.equal(off.capability, '');
+});

@@ -27,7 +27,7 @@
       carSt: { none: 'Kein Ziel', no_soc: 'Ladestand unbekannt', no_capacity: 'Batteriegrösse fehlt (Einrichten → E-Auto)', reached: 'Ziel erreicht', solar_only: 'Nur Solarstrom', planned: 'Geplant', short: 'Reicht nicht ganz bis zur Abfahrt' },
       carNotConnected: 'nicht angesteckt', carBadgeCharging: 'lädt', carBadgePlugged: 'angesteckt', carBadgeReached: 'Ziel erreicht', carOverride: 'Heute oder morgen anders (übersteuert die Vorlage)', carToday: 'Heute', carTomorrow: 'Morgen', carCharge: 'laden',
       carApply: 'Übernehmen', carClear: 'Vorlage gilt wieder', carSaved: 'Gespeichert',
-      silent: 'Testmodus: nur simulieren', silentHint: 'Ein: es wird nichts geschaltet. Protokoll und Ausblick zeigen, was passieren würde. Aus: die Geräte mit eingeschaltetem Schalter werden wirklich gesteuert.',
+      silent: 'Testmodus: nur simulieren', silentHint: 'Ein (Standard): es wird nichts geschaltet. Ausblick und Protokoll zeigen, was passieren würde. Erst ausschalten, wenn alles eingerichtet ist und der Plan passt; dann werden die Geräte mit eingeschaltetem Schalter wirklich gesteuert.', testNote: 'Testmodus: es wird nichts geschaltet', testChange: 'Ändern',
       stError: 'Fehler: bitte prüfen', stSilent: 'Energiemanagement ein: es wird nur simuliert', silentTag: 'Testmodus',
       batCtl: 'Batterie steuern', batCtlOn: 'Batterie über das Energiemanagement steuern',                         batCtlWarn: 'Nur ein System darf die Batterie steuern. Schalte die Batteriesteuerung im anderen Energiemanagement und eigene Batterie-Flows aus, bevor du live schaltest.',
       bpMode: 'Spitzenstunden', bpModeAuto: 'automatisch (Fahrplan)', bpModeFixed: 'feste Anzahl Stunden',
@@ -240,7 +240,7 @@
       carSt: { none: 'No target', no_soc: 'Charge level unknown', no_capacity: 'Battery size missing (Set up → EV)', reached: 'Target reached', solar_only: 'Solar only', planned: 'Planned', short: 'Not quite enough before departure' },
       carNotConnected: 'not plugged in', carBadgeCharging: 'charging', carBadgePlugged: 'plugged in', carBadgeReached: 'target reached', carOverride: 'Different today or tomorrow (overrides the template)', carToday: 'Today', carTomorrow: 'Tomorrow', carCharge: 'charge',
       carApply: 'Apply', carClear: 'Use the template again', carSaved: 'Saved',
-      silent: 'Test mode: simulate only', silentHint: 'On: nothing is switched. Log and outlook show what would happen. Off: devices with their switch on are really controlled.',
+      silent: 'Test mode: simulate only', silentHint: 'On (default): nothing is switched. Outlook and log show what would happen. Switch off only once everything is set up and the plan looks right; then devices with their switch on are really controlled.', testNote: 'Test mode: nothing is switched', testChange: 'Change',
       stError: 'Error: please check', stSilent: 'Energy management on: only simulating', silentTag: 'test mode',
       batCtl: 'Control the battery', batCtlOn: 'Control the battery through energy management',                         batCtlWarn: 'Only one system may control the battery. Switch off battery control in the other energy management and your own battery flows before going live.',
       bpMode: 'Peak hours', bpModeAuto: 'automatic (schedule)', bpModeFixed: 'fixed number of hours',
@@ -527,7 +527,7 @@
       carClear: 'Réutiliser le modèle',
       carSaved: 'Enregistré',
       silent: 'Mode test : simuler uniquement',
-      silentHint: 'Activé : rien n’est commuté. Le journal et les prévisions montrent ce qui se passerait. Désactivé : les appareils dont l’interrupteur est activé sont réellement pilotés.',
+      silentHint: 'Activé (par défaut) : rien n’est commuté. Les prévisions et le journal montrent ce qui se passerait. Ne désactiver qu’une fois tout configuré et le plan correct ; les appareils dont l’interrupteur est activé sont alors réellement pilotés.', testNote: 'Mode test : rien n’est commuté', testChange: 'Modifier',
       stError: 'Erreur : à vérifier', stSilent: 'Gestion de l’énergie active : simulation uniquement',
       silentTag: 'mode test',
       batCtl: 'Piloter la batterie',
@@ -1419,7 +1419,7 @@
       carClear: 'Usa di nuovo il modello',
       carSaved: 'Salvato',
       silent: 'Modalità test: solo simulazione',
-      silentHint: 'Attiva: nulla viene commutato. Il registro e le previsioni mostrano cosa accadrebbe. Disattiva: i dispositivi con l’interruttore attivo vengono controllati davvero.',
+      silentHint: 'Attiva (predefinito): nulla viene commutato. Le previsioni e il registro mostrano cosa accadrebbe. Disattivare solo quando tutto è configurato e il piano va bene; allora i dispositivi con l’interruttore attivo vengono controllati davvero.', testNote: 'Modalità test: nulla viene commutato', testChange: 'Modifica',
       stError: 'Errore: da controllare', stSilent: 'Gestione dell’energia attiva: solo simulazione',
       silentTag: 'modalità test',
       batCtl: 'Controlla la batteria',
@@ -3209,6 +3209,31 @@
     return miss;
   }
 
+  /** Testmodus (ab Werk ein): der einzige Schalter dafür, zuoberst in der Einrichtung. */
+  function testBoxHtml() {
+    var on = state.cfg.silent !== false;
+    return '<div class="card" id="ems-testmode"' + (on ? ' style="border-color:#d98a1a"' : '') + '><div class="ems-st"><span style="flex:1;font-size:14px;font-weight:600">' + esc(S.silent) + '</span>'
+      + '<span class="swt"><input class="sw" id="ems-silent" type="checkbox" data-ems-silent="1"' + (on ? ' checked' : '') + '><i></i></span></div>'
+      + '<p class="ems-why" style="margin-bottom:0">' + esc(S.silentHint) + '</p></div>';
+  }
+
+  /** Orange Zeile unter «Heute» und «Ausblick», solange der Testmodus an ist. */
+  function renderTestNotes() {
+    var on = !!state.cfg && !noDevice() && state.cfg.silent !== false;
+    // Homey gestaltet Knöpfe selbst, darum !important
+    var html = on ? '<div style="display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#d98a1a;color:#fff;font-size:13px;font-weight:600"><span style="flex:1">' + esc(S.testNote) + '</span>'
+      + '<button data-ems-gotest="1" style="background:transparent !important;border:0 !important;box-shadow:none !important;color:#fff !important;margin:0 !important;padding:0 !important;width:auto !important;min-width:0 !important;height:auto !important;min-height:0 !important;font-size:13px !important;text-decoration:underline;cursor:pointer">' + esc(S.testChange) + ' ›</button></div>' : '';
+    ['ems-testnote-overview', 'ems-testnote-plan'].forEach(function (id) { var el = $(id); if (el) el.innerHTML = html; });
+  }
+
+  function goTestMode() {
+    var tab = $('t-settings');
+    if (tab && tab.click) tab.click();
+    if (window.SetupNav) window.SetupNav.go('ems');
+    var box = $('ems-testmode');
+    if (box && box.scrollIntoView) box.scrollIntoView({ block: 'start' });
+  }
+
   function setupHeadHtml() {
     var miss = missingRequired();
     var ok = miss.length === 0;
@@ -3680,6 +3705,7 @@
       return listRow('row' + i, rowIcon(r), rowColor(r), name, (pr ? '<span class="ems-tag ems-tag-prio">' + esc(S.prioTag.replace('{n}', pr)) + '</span>' : '') + (r.kind === 'consumer' ? prioArrows(i) : '') + rowMissingBadge(r) + (r.kind === 'charger' ? refBadge(refsFor(['charger'])) : (r.deviceId ? refBadge(refsFor(['consumer'], 'consumer.' + r.deviceId)) : '')) + (r.deviceId ? cmdRowBadge(r.kind === 'charger' ? 'charger.' : 'consumer.' + r.deviceId + '.') : ''), { text: rowSub(r), cls: r.deviceId && r.control !== false ? 'ok' : 'muted' }, rowBody(r, i));
     }).join('');
     host.innerHTML = styleHtml()
+      + testBoxHtml()
       + setupHeadHtml()
       + '<p class="lbl">' + esc(S.sources) + '</p><div class="ems-list">' + src + '</div>'
       + '<p class="lbl">' + esc(S.consumers) + '</p><div class="ems-list">' + rows
@@ -4069,8 +4095,6 @@
       + '<span class="swt"><input class="sw" id="ems-enabled" type="checkbox" data-ems-enable="1"' + (cfg.enabled ? ' checked' : '') + '><i></i></span></div>'
       + (cfg.enabled && ch ? '<div class="ems-st" style="margin-top:8px"><span class="ems-chip' + (modeErr ? ' bad' : '') + '">' + esc(modeLabel(ch.mine.mode)) + '</span><span class="sub" style="margin:0">' + esc(ch.mine.reason) + '</span></div>' : '')
       + (vals.length ? '<div class="ems-vals">' + vals.map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('') + '</div>' : '')
-      + '<div class="ems-st" style="margin-top:10px"><span style="flex:1;font-size:14px">' + esc(S.silent) + '</span><span class="swt"><input class="sw" id="ems-silent" type="checkbox" data-ems-silent="1"' + (silentOn ? ' checked' : '') + '><i></i></span></div>'
-      + '<p class="ems-why" style="margin-bottom:0">' + esc(S.silentHint) + '</p>'
       + (priceMissing() ? '<p class="warn">' + esc(S.noPriceDevice) + '</p>' : '') + (warn ? '<p class="warn">' + esc(warn) + '</p>' : '') + (errs ? '<p class="warn">' + esc(errs) + '</p>' : '') + '</div>';
     var rowHtml = function (x) {
       var r = x.r;
@@ -4532,6 +4556,7 @@
 
   function renderMain() {
     renderPlan();
+    renderTestNotes();
     var panel = $('ems-view-main');
     if (!panel || !state.cfg) return;
     state.renderedNoDevice = noDevice();
@@ -4869,6 +4894,7 @@
   function onClick(ev) {
     var t = ev.target;
     if (!t || !t.getAttribute) return;
+    if (up(t, 'data-ems-gotest') !== null) { goTestMode(); return; }
     var tipId = up(t, 'data-ems-tip');
     if (tipId) {
       if (ev.preventDefault) ev.preventDefault();
@@ -5088,7 +5114,7 @@
     }
     if (g('data-ems-silent') !== null) {
       var silentOn = !!t.checked;
-      api('PUT', '/ems/config', { silent: silentOn }).then(function () { state.cfg.silent = silentOn; return refreshStatus(); }).catch(function () { t.checked = !silentOn; });
+      api('PUT', '/ems/config', { silent: silentOn }).then(function () { state.cfg.silent = silentOn; renderTestNotes(); return refreshStatus(); }).catch(function () { t.checked = !silentOn; });
       return;
     }
     if (t.id === 'ems-bpw-mode') {
@@ -5208,6 +5234,7 @@
       if (host) { host.addEventListener('click', onClick); host.addEventListener('change', id === 'ems-view-devices' ? function (ev) { onChange(ev); onEdit(ev); } : onChange); }
       if (host && id === 'ems-view-devices') host.addEventListener('input', onEdit);
     });
+    ['ems-testnote-overview', 'ems-testnote-plan'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('click', onClick); });
     return Promise.all([
       load(),
       api('GET', '/ems/devices').then(function (r) { state.devices = r.devices || []; state.devicesAt = Date.now(); }).catch(function () { state.devices = []; }),

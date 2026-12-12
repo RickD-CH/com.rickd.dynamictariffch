@@ -10,28 +10,28 @@
       ref: 'Referenztarif eintragen', refD: 'Dein bisheriger Preis aus der Stromrechnung, für den Vergleich.', refGo: 'Eintragen ›',
       wait: 'Kurz warten', waitD: 'Ab der zweiten Meldung werden kWh bewertet.', waitFirst: 'Nächste Ablesung um {time}. kWh werden ab der zweiten Ablesung bewertet.',
       cardTitle: 'Kostenvergleich noch nicht eingerichtet', missingOne: 'Eine Angabe fehlt.', missingTwo: 'Zwei Angaben fehlen.',
-      next: 'Nächster Schritt:', dismiss: 'Nicht mehr anzeigen',
+      next: 'Nächster Schritt:', dismiss: 'Nicht mehr anzeigen', unsaved: 'Noch nicht gespeichert',
     },
     en: {
       meters: 'Choose your meters', metersD: 'Grid import, grid export and optionally the battery. The app reads the values itself.', metersGo: 'Choose ›',
       ref: 'Enter the reference tariff', refD: 'Your previous price from the electricity bill, for the comparison.', refGo: 'Enter ›',
       wait: 'Wait a little', waitD: 'From the second report on, kWh are priced.', waitFirst: 'Next reading at {time}. kWh are priced from the second reading on.',
       cardTitle: 'Cost comparison not set up yet', missingOne: 'One entry is missing.', missingTwo: 'Two entries are missing.',
-      next: 'Next step:', dismiss: 'Do not show again',
+      next: 'Next step:', dismiss: 'Do not show again', unsaved: 'Not saved yet',
     },
     fr: {
       meters: 'Choisir les compteurs', metersD: 'Soutirage, injection et en option la batterie. L’app lit les valeurs elle-même.', metersGo: 'Choisir ›',
       ref: 'Saisir le tarif de référence', refD: 'Votre ancien prix selon la facture d’électricité, pour la comparaison.', refGo: 'Saisir ›',
       wait: 'Patienter un peu', waitD: 'Les kWh sont évalués à partir du deuxième relevé.', waitFirst: 'Prochain relevé à {time}. Les kWh sont évalués à partir du deuxième relevé.',
       cardTitle: 'Comparaison des coûts pas encore configurée', missingOne: 'Il manque une information.', missingTwo: 'Il manque deux informations.',
-      next: 'Prochaine étape :', dismiss: 'Ne plus afficher',
+      next: 'Prochaine étape :', dismiss: 'Ne plus afficher', unsaved: 'Pas encore enregistré',
     },
     it: {
       meters: 'Scegliere i contatori', metersD: 'Prelievo, immissione e facoltativamente la batteria. L’app legge i valori da sé.', metersGo: 'Scegli ›',
       ref: 'Inserire la tariffa di riferimento', refD: 'Il prezzo precedente dalla bolletta, per il confronto.', refGo: 'Inserisci ›',
       wait: 'Attendere un attimo', waitD: 'I kWh vengono valutati dalla seconda lettura.', waitFirst: 'Prossima lettura alle {time}. I kWh vengono valutati dalla seconda lettura.',
       cardTitle: 'Confronto dei costi non ancora configurato', missingOne: 'Manca un dato.', missingTwo: 'Mancano due dati.',
-      next: 'Prossimo passo:', dismiss: 'Non mostrare più',
+      next: 'Prossimo passo:', dismiss: 'Non mostrare più', unsaved: 'Non ancora salvato',
     },
   };
   var LOCALES = { de: 'de-CH', en: 'en-GB', fr: 'fr-CH', it: 'it-CH' };
@@ -51,7 +51,7 @@
     var setup = d.setup || {};
     return {
       meters: Boolean(setup.meters) || reported,
-      ref: Boolean(total.configured),
+      ref: Boolean(setup.ref || total.configured),
       data: Boolean(total.importKwh > 0 || total.exportKwh > 0),
       nextReadAt: setup.meters ? setup.nextReadAt || null : null,
     };
@@ -107,7 +107,9 @@
       + '<button class="next-dismiss" data-setup-dismiss="1" title="' + esc(x.dismiss) + '" aria-label="' + esc(x.dismiss) + '">×</button></div>';
   }
 
+  function unsavedText(lang) { return t(lang).unsaved; }
+
   window.SetupGuide = {
-    state: state, waitText: waitText, checklistHtml: checklistHtml, costEmptyHtml: costEmptyHtml, costRefButtonHtml: costRefButtonHtml, nextStepHtml: nextStepHtml,
+    unsavedText: unsavedText, state: state, waitText: waitText, checklistHtml: checklistHtml, costEmptyHtml: costEmptyHtml, costRefButtonHtml: costRefButtonHtml, nextStepHtml: nextStepHtml,
   };
 })();
