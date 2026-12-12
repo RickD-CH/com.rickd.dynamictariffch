@@ -327,7 +327,7 @@
     "linkPreparing": "Préparation …",
     "linkWaiting": "En attente de la liaison …",
     "linkConnected": "Connecté.",
-    "linkTimeout": "La liaison n'a pas été terminée. Veuillez réessayer.",
+    "linkTimeout": "La liaison n'a pas été terminée. Veuillez réessayer. Si cela ne marche pas, demandez à votre gestionnaire de réseau si votre point de mesure est activé.",
     "linkFailed": "La liaison n'a pas pu être préparée. Veuillez réessayer.",
     "linkRetry": "Réessayer",
     "loginFailed": "La connexion n'a pas abouti. Veuillez réessayer.",

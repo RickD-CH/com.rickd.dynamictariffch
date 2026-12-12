@@ -327,7 +327,7 @@
     "linkPreparing": "Preparing …",
     "linkWaiting": "Waiting for the connection …",
     "linkConnected": "Connected.",
-    "linkTimeout": "The connection was not completed. Please try again.",
+    "linkTimeout": "The connection was not completed. Please try again. If it keeps failing, ask your grid operator whether your metering point is enabled.",
     "linkFailed": "The connection could not be prepared. Please try again.",
     "linkRetry": "Try again",
     "loginFailed": "Signing in did not work. Please try again.",

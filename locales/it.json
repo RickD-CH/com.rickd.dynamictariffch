@@ -327,7 +327,7 @@
     "linkPreparing": "Preparazione …",
     "linkWaiting": "In attesa del collegamento …",
     "linkConnected": "Collegato.",
-    "linkTimeout": "Il collegamento non è stato completato. Riprova.",
+    "linkTimeout": "Il collegamento non è stato completato. Riprova. Se non funziona, chiedi al tuo gestore di rete se il tuo punto di misura è abilitato.",
     "linkFailed": "Non è stato possibile preparare il collegamento. Riprova.",
     "linkRetry": "Riprova",
     "loginFailed": "L'accesso non è riuscito. Riprova.",

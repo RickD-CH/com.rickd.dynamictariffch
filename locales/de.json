@@ -327,7 +327,7 @@
     "linkPreparing": "Vorbereiten …",
     "linkWaiting": "Warte auf die Verbindung …",
     "linkConnected": "Verbunden.",
-    "linkTimeout": "Die Verbindung wurde nicht abgeschlossen. Bitte nochmals versuchen.",
+    "linkTimeout": "Die Verbindung wurde nicht abgeschlossen. Bitte nochmals versuchen. Klappt es nicht, frag deinen Netzbetreiber, ob dein Messpunkt freigeschaltet ist.",
     "linkFailed": "Die Verbindung konnte nicht vorbereitet werden. Bitte nochmals versuchen.",
     "linkRetry": "Nochmals versuchen",
     "loginFailed": "Die Anmeldung hat nicht geklappt. Bitte nochmals versuchen.",
