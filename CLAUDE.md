@@ -62,7 +62,7 @@ homey app install
 - **Gesamtpreis = `integrated_complete`** (inkl. Gemeindeabgabe, entspricht dem alten v2-`integrated`),
   DSO = `dso_complete`. Das Mapping steckt in `lib/InnostromClient.js`.
 - **403 = Token ODER Messpunktnummer falsch.** In der UI beides nennen.
-- **Leerer Folgetag** (`prices: []`) ist normal vor ca. 16:00. Kein Fehler, später nochmals abfragen.
+- **Leerer Folgetag** (`prices: []`) ist normal vor ca. 17:00 (bis 9.12.2026: 16:00). Kein Fehler, später nochmals abfragen.
 - **Timer** nur über `this.homey.setTimeout` / `clearTimeout`, damit sie beim Entladen aufgeräumt
   werden. Viertelstunden-Tick jeweils neu auf die nächste Grenze planen (kein `setInterval`).
 - **Keine Laufzeit-Abhängigkeiten** (Node ≥ 18 hat `fetch` global). Dev-Dependencies sind ok.

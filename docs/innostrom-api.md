@@ -121,7 +121,7 @@ Das Fehlerfeld heisst in v3 `error` (v2: `message`).
    `new Date()` parsen, nie als String vergleichen.
 3. **Folgetag vor der Berechnung:** `200` mit `"prices": []` und `"publication_timestamp": null`. Das
    ist kein Fehler.
-4. **Berechnungszeit:** täglich zwischen 13:00 und 16:00 für den Folgetag, Auslieferung ab 16:00.
+4. **Berechnungszeit:** täglich zwischen 13:00 und 16:45 für den Folgetag, Auslieferung ab 17:00 (seit 10.12.2026; vorher 16:00, verschoben wegen der Publikation der EZB-Wechselkurse).
    Bis Mitternacht nichts da → es gilt der Einheitstarif des Standardprodukts.
 5. **Historie:** Abfragen über längere Zeiträume funktionierten, ein Limit wurde nicht gefunden.
    Trotzdem nur so viel abfragen wie nötig (heute + morgen).

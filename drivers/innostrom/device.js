@@ -345,7 +345,7 @@ class InnostromDevice extends Homey.Device {
       this._retryTimer = this.homey.setTimeout(() => this._runDailyFetch(), 15 * 60 * 1000);
       this._status.nextPlanned = Date.now() + 15 * 60 * 1000;
     } else {
-      this.log('Tagesabruf: Folgetag fehlt, nächster Versuch zum Tagesabruf (16:05)');
+      this.log('Tagesabruf: Folgetag fehlt, nächster Versuch zum Tagesabruf (17:05)');
       this._scheduleDailyFetch();
     }
 

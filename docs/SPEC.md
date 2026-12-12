@@ -80,7 +80,7 @@ Rp./kWh mit 2 Dezimalen, weil das in der Schweiz üblich ist).
 1. **onInit:** Store aus `this.getStoreValue('slots')` laden (`PriceStore.fromJSON`), dann sofort
    heute + morgen abrufen (`getPrices` mit `from = lokale Mitternacht heute`,
    `to = lokale Mitternacht übermorgen`, `tariffType = 'all'`).
-2. **Täglich ab 16:05:** Folgetag abrufen. Wenn nicht vollständig (`hasFullDay(morgen) === false`),
+2. **Täglich ab 17:05** (bis 9.12.2026: 16:05): Folgetag abrufen. Wenn nicht vollständig (`hasFullDay(morgen) === false`),
    alle 15 Min wiederholen bis 23:45. Danach `alarm_no_tomorrow = true` → Fallback-Preis.
 3. **Viertelstunden-Tick:** mit `this.homey.setTimeout` genau auf die nächste Viertelstunde
    (+ 2 s) planen, nicht mit `setInterval` (Drift). Bei jedem Tick Capabilities aktualisieren und
