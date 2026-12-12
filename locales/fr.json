@@ -1,6 +1,6 @@
 {
   "device": {
-    "unavailableAuth": "Identifiants invalides (numéro du point de mesure ou jeton). Veuillez les corriger dans les réglages de l'appareil.",
+    "unavailableAuth": "Accès refusé (numéro de point de mesure ou connexion/token). Reconnectez l’appareil avec « Réparer » ; un token API se modifie aussi dans les réglages de l’appareil.",
     "logAmongCheapestIncomplete": "is_among_cheapest : prix de la fenêtre incomplets, évalué comme faux",
     "logAmongMostExpensiveIncomplete": "is_among_most_expensive : prix de la fenêtre incomplets, évalué comme faux",
     "logInCheapestBlockIncomplete": "is_in_cheapest_block : prix de la fenêtre incomplets, évalué comme faux",
@@ -41,7 +41,8 @@
     "negative": "Prix négatif",
     "cheapBlock": "Bloc de 2 h le moins cher",
     "tomorrow": "demain",
-    "importToggle": "Soutirage"
+    "importToggle": "Soutirage",
+    "noPrices": "Pas encore de prix du gestionnaire de réseau. L’app redemande d’elle-même."
   },
   "costWidget": {
     "loading": "Chargement…",
@@ -61,7 +62,8 @@
     "setupWhere": "Réglages de l’app → onglet « Réglages » (guide inclus)",
     "legendDyn": "Dynamique",
     "legendRef": "Référence",
-    "curveTitle": "Coût net aujourd’hui"
+    "curveTitle": "Coût net aujourd’hui",
+    "baseFee": "dont taxe de base : CHF {f}"
   },
   "priceList": {
     "loading": "Chargement…",
@@ -106,7 +108,7 @@
   "fuseWidget": {
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger le raccordement.",
-    "noEms": "La gestion de l’énergie n’est pas configurée.",
+    "noEms": "La gestion de l’énergie n’est pas configurée (réglages de l’app → Setup → EMS).",
     "off": "La protection du raccordement est désactivée. Activez-la dans les réglages de l’app sous Setup → EMS → Protection du raccordement.",
     "wait": "En attente des premières mesures…",
     "noPhases": "Courants de phase illisibles. Vérifiez le compteur sous Setup → EMS → Protection du raccordement.",
@@ -126,7 +128,7 @@
   "consumersWidget": {
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger les consommateurs.",
-    "noEms": "La gestion de l’énergie n’est pas configurée.",
+    "noEms": "La gestion de l’énergie n’est pas configurée (réglages de l’app → Setup → EMS).",
     "none": "Aucun consommateur configuré.",
     "test": "Mode test",
     "car": "Voiture",
@@ -180,7 +182,7 @@
   "protocolWidget": {
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger le journal.",
-    "noEms": "La gestion de l’énergie n’est pas configurée.",
+    "noEms": "La gestion de l’énergie n’est pas configurée (réglages de l’app → Setup → EMS).",
     "test": "Mode test",
     "none": "Aucune entrée pour l’instant.",
     "allSim": "Mode test : toutes les entrées sont simulées.",
@@ -303,13 +305,13 @@
       "dhwSetpoint": "Eau chaude : la consigne est à {{actual}} °C au lieu de {{expected}} °C et n’a pas pu être rétablie. Veuillez vérifier la pompe à chaleur.",
       "batteryFollowCharge": "Batterie : la commande de charge reste sans effet (l’état de charge et la puissance ne changent pas). Causes possibles : pilotage à distance chez le fabricant, limite de puissance de l’appareil ou connexion interrompue. Veuillez vérifier la batterie et le Flow.",
       "batteryFollowLock": "Batterie : la batterie se décharge malgré le blocage de décharge envoyé. Causes possibles : pilotage à distance chez le fabricant, limite de puissance de l’appareil ou connexion interrompue. Veuillez vérifier la batterie et le Flow.",
-      "refs": "Gestion de l’énergie : {{n}} référence(s) à des appareils ou Flows supprimés. Veuillez vérifier les réglages de l’app sous Gestion de l’énergie."
+      "refs": "Gestion de l’énergie : {{n}} référence(s) à des appareils ou Flows supprimés. Veuillez vérifier les réglages de l’app sous Setup → EMS."
     }
   },
   "pair": {
     "chooseTitle": "Comment souhaitez-vous vous connecter ?",
     "chooseLogin": "Se connecter avec le numéro du point de mesure",
-    "chooseLoginHint": "Vous vous connectez auprès de votre gestionnaire de réseau. Le numéro du point de mesure figure sur votre facture. Avant la connexion, Homey affiche « Vous quittez l'application Homey » : appuyez sur « Continuer ».",
+    "chooseLoginHint": "Recommandé. Vous vous connectez auprès de votre gestionnaire de réseau. Le numéro du point de mesure figure sur votre facture. Avant la connexion, Homey affiche « Vous quittez l'application Homey » : appuyez sur « Continuer ».",
     "chooseToken": "Avec un jeton API",
     "chooseTokenHint": "Numéro du point de mesure et jeton API reçus de votre gestionnaire de réseau.",
     "pendingTitle": "Connexion inachevée trouvée",

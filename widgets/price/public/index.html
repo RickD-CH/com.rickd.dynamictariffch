@@ -158,7 +158,7 @@
 
       // A handful of evenly spaced time labels rather than one per slot (96-192 of them).
       var lastIdx = slots.length - 1;
-      var idxs = [0, Math.floor(lastIdx * 0.25), Math.floor(lastIdx * 0.5), Math.floor(lastIdx * 0.75), lastIdx];
+      var idxs = [0, Math.round(slots.length * 0.25), Math.round(slots.length * 0.5), Math.round(slots.length * 0.75), lastIdx].map(function (i) { return Math.min(i, lastIdx); });
       var seen = {};
       var labelSpans = idxs.filter(function (idx) {
         if (seen[idx]) return false;
@@ -222,7 +222,8 @@
         '</div>' +
         (data.cheapBlock ? '<div class="cheap"><span>' + escapeHtml(Homey.__('widget.cheapBlock')) + ': <b>' + (data.cheapBlock.tomorrow ? escapeHtml(Homey.__('widget.tomorrow')) + ' ' : '') + data.cheapBlock.start + '–' + data.cheapBlock.end + '</b></span><span>Ø ' + data.cheapBlock.avg.toFixed(1) + ' Rp.</span></div>' : '') +
         chartHtml(data.slots) +
-        (data.noTomorrow ? '<div class="warn">⚠ ' + Homey.__('widget.noTomorrow') + '</div>' : '') +
+        (data.total == null ? '<div class="warn">' + Homey.__('widget.noPrices') + '</div>'
+          : data.noTomorrow ? '<div class="warn">⚠ ' + Homey.__('widget.noTomorrow') + '</div>' : '') +
         '<div class="footer">' +
           '<span class="last-update">' + (data.lastUpdate ? Homey.__('widget.lastUpdate') + ' ' + escapeHtml(data.lastUpdate) : '') + '</span>' +
           (hasImport ? '<button class="toggle' + (showImport ? ' on' : '') + '" id="toggle-import">' + escapeHtml(Homey.__('widget.importToggle')) + '</button>' : '') +

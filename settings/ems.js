@@ -11,15 +11,15 @@
     de: {
       tab: 'Ausblick', subMain: 'Betrieb',             noDevice: 'Das Energiemanagement ist noch nicht eingerichtet. Füge in Homey unter «Geräte» → «+» → «Dynamischer Stromtarif CH & EMS» das Gerät «Energiemanagement» hinzu.',
       devicesSec: 'Energiemanagement einrichten', sources: 'DATENQUELLEN', consumers: 'VERBRAUCHER',
-      stOff: 'Ausgeschaltet', stTest: 'Läuft, aber noch kein Gerät ist zum Steuern freigegeben', stLive: 'Läuft und steuert',
-      stWarn: 'Läuft mit Warnung', switchHint: 'Schalter ein: das Energiemanagement steuert dieses Gerät. Aus: es lässt das Gerät in Ruhe. Solange der Silent-Modus an ist, wird nur simuliert.',
+      stOff: 'Energiemanagement ausgeschaltet', stTest: 'Läuft, aber noch kein Gerät ist zum Steuern freigegeben', stLive: 'Läuft und steuert',
+      stWarn: 'Läuft mit Warnung', switchHint: 'Schalter ein: das Energiemanagement steuert dieses Gerät. Aus: es lässt das Gerät in Ruhe. Solange der Testmodus an ist, wird nur simuliert.',
       pvLbl: 'PV', gridLbl: 'Netz', batLbl: 'Batterie',
       noConsumers: 'Noch kein Verbraucher eingetragen.',
       plan: 'PLAN', planToday: 'Heute', planTomorrow: 'Morgen', planPrice: 'Preis in Rp./kWh', planPv: 'Solar-Prognose', planNow: 'jetzt',
       planBlock: 'Günstigster Block (2 h)', planBlockNow: 'Günstigster Block ab jetzt (2 h)', planPvKwh: 'Solar erwartet', planPriceRange: 'Preis min bis max', planNoPrices: 'Für diesen Tag sind noch keine Preise da.',
       planBat: 'Batterie (Plan)', planBatAdvice: 'Empfehlung, wird nicht gesteuert', planBatLive: 'gesteuert', planWallbox: 'Wallbox (Verlauf)', planWallboxCar: 'Wallbox und E-Auto (Verlauf und Plan)', planChError: 'Fehler', planTo: 'bis', planTest: 'simuliert', planPlanned: 'geplant',
       planCheap: 'günstig', planNormal: 'normal', planExp: 'teuer', planBatCharge: 'Netzladen', planBatHold: 'Halten (Entladung gesperrt)', planBatNormal: 'Normal', planOn: 'ein',
-      planNote: 'Die Batterie zeigt den Plan des Planers (laufend neu gerechnet). Ausgeführt wird er nur, wenn die Batteriesteuerung eingeschaltet ist. Wallbox und Verbraucher regeln nach dem aktuellen Überschuss: hier siehst du, was sie getan haben. Im Silent-Modus ist alles nur Simulation.',
+      planNote: 'Die Batterie zeigt den Plan des Planers (laufend neu gerechnet). Ausgeführt wird er nur, wenn die Batteriesteuerung eingeschaltet ist. Wallbox und Verbraucher regeln nach dem aktuellen Überschuss: hier siehst du, was sie getan haben. Im Testmodus ist alles nur Simulation.',
             carCal: 'Wochenvorlage (Mo bis So)', carCalHint: 'Gilt jede Woche. Ein Eintrag für «Heute» oder «Morgen» oben übersteuert den Tag. Änderungen werden sofort gespeichert.', carCalSaving: 'speichert ...', carCalSaved: 'gespeichert', carSetupHint: 'Ziele, «Heute/Morgen» und die Wochenvorlage stellst du unter «Ausblick» ein.',
       carDays: { mon: 'Mo', tue: 'Di', wed: 'Mi', thu: 'Do', fri: 'Fr', sat: 'Sa', sun: 'So' }, carTime: 'Abfahrt', carSoc: 'Ziel %',
       carHoliday: 'Ferien: keine Ladeziele (Solar lädt weiter)', carHolidayOn: 'Ferien', carHolidayUntilShort: 'bis', carHolidayOpen: 'bis ausgeschaltet', carHolidayUntil: 'bis und mit (optional, leer = bis ausgeschaltet)', carGrid: 'Netz nachladen, wenn die Sonne bis zur Abfahrt nicht reicht', carGridHint: 'Ein: die App lädt in den günstigsten Viertelstunden bis zur Abfahrt. Aus: nur Solarstrom.',
@@ -27,8 +27,8 @@
       carSt: { none: 'Kein Ziel', no_soc: 'Ladestand unbekannt', no_capacity: 'Batteriegrösse fehlt (Einrichten → E-Auto)', reached: 'Ziel erreicht', solar_only: 'Nur Solarstrom', planned: 'Geplant', short: 'Reicht nicht ganz bis zur Abfahrt' },
       carNotConnected: 'nicht angesteckt', carBadgeCharging: 'lädt', carBadgePlugged: 'angesteckt', carBadgeReached: 'Ziel erreicht', carOverride: 'Heute oder morgen anders (übersteuert die Vorlage)', carToday: 'Heute', carTomorrow: 'Morgen', carCharge: 'laden',
       carApply: 'Übernehmen', carClear: 'Vorlage gilt wieder', carSaved: 'Gespeichert',
-      silent: 'Silent-Modus: nur simulieren', silentHint: 'Ein: es wird nichts geschaltet. Protokoll und Ausblick zeigen, was passieren würde. Aus: die Geräte mit eingeschaltetem Schalter werden wirklich gesteuert.',
-      stSilent: 'Silent-Modus: es wird nur simuliert', silentTag: 'Silent',
+      silent: 'Testmodus: nur simulieren', silentHint: 'Ein: es wird nichts geschaltet. Protokoll und Ausblick zeigen, was passieren würde. Aus: die Geräte mit eingeschaltetem Schalter werden wirklich gesteuert.',
+      stError: 'Fehler: bitte prüfen', stSilent: 'Energiemanagement ein: es wird nur simuliert', silentTag: 'Testmodus',
       batCtl: 'Batterie steuern', batCtlOn: 'Batterie über das Energiemanagement steuern',                         batCtlWarn: 'Nur ein System darf die Batterie steuern. Schalte die Batteriesteuerung im anderen Energiemanagement und eigene Batterie-Flows aus, bevor du live schaltest.',
       bpMode: 'Spitzenstunden', bpModeAuto: 'automatisch (Fahrplan)', bpModeFixed: 'feste Anzahl Stunden',
       bpModeAutoHint: 'Der Fahrplan gibt die Ladung in die teuersten Viertelstunden bis zum nächsten Nachladen (nachts günstig aus dem Netz oder tagsüber von der Sonne) und lädt nur nach, wenn es sich trotz Verlust lohnt. Wie viele Stunden das sind, ergibt sich aus Ladung und Verbrauch.',
@@ -55,7 +55,7 @@
       secCar: 'E-AUTO', secWallbox: 'WALLBOX', secBat: 'HAUSBATTERIE',
       carWaiting: 'Daten folgen mit dem nächsten Lauf', autoCharge: 'Automatisch laden', autoChargeOff: 'Aus: die Wallbox läuft wie bisher (eigene App oder Flows)', autoChargeNoCar: 'Kein Auto angesteckt',
       cnLimit: 'Grenze', cnNone: 'bis zum Abstecken', cnNoneManual: 'bis ausgeschaltet', cnSoc: 'bis Ladestand (%)', cnKwh: 'bis Energie (kWh)', cnUntil: 'bis', cnNow: 'jetzt', cnLoaded: 'geladen', cnHint: 'Sofort laden lädt mit voller Leistung, egal zu welchem Preis, und geht bei der Grenze von selbst aus.',
-      logCmdOnly: 'nur Schaltungen', logAllSim: 'Silent-Modus: alle Einträge sind simuliert.', logOnWord: 'ein', logOffWord: 'aus', logStartWord: 'gestartet', logTestTag: 'simuliert',
+      logCmdOnly: 'nur Schaltungen', logAllSim: 'Testmodus: alle Einträge sind simuliert.', logOnWord: 'ein', logOffWord: 'aus', logStartWord: 'gestartet', logTestTag: 'simuliert',
             maxConsumers: 'Höchstens 8 gesteuerte Verbraucher. Entferne einen oder führe weitere als reine Kostenzähler (ohne Gerät zum Schalten).',
       srcCar: 'E-Auto', whyCar: 'Optional, empfohlen mit Wallbox. Mit dem Ladestand des Autos (aus der App deines Autos) kannst du Aufträge als «Ziel-Ladestand bis Uhrzeit» planen. Ohne läuft alles weiter, dann gibst du die Energie in kWh an.',
       carCap: 'Batteriegrösse des Autos (kWh)', carFallback: 'Ohne Ladestand: Energie je Abfahrt (kWh)', carFallbackH: 'Für Autos, die ihren Ladestand nicht an Homey melden. Die App lädt dann bis zu jeder Abfahrt aus der Wochenvorlage so viel Energie in den günstigsten Viertelstunden. Was seit dem Einstecken schon geladen wurde, wird abgezogen. Der Ziel-Ladestand in % gilt dann nicht. 0 = aus, dann lädt das Auto nur mit Solarstrom oder mit «Sofort laden». Liefert das Auto einen Ladestand, gilt immer der Ladestand.', carSocLbl: 'E-Auto', carNow: 'E-Auto jetzt', pvTargetSoc: 'Ziel-Ladestand (%, statt Energie)', pvNeedCarSoc: 'Der Ladestand des E-Autos ist unbekannt (Setup → E-Auto)', pvNeedCarCap: 'Batteriegrösse des E-Autos fehlt (Setup → E-Auto)',
@@ -91,7 +91,7 @@
       pvR_prices_missing: 'Für diese Frist sind noch nicht alle Preise bekannt', pvR_too_expensive: 'Unter dem Höchstpreis gibt es nicht genug Viertelstunden', pvR_too_short: 'Bis dahin reicht die Zeit nicht',
       pvR_no_block: 'Es gibt keinen zusammenhängenden Block unter dem Höchstpreis', pvR_deadline_passed: 'Die Frist ist schon vorbei', pvHave: 'möglich', pvOf: 'von',
       pvSave: 'Übernehmen', pvJobs: 'AKTIVE AUFTRÄGE', pvJobWord: 'Auftrag', pvRemove: 'Entfernen', pvUntilShort: 'bis', pvRunningNow: 'läuft jetzt', pvPlannedAt: 'geplant', pvWaiting: 'wartet auf Preise',
-      pvProgress: 'Viertelstunden gelaufen', pvJobNote: 'Aufträge werden bei jedem Lauf mit den aktuellen Preisen neu geplant. Im Silent-Modus wird nur simuliert.', pvSaveFailed: 'Konnte nicht gespeichert werden',
+      pvProgress: 'Viertelstunden gelaufen', pvJobNote: 'Aufträge werden bei jedem Lauf mit den aktuellen Preisen neu geplant. Im Testmodus wird nur simuliert.', pvSaveFailed: 'Konnte nicht gespeichert werden',
       pvSavedOk: 'Auftrag übernommen',
       setupReady: 'Bereit: alle Pflicht-Quellen sind gewählt', setupMissing: 'Es fehlt noch:',
       setupNoBat: 'Ohne Hausbatterie läuft das Energiemanagement trotzdem: Wallbox und Verbraucher laden nach Überschuss. Modi nach Batteriestand sind dann nicht möglich.',
@@ -105,7 +105,7 @@
       fuseThrottle: 'Wallbox drosseln, damit keine Phase über die Grenze geht', fuseThrottleHint: 'Die Wallbox bekommt höchstens den Strom, der auf der knappsten Phase noch frei ist. Gilt, wenn das Energiemanagement die Wallbox steuert.',
       fuseHold: 'Wartezeit vor dem Ausschalten (s)', fuseRestore: 'Freigabe nach (min unter der Grenze)', fuseShedTitle: 'BEI ÜBERLAST DER REIHE NACH AUSSCHALTEN', fuseShedNone: 'Keine Geräte gewählt.', fuseAdd: 'Hinzufügen', fuseAddPick: '- Gerät oder Flow wählen -',
       fuseHowTitle: 'Wie ausschalten?', fuseAutoLbl: 'Automatisch', fuseAutoOnoff: 'Automatisch erkannt: Ein/Aus-Capability.', fuseAutoThermostat: 'Automatisch erkannt: Thermostat-Modus auf «Aus».', fuseAutoNone: 'Keine passende Capability erkannt - bitte einen Flow wählen.', fuseAutoCharger: 'Automatisch: Ladevorgang wird gestoppt.',
-      fuseUp: 'nach oben', fuseDel: 'Entfernen', fuseFlow: 'Flow', fuseLive: 'Schutz live (sonst nur simulieren)', fuseLiveHint: 'Live schaltet der Schutz die gewählten Geräte wirklich aus. Der Silent-Modus hat Vorrang. Vorher die entsprechenden Zweige in eigenen Flows ausschalten, damit nur ein System schaltet.',
+      fuseUp: 'nach oben', fuseDel: 'Entfernen', fuseFlow: 'Flow', fuseLive: 'Schutz live (sonst nur simulieren)', fuseLiveHint: 'Live schaltet der Schutz die gewählten Geräte wirklich aus. Der Testmodus hat Vorrang. Vorher die entsprechenden Zweige in eigenen Flows ausschalten, damit nur ein System schaltet.',
             tgtSource: 'Zieltemperatur', tgtManual: 'Fest eingestellt', tgtDevice: 'Aus der Wärmepumpe (WW-Soll)', tgtDev: 'Gerät und Wert (WW-Soll der Wärmepumpe)', tgtTol: 'Toleranz unter WW-Soll (K)', tgtHyst: 'Hysterese der Wärmepumpe (K, optional)',
       tgtHystH: 'Die Wärmepumpe schaltet das Warmwasser erst bei WW-Soll PLUS Hysterese ab (Parameter «Hysterese», P32 unter Warmwasser/Parameter). Dieser Wert ist per Modbus nicht lesbar: hier von Hand eintragen. 0 = nicht berücksichtigen.',
       tgtSrcH: 'Die Wärmepumpe heizt selbst nur bis zu ihrem WW-Soll (plus Hysterese) und schaltet dann ab. Ein festes Ziel darüber wird nie erreicht. «Aus der Wärmepumpe» beendet bei WW-Soll plus Hysterese minus Toleranz. Über ca. 50 °C springt der Heizstab an.',
@@ -120,7 +120,7 @@
       dhwBelow: 'Nur starten unter Warmwasser (°C)', dhwBelowH: 'Nur wenn das Warmwasser unter diesem Wert liegt (0 = immer). Ohne Temperatur-Messwert startet es nicht.',
       dhwSkipPv: 'Nicht starten, wenn die Sonne reicht', dhwSkipPvKwh: 'Sonne reicht ab Prognose (kWh, Rest heute)', dhwSkipUntil: 'Sonnenprognose zählt bis', dhwSkipPvH: 'Lohnt sich nicht, per Preis zu starten, wenn die Sonne heute noch genug liefert (Rest-Prognose).', dhwSkipUntilH: 'Bis zu dieser Uhrzeit zählt die Sonnenprognose, danach darf der Preis starten.',
       dhwTarget: 'Beenden ab Warmwasser (°C)', dhwTargetH: 'Erreicht das Warmwasser diese Temperatur, wird zurück auf Normal gesetzt. Der eigentliche Zielwert steht in der Wärmepumpe selbst.', dhwMinRunH: 'Einmal gestartet läuft das Programm mindestens so lange. Nur Zieltemperatur, Betriebsart oder Sonne (SG-Ready) beenden früher.',
-      dhwLive: 'Warmwasser-Programm live (sonst nur simulieren)', dhwLiveHint: 'Live startet es das Programm wirklich. Der Silent-Modus hat Vorrang. Vorher einen bestehenden Flow dafür ausschalten, damit nur ein System schaltet.',
+      dhwLive: 'Warmwasser-Programm live (sonst nur simulieren)', dhwLiveHint: 'Live startet es das Programm wirklich. Der Testmodus hat Vorrang. Vorher einen bestehenden Flow dafür ausschalten, damit nur ein System schaltet.',
       hpBoss: 'Wichtig: Die Wärmepumpe bleibt unabhängig von diesen Einstellungen der Chef. Die App gibt nur Signale und Sollwerte (SG-Ready-Empfehlung, Warmwasser-Soll). Ob und wie die Wärmepumpe heizt, entscheidet allein ihre eigene Regelung mit Hysterese, Schutzfunktionen und EVU-Sperre. Dieses Programm ist für Fortgeschrittene: Wer es einfacher will, nutzt nur SG-Ready mit Sonne oder baut sich die Logik selbst mit Advanced Flows (die App liefert dafür die Auslöser «Befehl» und «Warmwasser-Soll soll gesetzt werden»).',
       sgTitle: 'BOILER / WÄRMEPUMPE (SG-READY)', sgRow: 'SG-Ready-Steuerung', sgOff: 'aus', sgOn: 'SG-Ready steuern', sgWhy: 'Schaltet die Einschaltempfehlung (0:1) der Wärmepumpe, wenn die Sonne oder ein voller Akku das Warmwasser bezahlen. Normalbetrieb (0:0) ist der Ausgangszustand. Den günstigen Preis gibt es separat im Bereich darunter.',
       sgBasis: 'Steuerungsbasis', sgBasisPv: 'Solarleistung (PV-Produktion)', sgBasisExport: 'Netzeinspeisung', sgBasisH: 'Solarleistung = was die PV produziert (sinnvoll mit Hausakku, der den Überschuss sonst schluckt). Netzeinspeisung = was ins Netz fliesst.',
@@ -144,7 +144,7 @@
       sgSetupH: 'Anschluss und Wärmepumpe: Nur potenzialfreie Kontakte verwenden und nie Netzspannung an die SG-Eingänge legen. Den Anschluss macht eine Elektrofachperson. Die Relais so einstellen, dass sie nach einem Stromausfall aus sind, dann läuft die Wärmepumpe im Normalbetrieb weiter. SG-Ready muss im Menü der Wärmepumpe eingeschaltet sein. Dort wird oft auch eingestellt, um wie viel Grad sie bei 0:1 und 1:1 höher heizt. Manche Wärmepumpen reagieren erst nach einigen Minuten, deshalb gibt es eine Mindestlaufzeit. Mit «Zustand von der Wärmepumpe übernehmen» siehst du, ob sie das Signal erkannt hat.',
       sgRecRelay: 'Relais Empfehlung (0:1)', sgForceRelay: 'Relais Zwangsladung (nur bei 1:1)', sgFlowNormal: 'Flow Normalbetrieb (0:0)', sgFlowBoost: 'Flow Empfehlung (0:1)', sgFlowForced: 'Flow Zwangsladung (1:1)',
       sgLive: 'SG-Ready live (sonst nur simulieren)',
-      sgLiveHint: 'Live schaltet die Steuerung wirklich. Der Silent-Modus hat Vorrang. Vorher den bisherigen Flow ausschalten, damit nur ein System schaltet.', sgState: { off: 'Normalbetrieb (0:0)', boost: 'Empfehlung (0:1)', forced: 'Zwangsladung (1:1)', dhw: 'Warmwasser-Programm' },
+      sgLiveHint: 'Live schaltet die Steuerung wirklich. Der Testmodus hat Vorrang. Vorher den bisherigen Flow ausschalten, damit nur ein System schaltet.', sgState: { off: 'Normalbetrieb (0:0)', boost: 'Empfehlung (0:1)', forced: 'Zwangsladung (1:1)', dhw: 'Warmwasser-Programm' },
       tips: {
         mode: 'Wann das Gerät läuft: bei Überschuss, voller Batterie, ab einem Ladestand oder als Programm mit einem Start.',
         fullSoc: 'Einschalten, sobald der Hausakku mindestens so voll ist.',
@@ -224,8 +224,8 @@
     en: {
       tab: 'Outlook', subMain: 'Operation',             noDevice: 'Energy management is not set up yet. In Homey go to Devices → "+" → "Swiss Dynamic Tariff & EMS" and add the "Energy management" device.',
       devicesSec: 'Set up energy management', sources: 'DATA SOURCES', consumers: 'CONSUMERS',
-      stOff: 'Switched off', stTest: 'Running, but no device is released for control yet', stLive: 'Running and controlling',
-      stWarn: 'Running with a warning', switchHint: 'Switch on: the energy management controls this device. Off: it leaves the device alone. While silent mode is on, everything is only simulated.',
+      stOff: 'Energy management switched off', stTest: 'Running, but no device is released for control yet', stLive: 'Running and controlling',
+      stWarn: 'Running with a warning', switchHint: 'Switch on: the energy management controls this device. Off: it leaves the device alone. While test mode is on, everything is only simulated.',
       pvLbl: 'PV', gridLbl: 'Grid', batLbl: 'Battery',
       noConsumers: 'No consumer yet.',
       plan: 'PLAN', planToday: 'Today', planTomorrow: 'Tomorrow', planPrice: 'Price in Rp./kWh', planPv: 'Solar forecast', planNow: 'now',
@@ -240,8 +240,8 @@
       carSt: { none: 'No target', no_soc: 'Charge level unknown', no_capacity: 'Battery size missing (Set up → EV)', reached: 'Target reached', solar_only: 'Solar only', planned: 'Planned', short: 'Not quite enough before departure' },
       carNotConnected: 'not plugged in', carBadgeCharging: 'charging', carBadgePlugged: 'plugged in', carBadgeReached: 'target reached', carOverride: 'Different today or tomorrow (overrides the template)', carToday: 'Today', carTomorrow: 'Tomorrow', carCharge: 'charge',
       carApply: 'Apply', carClear: 'Use the template again', carSaved: 'Saved',
-      silent: 'Silent mode: simulate only', silentHint: 'On: nothing is switched. Log and outlook show what would happen. Off: devices with their switch on are really controlled.',
-      stSilent: 'Silent mode: only simulating', silentTag: 'silent',
+      silent: 'Test mode: simulate only', silentHint: 'On: nothing is switched. Log and outlook show what would happen. Off: devices with their switch on are really controlled.',
+      stError: 'Error: please check', stSilent: 'Energy management on: only simulating', silentTag: 'test mode',
       batCtl: 'Control the battery', batCtlOn: 'Control the battery through energy management',                         batCtlWarn: 'Only one system may control the battery. Switch off battery control in the other energy management and your own battery flows before going live.',
       bpMode: 'Peak hours', bpModeAuto: 'automatic (schedule)', bpModeFixed: 'fixed number of hours',
       bpModeAutoHint: 'The schedule puts the charge into the most expensive quarter-hours until the next recharge (cheap from the grid at night or from the sun during the day) and only charges from the grid when it pays off despite losses. How many hours that is follows from charge and consumption.',
@@ -268,7 +268,7 @@
       secCar: 'EV', secWallbox: 'EV CHARGER', secBat: 'HOME BATTERY',
       carWaiting: 'Data follows with the next run', autoCharge: 'Charge automatically', autoChargeOff: 'Off: the charger works as before (own app or flows)', autoChargeNoCar: 'No car plugged in',
       cnLimit: 'Limit', cnNone: 'until unplugged', cnNoneManual: 'until switched off', cnSoc: 'up to charge level (%)', cnKwh: 'up to energy (kWh)', cnUntil: 'up to', cnNow: 'now', cnLoaded: 'charged', cnHint: 'Charge now charges at full power regardless of the price and switches itself off at the limit.',
-      logCmdOnly: 'switching only', logAllSim: 'Silent mode: all entries are simulated.', logOnWord: 'on', logOffWord: 'off', logStartWord: 'started', logTestTag: 'simulated',
+      logCmdOnly: 'switching only', logAllSim: 'Test mode: all entries are simulated.', logOnWord: 'on', logOffWord: 'off', logStartWord: 'started', logTestTag: 'simulated',
             maxConsumers: 'At most 8 controlled consumers. Remove one or keep further ones as cost meters only (without a device to switch).',
       srcCar: 'EV', whyCar: 'Optional, recommended with a charger. With the car\'s state of charge (from your car\'s app) you can plan jobs as "target charge by time". Without it everything keeps working, then you enter the energy in kWh.',
       carCap: 'Car battery size (kWh)', carFallback: 'Without charge level: energy per departure (kWh)', carFallbackH: 'For cars that do not report their charge level to Homey. The app then charges this much energy in the cheapest quarter-hours before every departure from the weekly template. What has already been charged since plugging in is deducted. The target charge level in % does not apply then. 0 = off, then the car only charges with solar power or with "Charge now". If the car reports a charge level, the charge level always applies.', carSocLbl: 'EV', carNow: 'EV now', pvTargetSoc: 'Target charge (%, instead of energy)', pvNeedCarSoc: 'The EV charge level is unknown (Setup → EV)', pvNeedCarCap: 'Car battery size is missing (Setup → EV)',
@@ -304,7 +304,7 @@
       pvR_prices_missing: 'Not all prices are known for this deadline yet', pvR_too_expensive: 'Not enough quarter-hours under the maximum price', pvR_too_short: 'There is not enough time until then',
       pvR_no_block: 'There is no continuous block under the maximum price', pvR_deadline_passed: 'The deadline has already passed', pvHave: 'possible', pvOf: 'of',
       pvSave: 'Apply', pvJobs: 'ACTIVE JOBS', pvJobWord: 'job', pvRemove: 'Remove', pvUntilShort: 'by', pvRunningNow: 'running now', pvPlannedAt: 'planned', pvWaiting: 'waiting for prices',
-      pvProgress: 'quarter-hours run', pvJobNote: 'Jobs are re-planned on every run with the current prices. In silent mode they are only simulated.', pvSaveFailed: 'Could not be saved',
+      pvProgress: 'quarter-hours run', pvJobNote: 'Jobs are re-planned on every run with the current prices. In test mode they are only simulated.', pvSaveFailed: 'Could not be saved',
       pvSavedOk: 'Job applied',
       setupReady: 'Ready: all required sources are chosen', setupMissing: 'Still missing:',
       setupNoBat: 'Without a home battery energy management still works: the EV charger and consumers charge from surplus. Modes by battery level are then not possible.',
@@ -318,7 +318,7 @@
       fuseThrottle: 'Throttle the EV charger so that no phase exceeds the limit', fuseThrottleHint: 'The charger gets at most the current still free on the tightest phase. Applies when the energy management controls the charger.',
       fuseHold: 'Wait before switching off (s)', fuseRestore: 'Release after (min below the limit)', fuseShedTitle: 'ON OVERLOAD SWITCH OFF IN THIS ORDER', fuseShedNone: 'No devices selected.', fuseAdd: 'Add', fuseAddPick: '- pick a device or flow -',
       fuseHowTitle: 'How to switch off?', fuseAutoLbl: 'Automatic', fuseAutoOnoff: 'Automatically detected: on/off capability.', fuseAutoThermostat: 'Automatically detected: thermostat mode set to "off".', fuseAutoNone: 'No matching capability detected - please choose a flow.', fuseAutoCharger: 'Automatic: charging session is stopped.',
-      fuseUp: 'up', fuseDel: 'Remove', fuseFlow: 'Flow', fuseLive: 'Protection live (otherwise simulate only)', fuseLiveHint: 'Live, the protection really switches the selected devices off. Silent mode takes precedence. Switch off the matching branches in your own flows first so that only one system switches.',
+      fuseUp: 'up', fuseDel: 'Remove', fuseFlow: 'Flow', fuseLive: 'Protection live (otherwise simulate only)', fuseLiveHint: 'Live, the protection really switches the selected devices off. Test mode takes precedence. Switch off the matching branches in your own flows first so that only one system switches.',
             tgtSource: 'Target temperature', tgtManual: 'Fixed', tgtDevice: 'From the heat pump (DHW setpoint)', tgtDev: 'Device and value (heat pump DHW setpoint)', tgtTol: 'Tolerance below DHW setpoint (K)', tgtHyst: 'Heat pump hysteresis (K, optional)',
       tgtHystH: 'The heat pump only stops DHW heating at DHW setpoint PLUS hysteresis (parameter "Hysteresis", P32 under DHW/parameters). This value cannot be read via Modbus: enter it by hand. 0 = ignore.',
       tgtSrcH: 'The heat pump itself only heats up to its DHW setpoint (plus hysteresis) and then stops. A fixed target above it is never reached. "From the heat pump" ends at DHW setpoint plus hysteresis minus tolerance. Above about 50 °C the heating rod kicks in.',
@@ -333,7 +333,7 @@
       dhwBelow: 'Only start below hot water (°C)', dhwBelowH: 'Only if the hot water is below this value (0 = always). Without a temperature reading it does not start.',
       dhwSkipPv: 'Do not start if the sun is enough', dhwSkipPvKwh: 'Sun is enough from forecast (kWh, rest of today)', dhwSkipUntil: 'Sun forecast counts until', dhwSkipPvH: 'Starting on price is pointless if the sun will still deliver enough today (remaining forecast).', dhwSkipUntilH: 'Until this time the sun forecast counts, afterwards the price may start.',
       dhwTarget: 'End at hot water (°C)', dhwTargetH: 'When the hot water reaches this temperature it is set back to normal. The real target is set in the heat pump itself.', dhwMinRunH: 'Once started the program runs at least this long. Only target temperature, operating mode or sun (SG Ready) end it earlier.',
-      dhwLive: 'Hot-water program live (otherwise simulate only)', dhwLiveHint: 'Live, it really starts the program. Silent mode takes precedence. Switch off an existing flow for it first so that only one system switches.',
+      dhwLive: 'Hot-water program live (otherwise simulate only)', dhwLiveHint: 'Live, it really starts the program. Test mode takes precedence. Switch off an existing flow for it first so that only one system switches.',
       hpBoss: 'Important: The heat pump stays in charge, independent of these settings. The app only gives signals and setpoints (SG Ready recommendation, hot-water setpoint). Whether and how the heat pump heats is decided solely by its own control with hysteresis, protection functions and utility lock. This program is for advanced users: if you want it simpler, use only SG Ready with sun, or build the logic yourself with advanced flows (the app provides the triggers "Command" and "Hot-water setpoint should be set").',
       sgTitle: 'BOILER / HEAT PUMP (SG READY)', sgRow: 'SG Ready control', sgOff: 'off', sgOn: 'Control SG Ready', sgWhy: 'Switches the heat pump switch-on recommendation (0:1) when sun or a full battery pays for the hot water. Normal operation (0:0) is the base state. The cheap price has its own section below.',
       sgBasis: 'Control basis', sgBasisPv: 'Solar power (PV production)', sgBasisExport: 'Grid feed-in', sgBasisH: 'Solar power = what the PV produces (useful with a house battery that would otherwise swallow the surplus). Grid feed-in = what flows into the grid.',
@@ -357,7 +357,7 @@
       sgSetupH: 'Wiring and heat pump: use potential-free contacts only and never put mains voltage on the SG inputs. Have a qualified electrician do the wiring. Set the relays to be off after a power failure, so the heat pump keeps running in normal mode. SG Ready must be switched on in the heat pump menu. That is often also where you set how many degrees higher it heats in 0:1 and 1:1. Some heat pumps only react after a few minutes, which is why there is a minimum run time. With "Take the state from the heat pump" you can see whether it has picked up the signal.',
       sgRecRelay: 'Relay recommendation (0:1)', sgForceRelay: 'Relay forced charging (1:1 only)', sgFlowNormal: 'Flow normal operation (0:0)', sgFlowBoost: 'Flow recommendation (0:1)', sgFlowForced: 'Flow forced charging (1:1)',
       sgLive: 'SG Ready live (otherwise simulate only)',
-      sgLiveHint: 'Live, the control really switches. Silent mode takes precedence. Switch off your previous flow first so that only one system switches.', sgState: { off: 'Normal operation (0:0)', boost: 'Recommendation (0:1)', forced: 'Forced charging (1:1)', dhw: 'Hot-water program' },
+      sgLiveHint: 'Live, the control really switches. Test mode takes precedence. Switch off your previous flow first so that only one system switches.', sgState: { off: 'Normal operation (0:0)', boost: 'Recommendation (0:1)', forced: 'Forced charging (1:1)', dhw: 'Hot-water program' },
       tips: {
         mode: 'When the device runs: on surplus, on a full battery, from a charge level, or as a program with one start.',
         fullSoc: 'Switch on as soon as the house battery is at least this full.',
@@ -441,11 +441,11 @@
       devicesSec: 'Configurer la gestion de l’énergie',
       sources: 'SOURCES DE DONNÉES',
       consumers: 'CONSOMMATEURS',
-      stOff: 'Désactivée',
+      stOff: 'Gestion de l’énergie désactivée',
       stTest: 'En marche, mais aucun appareil n’est encore autorisé à être piloté',
       stLive: 'En marche et pilote',
       stWarn: 'En marche avec un avertissement',
-      switchHint: 'Activé : la gestion de l’énergie pilote cet appareil. Désactivé : elle le laisse tranquille. Tant que le mode silencieux est activé, tout est seulement simulé.',
+      switchHint: 'Activé : la gestion de l’énergie pilote cet appareil. Désactivé : elle le laisse tranquille. Tant que le mode test est activé, tout est seulement simulé.',
       pvLbl: 'PV',
       gridLbl: 'Réseau',
       batLbl: 'Batterie',
@@ -526,10 +526,10 @@
       carApply: 'Appliquer',
       carClear: 'Réutiliser le modèle',
       carSaved: 'Enregistré',
-      silent: 'Mode silencieux : simuler uniquement',
+      silent: 'Mode test : simuler uniquement',
       silentHint: 'Activé : rien n’est commuté. Le journal et les prévisions montrent ce qui se passerait. Désactivé : les appareils dont l’interrupteur est activé sont réellement pilotés.',
-      stSilent: 'Mode silencieux : simulation uniquement',
-      silentTag: 'silencieux',
+      stError: 'Erreur : à vérifier', stSilent: 'Gestion de l’énergie active : simulation uniquement',
+      silentTag: 'mode test',
       batCtl: 'Piloter la batterie',
       batCtlOn: 'Piloter la batterie via la gestion de l’énergie',
       batCtlWarn: 'Un seul système peut piloter la batterie. Désactivez le pilotage de la batterie dans l’autre gestion de l’énergie et dans vos propres Flows de batterie avant de passer en mode réel.',
@@ -644,7 +644,7 @@
       cnLoaded: 'chargé',
       cnHint: 'La charge immédiate charge à pleine puissance quel que soit le prix et s’arrête d’elle-même à la limite.',
       logCmdOnly: 'commutations uniquement',
-      logAllSim: 'Mode silencieux : toutes les entrées sont simulées.',
+      logAllSim: 'Mode test : toutes les entrées sont simulées.',
       logOnWord: 'marche',
       logOffWord: 'arrêt',
       logStartWord: 'démarré',
@@ -843,7 +843,7 @@
       pvPlannedAt: 'prévu',
       pvWaiting: 'en attente des prix',
       pvProgress: 'quarts d’heure effectués',
-      pvJobNote: 'Les tâches sont replanifiées à chaque cycle avec les prix actuels. En mode silencieux, elles sont seulement simulées.',
+      pvJobNote: 'Les tâches sont replanifiées à chaque cycle avec les prix actuels. En mode test, elles sont seulement simulées.',
       pvSaveFailed: 'Enregistrement impossible',
       pvSavedOk: 'Tâche appliquée',
       setupReady: 'Prêt : toutes les sources requises sont choisies',
@@ -906,7 +906,7 @@
       fuseDel: 'Supprimer',
       fuseFlow: 'Flow',
       fuseLive: 'Protection en mode réel (sinon simulation uniquement)',
-      fuseLiveHint: 'En mode réel, la protection coupe vraiment les appareils sélectionnés. Le mode silencieux est prioritaire. Désactivez d’abord les branches correspondantes dans vos propres Flows pour qu’un seul système commute.',
+      fuseLiveHint: 'En mode réel, la protection coupe vraiment les appareils sélectionnés. Le mode test est prioritaire. Désactivez d’abord les branches correspondantes dans vos propres Flows pour qu’un seul système commute.',
       tgtSource: 'Température cible',
       tgtManual: 'Fixe',
       tgtDevice: 'Depuis la pompe à chaleur (consigne ECS)',
@@ -950,7 +950,7 @@
       dhwTargetH: 'Quand l’eau chaude atteint cette température, le programme est remis sur normal. La vraie cible se règle dans la pompe à chaleur elle-même.',
       dhwMinRunH: 'Une fois démarré, le programme fonctionne au moins aussi longtemps. Seuls la température cible, le mode de fonctionnement ou le soleil (SG Ready) le terminent plus tôt.',
       dhwLive: 'Programme eau chaude en mode réel (sinon simulation uniquement)',
-      dhwLiveHint: 'En mode réel, il démarre vraiment le programme. Le mode silencieux est prioritaire. Désactivez d’abord un Flow existant pour qu’un seul système commute.',
+      dhwLiveHint: 'En mode réel, il démarre vraiment le programme. Le mode test est prioritaire. Désactivez d’abord un Flow existant pour qu’un seul système commute.',
       hpBoss: 'Important : la pompe à chaleur reste maître, indépendamment de ces réglages. L’app ne donne que des signaux et des consignes (recommandation SG Ready, consigne d’eau chaude). Que la pompe à chaleur chauffe et comment, c’est décidé uniquement par sa propre régulation avec hystérésis, fonctions de protection et blocage du fournisseur d’énergie. Ce programme s’adresse aux utilisateurs avancés : si vous voulez plus simple, utilisez uniquement SG Ready avec le soleil, ou construisez la logique vous-même avec des Flows avancés (l’app fournit les déclencheurs « Commande » et « La consigne d’eau chaude doit être réglée »).',
       sgTitle: 'CHAUFFE-EAU / POMPE À CHALEUR (SG READY)',
       sgRow: 'Pilotage SG Ready',
@@ -1012,7 +1012,7 @@
       sgFlowBoost: 'Flow recommandation (0:1)',
       sgFlowForced: 'Flow charge forcée (1:1)',
       sgLive: 'SG Ready en mode réel (sinon simulation uniquement)',
-      sgLiveHint: 'En mode réel, le pilotage commute vraiment. Le mode silencieux est prioritaire. Désactivez d’abord votre Flow précédent pour qu’un seul système commute.',
+      sgLiveHint: 'En mode réel, le pilotage commute vraiment. Le mode test est prioritaire. Désactivez d’abord votre Flow précédent pour qu’un seul système commute.',
       sgState: {
         off: 'Fonctionnement normal (0:0)',
         boost: 'Recommandation (0:1)',
@@ -1333,11 +1333,11 @@
       devicesSec: 'Configura la gestione dell’energia',
       sources: 'FONTI DI DATI',
       consumers: 'CONSUMATORI',
-      stOff: 'Disattivata',
+      stOff: 'Gestione dell’energia disattivata',
       stTest: 'In funzione, ma nessun dispositivo è ancora abilitato al controllo',
       stLive: 'In funzione e controlla',
       stWarn: 'In funzione con un avviso',
-      switchHint: 'Attivo: la gestione dell’energia controlla questo dispositivo. Disattivo: lo lascia stare. Finché la modalità silenziosa è attiva, tutto è solo simulato.',
+      switchHint: 'Attivo: la gestione dell’energia controlla questo dispositivo. Disattivo: lo lascia stare. Finché la modalità test è attiva, tutto è solo simulato.',
       pvLbl: 'FV',
       gridLbl: 'Rete',
       batLbl: 'Batteria',
@@ -1418,10 +1418,10 @@
       carApply: 'Applica',
       carClear: 'Usa di nuovo il modello',
       carSaved: 'Salvato',
-      silent: 'Modalità silenziosa: solo simulazione',
+      silent: 'Modalità test: solo simulazione',
       silentHint: 'Attiva: nulla viene commutato. Il registro e le previsioni mostrano cosa accadrebbe. Disattiva: i dispositivi con l’interruttore attivo vengono controllati davvero.',
-      stSilent: 'Modalità silenziosa: solo simulazione',
-      silentTag: 'silenziosa',
+      stError: 'Errore: da controllare', stSilent: 'Gestione dell’energia attiva: solo simulazione',
+      silentTag: 'modalità test',
       batCtl: 'Controlla la batteria',
       batCtlOn: 'Controlla la batteria tramite la gestione dell’energia',
       batCtlWarn: 'Un solo sistema può controllare la batteria. Disattiva il controllo della batteria nell’altra gestione dell’energia e nei tuoi Flow della batteria prima di passare alla modalità reale.',
@@ -1536,7 +1536,7 @@
       cnLoaded: 'caricato',
       cnHint: 'La carica immediata carica a piena potenza indipendentemente dal prezzo e si spegne da sola al limite.',
       logCmdOnly: 'solo commutazioni',
-      logAllSim: 'Modalità silenziosa: tutte le voci sono simulate.',
+      logAllSim: 'Modalità test: tutte le voci sono simulate.',
       logOnWord: 'acceso',
       logOffWord: 'spento',
       logStartWord: 'avviato',
@@ -1735,7 +1735,7 @@
       pvPlannedAt: 'previsto',
       pvWaiting: 'in attesa dei prezzi',
       pvProgress: 'quarti d’ora eseguiti',
-      pvJobNote: 'Le attività vengono ripianificate a ogni ciclo con i prezzi attuali. In modalità silenziosa sono solo simulate.',
+      pvJobNote: 'Le attività vengono ripianificate a ogni ciclo con i prezzi attuali. In modalità test sono solo simulate.',
       pvSaveFailed: 'Impossibile salvare',
       pvSavedOk: 'Attività applicata',
       setupReady: 'Pronto: tutte le fonti necessarie sono state scelte',
@@ -1798,7 +1798,7 @@
       fuseDel: 'Rimuovi',
       fuseFlow: 'Flow',
       fuseLive: 'Protezione in modalità reale (altrimenti solo simulazione)',
-      fuseLiveHint: 'In modalità reale la protezione spegne davvero i dispositivi selezionati. La modalità silenziosa ha la precedenza. Disattiva prima i rami corrispondenti nei tuoi Flow, così commuta un solo sistema.',
+      fuseLiveHint: 'In modalità reale la protezione spegne davvero i dispositivi selezionati. La modalità test ha la precedenza. Disattiva prima i rami corrispondenti nei tuoi Flow, così commuta un solo sistema.',
       tgtSource: 'Temperatura obiettivo',
       tgtManual: 'Fissa',
       tgtDevice: 'Dalla pompa di calore (setpoint ACS)',
@@ -1842,7 +1842,7 @@
       dhwTargetH: 'Quando l’acqua calda raggiunge questa temperatura, il programma viene riportato alla normalità. Il vero obiettivo si imposta nella pompa di calore stessa.',
       dhwMinRunH: 'Una volta avviato, il programma funziona almeno per questo tempo. Solo temperatura obiettivo, modalità di funzionamento o sole (SG Ready) lo terminano prima.',
       dhwLive: 'Programma acqua calda in modalità reale (altrimenti solo simulazione)',
-      dhwLiveHint: 'In modalità reale avvia davvero il programma. La modalità silenziosa ha la precedenza. Disattiva prima un Flow esistente, così commuta un solo sistema.',
+      dhwLiveHint: 'In modalità reale avvia davvero il programma. La modalità test ha la precedenza. Disattiva prima un Flow esistente, così commuta un solo sistema.',
       hpBoss: 'Importante: la pompa di calore resta al comando, indipendentemente da queste impostazioni. L’app dà solo segnali e setpoint (raccomandazione SG Ready, setpoint dell’acqua calda). Se e come la pompa di calore riscalda lo decide esclusivamente la sua regolazione con isteresi, funzioni di protezione e blocco dell’azienda elettrica. Questo programma è per utenti avanzati: se vuoi qualcosa di più semplice, usa solo SG Ready con il sole, oppure costruisci la logica da solo con Flow avanzati (l’app fornisce i trigger «Comando» e «Il setpoint dell’acqua calda deve essere impostato»).',
       sgTitle: 'BOILER / POMPA DI CALORE (SG READY)',
       sgRow: 'Controllo SG Ready',
@@ -1904,7 +1904,7 @@
       sgFlowBoost: 'Flow raccomandazione (0:1)',
       sgFlowForced: 'Flow carica forzata (1:1)',
       sgLive: 'SG Ready in modalità reale (altrimenti solo simulazione)',
-      sgLiveHint: 'In modalità reale il controllo commuta davvero. La modalità silenziosa ha la precedenza. Disattiva prima il tuo Flow precedente, così commuta un solo sistema.',
+      sgLiveHint: 'In modalità reale il controllo commuta davvero. La modalità test ha la precedenza. Disattiva prima il tuo Flow precedente, così commuta un solo sistema.',
       sgState: {
         off: 'Funzionamento normale (0:0)',
         boost: 'Raccomandazione (0:1)',
@@ -2253,6 +2253,7 @@
     aquarium: 'M3 6h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM6 14c2-3 5-3 7 0-2 3-5 3-7 0zM13 14l3-2v4zM16 9h.01M18 11h.01',
     plus: 'M12 5v14M5 12h14',
     clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+    bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
     target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z',
     chevron: 'M6 9l6 6 6-6',
     check: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6',
@@ -2739,7 +2740,9 @@
   }
   /** Orangenes Abzeichen, wenn bei einer Zeile die Steuerung noch nicht gewählt ist (neuer Verbraucher ohne Gerät/Flow, Wallbox ohne Gerät). Reine Kostenzähler (control false) bleiben ohne Warnung. */
   function rowMissingBadge(r) {
-    var txt = r.kind === 'charger' ? (!r.deviceId ? S.devMissing : '') : (r.control !== false && !r.deviceId ? S.ctrlMissing : '');
+    // Wallbox: nur warnen, wenn ein E-Auto eingerichtet ist (ohne Auto sagt die Zeile schon «nicht gewählt»)
+    var hasCar = !!(state.cfg && state.cfg.car && state.cfg.car.deviceId);
+    var txt = r.kind === 'charger' ? (!r.deviceId && hasCar ? S.devMissing : '') : (r.control !== false && !r.deviceId ? S.ctrlMissing : '');
     if (!txt) return '';
     return '<span class="ems-tag" style="background:var(--st-chip-bg);color:var(--st-text);white-space:nowrap"><span class="st-dot warn" style="display:inline-block;width:7px;height:7px;margin-right:4px"></span>' + esc(txt) + '</span>';
   }
@@ -3659,7 +3662,7 @@
     }
     var head = $('h2-emsdev');
     if (noDevice()) {
-      host.innerHTML = '<p class="warn">' + esc(S.noDevice) + '</p>';
+      host.innerHTML = '<p class="warn amber">' + esc(S.noDevice) + '</p>';
       if (head) head.innerHTML = '<span class="st-open"></span>' + esc(S.devicesSec);
       return;
     }
@@ -3682,10 +3685,10 @@
       + '<p class="lbl">' + esc(S.sgTitle) + '</p><div class="ems-list">' + listRow('sg', 'boiler', '#e67e22', S.sgRow, refBadge(refsFor(['sgready'])) + cmdRowBadge('sgready.'), sgSummary(), sgBody()) + '</div>'
       + '<p class="lbl">' + esc(S.dhwTitle) + '</p><div class="ems-list">' + listRow('dhw', 'drop', '#2980b9', S.dhwRow, refBadge(refsFor(['dhw'])) + cmdRowBadge('dhw.'), dhwSummary(), dhwBody()) + '</div>'
       + '<p class="lbl">' + esc(S.fuseTitle) + '</p><div class="ems-list">' + listRow('fuse', 'bolt', '#c0392b', S.fuseRow, refBadge(refsFor(['fuse'])) + cmdRowBadge('shed.'), fuseSummary(), fuseBody()) + '</div>'
-      + '<p class="lbl">' + esc(S.cmdLabel) + '</p><div class="ems-list">' + listRow('cmd', 'bolt', '#8e44ad', S.cmdRow, '', cmdSummary(), commandsHtml(), true) + '</div>'
+      + '<p class="lbl">' + esc(S.cmdLabel.toUpperCase()) + '</p><div class="ems-list">' + listRow('cmd', 'bolt', '#8e44ad', S.cmdRow, '', cmdSummary(), commandsHtml(), true) + '</div>'
       + '<p class="lbl">' + esc(S.paLabel) + '</p><div class="ems-list">' + listRow('learn', 'target', '#16a085', S.paRow, '', planAccuracySummary(), planAccuracyHtml(), true) + '</div>'
       + '<p class="lbl">' + esc(S.calcTitle) + '</p><div class="ems-list">' + listRow('calc', 'clock', '#6b7280', S.calcRow, '', { text: calcSummary(), cls: 'muted' }, calcBody()) + '</div>'
-      + '<p class="lbl">' + esc(S.notifyTitle) + '</p><div class="ems-list">' + listRow('notify', 'clock', '#6b7280', S.notifyRow, '', { text: state.cfg.notify === false ? S.notifyOffS : S.notifyOnS, cls: 'muted' },
+      + '<p class="lbl">' + esc(S.notifyTitle) + '</p><div class="ems-list">' + listRow('notify', 'bell', '#6b7280', S.notifyRow, '', { text: state.cfg.notify === false ? S.notifyOffS : S.notifyOnS, cls: 'muted' },
         '<div class="ems-row"><label class="ems-c"><span class="swt"><input class="sw" type="checkbox" data-ems-notify="1"' + (state.cfg.notify === false ? '' : ' checked') + '><i></i></span> <span>' + esc(S.notifyOn) + '</span></label></div><p class="ems-why">' + esc(S.notifyH) + '</p>') + '</div>'
       + '<p><button class="ems-save" id="ems-savebtn" data-ems-save="1">' + esc(state.dirty ? S.saveDirty : S.save) + '</button></p><p class="sub" id="ems-msg">' + esc(state.msg) + '</p>';
   }
@@ -3700,6 +3703,7 @@
       + '.ems-item{border-top:1px solid var(--st-border)}.ems-item:first-child{border-top:none}'
       + '.ems-item-h,.ems-add{display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer}'
       + '.ems-item-t{flex:1;display:flex;flex-direction:column;min-width:0}.ems-item-n{font-size:14px;color:var(--st-text)}.ems-item-s{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+      + '.ems-chip.bad{background:var(--st-expensive);color:#fff}.ems-item-s.ems-item-wrap{white-space:normal}'
       + '.ems-ok{color:var(--st-cheap)}.ems-warn{color:#b9770e}.ems-bad{color:var(--st-expensive)}.ems-muted{color:var(--st-muted)}'
       + '.ems-chev{color:var(--st-muted);display:flex}.ems-item.open .ems-chev{transform:rotate(180deg)}'
       + '.ems-item-b{padding:4px 12px 12px;background:var(--st-card-bg)}'
@@ -4034,12 +4038,18 @@
     var cur = sh.current;
     var live = liveRows().filter(function (x) { return x.r.live; });
     var warn = ch && ch.warning;
-    var errs = cur && cur.errors && cur.errors.length ? cur.errors.join(' | ') : '';
+    // Fehler aus allen Bereichen; ohne gewählten Netzzähler ist es noch Einrichtung, kein Fehler
+    var meterSet = !!(cfg.devices && cfg.devices.meter && cfg.devices.meter.id);
+    var modeErr = meterSet && !!(ch && ch.mine && ch.mine.mode === 'error');
+    var errs = [].concat(cur && cur.errors ? cur.errors : [],
+      sh.batteryControl && sh.batteryControl.error ? [sh.batteryControl.error] : [],
+      sh.fuse && sh.fuse.error && sh.fuse.blindMin >= 5 ? [sh.fuse.error] : []).join(' | ');
     var title; var dot;
     var silentOn = cfg.silent !== false;
     var bc = batteryControlled() ? cfg.battery.control : null;
     if (bc && bc.live) live = live.concat([{ r: { kind: 'battery' } }]);
     if (!cfg.enabled) { title = S.stOff; dot = 'var(--st-muted)'; }
+    else if (errs || modeErr) { title = S.stError; dot = 'var(--st-expensive)'; }
     else if (warn) { title = S.stWarn; dot = '#d98a1a'; }
     else if (silentOn) { title = S.stSilent; dot = 'var(--st-switch-on)'; }
     else if (live.length) { title = S.stLive + ': ' + live.map(function (x) { return x.r.kind === 'charger' ? S.wallbox : (x.r.kind === 'battery' ? S.batRow : x.r.name); }).join(', '); dot = 'var(--st-switch-on)'; }
@@ -4055,7 +4065,7 @@
     }
     var head = '<div class="card"><div class="ems-st"><span class="ems-dot" style="background:' + dot + '"></span><b>' + esc(title) + '</b>'
       + '<span class="swt"><input class="sw" id="ems-enabled" type="checkbox" data-ems-enable="1"' + (cfg.enabled ? ' checked' : '') + '><i></i></span></div>'
-      + (cfg.enabled && ch ? '<div class="ems-st" style="margin-top:8px"><span class="ems-chip">' + esc(modeLabel(ch.mine.mode)) + '</span><span class="sub" style="margin:0">' + esc(ch.mine.reason) + '</span></div>' : '')
+      + (cfg.enabled && ch ? '<div class="ems-st" style="margin-top:8px"><span class="ems-chip' + (modeErr ? ' bad' : '') + '">' + esc(modeLabel(ch.mine.mode)) + '</span><span class="sub" style="margin:0">' + esc(ch.mine.reason) + '</span></div>' : '')
       + (vals.length ? '<div class="ems-vals">' + vals.map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('') + '</div>' : '')
       + '<div class="ems-st" style="margin-top:10px"><span style="flex:1;font-size:14px">' + esc(S.silent) + '</span><span class="swt"><input class="sw" id="ems-silent" type="checkbox" data-ems-silent="1"' + (silentOn ? ' checked' : '') + '><i></i></span></div>'
       + '<p class="ems-why" style="margin-bottom:0">' + esc(S.silentHint) + '</p>'
@@ -4070,7 +4080,7 @@
       var subHasTag = r.kind === 'charger' ? true : !(cs && cs.reason); // rowSub() nennt Testbetrieb/live schon
       var sw = '<span class="swt"><input class="sw" type="checkbox" data-ems-toggle="' + (r.kind === 'charger' ? 'charger' : esc(r.deviceId)) + '"' + (r.live ? ' checked' : '') + '><i></i></span>';
       return '<div class="ems-item"><div class="ems-item-h" style="cursor:default"><span class="ems-ic" style="background:' + rowColor(r) + '">' + icon(rowIcon(r), 17) + '</span>'
-        + '<span class="ems-item-t"><span class="ems-item-n">' + esc(name) + '</span><span class="ems-item-s ems-muted">' + esc(sub) + (subHasTag ? '' : ' - ' + esc(r.live ? S.modeLiveTag : S.modeTest)) + '</span></span>' + sw + '</div></div>';
+        + '<span class="ems-item-t"><span class="ems-item-n">' + esc(name) + '</span><span class="ems-item-s ems-item-wrap ems-muted">' + esc(sub) + (subHasTag || r.live || /gesteuert|controlled|piloté|controllato/.test(sub) ? '' : ' - ' + esc(S.modeTest)) + '</span></span>' + sw + '</div></div>';
     };
     var chargerItem = liveRows().filter(function (x) { return x.r.kind === 'charger'; }).map(rowHtml).join('');
     var items = liveRows().filter(function (x) { return x.r.kind !== 'charger'; }).map(rowHtml).join('');
@@ -4350,7 +4360,7 @@
       var b = day.stats.cheapestBlock;
       cards = '<div class="ems-cards">'
         + (b ? '<div class="ems-card"><div class="ems-k">' + esc(day.key === 'today' ? S.planBlockNow : S.planBlock) + '</div><div class="ems-v">' + hm(b.from) + ' - ' + hm(b.to) + '</div><div class="ems-s">&#216; ' + b.avg + ' Rp./kWh</div></div>' : '')
-        + '<div class="ems-card"><div class="ems-k">' + esc(S.planPriceRange) + '</div><div class="ems-v">' + day.stats.min + ' - ' + day.stats.max + '</div><div class="ems-s">&#216; ' + day.stats.avg + ' Rp./kWh</div></div>'
+        + '<div class="ems-card"><div class="ems-k">' + esc(S.planPriceRange) + '</div><div class="ems-v">' + day.stats.min + ' ' + esc(S.planTo) + ' ' + day.stats.max + '</div><div class="ems-s">&#216; ' + day.stats.avg + ' Rp./kWh</div></div>'
         + (day.stats.pvKwh !== null || day.stats.pvActualKwh !== null ? '<div class="ems-card"><div class="ems-k">' + esc(S.planPvKwh) + '</div><div class="ems-v">' + (day.stats.pvKwh !== null ? day.stats.pvKwh : '-') + ' kWh</div>' + (day.stats.pvActualKwh !== null ? '<div class="ems-s">' + esc(S.pvReachedSoFar) + ' ' + day.stats.pvActualKwh + ' kWh</div>' : '') + '</div>' : '')
         + '</div>';
     }

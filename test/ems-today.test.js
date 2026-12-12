@@ -120,7 +120,7 @@ test('Heute: Auto-Zeile vor dem ersten Lauf mit Hinweis statt «-»; Wallbox hei
   await u.init();
   assert.match(u.main(), /E-Auto <span class="car-badge"[^>]*>angesteckt<\/span><\/span><span class="ems-item-s ems-muted" style="white-space:normal">Daten folgen mit dem nächsten Lauf/);
   assert.doesNotMatch(u.main(), /E-Auto -/);
-  assert.match(u.main(), /Automatisch laden<\/span><span class="ems-item-s ems-muted">Lädt mit Solarstrom - 10A\/3ph - Silent/);
+  assert.match(u.main(), /Automatisch laden<\/span><span class="ems-item-s ems-item-wrap ems-muted">Lädt mit Solarstrom - 10A\/3ph - Testmodus/);
   const off = uiEnv();
   await off.init();
   assert.match(off.main(), /Aus: die Wallbox läuft wie bisher \(eigene App oder Flows\)/);

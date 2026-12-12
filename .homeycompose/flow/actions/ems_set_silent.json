@@ -1,15 +1,15 @@
 {
   "title": {
-    "en": "Set silent mode",
-    "de": "Silent-Modus setzen",
-    "fr": "Définir le mode silencieux",
-    "it": "Imposta la modalità silenziosa"
+    "en": "Set test mode",
+    "de": "Testmodus setzen",
+    "fr": "Définir le mode test",
+    "it": "Imposta la modalità test"
   },
   "titleFormatted": {
-    "en": "Set silent mode [[mode]]",
-    "de": "Silent-Modus [[mode]]",
-    "fr": "Mode silencieux : [[mode]]",
-    "it": "Modalità silenziosa: [[mode]]"
+    "en": "Set test mode [[mode]]",
+    "de": "Testmodus [[mode]]",
+    "fr": "Mode test : [[mode]]",
+    "it": "Modalità test: [[mode]]"
   },
   "args": [
     {

@@ -1,6 +1,6 @@
 {
   "device": {
-    "unavailableAuth": "Invalid credentials (metering point number or token). Please correct them in the device settings.",
+    "unavailableAuth": "Access rejected (metering point number or sign-in/token). Reconnect the device via \"Repair\"; an API token can also be changed in the device settings.",
     "logAmongCheapestIncomplete": "is_among_cheapest: prices in window incomplete, evaluating as false",
     "logAmongMostExpensiveIncomplete": "is_among_most_expensive: prices in window incomplete, evaluating as false",
     "logInCheapestBlockIncomplete": "is_in_cheapest_block: prices in window incomplete, evaluating as false",
@@ -41,7 +41,8 @@
     "negative": "Negative price",
     "cheapBlock": "Cheapest 2 h block",
     "tomorrow": "tomorrow",
-    "importToggle": "Grid import"
+    "importToggle": "Grid import",
+    "noPrices": "No prices from the grid operator yet. The app asks again by itself."
   },
   "costWidget": {
     "loading": "Loading…",
@@ -61,7 +62,8 @@
     "setupWhere": "App settings → Set up → Price app",
     "legendDyn": "Dynamic",
     "legendRef": "Reference",
-    "curveTitle": "Net cost today"
+    "curveTitle": "Net cost today",
+    "baseFee": "of which base fee: CHF {f}"
   },
   "priceList": {
     "loading": "Loading…",
@@ -106,7 +108,7 @@
   "fuseWidget": {
     "loading": "Loading…",
     "loadFailed": "Could not load the house connection.",
-    "noEms": "Energy management is not set up.",
+    "noEms": "Energy management is not set up (app settings → Set up → EMS).",
     "off": "Main fuse protection is off. Turn it on in the app settings under Set up → EMS → Main fuse protection.",
     "wait": "Waiting for the first readings…",
     "noPhases": "Phase currents not readable. Check the meter under Set up → EMS → Main fuse protection.",
@@ -126,7 +128,7 @@
   "consumersWidget": {
     "loading": "Loading…",
     "loadFailed": "Could not load the consumers.",
-    "noEms": "Energy management is not set up.",
+    "noEms": "Energy management is not set up (app settings → Set up → EMS).",
     "none": "No consumers set up.",
     "test": "Test mode",
     "car": "EV",
@@ -180,7 +182,7 @@
   "protocolWidget": {
     "loading": "Loading…",
     "loadFailed": "Could not load the log.",
-    "noEms": "Energy management is not set up.",
+    "noEms": "Energy management is not set up (app settings → Set up → EMS).",
     "test": "Test mode",
     "none": "No entries yet.",
     "allSim": "Test mode: all entries are simulated.",
@@ -303,13 +305,13 @@
       "dhwSetpoint": "Hot water: the setpoint is at {{actual}} °C instead of {{expected}} °C and could not be reset. Please check the heat pump.",
       "batteryFollowCharge": "Battery: the charge command has no effect (state of charge and power do not change). Possible causes: remote control at the manufacturer, a power limit of the device or a lost connection. Please check the battery and the flow.",
       "batteryFollowLock": "Battery: the battery keeps discharging although the discharge lock was sent. Possible causes: remote control at the manufacturer, a power limit of the device or a lost connection. Please check the battery and the flow.",
-      "refs": "Energy management: {{n}} reference(s) to deleted devices or flows. Please check the app settings under energy management."
+      "refs": "Energy management: {{n}} reference(s) to deleted devices or flows. Please check the app settings under Set up → EMS."
     }
   },
   "pair": {
     "chooseTitle": "How do you want to connect?",
     "chooseLogin": "Sign in with metering point number",
-    "chooseLoginHint": "You sign in with your utility. Your metering point number is on your bill. Before the login, Homey shows \"You are leaving the Homey app\": tap \"Continue\" there.",
+    "chooseLoginHint": "Recommended. You sign in with your utility. Your metering point number is on your bill. Before the login, Homey shows \"You are leaving the Homey app\": tap \"Continue\" there.",
     "chooseToken": "With API token",
     "chooseTokenHint": "Metering point number and API token that you received from your utility.",
     "pendingTitle": "Unfinished connection found",

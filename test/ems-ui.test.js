@@ -305,7 +305,7 @@ test('Setup: ungespeicherte Eingaben überleben das Aufklappen anderer Zeilen', 
 test('Betrieb: Statuskopf mit Farbe, grossem Schalter, Modus, Werten', async () => {
   const env = await start(scenario({ cfg: fullCfg, meters: fullMeters }));
   const html = main(env);
-  assert.match(html, /Silent-Modus: es wird nur simuliert/, 'Standard: Silent-Modus an');
+  assert.match(html, /Energiemanagement ein: es wird nur simuliert/, 'Standard: Silent-Modus an');
   assert.match(html, /id="ems-silent" type="checkbox" data-ems-silent="1" checked/);
   const test = await start(scenario({ cfg: { ...fullCfg, silent: false }, meters: fullMeters }));
   assert.match(main(test), /Läuft, aber noch kein Gerät ist zum Steuern freigegeben/);
@@ -316,7 +316,7 @@ test('Betrieb: Statuskopf mit Farbe, grossem Schalter, Modus, Werten', async () 
   assert.match(html, /Batterie 97 %/);
   assert.doesNotMatch(html, /Jetzt rechnen|<h2>Steuerung<\/h2>/);
   const off = await start(scenario({ cfg: { ...fullCfg, enabled: false } }));
-  assert.match(main(off), /Ausgeschaltet/);
+  assert.match(main(off), /Energiemanagement ausgeschaltet/);
   assert.doesNotMatch(main(off), /data-ems-enable="1" checked/);
 });
 
@@ -335,7 +335,7 @@ test('Betrieb: live schaltet den Kopf auf "steuert", Warnung färbt gelb', async
   const live = await start(scenario({ cfg: { ...fullCfg, silent: false, charger: { ...fullCfg.charger, live: true } } }));
   assert.match(main(live), /Läuft und steuert: Wallbox/);
   const silentLive = await start(scenario({ cfg: { ...fullCfg, charger: { ...fullCfg.charger, live: true } } }));
-  assert.match(main(silentLive), /Silent-Modus: es wird nur simuliert/, 'Silent schlägt den Schalter je Gerät');
+  assert.match(main(silentLive), /Energiemanagement ein: es wird nur simuliert/, 'Silent schlägt den Schalter je Gerät');
   const warn = await start(scenario({ cfg: fullCfg, shadow: { charger: { current: { live: true, mine: { mode: 'idle', reason: 'x' }, gridW: 0, pvW: 0, warning: 'Ein anderes Energiemanagement steuert diese Wallbox ebenfalls - dort ausschalten' } } } }));
   assert.match(main(warn), /Läuft mit Warnung/);
   assert.match(main(warn), /anderes Energiemanagement/);

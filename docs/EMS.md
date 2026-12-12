@@ -9,7 +9,7 @@ standardmässig **aus**: ohne Häkchen unter Einstellungen → "Energiemanagemen
 |---|---|---|
 | **Wallbox** | Solar-Überschuss laden in Ampere-Stufen (6-16 A), Phasenumschaltung, Haltezeiten, Schutz vor Netzbezug, Batterie-Schutz (Rampe 50-80 %), "Akku voll"-Regel, Prognose-Sperre, Sofortladen, Hauptsicherungsgrenze | live (`charger.live`) oder Trockenlauf |
 | **Verbraucher** (z. B. Luftentfeuchter, bis 8) | Einschalten bei voller Batterie, ab gewähltem SoC oder bei Überschuss; Mindestlaufzeit, Mindest-Pause, Schutz-SoC, Prognose-Sperre | live (je Verbraucher `live`) oder Trockenlauf |
-| **Batterie** | Planer für Laden/Halten/Normal auf 15-Minuten-Slots; Steuerung über die Karten des Batterie-Geräts (siehe unten) | Silent-Modus oder live |
+| **Batterie** | Planer für Laden/Halten/Normal auf 15-Minuten-Slots; Steuerung über die Karten des Batterie-Geräts (siehe unten) | Testmodus oder live |
 
 Trockenlauf = es wird gerechnet und protokolliert, **kein Gerät wird geschaltet**.
 
@@ -165,11 +165,11 @@ einmal beim Speichern und über den Knopf «Jetzt lesen und aktualisieren» (`PO
 - **Protokoll** unter «Heute» (nach dem Betrieb): die letzten 12 Schaltungen der Verbraucher und Moduswechsel der Wallbox mit Grund, ohne Fremdnamen.
   Es bleibt, wenn der Vergleich wegfällt.
 
-## Silent-Modus und Batteriesteuerung (11.11.2026)
+## Testmodus und Batteriesteuerung (11.11.2026)
 
-**Silent-Modus** (`silent`, Standard **an**): globaler Schalter unter «Heute». Solange er an ist, wird nichts geschaltet, egal wie die Schalter je
+**Testmodus** (`silent`, Standard **an**): globaler Schalter unter «Heute». Solange er an ist, wird nichts geschaltet, egal wie die Schalter je
 Gerät stehen (Wallbox, Verbraucher, Batterie). Alle Entscheide werden berechnet und protokolliert («Protokoll», `batteryEvents`, `consumerEvents`,
-Wallbox-Wechsel). Scharf schalten = Silent aus und das Gerät auf live.
+Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
 
 **Batteriesteuerung** (`battery.control`, Standard aus; `lib/ems/planner/batteryControl.js`):
 - Der Batterie-Planer liefert alle `tickMinutes` einen Modus: `charge` (Netzladen), `hold` (Entladung sperren), `normal`.
@@ -187,7 +187,7 @@ Wallbox-Wechsel). Scharf schalten = Silent aus und das Gerät auf live.
 - Gesendet wird bei jedem Moduswechsel, Laden und Halten zusätzlich alle `repeatMin` (Standard 10) Minuten. Erster Lauf nach dem Start oder Umschalten:
   nur beobachten. Ein fehlgeschlagener Befehl gilt als nicht gesendet und wird beim nächsten Lauf wiederholt.
 - **Freigabe:** Wird das EMS ausgeschaltet und hat die App zuletzt Laden oder Halten gesendet, sendet sie Normal.
-- **Live** nur mit Silent aus **und** Schalter «Batterie» auf live (`/ems/toggle` mit `target: 'battery'`).
+- **Live** nur mit Testmodus aus **und** Schalter «Batterie» auf live (`/ems/toggle` mit `target: 'battery'`).
 - **Nur ein System pro Batterie:** vor live die Batterie-Steuerung im anderen Energiemanagement und eigene Batterie-Flows ausschalten.
 - Offen: Vorlagen für andere Batterien (oder freie Karten-Auswahl je Modus).
 - **Batterieleistung lesen (0.4.0, `lib/ems/planner/batteryPower.js`, Einrichten → Hausbatterie → «Batterieleistung lesen»):** Das EMS rechnet überall mit
@@ -224,10 +224,10 @@ Wallbox-Wechsel). Scharf schalten = Silent aus und das Gerät auf live.
   Problem einmal. «Geräte noch nicht gewählt» zählt nicht, Zusätze wie « - Mindeststrom» ergeben kein neues Problem.
 - Auslöser **«Das E-Auto hat sein Ziel erreicht»** (`ems_car_target_reached`, Ladestand und Ziel): beim Wechsel auf
   «erreicht», nicht beim Start der App.
-- Aktionen **«Silent-Modus setzen»** (`ems_set_silent`), **«Ziel des E-Autos für heute oder morgen setzen»**
+- Aktionen **«Testmodus setzen»** (`ems_set_silent`), **«Ziel des E-Autos für heute oder morgen setzen»**
   (`ems_car_set_target`, übersteuert die Vorlage an diesem Tag), **«E-Auto: Wochenvorlage gilt wieder»**
   (`ems_car_clear_target`), **«Sofort laden ein- oder ausschalten»** (`ems_charge_now_set`, wie der Schalter am Gerät);
-  Bedingungen **«Silent-Modus ist an»** (`ems_silent_is_on`), **«Sofort laden ist ein»** (`ems_charge_now_is_on`). Die
+  Bedingungen **«Testmodus ist an»** (`ems_silent_is_on`), **«Sofort laden ist ein»** (`ems_charge_now_is_on`). Die
   eigene Capability `ems_charge_now` bekommt von Homey keine automatischen Flow-Karten (nur Standard-Capabilities wie
   `onoff` haben das), darum diese zwei eigenen Karten (13.11.2026).
 - **Sofort laden** geht aus, wenn das Auto abgesteckt wird (`charger.chargeNowAutoOff`, Standard an, Einrichten →
@@ -235,7 +235,7 @@ Wallbox-Wechsel). Scharf schalten = Silent aus und das Gerät auf live.
 - **E-Auto: Solarstrom bevorzugen.** Viertelstunden, in denen die frische PV-Prognose minus 0.5 kW Grundlast mindestens
   1.4 kW übrig lässt, zählen bei der Auswahl als kostenlos (`solarAdjusted`). Ohne frische Prognose wie bisher nur Preise.
 - **Ferien mit Enddatum** (`schedule.holidayUntil`, bis und mit; leer = bis ausgeschaltet).
-- Plan-Sicht: die Batterie-Zeile sagt, ob sie nur **Empfehlung** ist (keine Steuerung eingerichtet), **Test** (Silent
+- Plan-Sicht: die Batterie-Zeile sagt, ob sie nur **Empfehlung** ist (keine Steuerung eingerichtet), **Test** (Testmodus
   oder nicht live) oder **gesteuert**.
 
 ## Wiederkehrende Aufträge (11.11.2026)
@@ -255,7 +255,7 @@ Wallbox-Wechsel). Scharf schalten = Silent aus und das Gerät auf live.
   (`battery.control.preset = 'custom'`, `battery.control.custom`).
 - Zahlenfelder nehmen auch Platzhalter: `{power}` (Ladeleistung W), `{target_soc}` (Ziel-Ladestand %),
   `{normal_discharge}` (normale Entladeleistung W). Bei Normal pro Karte «nicht, solange das Auto lädt».
-- Ein Modus ohne Karte sendet nichts. Silent-Modus und der Live-Schalter der Batterie gelten wie bei der Vorlage.
+- Ein Modus ohne Karte sendet nichts. Testmodus und der Live-Schalter der Batterie gelten wie bei der Vorlage.
 - Bietet das Gerät keine Aktionskarten, kann es nicht gesteuert werden (Hinweis in der Einrichtung).
 
 ## Hausanschluss-Schutz (11.11.2026)
@@ -272,7 +272,7 @@ Wallbox-Wechsel). Scharf schalten = Silent aus und das Gerät auf live.
   ausgeschaltete Geräte bleiben aus; EMS-Verbraucher in der Liste schaltet das EMS bis zur Freigabe nicht ein.
 - **Echtzeit**: das EMS meldet sich auf die drei Phasenströme an (`Inputs.watch`); ab 1 A unter der Grenze wird sofort
   gerechnet (höchstens alle 3 s), bei Überlast alle 5 s, sonst mit Schutz höchstens alle 30 s.
-- **Live**: eigener Schalter «Schutz live», der Silent-Modus hat Vorrang. Ohne live wird nur protokolliert.
+- **Live**: eigener Schalter «Schutz live», der Testmodus hat Vorrang. Ohne live wird nur protokolliert.
   Eine Wallbox, die das EMS nicht steuert, wird live direkt gestoppt (wie im bisherigen Flow).
 - Auslöser **«Der Hausanschluss ist überlastet»** (`ems_fuse_overload`: Strom, Phase, Aktion, live) bei Überschreiten,
   Drosseln und Abschalten. Heute zeigt eine Zeile (höchste Phase, Grenze, Drosselung, Ausgeschaltetes), das Protokoll
@@ -382,7 +382,7 @@ Warum: Solange das andere EMS die echte Batterie steuert, sieht unser Planer der
   50 %) und bleibt beim Ein-/Ausschalten erhalten; das Speichern der Einrichtung rührt nur die Zahl an, nie den
   Schalter selbst (`EmsController.putConfig` mischt `battery.backupReserve` wie `battery.control` zusammen, statt es
   zu ersetzen).
-- Geht über dieselbe Ausführung wie jeder andere Batterie-Modus (`_controlBattery`): live nur, wenn Silent-Modus aus
+- Geht über dieselbe Ausführung wie jeder andere Batterie-Modus (`_controlBattery`): live nur, wenn Testmodus aus
   und die Batteriesteuerung auf live steht; sonst nur simuliert und im Protokoll sichtbar.
 
 ## Verbraucher-Typ «Programm starten» (13.11.2026)
@@ -506,7 +506,7 @@ Ersetzt die früheren Regeln «Automatik bis Mitternacht» und «Zeitplan-Starts
   `ShadowLog` speichert dafür `connected` je Eintrag; Einträge ohne Angabe (älter als diese Änderung) zählen als «ohne Auto». Fehler und Laden
   (`solar_ev`, `instant_ev`) stehen immer. Die Regel gilt im Widget (`WidgetData.protocolWidget`) und in den Einstellungen (`protocolHtml`).
   Der Stand für «Schaltung» (`cmd`) wird über ausgeblendete Wechsel hinweg nachgeführt.
-- Im Silent-Modus steht der Chip «Testmodus» und der Hinweis, dass alle Einträge simuliert sind; sonst trägt nur ein nicht live gesendeter
+- Im Testmodus steht der Chip «Testmodus» und der Hinweis, dass alle Einträge simuliert sind; sonst trägt nur ein nicht live gesendeter
   Eintrag «(simuliert)». API-Route `getProtocol`, Aktualisierung alle 30 s.
 - Tests: `test/widgets-protocol.test.js` (Datenfunktion, Seite mit Klicks, Texte in vier Sprachen).
 
@@ -553,7 +553,7 @@ Ersetzt die früheren Regeln «Automatik bis Mitternacht» und «Zeitplan-Starts
 - Danach `minRunMin` fest verriegelt; nur Zieltemperatur (`targetTemp`) oder eine nicht freigegebene Betriebsart beenden sofort (aus jeder Phase).
   Nach der Mindestlaufzeit hält `boost` mit SoC-Hysterese; fehlen die Bedingungen `stopDelayMin`, zurück auf `off`,
   dann `cooldownMin` Abkühlpause. Eskalation zu `forced` und Rückfall nutzen `startDelayMin`/`stopDelayMin`.
-- Standard `live: false` und Silent-Modus hat Vorrang: ohne beides wird nur simuliert. Der bisherige Flow
+- Standard `live: false` und Testmodus hat Vorrang: ohne beides wird nur simuliert. Der bisherige Flow
   («WW Bereitung dynamisch») läuft parallel weiter, bis Richard ihn abschaltet. Der Zustand wird gespeichert
   (`sgReadyState`), damit Mindestlaufzeit/Abkühlpause einen App-Neustart überstehen.
 - **Betriebsart statt Ferienmodus:** `modeId`/`modeCapability`/`modeOkValue` - gesteuert wird nur, wenn die Betriebsart der
@@ -677,7 +677,7 @@ und übergibt den Soll als Argument (°C × Faktor, bei Zehntelgrad-Registern 10
 - **Programm ein:** Soll während des Programms (Standard 52 °C). **Verzögern:** Soll beim Verzögern (Standard 30 °C).
 - **Zurück auf Normal:** der vor dem Programm bzw. der Verzögerung gelesene Soll (die App merkt ihn sich); ist er unbekannt oder grösser/gleich dem Programm-Soll, gilt der eingestellte
   «Normale Soll» (Standard 48 °C). Dadurch braucht es weder die Flows «Programm ein», «verzögern» und «zurück auf Normal» noch die Variable `WW_Dyn_WW-CONSTSOLLTAG` noch den Flow «Normalwert merken».
-- Schutz: Es werden nur Werte von 10 bis 60 °C geschrieben. Im Trockenlauf (Silent oder «Befehle senden» aus) wird nichts gesendet.
+- Schutz: Es werden nur Werte von 10 bis 60 °C geschrieben. Im Trockenlauf (Testmodus oder «Befehle senden» aus) wird nichts gesendet.
 - **Für jede andere Wärmepumpe: «Auslöser mit Wert».** Die App löst den Flow-Auslöser «Der Warmwasser-Soll soll gesetzt werden» aus, mit den Werten **Soll (°C)**, **Soll in Zehntelgrad** (`tenths`, z. B. 480, direkt für Zehntelgrad-Register) und **Art** (`program`, `delay`, `normal`).
   Ein einziger Flow genügt: *Wenn* dieser Auslöser, *dann* schreibe den Soll an die Wärmepumpe (Modbus, Cloud-App, Relais). Der normale Soll wird vor Programm bzw. Verzögerung gemerkt.
   Der Auslöser wird nur live gefeuert (im Trockenlauf nur in der Anzeige).
@@ -903,7 +903,7 @@ Befehle aus, ein Flow des Nutzers führt die Karte seines Geräts aus (jede Mark
 
 ## Freigabe beim Stopp und Zustand über einen Neustart (23.11.2026)
 
-- **Freigabe:** Wechselt ein Bereich von «gesteuert» auf «nicht gesteuert» (Silent an, «Befehle senden» aus, EMS aus), gibt die App ihre letzten Eingriffe wieder frei
+- **Freigabe:** Wechselt ein Bereich von «gesteuert» auf «nicht gesteuert» (Testmodus an, «Befehle senden» aus, EMS aus), gibt die App ihre letzten Eingriffe wieder frei
   (`EmsController._releaseTransitions` → `EmsRunner.releaseAreas`, die Befehle gehen mit dem Zustand VOR dem Wechsel live raus): Batterie auf «Normal» (Entladegrenze zurück),
   Warmwasser-Soll auf Normal (wenn Programm oder Verzögerung aktiv war), SG-Ready auf Normalbetrieb, und Verbraucher, die die App selbst eingeschaltet hat (`byApp`), aus. Programm-Geräte, von Hand eingeschaltete Geräte und die Wallbox bleiben, wie sie sind. Ohne eigenen Eingriff wird nichts gesendet. Wird das EMS-Gerät gelöscht, gilt dasselbe.
 - **Gespeichert** (übersteht einen Neustart): Hausanschluss-Schutz (`fuseState`: abgeschaltete Geräte, Stufe), Soll-Prüfung nach «zurück auf Normal» (`dhwNormalCheck`), dazu wie bisher

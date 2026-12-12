@@ -120,7 +120,7 @@ test('Anzeige: «Steuerung fehlt» bei neuem Verbraucher ohne Gerät, «Gerät f
   const ctx = { document: { getElementById: el }, window: {}, setInterval: () => 0, console, Object, Promise, Date, Number, isFinite, String, JSON, Math };
   vm.createContext(ctx);
   vm.runInContext(emsJs, ctx);
-  const config = normalizeConfig({ enabled: true, devices: { meter: { id: 'em' } } });
+  const config = normalizeConfig({ enabled: true, devices: { meter: { id: 'em' } }, car: { deviceId: 'auto' } });
   const res = {
     'GET /ems/shadow': { enabled: true, deviceExists: true, shadow: true, config, pv: {}, current: null, charger: { current: null }, commands: [] },
     'GET /ems/consumers': { current: [], events: [] },
@@ -137,6 +137,9 @@ test('Anzeige: «Steuerung fehlt» bei neuem Verbraucher ohne Gerät, «Gerät f
   const html = els.get('ems-view-devices').innerHTML;
   assert.equal((html.match(/Steuerung fehlt/g) || []).length, 1, 'nur der neue Verbraucher, nicht der Kostenzähler');
   assert.equal((html.match(/Gerät fehlt/g) || []).length, 1, 'Wallbox ohne Gerät');
+  st.cfg.car = { deviceId: '' };
+  ctx.window.EmsUi._render();
+  assert.equal((els.get('ems-view-devices').innerHTML.match(/Gerät fehlt/g) || []).length, 0, 'ohne E-Auto keine Warnung');
 });
 
 test('Anzeige: «Testen» zeigt die Rückmeldung direkt neben dem Knopf (erfolgreich und fehlgeschlagen)', async () => {

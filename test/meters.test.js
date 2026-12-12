@@ -155,7 +155,7 @@ test('MetersUi: zeigt vier Zähler mit Gerätewahl, nur Geräte mit kWh-Zählern
   await env.ctx.window.MetersUi.init(env.api, 'de');
   const html = env.els.get('meters-auto').innerHTML;
   assert.match(html, /Netzbezug/);
-  assert.match(html, /Batterie-Entladung/);
+  assert.match(html, /Batterie entladen/);
   assert.match(html, /id="mt-import-dev"/);
   assert.match(html, /Energiezähler/);
   assert.doesNotMatch(html, /Lampe/, 'Gerät ohne kWh-Zähler fehlt in der Liste');
@@ -315,9 +315,9 @@ test('MetersUi: Übersicht zeigt je Zähler, ob er über die Auswahl, einen Flow
   assert.match(rowOf('Netzbezug'), /Auswahl zuletzt vor 60 s/);
   assert.match(rowOf('Einspeisung'), /Auswahl und Flow/);
   assert.match(rowOf('Einspeisung'), /Flow zuletzt vor 5 min/);
-  assert.match(rowOf('Batterie-Entladung'), /Flow</, 'nur Flow, keine Auswahl');
-  assert.match(rowOf('Batterie-Ladung'), /Auswahl</);
-  assert.match(rowOf('Batterie-Ladung'), /noch keine Meldung/);
+  assert.match(rowOf('Batterie entladen'), /Flow</, 'nur Flow, keine Auswahl');
+  assert.match(rowOf('Batterie laden'), /Auswahl</);
+  assert.match(rowOf('Batterie laden'), /noch keine Meldung/);
   assert.match(rowOf('Auto'), /Auswahl/);
   assert.doesNotMatch(table, /undefined|NaN/);
   // nichts gewählt, nichts gemeldet
@@ -359,7 +359,7 @@ test('MetersUi: Takt wählbar und gespeichert, Knopf liest sofort und füllt die
   let html = env.els.get('meters-auto').innerHTML;
   assert.match(html, /id="mt-interval"/);
   assert.match(html, /<option value="15" selected>alle 15 Minuten/);
-  assert.match(html, /Jetzt lesen und aktualisieren/);
+  assert.match(html, /Jetzt lesen/);
   assert.match(html, /noch keine Meldung/);
   const click = (attr) => env.handlers['meters-auto:click']({ target: { getAttribute: (n) => (n === attr ? '1' : null) } });
   click('data-mt-run');

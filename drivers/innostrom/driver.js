@@ -68,8 +68,14 @@ class InnostromDriver extends Homey.Driver {
       return true;
     });
     session.setHandler('prepare_link', async () => {
-      const { status, url } = await pairing.prepareLink();
-      return { status, url: status === 'link_required' ? url : null };
+      try {
+        const { status, url } = await pairing.prepareLink();
+        return { status, url: status === 'link_required' ? url : null };
+      } catch (err) {
+        // Die Seite zeigt nur Art und HTTP-Status, der Meldungstext ist deutsch und steht im Log
+        this.error('Verknüpfung fehlgeschlagen:', err.message);
+        throw new Error([err.code, err.status].filter(Boolean).join(' ') || 'ERROR');
+      }
     });
     session.setHandler('check_link', async () => pairing.checkLink());
     session.setHandler('link_done', async () => onLinkDone());

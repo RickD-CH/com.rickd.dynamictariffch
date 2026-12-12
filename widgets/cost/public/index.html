@@ -195,7 +195,7 @@
       }).join('');
 
       var last = slots.length - 1;
-      var idxs = [0, Math.floor(last * 0.25), Math.floor(last * 0.5), Math.floor(last * 0.75), last];
+      var idxs = [0, Math.round(slots.length * 0.25), Math.round(slots.length * 0.5), Math.round(slots.length * 0.75), last].map(function (i) { return Math.min(i, last); });
       var seen = {};
       var labels = idxs.filter(function (i) { if (seen[i]) return false; seen[i] = true; return true; })
         .map(function (i) { return '<span>' + slots[i].time + '</span>'; }).join('');
@@ -247,6 +247,8 @@
         '<div class="top"><div>' +
           '<div class="big ' + bigCls + '">' + (bigRp == null ? '–' : 'CHF ' + chf(bigRp, configured)) + '</div>' +
           '<div class="cap">' + escapeHtml(bigCap) + '</div>' +
+          (configured && Math.abs(today.fixedCostDiff || 0) >= 0.5
+            ? '<div class="cap">' + escapeHtml(Homey.__('costWidget.baseFee').replace('{f}', chf(-today.fixedCostDiff, true))) + '</div>' : '') +
         '</div></div>' +
         '<div class="stats">' +
           '<div class="chip"><div class="num ' + (configured ? tone(month.savings) : '') + '">' + (configured ? chf(month.savings, true) : chf(month.netCostDyn)) + '</div><div class="lbl">' + Homey.__('costWidget.month') + ' (CHF)</div></div>' +

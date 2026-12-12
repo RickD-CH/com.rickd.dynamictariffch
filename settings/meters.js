@@ -9,7 +9,7 @@
       title: 'Automatisch lesen (empfohlen)',
       hint: 'Wähle pro Zähler das Gerät und den kumulierten kWh-Wert (der immer weiter hochzählt, nicht die Leistung in W und nicht "heute"). Die App liest die Werte alle 15 Minuten selbst, ein Flow ist nicht nötig.',
       enable: 'Zählerstände automatisch lesen',
-      import: 'Netzbezug', export: 'Einspeisung', battery_charge: 'Batterie-Ladung', battery_discharge: 'Batterie-Entladung',
+      import: 'Netzbezug', export: 'Einspeisung', battery_charge: 'Batterie laden', battery_discharge: 'Batterie entladen',
       device: 'Gerät', value: 'Wert', pick: '- Gerät wählen -', none: '- nicht verwendet -', pickFirst: '- zuerst Gerät wählen -',
       consumers: 'Verbraucher (optional)', consumerHint: 'Zum Beispiel Auto oder Wärmepumpe: zeigt, zu welchem Preis sie liefen. Höchstens 12.',
       name: 'Name', add: 'Verbraucher hinzufügen', remove: 'Entfernen', save: 'Speichern und jetzt lesen', saved: 'Gespeichert',
@@ -18,7 +18,7 @@
       managedHint: 'Deine Verbraucher mit ihren Zählern verwaltest du unter Einrichten → EMS → Verbraucher.',
       feedTitle: 'Wie wird jeder Zähler gespeist?', feedSource: 'Zähler', feedHow: 'Gespeist über', feedLast: 'Letzte Meldung',
       feedAuto: 'Auswahl', feedFlow: 'Flow', feedBoth: 'Auswahl und Flow', feedNone: 'nicht gespeist', feedAutoOff: 'Auswahl vorbereitet, automatisches Lesen ist aus',
-      feedRun: 'Jetzt lesen und aktualisieren', feedRunning: 'liest ...', feedRunDone: 'Gelesen', interval: 'Lesen alle', every5: 'alle 5 Minuten', every10: 'alle 10 Minuten', every15: 'alle 15 Minuten', every30: 'alle 30 Minuten', every60: 'jede Stunde',
+      feedRun: 'Jetzt lesen', feedRunning: 'liest ...', feedRunDone: 'Gelesen', interval: 'Lesen alle', every5: 'alle 5 Minuten', every10: 'alle 10 Minuten', every15: 'alle 15 Minuten', every30: 'alle 30 Minuten', every60: 'jede Stunde',
       intervalHint: 'Kürzer = aktuellere Kostenwerte, aber mehr Abfragen an Homey. 15 Minuten genügt, die Preise ändern sich nur alle 15 Minuten.',
       feedFlowAgo: 'Flow zuletzt', feedAutoAgo: 'Auswahl zuletzt', feedNoReport: 'noch keine Meldung',
       feedHint: 'Pro Zähler siehst du, ob die Werte aus der Auswahl (die App liest das Gerät selbst) oder aus einem Flow kommen. Meldet beides, gilt der jüngste Wert.',
@@ -36,7 +36,7 @@
       managedHint: 'You manage your consumers and their meters under Setup → EMS → Consumers.',
       feedTitle: 'How is each meter fed?', feedSource: 'Meter', feedHow: 'Fed by', feedLast: 'Last report',
       feedAuto: 'Selection', feedFlow: 'Flow', feedBoth: 'Selection and Flow', feedNone: 'not fed', feedAutoOff: 'Selection prepared, automatic reading is off',
-      feedRun: 'Read now and refresh', feedRunning: 'reading ...', feedRunDone: 'Read', interval: 'Read every', every5: 'every 5 minutes', every10: 'every 10 minutes', every15: 'every 15 minutes', every30: 'every 30 minutes', every60: 'every hour',
+      feedRun: 'Read now', feedRunning: 'reading ...', feedRunDone: 'Read', interval: 'Read every', every5: 'every 5 minutes', every10: 'every 10 minutes', every15: 'every 15 minutes', every30: 'every 30 minutes', every60: 'every hour',
       intervalHint: 'Shorter = fresher cost values but more requests to Homey. 15 minutes is enough, prices only change every 15 minutes.',
       feedFlowAgo: 'Flow last', feedAutoAgo: 'Selection last', feedNoReport: 'no report yet',
       feedHint: 'For each meter you see whether the values come from the selection (the app reads the device itself) or from a Flow. If both report, the latest value counts.',
@@ -79,7 +79,7 @@
       feedBoth: 'Sélection et Flow',
       feedNone: 'non alimenté',
       feedAutoOff: 'Sélection préparée, la lecture automatique est désactivée',
-      feedRun: 'Lire maintenant et actualiser',
+      feedRun: 'Lire maintenant',
       feedRunning: 'lecture ...',
       feedRunDone: 'Lu',
       interval: 'Lire toutes les',
@@ -132,7 +132,7 @@
       feedBoth: 'Selezione e Flow',
       feedNone: 'non alimentato',
       feedAutoOff: 'Selezione preparata, la lettura automatica è disattivata',
-      feedRun: 'Leggi ora e aggiorna',
+      feedRun: 'Leggi ora',
       feedRunning: 'lettura ...',
       feedRunDone: 'Letto',
       interval: 'Leggi ogni',
@@ -242,7 +242,8 @@
     if (seen.auto) last.push(S.feedAutoAgo + ' ' + ago(seen.auto));
     if (seen.flow) last.push(S.feedFlowAgo + ' ' + ago(seen.flow));
     return '<div class="mt-feed"><div class="mt-feed-top"><b class="mt-feed-n">' + esc(label) + '</b><span class="mt-feed-h ' + cls + '">' + esc(how) + '</span>'
-      + '<span class="mt-feed-l">' + esc(last.length ? last.join(' · ') : S.feedNoReport) + '</span></div>'
+      // «nicht gespeist» sagt schon alles
+      + (how === S.feedNone && !last.length ? '' : '<span class="mt-feed-l">' + esc(last.length ? last.join(' · ') : S.feedNoReport) + '</span>') + '</div>'
       + (detail ? '<div class="mt-feed-d">' + esc(detail) + '</div>' : '') + '</div>';
   }
 

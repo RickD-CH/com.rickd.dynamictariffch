@@ -1,6 +1,6 @@
 {
   "device": {
-    "unavailableAuth": "Credenziali non valide (numero del punto di misura o token). Correggile nelle impostazioni del dispositivo.",
+    "unavailableAuth": "Accesso rifiutato (numero del punto di misura o accesso/token). Ricollega il dispositivo con «Ripara»; un token API si può modificare anche nelle impostazioni del dispositivo.",
     "logAmongCheapestIncomplete": "is_among_cheapest: prezzi nella finestra incompleti, valutato come falso",
     "logAmongMostExpensiveIncomplete": "is_among_most_expensive: prezzi nella finestra incompleti, valutato come falso",
     "logInCheapestBlockIncomplete": "is_in_cheapest_block: prezzi nella finestra incompleti, valutato come falso",
@@ -41,7 +41,8 @@
     "negative": "Prezzo negativo",
     "cheapBlock": "Blocco di 2 h più conveniente",
     "tomorrow": "domani",
-    "importToggle": "Prelievo"
+    "importToggle": "Prelievo",
+    "noPrices": "Ancora nessun prezzo dal gestore di rete. L’app richiede di nuovo da sola."
   },
   "costWidget": {
     "loading": "Caricamento…",
@@ -61,7 +62,8 @@
     "setupWhere": "Impostazioni dell’app → scheda «Impostazioni» (guida inclusa)",
     "legendDyn": "Dinamica",
     "legendRef": "Riferimento",
-    "curveTitle": "Costo netto oggi"
+    "curveTitle": "Costo netto oggi",
+    "baseFee": "di cui tassa base: CHF {f}"
   },
   "priceList": {
     "loading": "Caricamento…",
@@ -106,7 +108,7 @@
   "fuseWidget": {
     "loading": "Caricamento…",
     "loadFailed": "Impossibile caricare l’allacciamento.",
-    "noEms": "La gestione dell’energia non è configurata.",
+    "noEms": "La gestione dell’energia non è configurata (impostazioni dell’app → Setup → EMS).",
     "off": "La protezione dell’allacciamento è disattivata. Attivala nelle impostazioni dell’app sotto Setup → EMS → Protezione dell’allacciamento.",
     "wait": "In attesa delle prime misure…",
     "noPhases": "Correnti di fase non leggibili. Controlla il contatore sotto Setup → EMS → Protezione dell’allacciamento.",
@@ -126,7 +128,7 @@
   "consumersWidget": {
     "loading": "Caricamento…",
     "loadFailed": "Impossibile caricare i consumatori.",
-    "noEms": "La gestione dell’energia non è configurata.",
+    "noEms": "La gestione dell’energia non è configurata (impostazioni dell’app → Setup → EMS).",
     "none": "Nessun consumatore configurato.",
     "test": "Modalità test",
     "car": "Auto",
@@ -180,7 +182,7 @@
   "protocolWidget": {
     "loading": "Caricamento…",
     "loadFailed": "Impossibile caricare il registro.",
-    "noEms": "La gestione dell’energia non è configurata.",
+    "noEms": "La gestione dell’energia non è configurata (impostazioni dell’app → Setup → EMS).",
     "test": "Modalità test",
     "none": "Ancora nessuna voce.",
     "allSim": "Modalità test: tutte le voci sono simulate.",
@@ -303,13 +305,13 @@
       "dhwSetpoint": "Acqua calda: il setpoint è a {{actual}} °C invece di {{expected}} °C e non è stato possibile ripristinarlo. Controlla la pompa di calore.",
       "batteryFollowCharge": "Batteria: il comando di carica non ha effetto (stato di carica e potenza non cambiano). Cause possibili: controllo remoto presso il produttore, limite di potenza del dispositivo o connessione interrotta. Controlla la batteria e il Flow.",
       "batteryFollowLock": "Batteria: la batteria si scarica nonostante il blocco di scarica inviato. Cause possibili: controllo remoto presso il produttore, limite di potenza del dispositivo o connessione interrotta. Controlla la batteria e il Flow.",
-      "refs": "Gestione dell’energia: {{n}} riferimento/i a dispositivi o Flow eliminati. Controlla le impostazioni dell’app in Gestione dell’energia."
+      "refs": "Gestione dell’energia: {{n}} riferimento/i a dispositivi o Flow eliminati. Controlla le impostazioni dell’app in Setup → EMS."
     }
   },
   "pair": {
     "chooseTitle": "Come vuoi collegarti?",
     "chooseLogin": "Accedi con il numero del punto di misura",
-    "chooseLoginHint": "Accedi presso il tuo gestore di rete. Il numero del punto di misura è riportato sulla fattura. Prima dell'accesso Homey mostra «Stai lasciando l'app Homey»: tocca «Continua».",
+    "chooseLoginHint": "Consigliato. Accedi presso il tuo gestore di rete. Il numero del punto di misura è riportato sulla fattura. Prima dell'accesso Homey mostra «Stai lasciando l'app Homey»: tocca «Continua».",
     "chooseToken": "Con token API",
     "chooseTokenHint": "Numero del punto di misura e token API ricevuti dal tuo gestore di rete.",
     "pendingTitle": "Trovato un collegamento incompleto",

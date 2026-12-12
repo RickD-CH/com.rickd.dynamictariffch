@@ -1,6 +1,6 @@
 {
   "device": {
-    "unavailableAuth": "Zugangsdaten ungültig (Messpunktnummer oder Token). Bitte in den Geräte-Einstellungen korrigieren.",
+    "unavailableAuth": "Zugang abgelehnt (Messpunktnummer oder Anmeldung/Token). Gerät über «Reparieren» neu verbinden; ein API-Token lässt sich auch in den Geräte-Einstellungen ändern.",
     "logAmongCheapestIncomplete": "is_among_cheapest: Preise im Fenster unvollständig, werte als falsch",
     "logAmongMostExpensiveIncomplete": "is_among_most_expensive: Preise im Fenster unvollständig, werte als falsch",
     "logInCheapestBlockIncomplete": "is_in_cheapest_block: Preise im Fenster unvollständig, werte als falsch",
@@ -41,7 +41,8 @@
     "negative": "Negativer Preis",
     "cheapBlock": "Günstigster 2-h-Block",
     "tomorrow": "morgen",
-    "importToggle": "Bezug"
+    "importToggle": "Bezug",
+    "noPrices": "Noch keine Preise vom Netzbetreiber. Die App fragt von selbst wieder nach."
   },
   "costWidget": {
     "loading": "Lädt…",
@@ -61,7 +62,8 @@
     "setupWhere": "App-Einstellungen → Einrichten → Preis-App",
     "legendDyn": "Dynamisch",
     "legendRef": "Referenz",
-    "curveTitle": "Nettokosten heute"
+    "curveTitle": "Nettokosten heute",
+    "baseFee": "davon Grundgebühr: CHF {f}"
   },
   "priceList": {
     "loading": "Lädt…",
@@ -106,7 +108,7 @@
   "fuseWidget": {
     "loading": "Lädt…",
     "loadFailed": "Hausanschluss konnte nicht geladen werden.",
-    "noEms": "Energiemanagement nicht eingerichtet.",
+    "noEms": "Energiemanagement nicht eingerichtet (App-Einstellungen → Einrichten → EMS).",
     "off": "Hausanschluss-Schutz ist aus. Einschalten in den App-Einstellungen unter Einrichten → EMS → Hausanschluss-Schutz.",
     "wait": "Warte auf die ersten Messwerte…",
     "noPhases": "Phasenströme nicht lesbar. Zähler unter Einrichten → EMS → Hausanschluss-Schutz prüfen.",
@@ -126,7 +128,7 @@
   "consumersWidget": {
     "loading": "Lädt…",
     "loadFailed": "Verbraucher konnten nicht geladen werden.",
-    "noEms": "Energiemanagement nicht eingerichtet.",
+    "noEms": "Energiemanagement nicht eingerichtet (App-Einstellungen → Einrichten → EMS).",
     "none": "Keine Verbraucher eingerichtet.",
     "test": "Testmodus",
     "car": "E-Auto",
@@ -180,7 +182,7 @@
   "protocolWidget": {
     "loading": "Lädt…",
     "loadFailed": "Protokoll konnte nicht geladen werden.",
-    "noEms": "Energiemanagement nicht eingerichtet.",
+    "noEms": "Energiemanagement nicht eingerichtet (App-Einstellungen → Einrichten → EMS).",
     "test": "Testmodus",
     "none": "Noch keine Einträge.",
     "allSim": "Testmodus: alle Einträge sind simuliert.",
@@ -303,13 +305,13 @@
       "dhwSetpoint": "Warmwasser: Der Soll steht bei {{actual}} °C statt {{expected}} °C und liess sich nicht zurückstellen. Bitte an der Wärmepumpe prüfen.",
       "batteryFollowCharge": "Batterie: Der Ladebefehl zeigt keine Wirkung (Ladestand und Leistung ändern sich nicht). Mögliche Ursachen: Fernsteuerung beim Hersteller, Leistungsgrenze des Geräts oder unterbrochene Verbindung. Bitte Batterie und Flow prüfen.",
       "batteryFollowLock": "Batterie: Die Batterie entlädt trotz gesendeter Entladesperre. Mögliche Ursachen: Fernsteuerung beim Hersteller, Leistungsgrenze des Geräts oder unterbrochene Verbindung. Bitte Batterie und Flow prüfen.",
-      "refs": "Energiemanagement: {{n}} Verweis(e) auf gelöschte Geräte oder Flows. Bitte in den App-Einstellungen unter Energiemanagement prüfen."
+      "refs": "Energiemanagement: {{n}} Verweis(e) auf gelöschte Geräte oder Flows. Bitte in den App-Einstellungen unter Einrichten → EMS prüfen."
     }
   },
   "pair": {
     "chooseTitle": "Wie möchtest du dich verbinden?",
     "chooseLogin": "Anmelden mit Messpunktnummer",
-    "chooseLoginHint": "Du meldest dich bei deinem Netzbetreiber an. Die Messpunktnummer steht auf deiner Abrechnung. Homey zeigt vor dem Login den Hinweis «Du verlässt die Homey-App»: dort auf «Fortfahren» tippen.",
+    "chooseLoginHint": "Empfohlen. Du meldest dich bei deinem Netzbetreiber an. Die Messpunktnummer steht auf deiner Abrechnung. Homey zeigt vor dem Login den Hinweis «Du verlässt die Homey-App»: dort auf «Fortfahren» tippen.",
     "chooseToken": "Mit API-Token",
     "chooseTokenHint": "Messpunktnummer und API-Token, die du von deinem Netzbetreiber erhalten hast.",
     "pendingTitle": "Angefangene Verbindung gefunden",

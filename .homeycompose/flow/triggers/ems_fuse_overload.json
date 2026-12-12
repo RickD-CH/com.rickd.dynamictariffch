@@ -6,10 +6,10 @@
     "it": "L’allacciamento è sovraccarico"
   },
   "hint": {
-    "en": "Fires when a phase goes over the limit, when the EV charger is throttled and when a device is switched off. Also in silent mode or while the protection is not live: then it is only simulated and \"really switched\" is no.",
-    "de": "Wird ausgelöst, wenn eine Phase über die Grenze geht, wenn die Wallbox gedrosselt und wenn ein Gerät ausgeschaltet wird. Auch im Silent-Modus oder solange der Schutz nicht live ist: dann wird nur simuliert und «wirklich geschaltet» ist nein.",
-    "fr": "Se déclenche quand une phase dépasse la limite, quand la wallbox est limitée et quand un appareil est coupé. Aussi en mode silencieux ou tant que la protection n’est pas en mode réel : c’est alors seulement simulé et « réellement commuté » vaut non.",
-    "it": "Scatta quando una fase supera il limite, quando la wallbox viene limitata e quando un dispositivo viene spento. Anche in modalità silenziosa o finché la protezione non è in modalità reale: allora è solo simulato e «commutato davvero» vale no."
+    "en": "Fires when a phase goes over the limit, when the EV charger is throttled and when a device is switched off. Also in test mode or while the protection is not live: then it is only simulated and \"really switched\" is no.",
+    "de": "Wird ausgelöst, wenn eine Phase über die Grenze geht, wenn die Wallbox gedrosselt und wenn ein Gerät ausgeschaltet wird. Auch im Testmodus oder solange der Schutz nicht live ist: dann wird nur simuliert und «wirklich geschaltet» ist nein.",
+    "fr": "Se déclenche quand une phase dépasse la limite, quand la wallbox est limitée et quand un appareil est coupé. Aussi en mode test ou tant que la protection n’est pas en mode réel : c’est alors seulement simulé et « réellement commuté » vaut non.",
+    "it": "Scatta quando una fase supera il limite, quando la wallbox viene limitata e quando un dispositivo viene spento. Anche in modalità test o finché la protezione non è in modalità reale: allora è solo simulato e «commutato davvero» vale no."
   },
   "args": [
     {

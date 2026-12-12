@@ -101,7 +101,7 @@
       say('', false);
       show('steps', true);
       show('open', true);
-    }).catch(function () { fail(tr('pair.linkFailed')); });
+    }).catch(function (e) { fail(tr('pair.linkFailed') + (e && e.message ? ' (' + e.message + ')' : '')); });
   }
 
   byId('open').onclick = function () {
