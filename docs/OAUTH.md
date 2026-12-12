@@ -1,6 +1,6 @@
 # Anmeldung über den Netzbetreiber (OAuth2 + emsLink)
 
-Stand: 2026-12-08, umgesetzt in 0.4.0 (lokal auf dem Homey des Entwicklers getestet, noch nicht
+Stand: 2026-12-08, umgesetzt in 0.9.0 (lokal auf dem Homey des Entwicklers getestet, noch nicht
 veröffentlicht). Alles hier ist **gemessen** (Probe-App gegen STAGE und PROD, API v3, danach die echte App),
 nicht aus Dokumenten abgeschrieben. Die Zugangsdaten (Client-ID und Secret) stehen **nicht** im Repo; sie
 kommen von Swisspower und liegen nur lokal (gitignorierte `env.json`).

@@ -151,7 +151,7 @@ automatisch ein Preisverlauf.
 - [ ] Homey-Energy-Integration möglich?
 - [ ] Veröffentlichung im Homey App Store (Community) nach einer Testphase
 
-## Tagesliste der Preise (0.4.0)
+## Tagesliste der Preise (0.9.0)
 
 Das Gerät führt eine kleine Liste je lokalem Tag (`lib/PriceHistory.js`, Store `dayStats`, höchstens 400 Tage, rund 150 Byte je Tag):
 Minimum, Mittel, Maximum (Rp./kWh exkl. MWST, wie die API), Anzahl Slots, Anzahl negativer Slots und die Verteilung der fünf Preisstufen (`noLevel` = Slots ohne Stufe,
