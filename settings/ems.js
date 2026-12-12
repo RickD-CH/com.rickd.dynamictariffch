@@ -19,7 +19,7 @@
       planBlock: 'Günstigster Block (2 h)', planBlockNow: 'Günstigster Block ab jetzt (2 h)', planPvKwh: 'Solar erwartet', planPriceRange: 'Preis min bis max', planNoPrices: 'Für diesen Tag sind noch keine Preise da.',
       planBat: 'Batterie (Plan)', planBatAdvice: 'Empfehlung, wird nicht gesteuert', planBatLive: 'gesteuert', planWallbox: 'Wallbox (Verlauf)', planWallboxCar: 'Wallbox und E-Auto (Verlauf und Plan)', planChError: 'Fehler', planTo: 'bis', planTest: 'simuliert', planPlanned: 'geplant',
       planCheap: 'günstig', planNormal: 'normal', planExp: 'teuer', planBatCharge: 'Netzladen', planBatHold: 'Halten (Entladung gesperrt)', planBatNormal: 'Normal', planOn: 'ein',
-      planNote: 'Die Batterie zeigt den Plan des Planers (alle 15 Minuten neu gerechnet, nur zum Vergleich). Wallbox und Verbraucher regeln nach dem aktuellen Überschuss: hier siehst du, was sie getan haben. Im Silent-Modus ist es die Simulation.',
+      planNote: 'Die Batterie zeigt den Plan des Planers (laufend neu gerechnet). Ausgeführt wird er nur, wenn die Batteriesteuerung eingeschaltet ist. Wallbox und Verbraucher regeln nach dem aktuellen Überschuss: hier siehst du, was sie getan haben. Im Silent-Modus ist alles nur Simulation.',
             carCal: 'Wochenvorlage (Mo bis So)', carCalHint: 'Gilt jede Woche. Ein Eintrag für «Heute» oder «Morgen» oben übersteuert den Tag. Änderungen werden sofort gespeichert.', carCalSaving: 'speichert ...', carCalSaved: 'gespeichert', carSetupHint: 'Ziele, «Heute/Morgen» und die Wochenvorlage stellst du unter «Ausblick» ein.',
       carDays: { mon: 'Mo', tue: 'Di', wed: 'Mi', thu: 'Do', fri: 'Fr', sat: 'Sa', sun: 'So' }, carTime: 'Abfahrt', carSoc: 'Ziel %',
       carHoliday: 'Ferien: keine Ladeziele (Solar lädt weiter)', carHolidayOn: 'Ferien', carHolidayUntilShort: 'bis', carHolidayOpen: 'bis ausgeschaltet', carHolidayUntil: 'bis und mit (optional, leer = bis ausgeschaltet)', carGrid: 'Netz nachladen, wenn die Sonne bis zur Abfahrt nicht reicht', carGridHint: 'Ein: die App lädt in den günstigsten Viertelstunden bis zur Abfahrt. Aus: nur Solarstrom.',
@@ -33,12 +33,12 @@
       bpMode: 'Spitzenstunden', bpModeAuto: 'automatisch (Fahrplan)', bpModeFixed: 'feste Anzahl Stunden',
       bpModeAutoHint: 'Der Fahrplan gibt die Ladung in die teuersten Viertelstunden bis zum nächsten Nachladen (nachts günstig aus dem Netz oder tagsüber von der Sonne) und lädt nur nach, wenn es sich trotz Verlust lohnt. Wie viele Stunden das sind, ergibt sich aus Ladung und Verbrauch.',
       schText: 'Fahrplan: lädt {kwh} kWh um {from} bis {to} (Schnitt {cp} Rp.), gibt {dkwh} kWh in die teuersten Viertelstunden ab (Schnitt {dp} Rp.). Nutzen ca. {chf} CHF.', schNoCharge: 'Fahrplan: kein Netzladen nötig, die Ladung ({dkwh} kWh) geht in die teuersten Viertelstunden (Schnitt {dp} Rp.).', schNothing: 'Fahrplan: zurzeit nichts zu tun.',
-      ldMode: { normal: 'entladen', hold: 'halten', charge: 'laden' }, ldBand: { low: 'unter 20 Rp.', mid: '20 bis 30 Rp.', high: 'ab 30 Rp.' },             bpTitle: 'Planung', bpReserve: 'Spitzenstunden mit der Batterie abdecken (h)', bpReserveHint: 'In den so vielen teuersten Stunden der nächsten 24 Stunden gibt die Batterie Strom ab, sonst hält sie die Ladung zurück.',
-      bpSolar: 'Kein Netzladen ab Sonne (kWh)', bpSolarHint: 'Bringt die Sonne in den nächsten 24 Stunden mindestens so viel, wird nicht aus dem Netz geladen (0 = immer laden).',
+      ldMode: { normal: 'entladen', hold: 'halten', charge: 'laden' }, ldBand: { low: 'unter 20 Rp.', mid: '20 bis 30 Rp.', high: 'ab 30 Rp.' },             bpTitle: 'Planung', bpReserve: 'Spitzenstunden mit der Batterie abdecken (h)', 
+      bpSolar: 'Kein Netzladen ab Sonne (kWh)', 
       spreadLabel: 'Mindest-Gewinn je kWh (Rp.)',
       spreadHint: 'Die Batterie lädt nur aus dem Netz, wenn jede geladene und später genutzte kWh mindestens so viel einspart. Darin steckt der Verschleiss der Batterie: Preis der Batterie ÷ (Kapazität × Zyklen), zum Beispiel 7000 CHF ÷ (13.8 kWh × 6000) = 8.5 Rp. Der Wirkungsgrad wird zusätzlich eingerechnet. Höher = lädt seltener, nur bei grossem Preisunterschied. 0 = Verschleiss wird nicht gerechnet.',
       bufLabel: 'Puffer', bufAutoNow: 'Automatik (aktuell {pct} %)', bufFixed: 'fester Wert (%)', bufFixedNow: 'fester Wert', bufHint: 'Der Fahrplan hält so viel Ladung zusätzlich in Reserve, falls das Haus mehr braucht als erwartet. Mehr Puffer = sicherer, aber etwas mehr Netzladen.', bufInfoAuto: 'Aktuell {pct} % ({kwh} kWh): so viel mehr als erwartet brauchte das Haus {where} an 3 von 4 Tagen ({days} Tage gemessen).', bufInfoWait: 'Noch keine Messung ({days} von {needed} Tagen): bis dahin {pct} % ({kwh} kWh).', bufInfoFixed: 'Fest {pct} % ({kwh} kWh).', bufEvening: 'abends', bufMorning: 'morgens',
-      bpBridge: 'Morgen überbrücken', bpBridgeHint: 'Auch bei viel Sonne so viel nachladen, wie die teuren Stunden bis zum Solarertrag brauchen.', bpLoad: 'Verbrauch bis die Sonne übernimmt', bpLoadSchedule: 'Hausverbrauch', bpDay1: '1 Tag', bpDays: '{n} Tage', bpEvening: 'abends {kw} kW', bpLoadAuto: 'automatisch (gelernt)', bpLoadFixed: 'fester Wert (kW)', bpFloor: 'Batterie nicht tiefer als (%)',
+      bpBridge: 'Morgen überbrücken', bpLoad: 'Verbrauch bis die Sonne übernimmt', bpLoadSchedule: 'Hausverbrauch', bpDay1: '1 Tag', bpDays: '{n} Tage', bpEvening: 'abends {kw} kW', bpLoadAuto: 'automatisch (gelernt)', bpLoadFixed: 'fester Wert (kW)', bpFloor: 'Batterie nicht tiefer als (%)',
       backupTitle: 'Notstrom-Reserve', backupSoc: 'Reserve (%)',
       backupHint: 'Hält mindestens diesen Ladestand, lädt dafür notfalls aus dem Netz nach - egal zu welchem Preis. Ein- oder ausschalten über den Schalter bei «Heute» oder per Flow, nie automatisch.',
       backupActive: 'Aktiv: hält mind. {soc} %, lädt notfalls nach',
@@ -83,7 +83,7 @@
       notifyTitle: 'MELDUNGEN', notifyRow: 'Timeline', notifyOn: 'Wichtige Meldungen in die Timeline', notifyOnS: 'an', notifyOffS: 'aus', notifyH: 'Schreibt nur, was du wissen musst, je Vorfall einmal: Fehler (z. B. Wallbox oder Zähler nicht lesbar, Batterie-Befehl gescheitert, Sicherheits-Stopp), Abschaltung durch den Hausanschluss-Schutz, Wärmepumpe folgt nicht (SG-Ready-Zustand oder Warmwasser-Soll) und gelöschte Geräte oder Flows (höchstens einmal am Tag). Alltägliches wie Batteriewechsel oder Starts kommt nicht in die Timeline, dafür gibt es die Flow-Auslöser.', calcLabel: 'Wallbox und Verbraucher rechnen', calcTick: 'Batterie-Plan alle (Minuten)', calcDevices: 'gelesene Geräte', calcCalls: 'Abfragen pro Stunde',
       calcAutoImpact: 'Je nach Lage: ruhig 5 min, mit Verbrauchern 30 s, mit Auto an der Wallbox 15 s.',
       calcImpact: 'Kürzer: reagiert schneller auf Wolken und Lastwechsel, belastet Homey aber stärker (sehr viele Abfragen können das Limit von Homey erreichen). Länger: ruhiger und schonender, die Anlage reagiert träger und etwas Überschuss geht ans Netz. Halte- und Karenzzeiten (in Sekunden) wirken nur im Takt des Laufs.',
-      calcTickHint: 'Der Batterie-Plan (nur Vergleich) rechnet in diesem Takt, 1 bis 15 Minuten. Die Preise ändern sich nur alle 15 Minuten.',
+      calcTickHint: 'Der Batterie-Plan rechnet in diesem Takt, 1 bis 15 Minuten. Die Preise ändern sich nur alle 15 Minuten.',
       pvTitle: 'VORSCHAU: AUFTRAG PLANEN', pvIntro: 'Gib ein, was bis wann passieren soll. Die Vorschau zeigt, in welchen Viertelstunden es laufen würde. Es wird nichts gespeichert und nichts geschaltet.',
       pvDevice: 'Gerät', pvUntil: 'Fertig bis', pvKwh: 'Energie (kWh)', pvHours: 'Laufzeit (h)', pvPower: 'Leistung (kW, optional, leer = automatisch)', pvMaxPrice: 'Höchstpreis (Rp./kWh, optional, leer = egal)',
       pvBlock: 'am Stück laufen', pvRun: 'Vorschau', pvClear: 'Zurücksetzen', pvPreviewLbl: 'Vorschau', pvRunsFrom: 'Läuft von', pvTo: 'bis', pvIn: 'in', pvQuarters: 'Viertelstunden zwischen',
@@ -128,7 +128,7 @@
       sgMinSoc: 'Mindest-Hausakku für Start (%)', sgMinSocH: 'Der Hausakku muss mindestens so voll sein, bevor die Wärmepumpe den Strom bekommt. Ohne Akku egal.',
       sgHyst: 'Akku-Toleranz beim Halten (%)', sgHystH: 'Nach der Mindestlaufzeit darf der Akku so viele Prozent unter die Startschwelle fallen, ohne dass der Boost endet (fängt kurze Wolken ab).',
       sgTemp: 'Boost beenden ab Warmwasser (°C)', sgTempH: 'Erreicht das Warmwasser diese Temperatur, geht die Steuerung zurück auf Normalbetrieb. Der eigentliche Zielwert steht in der Wärmepumpe selbst (nicht lesbar). Während SG-Ready nutzen viele Wärmepumpen einen eigenen, höheren Warmwasser-Soll (z. B. im Energiemanagement der Wärmepumpe): hier denselben Wert oder etwas weniger eintragen, die Wärmepumpe heizt danach noch etwas nach.', sgTgtFallbackH: 'Gilt vor dem Start und wenn der Wert der Wärmepumpe nicht lesbar ist. Der gelesene WW-Soll zählt erst, wenn SG-Ready läuft: vorher zeigt die Wärmepumpe meist ihren normalen Soll.',
-      sgTo: 'Späteste Startzeit (Sonne)', sgToH: 'Nach dieser Uhrzeit startet kein neuer Boost mehr wegen Sonne. Der Preis-Auslöser gilt unabhängig davon.',
+      sgTo: 'Späteste Startzeit (Sonne)', sgToH: 'Nach dieser Uhrzeit startet kein neuer Boost mehr wegen Sonne.',
       sgStartDelay: 'Einschaltverzögerung (Min.)', sgStartDelayH: 'So lange müssen die Startbedingungen am Stück erfüllt sein, bevor der Boost startet (verhindert Schalten bei kurzen Sonnenspitzen).',
       sgMinRun: 'Mindestlaufzeit (Min.)', sgMinRunH: 'Einmal gestartet läuft der Boost mindestens so lange, auch bei Wolken. Nur Zieltemperatur oder Betriebsart beenden früher.',
       sgStopDelay: 'Ausschaltverzögerung (Min.)', sgStopDelayH: 'Fallen die Bedingungen nach der Mindestlaufzeit weg, wird noch so lange gewartet, bevor zurück auf Normalbetrieb geschaltet wird.',
@@ -150,15 +150,15 @@
         fullSoc: 'Einschalten, sobald der Hausakku mindestens so voll ist.',
         socOn: 'Einschalten, sobald der Hausakku mindestens diesen Ladestand hat.',
         hysteresis: 'Ausgeschaltet wird erst, wenn der Ladestand so viele Prozentpunkte unter die Einschaltschwelle fällt.',
-        minSurplusW: 'So viel Strom muss ins Netz fliessen, bevor das Gerät einschaltet.',
+        minSurplusW: 'So viel PV-Strom muss nach dem Hausverbrauch übrig sein, bevor das Gerät einschaltet. Wie viel davon vor der Hausbatterie ans Gerät geht, bestimmt «Wer bekommt den Strom zuerst?».',
         startSustainS: 'So lange muss der Überschuss am Stück anliegen, damit kurze Spitzen nicht schalten.',
         stopGraceS: 'So lange darf der Überschuss fehlen, bevor es ausgeht (fängt kurze Wolken ab).',
         assumedW: 'Was das Gerät verbraucht. Per Flow lässt es sich nicht messen, die App rechnet mit diesem Wert.',
         minRunMin: 'Nach dem Einschalten läuft es mindestens so lange, auch wenn der Überschuss wegfällt.',
         minOffMin: 'Nach dem Ausschalten bleibt es mindestens so lange aus (Schutz vor ständigem Schalten).',
-        protectSoc: 'Fällt der Hausakku unter diesen Wert, geht das Gerät sofort aus, auch in der Mindestlaufzeit.',
+        'accuMax': 'Sicherheit, falls der Ladestand nicht mehr ankommt: nach so vielen Minuten am Stück geht das Gerät aus. 0 = ohne Grenze.', 'humOn': 'Ab dieser Feuchte läuft das Gerät auch ohne Überschuss. Nach einem Notlauf startet er erst wieder, wenn die Feuchte zwischendurch unter diesen Wert gefallen ist.', 'humWait': 'Wartet auf den günstigsten Block im Rest des Tages. Ohne Preise startet der Notlauf sofort, ab der kritischen Feuchte immer sofort.', protectSoc: 'Fällt der Hausakku unter diesen Wert, geht das Gerät aus, auch in der Mindestlaufzeit. Feuchte-Notlauf, Aufträge und der Tiefentladeschutz des Geräte-Akkus gehen vor.',
         useGate: 'Bei schwacher Sonnenprognose keine neuen Starts, damit der Akku für den Abend Ladung behält.',
-        pgSurplus: 'Ab so viel Einspeisung startet das Programm sofort.',
+        pgSurplus: 'Sobald so viel PV-Strom nach dem Hausverbrauch übrig ist, startet das Programm sofort, auch wenn er gerade in die Hausbatterie fliesst.',
         pgSustain: 'So lange muss dieser Überschuss am Stück anliegen.',
         pgFrom: 'Optional. Der günstige Block wird erst ab dieser Uhrzeit gesucht, auch wenn die Automatik früher eingeschaltet wird (zum Beispiel mittags beladen, aber erst abends laufen lassen). Leer: sofort ab dem Einschalten der Automatik. Bei PV-Überschuss startet es immer sofort.',
         pgWait: 'So lange wartet die Automatik höchstens auf Überschuss oder den günstigsten Block, danach startet sie auf jeden Fall. Beim Einschalten im Widget kannst du eine andere Wartezeit wählen, zum Beispiel 8 Stunden, wenn du abends einschaltest und es morgens um 04:00 starten soll. Die Wartezeit zählt ab dem Einschalten; nur wenn «Preis-Start frühestens ab» gesetzt ist und später liegt, zählt sie erst ab dieser Uhrzeit.',
@@ -166,9 +166,9 @@
         pgStartVal: 'Dieser Wert wird an die Start-Capability gesendet (z. B. START).',
         pgRemoteVal: 'Nur wenn die Fernbedienung diesen Wert meldet, darf gestartet werden.',
         pgDoorVal: 'Nur bei diesem Türwert (geschlossen) wird gestartet.',
-        'bp-reserve': 'Für so viele der teuersten Stunden des Tages hält die Batterie Reserve, statt vorher leer zu werden.',
-        'bp-solar': 'Ab dieser erwarteten Solarmenge (kWh heute) wird nicht aus dem Netz nachgeladen.',
-        'bp-bridge': 'Lädt bei Bedarf aus dem Netz nach, damit die Batterie bis zum Sonnenaufgang reicht.',
+        'bp-reserve': 'In so vielen der teuersten Stunden der nächsten 24 Stunden gibt die Batterie Strom ab, sonst hält sie die Ladung zurück.',
+        'bp-solar': 'Bringt die Sonne in den nächsten 24 Stunden mindestens so viele kWh, wird nicht aus dem Netz geladen (0 = immer laden).',
+        'bp-bridge': 'Auch bei viel Sonne so viel aus dem Netz nachladen, wie die teuren Stunden bis zum Solarertrag brauchen.',
         'bp-floor': 'Unter diesem Ladestand wird die Batterie nicht mehr entladen.',
         'bp-backupsoc': 'So viel bleibt im Akku, wenn die Notstrom-Reserve eingeschaltet ist.',
         'fuse-pct': 'Anteil der Sicherung, den wir ausnutzen. Der Rest bleibt als Sicherheitsreserve.',
@@ -185,33 +185,33 @@
       whyBat: 'Optional. Mit Batterie gibt es Schutz-Stufen, die Prognose-Sperre und Modi nach Batteriestand. Ohne läuft alles nach Überschuss.',
       whyPrice: 'Voraussetzung: das Preis-Gerät dieser App ist eingerichtet. Die 15-Minuten-Preise kommen automatisch von dort, hier ist nichts zu wählen.',
       priceMissing: 'Preis-Gerät fehlt - zuerst in Homey hinzufügen', noPriceDevice: 'Das Energiemanagement braucht das Preis-Gerät dieser App. Füge es in Homey unter «Geräte» → «+» → «Dynamischer Stromtarif CH & EMS» hinzu.',
-      whyFc: 'Optional. Sie steuert die Prognose-Sperre und die Plan-Sicht. Homey liefert Tageswerte (heute, morgen), die App verteilt sie als Tageskurve. Genauer ist eine eigene Prognose in Stunden, die du per Flow-Aktion «PV-Prognose setzen» einlieferst.',
+      whyFc: 'Optional. Sie steuert die Prognose-Sperre und die Plan-Sicht. Genauer als die Prognose von Homey kann eine eigene Prognose in Stunden sein, die du per Flow-Aktion «PV-Prognose setzen» einlieferst.',
       fcSource: 'Quelle', fcSrcAuto: 'Automatisch (eingeliefert, sonst Homey)', fcSrcHomey: 'Homey (Energie-Prognose)', fcSrcDevice: 'Tageswerte eines Geräts', fcSrcExternal: 'Nur per Flow-Aktion einliefern',
       fcToday: 'Wert für heute (kWh)', fcTomorrow: 'Wert für morgen (kWh)', fcFrom: 'Quelle', fcNames: { homey: 'Homey', device: 'Gerät', external: 'Flow-Aktion', fallback: 'Vergleichsquelle' }, fcDays: 'heute', fcDay2: 'morgen',
-      fcCurveHint: 'Aus einem Tageswert entsteht eine Kurve zwischen Sonnenaufgang und -untergang. Das ist eine Näherung ohne Wolkenverlauf.',
+      fcCurveHint: 'Liefert Homey einen Verlauf in Viertelstunden, rechnet die App damit. Gibt es nur den Tageswert, macht sie daraus eine Kurve zwischen Sonnenauf- und -untergang, ohne Wolkenverlauf.',
       autoPrice: 'aus dieser App', fcNone: 'nicht eingeliefert', fcAge: 'zuletzt vor', fcStale: 'veraltet', fcSlots: 'Einträge', min: 'min', h: 'h',
       factor: 'Korrekturfaktor', factorHint: 'Wird auf jeden Wert der Prognose angewendet, zum Beispiel 0.75, wenn sie meist 25 % zu hoch liegt.',
       wallbox: 'Wallbox', chargeNow: 'Sofort laden (volle Leistung)', addConsumer: 'Verbraucher hinzufügen', remove: 'Entfernen',
       name: 'Name', type: 'Typ',       ctrlDevice: 'Gerät zum Schalten', meterDevice: 'Zähler für die Kosten (kWh)', mode: 'Einschalten',
       modeFull: 'Bei voller Batterie', modeSoc: 'Ab Batterie-SoC', modeSurplus: 'Bei Überschuss', modeProgram: 'Programm starten', noCtrl: 'nur Kostenzähler',
       programTitle: 'Programm starten', programWindow: 'Preis-Start frühestens ab (optional)', programMaxWait: 'Standard-Wartezeit (h)', programDuration: 'Programmdauer (h)',
-      programHint: 'Du schaltest die Automatik im Widget mit dem Schalter «Auto» ein, sobald die Maschine beladen ist. Sie startet sofort bei genug PV-Überschuss. Sonst wird bis zur Wartezeit der günstigste Block der Programmdauer gewählt, spätestens am Ende der Wartezeit gestartet (Sicherheitsnetz). Danach geht die Automatik von selbst aus, für den nächsten Lauf schaltest du sie wieder ein. Beliebig viele Läufe pro Tag, auch über Mitternacht.',
+      programHint: 'Den Schalter «Auto» im Widget einschalten, sobald die Maschine bereit ist. Nach dem Lauf geht die Automatik wieder aus. Wann sie startet, steht unten unter «So läuft es».',
       programStartCap: 'Start-Capability', programStartVal: 'Start-Wert', programRemoteCap: 'Fernbedienung-Capability (optional)', programRemoteVal: 'Fernbedienung-Wert (wenn aktiv)',
       programRemoteWarn: 'Ohne Fernbedienung-Capability wird nicht geprüft, ob das Gerät überhaupt geschaltet werden kann - bei manchen Geräten (z. B. Electrolux) zwingend nötig.',
       programDoorCap: 'Tür-Capability (optional)', programDoorVal: 'Tür-Wert «zu» (wenn gewählt)',
       programStateCap: 'Status-Capability (optional)', programStateVal: 'Status-Wert «bereit/leer» (wenn gewählt)',
       programStateHint: 'Verhindert einen zweiten Start-Befehl, während das Gerät noch läuft (egal ob von Hand oder von uns gestartet) - welche Capability und welcher Wert «bereit» bedeutet, ist je Gerät anders. Leer lassen, wenn das Gerät so etwas nicht hat.',
       fullSoc: 'Voll ab SoC (%)', socOn: 'Ein ab SoC (%)', hysteresis: 'Aus unter (Prozentpunkte darunter)',
-      batFirst: 'Hausbatterie zuerst bis (%, optional)', batFirstPh: 'wie Wallbox', batFirstHint: 'Leer: wie die Wallbox (Hausbatterie hat Vorrang bis zur gemeinsamen Grenze). Eine Zahl: eigene Grenze; darüber nimmt der Verbraucher auch den Strom, der gerade in die Hausbatterie fliesst. Für kleine Verbraucher (eBike) z. B. 0.',
+      batWho: 'Wer bekommt den Strom zuerst?', batWhoDevice: 'Dieses Gerät', batWhoSoc: 'Zuerst die Hausbatterie', batWhoShare: 'Aufteilung wie bei der Wallbox', batFirst: 'Hausbatterie bis (%)', sumTitle: 'So läuft es', sumOn: 'Ein', sumOff: 'Aus', sumPrio: 'Vorrang', sumPause: 'Pause', sumProtect: 'Sofort aus', sumNoStart: 'Kein neuer Start', sumHum: 'Feuchte', sumAccu: 'Akku', sumNeed: 'Voraussetzung', sumElse: 'Sonst', sumLatest: 'Spätestens', sumOnly: 'Nur wenn', sumSurplusOn: 'Nach dem Hausverbrauch sind mindestens {w} W PV-Strom übrig.', sumSurplusOnT: 'Nach dem Hausverbrauch sind {t} lang mindestens {w} W PV-Strom übrig.', sumPrioDevice: 'Dieses Gerät, die Hausbatterie lädt mit dem Rest.', sumPrioSoc: 'Unter {soc} % Hausbatterie läuft es nicht, darüber kommt das Gerät vor der Batterie.', sumPrioShare: 'Wie die Wallbox: unter {lo} % Hausbatterie läuft es nicht, von {lo} bis {hi} % darf es höchstens {plo} bis {phi} % der PV-Leistung nutzen, darüber höchstens {phi} %.', sumShareFc: 'Die Grenzen verschieben sich je nach Sonnenprognose.', sumSurplusOff: 'Der Überschuss fehlt {t} lang', sumSurplusOff0: 'Der Überschuss fehlt', sumMinRun: ', frühestens nach {run} min Laufzeit', sumSocOn: 'Hausbatterie mindestens {on} %.', sumSocOff: 'Hausbatterie unter {off} %', sumPauseT: 'Nach dem Ausschalten mindestens {m} min.', sumProtectT: 'Hausbatterie unter {soc} %.', sumGate: 'Bei schwacher Sonnenprognose.', sumHumNow: 'Ab {on} % läuft es auch ohne Überschuss, bis unter {off} % oder {run} min lang.', sumHumCheap: 'Ab {on} % läuft es auch ohne Überschuss im günstigsten Block, ab {crit} % sofort (bis unter {off} % oder {run} min lang).', sumAccuStop: 'Stoppt bei {stop} %, lädt erst unter {resume} % wieder.', sumAccuLow: 'Unter {low} % auch ohne Überschuss.', sumAccuMax: 'Spätestens nach {max} min aus.', sumPgArm: 'Du schaltest «Auto» im Widget ein (gilt für einen Lauf).', sumPgSurplus: 'Sofort, sobald nach dem Hausverbrauch mindestens {w} W PV-Strom übrig sind, auch wenn er gerade in die Hausbatterie fliesst.', sumPgSurplusT: 'Sofort, sobald nach dem Hausverbrauch {t} lang mindestens {w} W PV-Strom übrig sind, auch wenn er gerade in die Hausbatterie fliesst.', sumPgCheap: 'Im günstigsten {d}-h-Block innerhalb der Wartezeit.', sumPgCheapFrom: 'Im günstigsten {d}-h-Block innerhalb der Wartezeit, gesucht ab {from} Uhr.', sumPgLatest: 'Nach {h} h Wartezeit (Standard) auf jeden Fall.', sumPgReady: 'Das Gerät meldet sich bereit (Fernbedienung, Tür, Status).',
       minSurplus: 'Mindest-Überschuss (W)', startSustain: 'Überschuss muss anhalten (s)', stopGrace: 'Karenz vor dem Ausschalten (s)',
       advanced: 'Erweitert', minRun: 'Mindestlaufzeit (min)', minOff: 'Mindest-Pause (min)', protect: 'Schutz-SoC: darunter sofort aus (%)', useGate: 'Prognose-Sperre beachten',
-      shareAt: 'Batterie ab (%)', shareGets: 'Anteil Solarstrom (%)', shareLowRow: 'Untere Grenze: ab hier bekommt das Auto Solarstrom', shareHighRow: 'Obere Grenze: ab hier bekommt es den vollen Überschuss', shareChartCap: 'So viel vom Solarstrom bekommt das Auto je Batteriestand', shareNow: 'Jetzt: Batterie {soc} % → das Auto bekommt {pct} % des Solarstroms.', shareBonusTitle: 'Prognose-Bonus', shareVal: 'Solaranteil Auto {pct} %', wbLinkTitle: 'Anschluss der Wallbox (wie sie angesprochen wird)', wbLinkWhy: 'Der Standard passt für Wallboxen mit den Karten «Laden starten» und «Ladeleistung setzen». Bei einer anderen Wallbox hier wählen, was das Gerät liest und welche Flow-Karten es zum Steuern hat. Die Leistung wird aus Ampere, Phasen und 230 V berechnet und in Watt an die Karte «Ladeleistung setzen» übergeben (Stopp = 0 W).', wbState: 'Ladezustand (Capability)', wbPower: 'Ladeleistung (Capability)', wbPhase: 'Phasen (Capability, optional)', wbPhaseH: 'Nur für die Phasenumschaltung. Erwartete Werte: 1 = eine Phase, 2 = drei Phasen.', wbNone: '– keine –', wbStd: 'Standard', wbCustom: 'Eigene Zuordnung', paLabel: 'LERNBERICHT', paRow: 'Plan-Genauigkeit', paSumWait: 'Misst seit {n} Tagen, ein Urteil gibt es ab {m} Tagen', paSumBetter: '{k} von {t} Prognosen lassen sich verbessern', paSumNone: 'Die heutigen Methoden sind gut genug', paWhy: 'Misst nur und ändert nichts: wie gut stimmen die Prognosen des Planers mit dem überein, was wirklich geschah. Fehler = Abweichung in Prozent des Gemessenen, kleiner ist besser.', paDays: 'Tage', paNow: 'heutige Methode', paAlt: 'Alternative', paBest: 'Besser', paLoadM: 'Verbrauch Morgen 05-10', paLoadD: 'Verbrauch Tag 10-17', paLoadE: 'Verbrauch Abend 17-22', paPvRest: 'Solar: Rest des Tages ab 10:30', paWait: 'noch {n} von {m} Tagen', paMean: 'Durchschnitt', paRobust: 'robust', paPlain: 'unverändert', paNowcast: 'mit Morgen-Korrektur', paSame: 'gleich gut', paNote: 'Verbrauch: «Durchschnitt» ist die heutige Methode (Mittel der letzten 7 Tage), «robust» der Median der gleichen Tagesart (Werktag/Wochenende), unempfindlich gegen einzelne Grossverbraucher. Solar: «unverändert» ist die Rest-Prognose, «mit Morgen-Korrektur» wird mit dem Verhältnis gemessen/prognostiziert von 06:00 bis 10:30 skaliert. Eine Methode gilt erst als besser, wenn ihr Fehler um mindestens 10 % kleiner ist.', pvAccTitle: 'Empfehlung aus den letzten Tagen', pvAccNone: 'Noch zu wenig Daten: {n} von mindestens {m} vollständigen Tagen. Die App hält jeden Morgen die Prognose des Tages fest und vergleicht sie am Abend mit der gemessenen Produktion.', pvAccRec: 'Empfehlung: {f} (Median aus {n} Tagen, meist zwischen {lo} und {hi}).', pvAccRecent: 'Nur die letzten {n} Tage: {f}.', pvApply: 'Übernehmen', pvAuto: 'Korrekturfaktor automatisch', pvAutoH: 'Ab 7 vollständigen Tagen trägt die App den empfohlenen Wert einmal am Tag selbst in das Feld ein. Das Feld zeigt dann den aktuellen Wert.', pvNow: 'Prognose tagsüber nachführen', pvNowH: 'Ist die Sonne bis 10:30 deutlich stärker oder schwächer als prognostiziert, wird die Prognose für den Rest des heutigen Tages im gleichen Verhältnis angepasst (0,3 bis 2-fach). Der Korrekturfaktor oben bleibt unverändert, die Genauigkeitsmessung läuft weiter mit den unveränderten Werten. Ohne gemessene Solarleistung passiert nichts.', pvNowActive: 'Heute aktiv: Sonne bisher {pct} % der Prognose, Rest des Tages {from} → {to} kWh.', pvNowWait: 'Noch nicht aktiv: greift ab ca. 10:30, sobald die Morgenprognose und die Messung vorliegen.', logPv: 'Sonne', logBatFollow: 'Folgt nicht', logBatFollowOk: 'Folgt wieder', logPvNow: 'Prognose nachgeführt: Sonne {pct} % der Prognose', logPvRest: 'Rest des Tages {from} → {to} kWh', pvAccLog: 'Verlauf der letzten Tage', pvAccDay: 'Tag', pvAccFc: 'Prognose ohne Faktor (kWh)', pvAccAct: 'Gemessen (kWh)', pvAccRatio: 'Verhältnis', pvAccToday: 'heute', pvAccNote: 'Es zählen nur vollständige Tage mit mindestens 2 kWh Prognose. Das Verhältnis ist gemessen geteilt durch die Prognose ohne Faktor.', pvCmpTitle: 'Vergleich der Rechenfenster (nur Anzeige)', pvCmpWin: 'Letzte {n} Tage', pvCmpActive: 'aktiv', pvCmpErr: 'Fehler je Tag (kWh)', pvCmpBias: 'Abweichung gesamt', pvCmpNow: 'Faktor heute', pvCmpWait: 'Noch zu wenige Tage für den Vergleich.', pvCmpNote: 'Rückrechnung über {n} Tage ({from} bis {to}): Für jeden Tag zählt nur, was davor bekannt war. Plus heisst: die Sonne wurde überschätzt (die teure Richtung, der Akku lädt dann zu wenig). Die Automatik nutzt weiter das aktive Fenster.', dlyTitle: 'Warmwasser verzögern (PV zuerst)', dlyWhy: 'Optional. Fällt das Warmwasser im Zeitfenster unter die Startschwelle der Wärmepumpe, wird ihr Start hinausgezögert (der WW-Soll wird per Flow abgesenkt), damit das Warmwasser mit Solarstrom oder im günstigen Block erzeugt wird statt morgens mit Netzstrom. Danach wird der Soll wieder freigegeben. Braucht die Ausgabe über die Aktionskarte oder die Flows «verzögern» und «zurück auf Normal» (oben).', dlyOn: 'Warmwasser verzögern', dlyFlow: 'Flow «Soll absenken (verzögern)»', dlyFrom: 'Zeitfenster von', dlyTo: 'bis', dlyForecast: 'Genug Sonne ab Prognose (kWh)', dlyForecastH: 'Rest-Prognose von heute. Ab diesem Wert wartet die Wärmepumpe bis zur Freigabezeit auf die Sonne (SG-Ready). Im November ist die Prognose oft zu hoch, darum eher tiefer ansetzen.', dlyComfort: 'Komfortgrenze (°C)', dlyComfortH: 'Fällt das Warmwasser unter diesen Wert, wird sofort freigegeben (niemand soll kalt duschen). Unter dieser Grenze wird auch nicht verzögert.', dlyRelWd: 'Freigabe Mo bis Fr', dlyRelWe: 'Freigabe Wochenende', dlyRelLow: 'Freigabe bei wenig Sonne', dlyRelLowH: 'Uhrzeit, zu der bei zu wenig Prognose (und ohne Preisoptimierung) freigegeben wird.', dlyMargin: 'Startschwelle: Marge über Soll minus Hysterese (K)', dlyMarginH: 'Verzögert wird, sobald das Warmwasser unter Soll minus Hysterese plus diese Marge fällt, also kurz bevor die Wärmepumpe von selbst startet.', dlyNow: 'Aktuell verzögert bis {time}: {why}', dlyNeed: 'Zum Verzögern fehlt die Aktionskarte (oben) bzw. die Flows «verzögern» und «zurück auf Normal».', dhwPriceFrom: 'Preisoptimierung ab (Datum, optional)', dhwPriceFromH: 'Günstigste Stunden und der Preis-Block beim Verzögern gelten erst ab diesem Datum, zum Beispiel mit dem dynamischen Tarif. Leer = sofort.', sgDhwCard: 'Aktionskarte eines Geräts (WW-Soll direkt schreiben, ohne Flow)', spDev: 'Gerät mit der Karte (z. B. das Modbus-Gerät der Wärmepumpe)', spCard: 'Aktionskarte (z. B. «Register schreiben»)', spValueArg: 'Argument für den Soll', spScale: 'Faktor (geschriebener Wert = °C × Faktor)', spScaleH: 'Register mit Zehntelgrad: 10 (48 °C wird als 480 geschrieben).', spProgram: 'Soll während des Programms (°C)', spDelay: 'Soll beim Verzögern (°C)', spNormal: 'Normaler Soll, falls nicht lesbar (°C)', spNormalH: 'Zurück auf Normal schreibt den vor dem Programm bzw. der Verzögerung gelesenen Soll. Ist der nicht bekannt, gilt dieser Wert.', spArgsWhy: 'Die übrigen Argumente der Karte (z. B. Registernummer, Adressierung, Typ) werden bei jedem Aufruf unverändert mitgegeben. Geschrieben werden nur Werte von 10 bis 60 °C.', spLoading: 'Die Karten des Geräts werden geladen …', spNoCard: 'Die gewählte Karte gibt es an diesem Gerät nicht.', sgDhwTrig: 'Auslöser mit Wert (ein Flow schreibt den Soll, für jede Wärmepumpe)', spTrigWhy: 'Die App löst bei jeder Änderung den Auslöser «Der Warmwasser-Soll soll gesetzt werden» aus (mit den Werten «Soll (°C)» und «Art»: program, delay oder normal). Du baust einen einzigen Flow: Wenn dieser Auslöser, dann schreibe den Soll an die Wärmepumpe (Modbus, Cloud-App, Relais …). Die drei Temperaturen stellst du hier ein, der normale Soll wird vor dem Programm bzw. der Verzögerung gemerkt.', curNow: 'Aktuell', curOn: 'ein', curOff: 'aus', shareTitle: 'Hausbatterie-Schutz: wie viel Solarstrom bekommt das Auto?', shareWhy: 'Solange das Auto eingesteckt ist, bekommt es je nach Batteriestand einen Teil des Solarstroms. Darunter wartet es ganz (Batterie zuerst), darüber steigt der Anteil linear bis zum vollen Überschuss. Gilt auch für Geräte ohne eigene Grenze («Hausbatterie zuerst bis»).', shareLo: 'Auto lädt ab Batterie (%)', sharePctLo: 'Anteil dort (%)', shareHi: 'Voller Überschuss ab Batterie (%)', sharePctHi: 'Anteil dort (%)', shareBonus: 'Prognose-Bonus (Prozentpunkte früher)', shareBonusH: 'Optional: Bringt die Solarprognose heute deutlich mehr Sonne, als die Batterie bis voll und das Haus bis zum Sonnenuntergang brauchen, wird die Rampe um bis zu so viele Prozentpunkte nach unten verschoben (das Auto lädt früher). Ohne frische Prognose oder gelerntes Hausprofil passiert nichts. 0 = aus.', shareBonusNow: 'Prognose-Bonus aktiv: Rampe aktuell {n} Punkte früher.', shareEx: 'Beispiel 30 / 30 / 70 / 100: ab 30 % Batterie geht ein Drittel des Solarstroms ins Auto, bei 70 % der ganze Überschuss. Standard 50 / 0 / 80 / 100: erst ab 50 % Batterie, dann langsam mehr.',
+      shareAt: 'Batterie ab (%)', shareGets: 'Anteil Solarstrom (%)', shareLowRow: 'Untere Grenze: ab hier bekommt das Auto Solarstrom', shareHighRow: 'Obere Grenze: ab hier bleibt der Anteil gleich', shareChartCap: 'So viel vom Solarstrom bekommt das Auto je Batteriestand', shareNow: 'Jetzt: Batterie {soc} % → das Auto bekommt {pct} % des Solarstroms.', shareBonusTitle: 'Prognose-Bonus', shareVal: 'Solaranteil Auto {pct} %', wbLinkTitle: 'Anschluss der Wallbox (wie sie angesprochen wird)', wbLinkWhy: 'Der Standard passt für Wallboxen mit den Karten «Laden starten» und «Ladeleistung setzen». Bei einer anderen Wallbox hier wählen, was das Gerät liest und welche Flow-Karten es zum Steuern hat. Die Leistung wird aus Ampere, Phasen und 230 V berechnet und in Watt an die Karte «Ladeleistung setzen» übergeben (Stopp = 0 W).', wbState: 'Ladezustand (Capability)', wbPower: 'Ladeleistung (Capability)', wbPhase: 'Phasen (Capability, optional)', wbPhaseH: 'Nur für die Phasenumschaltung. Erwartete Werte: 1 = eine Phase, 2 = drei Phasen.', wbNone: '– keine –', wbStd: 'Standard', wbCustom: 'Eigene Zuordnung', paLabel: 'LERNBERICHT', paRow: 'Plan-Genauigkeit', paSumWait: 'Misst seit {n} Tagen, ein Urteil gibt es ab {m} Tagen', paSumBetter: '{k} von {t} Prognosen lassen sich verbessern', paSumNone: 'Die heutigen Methoden sind gut genug', paUsed: 'In Gebrauch', paKeep: 'passt', paAltBetter: '«{m}» wäre besser', paDaysN: '{n} Tage', extrasTitle: 'Extras: Akku am Gerät, Feuchte-Notlauf', paWhy: 'Nur ein Bericht, hier gibt es nichts einzustellen: wie gut die Prognosen des Planers stimmten. Die Prozentzahl ist der Fehler, kleiner ist besser.', paLoadM: 'Verbrauch Morgen 05-10', paLoadD: 'Verbrauch Tag 10-17', paLoadE: 'Verbrauch Abend 17-22', paPvRest: 'Solar: Rest des Tages ab 10:30', paWait: 'noch {n} von {m} Tagen', paMean: 'Durchschnitt', paRobust: 'robust', paPlain: 'unverändert', paNowcast: 'mit Morgen-Korrektur', paSame: 'gleich gut', paNote: 'Verbrauch: «Durchschnitt» ist das Mittel der letzten 7 Tage, «robust» der mittlere Wert (Median) gleicher Tage, also Werktag oder Wochenende. Solar: «mit Morgen-Korrektur» passt den Rest des Tages an das an, was am Vormittag wirklich kam; den Schalter dazu findest du bei der Solarprognose. «Besser» heisst mindestens 10 % weniger Fehler.', pvAccTitle: 'Empfehlung aus den letzten Tagen', pvAccNone: 'Noch zu wenig Daten: {n} von mindestens {m} vollständigen Tagen. Die App hält jeden Morgen die Prognose des Tages fest und vergleicht sie am Abend mit der gemessenen Produktion.', pvAccRec: 'Empfehlung: {f} (Median aus {n} Tagen, meist zwischen {lo} und {hi}).', pvAccRecent: 'Nur die letzten {n} Tage: {f}.', pvApply: 'Übernehmen', pvAuto: 'Korrekturfaktor automatisch', pvAutoH: 'Ab 7 vollständigen Tagen trägt die App den empfohlenen Wert einmal am Tag selbst in das Feld ein. Das Feld zeigt dann den aktuellen Wert.', pvNow: 'Prognose tagsüber nachführen', pvNowH: 'Ist die Sonne bis 10:30 deutlich stärker oder schwächer als prognostiziert, wird die Prognose für den Rest des heutigen Tages im gleichen Verhältnis angepasst (0,3 bis 2-fach). Der Korrekturfaktor oben bleibt unverändert, die Genauigkeitsmessung läuft weiter mit den unveränderten Werten. Ohne gemessene Solarleistung passiert nichts.', pvNowActive: 'Heute aktiv: Sonne bisher {pct} % der Prognose, Rest des Tages {from} → {to} kWh.', pvNowWait: 'Noch nicht aktiv: greift ab ca. 10:30, sobald die Morgenprognose und die Messung vorliegen.', logPv: 'Sonne', logBatFollow: 'Folgt nicht', logBatFollowOk: 'Folgt wieder', logPvNow: 'Prognose nachgeführt: Sonne {pct} % der Prognose', logPvRest: 'Rest des Tages {from} → {to} kWh', pvAccLog: 'Verlauf der letzten Tage', pvAccDay: 'Tag', pvAccFc: 'Prognose ohne Faktor (kWh)', pvAccAct: 'Gemessen (kWh)', pvAccRatio: 'Verhältnis', pvAccToday: 'heute', pvAccNote: 'Es zählen nur vollständige Tage mit mindestens 2 kWh Prognose. Das Verhältnis ist gemessen geteilt durch die Prognose ohne Faktor.', pvCmpTitle: 'Vergleich der Rechenfenster (nur Anzeige)', pvCmpWin: 'Letzte {n} Tage', pvCmpActive: 'aktiv', pvCmpErr: 'Fehler je Tag (kWh)', pvCmpBias: 'Abweichung gesamt', pvCmpNow: 'Faktor heute', pvCmpWait: 'Noch zu wenige Tage für den Vergleich.', pvCmpNote: 'Rückrechnung über {n} Tage ({from} bis {to}): Für jeden Tag zählt nur, was davor bekannt war. Plus heisst: die Sonne wurde überschätzt (die teure Richtung, der Akku lädt dann zu wenig). Die Automatik nutzt weiter das aktive Fenster.', dlyTitle: 'Warmwasser verzögern (PV zuerst)', dlyWhy: 'Optional. Fällt das Warmwasser im Zeitfenster unter die Startschwelle der Wärmepumpe, wird ihr Start hinausgezögert (der WW-Soll wird per Flow abgesenkt), damit das Warmwasser mit Solarstrom oder im günstigen Block erzeugt wird statt morgens mit Netzstrom. Danach wird der Soll wieder freigegeben. Braucht die Ausgabe über die Aktionskarte oder die Flows «verzögern» und «zurück auf Normal» (oben).', dlyOn: 'Warmwasser verzögern', dlyFlow: 'Flow «Soll absenken (verzögern)»', dlyFrom: 'Zeitfenster von', dlyTo: 'bis', dlyForecast: 'Genug Sonne ab Prognose (kWh)', dlyForecastH: 'Rest-Prognose von heute. Ab diesem Wert wartet die Wärmepumpe bis zur Freigabezeit auf die Sonne (SG-Ready). Ist die Prognose oft zu hoch (z. B. im Herbst), eher höher ansetzen.', dlyComfort: 'Komfortgrenze (°C)', dlyComfortH: 'Fällt das Warmwasser unter diesen Wert, wird sofort freigegeben (niemand soll kalt duschen). Unter dieser Grenze wird auch nicht verzögert.', dlyRelWd: 'Freigabe Mo bis Fr', dlyRelWe: 'Freigabe Wochenende', dlyRelLow: 'Freigabe bei wenig Sonne', dlyRelLowH: 'Uhrzeit, zu der bei zu wenig Prognose (und ohne Preisoptimierung) freigegeben wird.', dlyMargin: 'Startschwelle: Marge über Soll minus Hysterese (K)', dlyMarginH: 'Verzögert wird, sobald das Warmwasser unter Soll minus Hysterese plus diese Marge fällt, also kurz bevor die Wärmepumpe von selbst startet.', dlyNow: 'Aktuell verzögert bis {time}: {why}', dlyNeed: 'Zum Verzögern fehlt die Aktionskarte (oben) bzw. die Flows «verzögern» und «zurück auf Normal».', dhwPriceFrom: 'Preisoptimierung ab (Datum, optional)', dhwPriceFromH: 'Günstigste Stunden und der Preis-Block beim Verzögern gelten erst ab diesem Datum, zum Beispiel mit dem dynamischen Tarif. Leer = sofort.', sgDhwCard: 'Aktionskarte eines Geräts (WW-Soll direkt schreiben, ohne Flow)', spDev: 'Gerät mit der Karte (z. B. das Modbus-Gerät der Wärmepumpe)', spCard: 'Aktionskarte (z. B. «Register schreiben»)', spValueArg: 'Argument für den Soll', spScale: 'Faktor (geschriebener Wert = °C × Faktor)', spScaleH: 'Register mit Zehntelgrad: 10 (48 °C wird als 480 geschrieben).', spProgram: 'Soll während des Programms (°C)', spDelay: 'Soll beim Verzögern (°C)', spNormal: 'Normaler Soll, falls nicht lesbar (°C)', spNormalH: 'Zurück auf Normal schreibt den vor dem Programm bzw. der Verzögerung gelesenen Soll. Ist der nicht bekannt, gilt dieser Wert.', spArgsWhy: 'Die übrigen Argumente der Karte (z. B. Registernummer, Adressierung, Typ) werden bei jedem Aufruf unverändert mitgegeben. Geschrieben werden nur Werte von 10 bis 60 °C.', spLoading: 'Die Karten des Geräts werden geladen …', spNoCard: 'Die gewählte Karte gibt es an diesem Gerät nicht.', sgDhwTrig: 'Auslöser mit Wert (ein Flow schreibt den Soll, für jede Wärmepumpe)', spTrigWhy: 'Die App löst bei jeder Änderung den Auslöser «Der Warmwasser-Soll soll gesetzt werden» aus (mit den Werten «Soll (°C)» und «Art»: program, delay oder normal). Du baust einen einzigen Flow: Wenn dieser Auslöser, dann schreibe den Soll an die Wärmepumpe (Modbus, Cloud-App, Relais …). Die drei Temperaturen stellst du hier ein, der normale Soll wird vor dem Programm bzw. der Verzögerung gemerkt.', curNow: 'Aktuell', curOn: 'ein', curOff: 'aus', shareTitle: 'Hausbatterie-Schutz: wie viel Solarstrom bekommt das Auto?', shareWhy: 'Solange das Auto eingesteckt ist, bekommt es je nach Batteriestand einen Teil des Solarstroms. Unter der unteren Grenze wartet es ganz (Batterie zuerst), dazwischen steigt der Anteil linear, ab der oberen Grenze bleibt er gleich. Gilt auch für Geräte mit «Aufteilung wie bei der Wallbox».', shareLo: 'Auto lädt ab Batterie (%)', sharePctLo: 'Anteil dort (%)', shareHi: 'Voller Überschuss ab Batterie (%)', sharePctHi: 'Anteil dort (%)', shareBonus: 'Prognose-Bonus (Prozentpunkte früher)', shareBonusH: 'Optional: Bringt die Solarprognose heute deutlich mehr Sonne, als die Batterie bis voll und das Haus bis zum Sonnenuntergang brauchen, wird die Rampe um bis zu so viele Prozentpunkte nach unten verschoben (das Auto lädt früher). Ohne frische Prognose oder gelerntes Hausprofil passiert nichts. 0 = aus.', shareBonusNow: 'Prognose-Bonus aktiv: Rampe aktuell {n} Punkte früher.', shareEx: 'Beispiel 30 / 30 / 70 / 100: ab 30 % Batterie geht ein Drittel des Solarstroms ins Auto, bei 70 % der ganze Überschuss. Standard 50 / 0 / 80 / 100: erst ab 50 % Batterie, dann langsam mehr.',
       advWb: 'Erweitert (Anschluss, Phasenumschaltung, Mindeststrom)', wbPhases: 'Phasen der Wallbox', wbPh1: '1 Phase', wbPh3: '3 Phasen', wbPhaseSwitch: 'Wallbox schaltet selbst zwischen 1 und 3 Phasen um', wbPhaseSwitchH: 'An: Bei wenig Sonne lädt die Wallbox einphasig (ab etwa 1,4 kW), bei viel Sonne dreiphasig. Nur einschalten, wenn die Wallbox das kann. Kann sie es nicht, lädt sie dreiphasig mit mindestens etwa 4,1 kW, und darunter wird nicht mit Sonne geladen.', minAmps: 'Mindeststrom (A)', minAmpsH: 'Kleinster Ladestrom, den Wallbox und Auto annehmen. Meist 6 A, manche Autos brauchen mehr. Höchstens so hoch wie der Maximalstrom.', maxAmps: 'Maximalstrom (A)', stepHold: 'Haltezeit vor Erhöhung (s)', chargeNowAutoOff: '«Sofort laden» beim Abstecken ausschalten',
       iconLbl: 'Symbol', iconNames: { dishwasher: 'Geschirrspüler', plug: 'Steckdose', bike: 'Velo', dehumidifier: 'Luftentfeuchter', boiler: 'Boiler', washer: 'Waschmaschine', tumbler: 'Tumbler', fan: 'Ventilator', heatpump: 'Wärmepumpe', pool: 'Pool', ac: 'Klimaanlage', heater: 'Heizstab', sauna: 'Sauna', freezer: 'Kühlgerät', pump: 'Pumpe', light: 'Licht', mower: 'Rasenroboter', purifier: 'Luftreiniger', aquarium: 'Aquarium' },
       accuTitle: 'Akku (z. B. eBike, Rasenmäher)', accuEnable: 'Ladestand des Akkus beachten', accuSensor: 'Ladestand von', accuCap: 'Wert', accuStop: 'Stoppen bei (%)', accuResume: 'Wieder laden unter (%)', accuLow: 'Immer laden unter (%)', accuMax: 'Spätestens aus nach (min)',
-      accuHint: 'Stoppt bei der Grenze und lädt erst wieder, wenn der Akku darunter fällt. Unter der unteren Grenze wird auch ohne Überschuss geladen. Die Höchstdauer schaltet ab, falls der Ladestand nicht mehr ankommt (0 = ohne).',
-      humWait: 'Im günstigsten Block starten (statt sofort)', humCritical: 'Kritische Feuchte (%, optional)', humWaitHint: 'Statt sofort bei {on} % wartet der Notlauf auf den günstigsten Block der Notlaufdauer im Rest des Tages. Dazwischen läuft das Gerät wie sonst bei PV-Überschuss. Ohne Preise startet er sofort. Ab der kritischen Feuchte startet er immer sofort.', advConsumer: 'Erweitert (Laufzeiten, Schutz-Ladestand, Prognose-Sperre)', advSg: 'Erweitert (Hysterese, Verzögerungen, Mindestlaufzeit, Abkühlpause, Betriebsart-Prüfung, Rückmeldung)', advDly: 'Erweitert (Freigabe bei wenig Sonne, Marge)', advDhw: 'Erweitert (Betriebsart-Prüfung, Statusfeld, Verzögerungen, Mindest- und Höchstdauer, Abkühlpause)', humTitle: 'Feuchte-Notlauf', humEnable: 'Notlauf bei hoher Luftfeuchtigkeit', humSensor: 'Feuchte-Sensor', humOn: 'Notlauf ein ab (%)', humOff: 'Notlauf aus unter (%)', humRun: 'Höchstdauer (min)',
-      humHint: 'Läuft unabhängig von Batterie und Überschuss, bis die Feuchte unter den Aus-Wert fällt oder die Höchstdauer um ist. Danach startet er erst wieder, wenn die Feuchte zwischendurch unter den Ein-Wert gefallen ist.',
+      
+      humWait: 'Im günstigsten Block starten (statt sofort)', humCritical: 'Kritische Feuchte (%, optional)', advConsumer: 'Erweitert (Laufzeiten, Schutz-Ladestand, Prognose-Sperre)', advSg: 'Erweitert (Hysterese, Verzögerungen, Mindestlaufzeit, Abkühlpause, Betriebsart-Prüfung, Rückmeldung)', advDly: 'Erweitert (Freigabe bei wenig Sonne, Marge)', advDhw: 'Erweitert (Betriebsart-Prüfung, Statusfeld, Verzögerungen, Mindest- und Höchstdauer, Abkühlpause)', humTitle: 'Feuchte-Notlauf', humEnable: 'Notlauf bei hoher Luftfeuchtigkeit', humSensor: 'Feuchte-Sensor', humOn: 'Notlauf ein ab (%)', humOff: 'Notlauf aus unter (%)', humRun: 'Höchstdauer (min)',
+      
       modeTest: 'nicht gesteuert', modeLiveTag: 'gesteuert', costLast: 'Zähler zuletzt', noBatMode: 'Ohne Hausbatterie ist nur «Bei Überschuss» möglich.',
       save: 'EMS-Einstellungen speichern', saved: 'Gespeichert', saveDirty: 'Änderungen speichern ●', saveSec: 'Speichern', unsavedTag: '● ungespeichert', unsaved: 'Noch nicht gespeichert: bitte «Speichern» drücken.', error: 'Fehler', toggleFailed: 'Schalter konnte nicht gesetzt werden',
       modeNames: { disabled: 'Aus', idle: 'Bereit', holding: 'Wartet auf Überschuss', solar_ev: 'Lädt mit Solarstrom', instant_ev: 'Lädt mit voller Leistung', battery_priority: 'Batterie hat Vorrang', error: 'Fehler' },
@@ -232,7 +232,7 @@
       planBlock: 'Cheapest block (2 h)', planBlockNow: 'Cheapest block from now (2 h)', planPvKwh: 'Solar expected', planPriceRange: 'Price min to max', planNoPrices: 'No prices for this day yet.',
       planBat: 'Battery (plan)', planBatAdvice: 'recommendation, not controlled', planBatLive: 'controlled', planWallbox: 'EV charger (history)', planWallboxCar: 'EV charger and EV (history and plan)', planChError: 'error', planTo: 'to', planTest: 'simulated', planPlanned: 'planned',
       planCheap: 'cheap', planNormal: 'normal', planExp: 'expensive', planBatCharge: 'Grid charging', planBatHold: 'Hold (discharge blocked)', planBatNormal: 'Normal', planOn: 'on',
-      planNote: 'The battery shows the planner\'s plan (recalculated every 15 minutes, comparison only). EV charger and consumers follow the current surplus: here you see what they did. In test mode it is the simulation.',
+      planNote: 'The battery shows the planner\'s plan (recalculated continuously). It is only executed when battery control is switched on. EV charger and consumers follow the current surplus: here you see what they did. In test mode everything is a simulation only.',
             carCal: 'Weekly template (Mon to Sun)', carCalHint: 'Applies every week. An entry for "Today" or "Tomorrow" above overrides the day. Changes are saved right away.', carCalSaving: 'saving ...', carCalSaved: 'saved', carSetupHint: 'Targets, "Today/Tomorrow" and the weekly template are set under "Outlook".',
       carDays: { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' }, carTime: 'Departure', carSoc: 'Target %',
       carHoliday: 'Holiday: no charging targets (solar keeps charging)', carHolidayOn: 'Holiday', carHolidayUntilShort: 'until', carHolidayOpen: 'until switched off', carHolidayUntil: 'until and including (optional, empty = until switched off)', carGrid: 'Charge from the grid if the sun is not enough by departure', carGridHint: 'On: the app charges in the cheapest quarter-hours before departure. Off: solar only.',
@@ -246,12 +246,12 @@
       bpMode: 'Peak hours', bpModeAuto: 'automatic (schedule)', bpModeFixed: 'fixed number of hours',
       bpModeAutoHint: 'The schedule puts the charge into the most expensive quarter-hours until the next recharge (cheap from the grid at night or from the sun during the day) and only charges from the grid when it pays off despite losses. How many hours that is follows from charge and consumption.',
       schText: 'Schedule: charges {kwh} kWh at {from} to {to} (avg {cp} Rp.), delivers {dkwh} kWh in the most expensive quarter-hours (avg {dp} Rp.). Benefit approx. {chf} CHF.', schNoCharge: 'Schedule: no grid charging needed, the charge ({dkwh} kWh) goes into the most expensive quarter-hours (avg {dp} Rp.).', schNothing: 'Schedule: nothing to do at the moment.',
-      ldMode: { normal: 'discharge', hold: 'hold', charge: 'charge' }, ldBand: { low: 'below 20 Rp.', mid: '20 to 30 Rp.', high: 'from 30 Rp.' },             bpTitle: 'Planning', bpReserve: 'Cover peak hours with the battery (h)', bpReserveHint: 'During this many most expensive hours of the next 24 hours the battery discharges, otherwise it holds its charge.',
-      bpSolar: 'No grid charging from solar (kWh)', bpSolarHint: 'If the sun brings at least this much in the next 24 hours, no charging from the grid (0 = always charge).',
+      ldMode: { normal: 'discharge', hold: 'hold', charge: 'charge' }, ldBand: { low: 'below 20 Rp.', mid: '20 to 30 Rp.', high: 'from 30 Rp.' },             bpTitle: 'Planning', bpReserve: 'Cover peak hours with the battery (h)', 
+      bpSolar: 'No grid charging from solar (kWh)', 
       spreadLabel: 'Minimum gain per kWh (Rp.)',
       spreadHint: 'The battery only charges from the grid when each kWh charged and used later saves at least this much. This is where the battery wear goes: battery price ÷ (capacity × cycles), for example CHF 7000 ÷ (13.8 kWh × 6000) = 8.5 Rp. Efficiency is counted on top. Higher = charges less often, only with a large price difference. 0 = wear is not counted.',
       bufLabel: 'Buffer', bufAutoNow: 'Automatic (now {pct} %)', bufFixed: 'fixed value (%)', bufFixedNow: 'fixed value', bufHint: 'The schedule keeps this much charge in reserve in case the house uses more than expected. More buffer = safer, but slightly more grid charging.', bufInfoAuto: 'Now {pct} % ({kwh} kWh): this much more than expected is what the house used {where} on 3 out of 4 days ({days} days measured).', bufInfoWait: 'No measurement yet ({days} of {needed} days): until then {pct} % ({kwh} kWh).', bufInfoFixed: 'Fixed {pct} % ({kwh} kWh).', bufEvening: 'in the evening', bufMorning: 'in the morning',
-      bpBridge: 'Bridge the morning', bpBridgeHint: 'Even with lots of sun, charge as much as the expensive hours until solar production need.', bpLoad: 'Consumption until solar takes over', bpLoadSchedule: 'House consumption', bpDay1: '1 day', bpDays: '{n} days', bpEvening: 'evening {kw} kW', bpLoadAuto: 'automatic (learned)', bpLoadFixed: 'fixed value (kW)', bpFloor: 'Do not discharge below (%)',
+      bpBridge: 'Bridge the morning', bpLoad: 'Consumption until solar takes over', bpLoadSchedule: 'House consumption', bpDay1: '1 day', bpDays: '{n} days', bpEvening: 'evening {kw} kW', bpLoadAuto: 'automatic (learned)', bpLoadFixed: 'fixed value (kW)', bpFloor: 'Do not discharge below (%)',
       backupTitle: 'Backup reserve', backupSoc: 'Reserve (%)',
       backupHint: 'Keeps at least this charge level, charging from the grid if needed - regardless of price. Turn on or off with the switch under "Today" or with a Flow, never automatically.',
       backupActive: 'Active: keeps at least {soc} %, charges from the grid if needed',
@@ -296,7 +296,7 @@
       notifyTitle: 'NOTIFICATIONS', notifyRow: 'Timeline', notifyOn: 'Important notifications in the timeline', notifyOnS: 'on', notifyOffS: 'off', notifyH: 'Only writes what you need to know, once per incident: errors (e.g. EV charger or meter not readable, battery command failed, safety stop), switch-off by the house connection protection, heat pump does not follow (SG Ready state or hot-water setpoint) and deleted devices or flows (at most once a day). Everyday events such as battery changes or starts do not go to the timeline, the flow triggers are there for that.', calcLabel: 'EV charger and consumers calculate', calcTick: 'Battery plan every (minutes)', calcDevices: 'devices read', calcCalls: 'requests per hour',
       calcAutoImpact: 'Depending on the situation: idle 5 min, with consumers 30 s, with a car at the charger 15 s.',
       calcImpact: 'Shorter: reacts faster to clouds and load changes but puts more load on Homey (very many requests can hit Homey\'s limit). Longer: calmer and gentler, but the system reacts more slowly and some surplus goes to the grid. Hold and grace times (in seconds) only act in the rhythm of the run.',
-      calcTickHint: 'The battery plan (comparison only) calculates at this rhythm, 1 to 15 minutes. Prices only change every 15 minutes.',
+      calcTickHint: 'The battery plan calculates at this rhythm, 1 to 15 minutes. Prices only change every 15 minutes.',
       pvTitle: 'PREVIEW: PLAN A JOB', pvIntro: 'Enter what should happen by when. The preview shows in which quarter-hours it would run. Nothing is saved and nothing is switched.',
       pvDevice: 'Device', pvUntil: 'Done by', pvKwh: 'Energy (kWh)', pvHours: 'Run time (h)', pvPower: 'Power (kW, optional, empty = automatic)', pvMaxPrice: 'Maximum price (Rp./kWh, optional, empty = any)',
       pvBlock: 'run in one block', pvRun: 'Preview', pvClear: 'Reset', pvPreviewLbl: 'preview', pvRunsFrom: 'Runs from', pvTo: 'to', pvIn: 'in', pvQuarters: 'quarter-hours between',
@@ -341,7 +341,7 @@
       sgMinSoc: 'Minimum house battery to start (%)', sgMinSocH: 'The house battery must be at least this full before the heat pump gets the power. Ignored without a battery.',
       sgHyst: 'Battery tolerance while holding (%)', sgHystH: 'After the minimum run time the battery may drop this many percent below the start threshold without ending the boost (absorbs short clouds).',
       sgTemp: 'End boost at hot water (°C)', sgTempH: 'When the hot water reaches this temperature, control returns to normal operation. The real target is set in the heat pump itself (not readable). During SG-Ready many heat pumps use their own, higher hot water setpoint (e.g. in the energy management of the heat pump): enter the same value or a little less, the heat pump keeps heating a little afterwards.', sgTgtFallbackH: 'Used before the start and when the heat pump value cannot be read. The DHW setpoint read from the heat pump only counts once SG-Ready is running: before that, the heat pump usually shows its normal setpoint.',
-      sgTo: 'Latest start time (sun)', sgToH: 'After this time no new boost starts because of sun. The price trigger is independent of it.',
+      sgTo: 'Latest start time (sun)', sgToH: 'After this time no new boost starts because of sun.',
       sgStartDelay: 'Switch-on delay (min)', sgStartDelayH: 'The start conditions must hold this long in a row before the boost starts (avoids switching on short sun peaks).',
       sgMinRun: 'Minimum run time (min)', sgMinRunH: 'Once started, the boost runs at least this long, even with clouds. Only target temperature or operating mode end it earlier.',
       sgStopDelay: 'Switch-off delay (min)', sgStopDelayH: 'If the conditions drop after the minimum run time, wait this long before returning to normal operation.',
@@ -363,15 +363,15 @@
         fullSoc: 'Switch on as soon as the house battery is at least this full.',
         socOn: 'Switch on as soon as the house battery has at least this charge level.',
         hysteresis: 'Only switched off once the charge level falls this many percentage points below the switch-on threshold.',
-        minSurplusW: 'This much power must flow into the grid before the device switches on.',
+        minSurplusW: 'This much PV power must be left over after the house consumption before the device switches on. How much of it goes to the device before the home battery is set by “Who gets the power first?”.',
         startSustainS: 'The surplus must last this long in a row so short peaks do not switch.',
         stopGraceS: 'The surplus may be missing this long before it switches off (absorbs short clouds).',
         assumedW: 'What the device consumes. A flow cannot measure it, so the app calculates with this value.',
         minRunMin: 'After switching on it runs at least this long, even if the surplus disappears.',
         minOffMin: 'After switching off it stays off at least this long (protects against constant switching).',
-        protectSoc: 'If the house battery falls below this value the device switches off immediately, even during the minimum run time.',
+        'accuMax': 'Safety in case the charge level stops arriving: after this many minutes in one go the device switches off. 0 = no limit.', 'humOn': 'From this humidity the device runs even without surplus. After a humidity run it only starts again once humidity has dropped below this value in between.', 'humWait': 'Waits for the cheapest block in the rest of the day. Without prices the run starts right away, from the critical humidity on always right away.', protectSoc: 'If the house battery falls below this value the device switches off, even during the minimum run time. The humidity run, jobs and the deep-discharge protection of the device battery take precedence.',
         useGate: 'On a weak sun forecast no new starts, so the battery keeps its charge for the evening.',
-        pgSurplus: 'From this much feed-in the program starts right away.',
+        pgSurplus: 'As soon as this much PV power is left over after the house consumption, the programme starts right away, even if it is currently flowing into the home battery.',
         pgSustain: 'This surplus must last this long in a row.',
         pgFrom: 'Optional. The cheap block is only searched from this time on, even if the automatic is switched on earlier (for example loaded at noon but run in the evening). Empty: right away when the automatic is switched on. With PV surplus it always starts immediately.',
         pgWait: 'This is how long the automatic waits at most for surplus or the cheapest block, then it starts in any case. When switching on in the widget you can choose another wait, for example 8 hours if you switch on in the evening and want it to start at 04:00. The wait counts from switching on; only if “Price start earliest from” is set and lies later does it count from that time.',
@@ -379,9 +379,9 @@
         pgStartVal: 'This value is sent to the start capability (e.g. START).',
         pgRemoteVal: 'Only when the remote control reports this value may it start.',
         pgDoorVal: 'Only at this door value (closed) it starts.',
-        'bp-reserve': 'The battery keeps reserve for this many of the most expensive hours of the day instead of running empty before.',
-        'bp-solar': 'From this expected solar amount (kWh today) there is no charging from the grid.',
-        'bp-bridge': 'Charges from the grid if needed so the battery lasts until sunrise.',
+        'bp-reserve': 'In this many of the most expensive hours of the next 24 hours the battery delivers power, otherwise it holds its charge.',
+        'bp-solar': 'If the sun brings at least this many kWh in the next 24 hours, there is no charging from the grid (0 = always charge).',
+        'bp-bridge': 'Even with plenty of sun, charge as much from the grid as the expensive hours need until solar production starts.',
         'bp-floor': 'Below this charge level the battery is no longer discharged.',
         'bp-backupsoc': 'This much stays in the battery while the backup reserve is switched on.',
         'fuse-pct': 'Share of the fuse we use. The rest stays as a safety margin.',
@@ -398,33 +398,33 @@
       whyBat: 'Optional. With a battery there are protection levels, the forecast gate and modes by battery level. Without it everything runs by surplus.',
       whyPrice: 'Prerequisite: the price device of this app is set up. The 15-minute prices come from it automatically, nothing to choose here.',
       priceMissing: 'Price device missing - add it in Homey first', noPriceDevice: 'Energy management needs the price device of this app. Add it in Homey under Devices → "+" → "Swiss Dynamic Tariff & EMS".',
-      whyFc: 'Optional. It drives the forecast gate and the plan view. Homey provides daily values (today, tomorrow) which the app spreads into a daily curve. More precise is your own hourly forecast fed with the Flow action "Set the solar forecast".',
+      whyFc: 'Optional. It drives the forecast gate and the plan view. Your own hourly forecast, fed with the Flow action "Set the solar forecast", can be more precise than the Homey forecast.',
       fcSource: 'Source', fcSrcAuto: 'Automatic (fed in, otherwise Homey)', fcSrcHomey: 'Homey (energy forecast)', fcSrcDevice: 'Daily values of a device', fcSrcExternal: 'Only fed in by Flow action',
       fcToday: 'Value for today (kWh)', fcTomorrow: 'Value for tomorrow (kWh)', fcFrom: 'Source', fcNames: { homey: 'Homey', device: 'device', external: 'Flow action', fallback: 'comparison source' }, fcDays: 'today', fcDay2: 'tomorrow',
-      fcCurveHint: 'A daily value becomes a curve between sunrise and sunset. This is an approximation without cloud cover.',
+      fcCurveHint: 'If Homey provides a quarter-hour curve, the app uses it. With only a daily value it makes a curve between sunrise and sunset, without cloud cover.',
       autoPrice: 'from this app', fcNone: 'not fed', fcAge: 'last', fcStale: 'outdated', fcSlots: 'entries', min: 'min', h: 'h',
       factor: 'Correction factor', factorHint: 'Applied to every forecast value, for example 0.75 if it is usually 25 % too high.',
       wallbox: 'EV charger', chargeNow: 'Charge now (full power)', addConsumer: 'Add consumer', remove: 'Remove',
       name: 'Name', type: 'Type',       ctrlDevice: 'Device to switch', meterDevice: 'Meter for costs (kWh)', mode: 'Switch on',
       modeFull: 'When battery is full', modeSoc: 'From battery SoC', modeSurplus: 'On surplus', modeProgram: 'Start a program', noCtrl: 'cost meter only',
       programTitle: 'Start a program', programWindow: 'Price start earliest from (optional)', programMaxWait: 'Default wait (h)', programDuration: 'Program duration (h)',
-      programHint: 'You switch the automatic on in the widget with the \"Auto\" switch once the machine is loaded. It starts right away with enough PV surplus. Otherwise it picks the cheapest block of the program duration until the wait is over and starts at the latest then (safety net). Afterwards the automatic switches itself off; switch it on again for the next run. Any number of runs per day, also across midnight.',
+      programHint: 'Switch on “Auto” in the widget once the machine is ready. After the run the automatic switches itself off again. When it starts is shown below under “How it runs”.',
       programStartCap: 'Start capability', programStartVal: 'Start value', programRemoteCap: 'Remote-control capability (optional)', programRemoteVal: 'Remote value (when enabled)',
       programRemoteWarn: 'Without a remote-control capability, the app never checks whether the device can even be switched - required for some appliances (e.g. Electrolux).',
       programDoorCap: 'Door capability (optional)', programDoorVal: 'Door value "closed" (when chosen)',
       programStateCap: 'State capability (optional)', programStateVal: 'State value "ready/idle" (when chosen)',
       programStateHint: 'Stops a second start command while the appliance is still running (whether started by hand or by us) - which capability and which value means "ready" differs by device. Leave empty if the appliance has nothing like this.',
       fullSoc: 'Full from SoC (%)', socOn: 'On from SoC (%)', hysteresis: 'Off below (points under that)',
-      batFirst: 'Home battery first up to (%, optional)', batFirstPh: 'like charger', batFirstHint: 'Empty: like the EV charger (home battery first up to the shared limit). A number: own limit; above it the device also takes the power currently flowing into the home battery. For small devices (e-bike) e.g. 0.',
+      batWho: 'Who gets the power first?', batWhoDevice: 'This device', batWhoSoc: 'The home battery first', batWhoShare: 'Split like the EV charger', batFirst: 'Home battery up to (%)', sumTitle: 'How it runs', sumOn: 'On', sumOff: 'Off', sumPrio: 'Priority', sumPause: 'Pause', sumProtect: 'Off at once', sumNoStart: 'No new start', sumHum: 'Humidity', sumAccu: 'Battery pack', sumNeed: 'Requirement', sumElse: 'Otherwise', sumLatest: 'At the latest', sumOnly: 'Only if', sumSurplusOn: 'At least {w} W of PV power are left over after the house consumption.', sumSurplusOnT: 'At least {w} W of PV power are left over after the house consumption for {t}.', sumPrioDevice: 'This device, the home battery charges with the rest.', sumPrioSoc: 'It does not run below {soc} % home battery, above that the device comes before the battery.', sumPrioShare: 'Like the EV charger: it does not run below {lo} % home battery, from {lo} to {hi} % it may use at most {plo} to {phi} % of the PV power, above that at most {phi} %.', sumShareFc: 'The limits shift with the solar forecast.', sumSurplusOff: 'The surplus is missing for {t}', sumSurplusOff0: 'The surplus is missing', sumMinRun: ', at the earliest after {run} min of running', sumSocOn: 'Home battery at least {on} %.', sumSocOff: 'Home battery below {off} %', sumPauseT: 'At least {m} min after switching off.', sumProtectT: 'Home battery below {soc} %.', sumGate: 'When the solar forecast is weak.', sumHumNow: 'From {on} % it also runs without surplus, until below {off} % or for {run} min.', sumHumCheap: 'From {on} % it also runs without surplus in the cheapest block, from {crit} % at once (until below {off} % or for {run} min).', sumAccuStop: 'Stops at {stop} %, charges again below {resume} %.', sumAccuLow: 'Below {low} % also without surplus.', sumAccuMax: 'Off after {max} min at the latest.', sumPgArm: 'You switch “Auto” on in the widget (valid for one run).', sumPgSurplus: 'At once when at least {w} W of PV power are left over after the house consumption, even if it is currently flowing into the home battery.', sumPgSurplusT: 'At once when at least {w} W of PV power are left over after the house consumption for {t}, even if it is currently flowing into the home battery.', sumPgCheap: 'In the cheapest {d} h block within the waiting time.', sumPgCheapFrom: 'In the cheapest {d} h block within the waiting time, searched from {from}.', sumPgLatest: 'After {h} h of waiting (default) in any case.', sumPgReady: 'The appliance reports ready (remote control, door, state).',
       minSurplus: 'Minimum surplus (W)', startSustain: 'Surplus must last (s)', stopGrace: 'Grace before switching off (s)',
       advanced: 'Advanced', minRun: 'Minimum run time (min)', minOff: 'Minimum pause (min)', protect: 'Protect SoC: off immediately below (%)', useGate: 'Respect forecast gate',
-      shareAt: 'Battery from (%)', shareGets: 'Solar share (%)', shareLowRow: 'Lower limit: from here the car gets solar power', shareHighRow: 'Upper limit: from here it gets the full surplus', shareChartCap: 'How much of the solar power the car gets per battery level', shareNow: 'Now: battery {soc} % → the car gets {pct} % of the solar power.', shareBonusTitle: 'Forecast bonus', shareVal: 'Solar share car {pct} %', wbLinkTitle: 'Wallbox connection (how it is addressed)', wbLinkWhy: 'The default fits wallboxes with the cards "start charging" and "set charging power". For another wallbox choose what the device reports and which flow cards it has for control. The power is calculated from amps, phases and 230 V and passed in watts to the "set charging power" card (stop = 0 W).', wbState: 'Charging state (capability)', wbPower: 'Charging power (capability)', wbPhase: 'Phases (capability, optional)', wbPhaseH: 'Only for phase switching. Expected values: 1 = one phase, 2 = three phases.', wbNone: '– none –', wbStd: 'Default', wbCustom: 'Custom mapping', paLabel: 'LEARNING REPORT', paRow: 'Plan accuracy', paSumWait: 'Measuring for {n} days, a verdict from {m} days', paSumBetter: '{k} of {t} forecasts can be improved', paSumNone: 'The current methods are good enough', paWhy: 'Only measures, changes nothing: how well the planner\'s forecasts match what actually happened. Error = deviation in percent of the measured value, smaller is better.', paDays: 'Days', paNow: 'current method', paAlt: 'Alternative', paBest: 'Better', paLoadM: 'Consumption morning 05-10', paLoadD: 'Consumption day 10-17', paLoadE: 'Consumption evening 17-22', paPvRest: 'Solar: rest of the day from 10:30', paWait: '{n} of {m} days so far', paMean: 'average', paRobust: 'robust', paPlain: 'unchanged', paNowcast: 'with morning correction', paSame: 'equally good', paNote: 'Consumption: "average" is the current method (mean of the last 7 days), "robust" is the median of the same day type (weekday/weekend), not thrown off by single big loads. Solar: "unchanged" is the remaining-day forecast, "with morning correction" is scaled by measured/forecast from 06:00 to 10:30. A method only counts as better if its error is at least 10 % smaller.', pvAccTitle: 'Recommendation from the last days', pvAccNone: 'Not enough data yet: {n} of at least {m} complete days. Every morning the app records the forecast for the day and compares it in the evening with the measured production.', pvAccRec: 'Recommendation: {f} (median of {n} days, mostly between {lo} and {hi}).', pvAccRecent: 'Only the last {n} days: {f}.', pvApply: 'Apply', pvAuto: 'Correction factor automatic', pvAutoH: 'From 7 complete days on the app enters the recommended value into the field by itself once a day. The field then shows the current value.', pvNow: 'Adjust forecast during the day', pvNowH: 'If the sun is clearly stronger or weaker than forecast until 10:30, the forecast for the rest of today is adjusted by the same ratio (0.3 to 2 times). The correction factor above stays unchanged, and the accuracy measurement keeps using the unchanged values. Without measured solar power nothing happens.', pvNowActive: 'Active today: sun so far {pct} % of the forecast, rest of the day {from} → {to} kWh.', pvNowWait: 'Not active yet: starts at about 10:30, once the morning forecast and the measurement are available.', logPv: 'Sun', logBatFollow: 'Not following', logBatFollowOk: 'Following again', logPvNow: 'Forecast adjusted: sun {pct} % of the forecast', logPvRest: 'Rest of the day {from} → {to} kWh', pvAccLog: 'History of the last days', pvAccDay: 'Day', pvAccFc: 'Forecast without factor (kWh)', pvAccAct: 'Measured (kWh)', pvAccRatio: 'Ratio', pvAccToday: 'today', pvAccNote: 'Only complete days with at least 2 kWh forecast count. The ratio is measured divided by the forecast without factor.', pvCmpTitle: 'Comparison of calculation windows (display only)', pvCmpWin: 'Last {n} days', pvCmpActive: 'active', pvCmpErr: 'Error per day (kWh)', pvCmpBias: 'Total deviation', pvCmpNow: 'Factor today', pvCmpWait: 'Not enough days for the comparison yet.', pvCmpNote: 'Back-calculation over {n} days ({from} to {to}): for each day only what was known before counts. Plus means the sun was overestimated (the expensive direction: the battery then charges too little). The automation keeps using the active window.', dlyTitle: 'Delay hot water (PV first)', dlyWhy: 'Optional. If the hot water falls below the start threshold of the heat pump within the time window, its start is postponed (the DHW setpoint is lowered by a flow) so that the hot water is made with solar power or in the cheap block instead of with grid power in the morning. Afterwards the setpoint is released again. Needs the output via action card or the flows "delay" and "back to normal" (above).', dlyOn: 'Delay hot water', dlyFlow: 'Flow "lower setpoint (delay)"', dlyFrom: 'Time window from', dlyTo: 'to', dlyForecast: 'Enough sun from forecast (kWh)', dlyForecastH: 'Remaining forecast for today. From this value the heat pump waits for the sun (SG Ready) until the release time. In November the forecast is often too high, so set it rather lower.', dlyComfort: 'Comfort limit (°C)', dlyComfortH: 'If the hot water falls below this value it is released immediately (nobody should have a cold shower). Below this limit nothing is delayed either.', dlyRelWd: 'Release Mon to Fri', dlyRelWe: 'Release weekend', dlyRelLow: 'Release with little sun', dlyRelLowH: 'Time of release when the forecast is too low (and without price optimization).', dlyMargin: 'Start threshold: margin above setpoint minus hysteresis (K)', dlyMarginH: 'Delaying starts as soon as the hot water falls below setpoint minus hysteresis plus this margin, i.e. shortly before the heat pump starts by itself.', dlyNow: 'Currently delayed until {time}: {why}', dlyNeed: 'Delaying needs the action card (above) or the flows "delay" and "back to normal".', dhwPriceFrom: 'Price optimization from (date, optional)', dhwPriceFromH: 'Cheapest hours and the price block when delaying only apply from this date, for example with the dynamic tariff. Empty = immediately.', sgDhwCard: 'Action card of a device (write the DHW setpoint directly, no flow)', spDev: 'Device with the card (e.g. the Modbus device of the heat pump)', spCard: 'Action card (e.g. "write register")', spValueArg: 'Argument for the setpoint', spScale: 'Factor (written value = °C × factor)', spScaleH: 'Register in tenths of a degree: 10 (48 °C is written as 480).', spProgram: 'Setpoint during the program (°C)', spDelay: 'Setpoint when delaying (°C)', spNormal: 'Normal setpoint if not readable (°C)', spNormalH: 'Back to normal writes the setpoint read before the program or the delay. If that is unknown, this value is used.', spArgsWhy: 'The other arguments of the card (e.g. register number, addressing, type) are passed unchanged on every call. Only values from 10 to 60 °C are written.', spLoading: 'Loading the cards of the device …', spNoCard: 'The chosen card does not exist on this device.', sgDhwTrig: 'Trigger with value (one flow writes the setpoint, for any heat pump)', spTrigWhy: 'On every change the app fires the trigger "The hot-water setpoint should be set" (with the values "Setpoint (°C)" and "Kind": program, delay or normal). You build a single flow: when this trigger, write the setpoint to the heat pump (Modbus, cloud app, relay …). You set the three temperatures here; the normal setpoint is remembered before the program or the delay.', curNow: 'Now', curOn: 'on', curOff: 'off', shareTitle: 'Home battery protection: how much solar power does the car get?', shareWhy: 'While the car is plugged in it gets a share of the solar power depending on the battery level. Below the first level it waits completely (battery first), above it the share rises linearly up to the full surplus. Also applies to devices without their own limit ("home battery first up to").', shareLo: 'Car charges from battery (%)', sharePctLo: 'Share there (%)', shareHi: 'Full surplus from battery (%)', sharePctHi: 'Share there (%)', shareBonus: 'Forecast bonus (percentage points earlier)', shareBonusH: 'Optional: if the solar forecast shows clearly more sun today than the battery needs to fill up and the house until sunset, the ramp moves down by up to this many points (the car charges earlier). Without a fresh forecast or a learned house profile nothing happens. 0 = off.', shareBonusNow: 'Forecast bonus active: ramp currently {n} points earlier.', shareEx: 'Example 30 / 30 / 70 / 100: from 30 % battery a third of the solar power goes to the car, at 70 % all of the surplus. Default 50 / 0 / 80 / 100: only from 50 % battery, then gradually more.',
+      shareAt: 'Battery from (%)', shareGets: 'Solar share (%)', shareLowRow: 'Lower limit: from here the car gets solar power', shareHighRow: 'Upper limit: from here the share stays the same', shareChartCap: 'How much of the solar power the car gets per battery level', shareNow: 'Now: battery {soc} % → the car gets {pct} % of the solar power.', shareBonusTitle: 'Forecast bonus', shareVal: 'Solar share car {pct} %', wbLinkTitle: 'Wallbox connection (how it is addressed)', wbLinkWhy: 'The default fits wallboxes with the cards "start charging" and "set charging power". For another wallbox choose what the device reports and which flow cards it has for control. The power is calculated from amps, phases and 230 V and passed in watts to the "set charging power" card (stop = 0 W).', wbState: 'Charging state (capability)', wbPower: 'Charging power (capability)', wbPhase: 'Phases (capability, optional)', wbPhaseH: 'Only for phase switching. Expected values: 1 = one phase, 2 = three phases.', wbNone: '– none –', wbStd: 'Default', wbCustom: 'Custom mapping', paLabel: 'LEARNING REPORT', paRow: 'Plan accuracy', paSumWait: 'Measuring for {n} days, a verdict from {m} days', paSumBetter: '{k} of {t} forecasts can be improved', paSumNone: 'The current methods are good enough', paUsed: 'In use', paKeep: 'fine', paAltBetter: '“{m}” would be better', paDaysN: '{n} days', extrasTitle: 'Extras: device battery, humidity run', paWhy: 'A report only, nothing to set here: how well the planner\'s forecasts matched. The percentage is the error, smaller is better.', paLoadM: 'Consumption morning 05-10', paLoadD: 'Consumption day 10-17', paLoadE: 'Consumption evening 17-22', paPvRest: 'Solar: rest of the day from 10:30', paWait: '{n} of {m} days so far', paMean: 'average', paRobust: 'robust', paPlain: 'unchanged', paNowcast: 'with morning correction', paSame: 'equally good', paNote: 'Consumption: “average” is the mean of the last 7 days, “robust” the median of days of the same kind (weekday or weekend). Solar: “with morning correction” adjusts the rest of the day to what really arrived in the morning; its switch is with the solar forecast. “Better” means at least 10 % less error.', pvAccTitle: 'Recommendation from the last days', pvAccNone: 'Not enough data yet: {n} of at least {m} complete days. Every morning the app records the forecast for the day and compares it in the evening with the measured production.', pvAccRec: 'Recommendation: {f} (median of {n} days, mostly between {lo} and {hi}).', pvAccRecent: 'Only the last {n} days: {f}.', pvApply: 'Apply', pvAuto: 'Correction factor automatic', pvAutoH: 'From 7 complete days on the app enters the recommended value into the field by itself once a day. The field then shows the current value.', pvNow: 'Adjust forecast during the day', pvNowH: 'If the sun is clearly stronger or weaker than forecast until 10:30, the forecast for the rest of today is adjusted by the same ratio (0.3 to 2 times). The correction factor above stays unchanged, and the accuracy measurement keeps using the unchanged values. Without measured solar power nothing happens.', pvNowActive: 'Active today: sun so far {pct} % of the forecast, rest of the day {from} → {to} kWh.', pvNowWait: 'Not active yet: starts at about 10:30, once the morning forecast and the measurement are available.', logPv: 'Sun', logBatFollow: 'Not following', logBatFollowOk: 'Following again', logPvNow: 'Forecast adjusted: sun {pct} % of the forecast', logPvRest: 'Rest of the day {from} → {to} kWh', pvAccLog: 'History of the last days', pvAccDay: 'Day', pvAccFc: 'Forecast without factor (kWh)', pvAccAct: 'Measured (kWh)', pvAccRatio: 'Ratio', pvAccToday: 'today', pvAccNote: 'Only complete days with at least 2 kWh forecast count. The ratio is measured divided by the forecast without factor.', pvCmpTitle: 'Comparison of calculation windows (display only)', pvCmpWin: 'Last {n} days', pvCmpActive: 'active', pvCmpErr: 'Error per day (kWh)', pvCmpBias: 'Total deviation', pvCmpNow: 'Factor today', pvCmpWait: 'Not enough days for the comparison yet.', pvCmpNote: 'Back-calculation over {n} days ({from} to {to}): for each day only what was known before counts. Plus means the sun was overestimated (the expensive direction: the battery then charges too little). The automation keeps using the active window.', dlyTitle: 'Delay hot water (PV first)', dlyWhy: 'Optional. If the hot water falls below the start threshold of the heat pump within the time window, its start is postponed (the DHW setpoint is lowered by a flow) so that the hot water is made with solar power or in the cheap block instead of with grid power in the morning. Afterwards the setpoint is released again. Needs the output via action card or the flows "delay" and "back to normal" (above).', dlyOn: 'Delay hot water', dlyFlow: 'Flow "lower setpoint (delay)"', dlyFrom: 'Time window from', dlyTo: 'to', dlyForecast: 'Enough sun from forecast (kWh)', dlyForecastH: 'Remaining forecast for today. From this value the heat pump waits for the sun (SG Ready) until the release time. If the forecast is often too high (e.g. in autumn), set it rather higher.', dlyComfort: 'Comfort limit (°C)', dlyComfortH: 'If the hot water falls below this value it is released immediately (nobody should have a cold shower). Below this limit nothing is delayed either.', dlyRelWd: 'Release Mon to Fri', dlyRelWe: 'Release weekend', dlyRelLow: 'Release with little sun', dlyRelLowH: 'Time of release when the forecast is too low (and without price optimization).', dlyMargin: 'Start threshold: margin above setpoint minus hysteresis (K)', dlyMarginH: 'Delaying starts as soon as the hot water falls below setpoint minus hysteresis plus this margin, i.e. shortly before the heat pump starts by itself.', dlyNow: 'Currently delayed until {time}: {why}', dlyNeed: 'Delaying needs the action card (above) or the flows "delay" and "back to normal".', dhwPriceFrom: 'Price optimization from (date, optional)', dhwPriceFromH: 'Cheapest hours and the price block when delaying only apply from this date, for example with the dynamic tariff. Empty = immediately.', sgDhwCard: 'Action card of a device (write the DHW setpoint directly, no flow)', spDev: 'Device with the card (e.g. the Modbus device of the heat pump)', spCard: 'Action card (e.g. "write register")', spValueArg: 'Argument for the setpoint', spScale: 'Factor (written value = °C × factor)', spScaleH: 'Register in tenths of a degree: 10 (48 °C is written as 480).', spProgram: 'Setpoint during the program (°C)', spDelay: 'Setpoint when delaying (°C)', spNormal: 'Normal setpoint if not readable (°C)', spNormalH: 'Back to normal writes the setpoint read before the program or the delay. If that is unknown, this value is used.', spArgsWhy: 'The other arguments of the card (e.g. register number, addressing, type) are passed unchanged on every call. Only values from 10 to 60 °C are written.', spLoading: 'Loading the cards of the device …', spNoCard: 'The chosen card does not exist on this device.', sgDhwTrig: 'Trigger with value (one flow writes the setpoint, for any heat pump)', spTrigWhy: 'On every change the app fires the trigger "The hot-water setpoint should be set" (with the values "Setpoint (°C)" and "Kind": program, delay or normal). You build a single flow: when this trigger, write the setpoint to the heat pump (Modbus, cloud app, relay …). You set the three temperatures here; the normal setpoint is remembered before the program or the delay.', curNow: 'Now', curOn: 'on', curOff: 'off', shareTitle: 'Home battery protection: how much solar power does the car get?', shareWhy: 'While the car is plugged in it gets a share of the solar power depending on the battery level. Below the lower limit it waits completely (battery first), in between the share rises linearly, from the upper limit on it stays the same. Also applies to devices set to “Split like the EV charger”.', shareLo: 'Car charges from battery (%)', sharePctLo: 'Share there (%)', shareHi: 'Full surplus from battery (%)', sharePctHi: 'Share there (%)', shareBonus: 'Forecast bonus (percentage points earlier)', shareBonusH: 'Optional: if the solar forecast shows clearly more sun today than the battery needs to fill up and the house until sunset, the ramp moves down by up to this many points (the car charges earlier). Without a fresh forecast or a learned house profile nothing happens. 0 = off.', shareBonusNow: 'Forecast bonus active: ramp currently {n} points earlier.', shareEx: 'Example 30 / 30 / 70 / 100: from 30 % battery a third of the solar power goes to the car, at 70 % all of the surplus. Default 50 / 0 / 80 / 100: only from 50 % battery, then gradually more.',
       advWb: 'Advanced (connection, phase switching, minimum current)', wbPhases: 'Wallbox phases', wbPh1: '1 phase', wbPh3: '3 phases', wbPhaseSwitch: 'Wallbox switches between 1 and 3 phases by itself', wbPhaseSwitchH: 'On: with little sun the wallbox charges on one phase (from about 1.4 kW), with plenty of sun on three phases. Only switch this on if the wallbox can do it. If it cannot, it charges on three phases with at least about 4.1 kW, and below that it does not charge from solar.', minAmps: 'Minimum current (A)', minAmpsH: 'Smallest charging current the wallbox and the car accept. Usually 6 A, some cars need more. At most as high as the maximum current.', maxAmps: 'Maximum current (A)', stepHold: 'Hold time before increase (s)', chargeNowAutoOff: 'Switch off "Charge now" when unplugged',
       iconLbl: 'Icon', iconNames: { dishwasher: 'Dishwasher', plug: 'Socket', bike: 'Bike', dehumidifier: 'Dehumidifier', boiler: 'Water heater', washer: 'Washing machine', tumbler: 'Tumble dryer', fan: 'Fan', heatpump: 'Heat pump', pool: 'Pool', ac: 'Air conditioning', heater: 'Heating element', sauna: 'Sauna', freezer: 'Fridge / freezer', pump: 'Pump', light: 'Light', mower: 'Robot mower', purifier: 'Air purifier', aquarium: 'Aquarium' },
       accuTitle: 'Battery pack (e.g. e-bike, lawn mower)', accuEnable: 'Respect the battery charge level', accuSensor: 'Charge level from', accuCap: 'Value', accuStop: 'Stop at (%)', accuResume: 'Charge again below (%)', accuLow: 'Always charge below (%)', accuMax: 'Switch off at the latest after (min)',
-      accuHint: 'Stops at the limit and only charges again once the battery drops below it. Below the lower limit it charges even without surplus. The maximum duration switches off if the charge level stops arriving (0 = none).',
-      humWait: 'Start in the cheapest block (instead of right away)', humCritical: 'Critical humidity (%, optional)', humWaitHint: 'Instead of right away at {on} % the emergency run waits for the cheapest block of its run time in the rest of the day. In between the device runs on PV surplus as usual. Without prices it starts right away. From the critical humidity on it always starts right away.', advConsumer: 'Advanced (run times, protect level, forecast gate)', advSg: 'Advanced (hysteresis, delays, minimum run time, cool-down, operating-mode check, feedback)', advDly: 'Advanced (release with little sun, margin)', advDhw: 'Advanced (operating-mode check, status field, delays, minimum and maximum duration, cool-down)', humTitle: 'Humidity emergency run', humEnable: 'Emergency run at high humidity', humSensor: 'Humidity sensor', humOn: 'Emergency run on from (%)', humOff: 'Emergency run off below (%)', humRun: 'Maximum duration (min)',
-      humHint: 'Runs regardless of battery and surplus until humidity drops below the off value or the maximum duration is over. It only starts again after humidity has dropped below the on value in between.',
+      
+      humWait: 'Start in the cheapest block (instead of right away)', humCritical: 'Critical humidity (%, optional)', advConsumer: 'Advanced (run times, protect level, forecast gate)', advSg: 'Advanced (hysteresis, delays, minimum run time, cool-down, operating-mode check, feedback)', advDly: 'Advanced (release with little sun, margin)', advDhw: 'Advanced (operating-mode check, status field, delays, minimum and maximum duration, cool-down)', humTitle: 'Humidity emergency run', humEnable: 'Emergency run at high humidity', humSensor: 'Humidity sensor', humOn: 'Emergency run on from (%)', humOff: 'Emergency run off below (%)', humRun: 'Maximum duration (min)',
+      
       modeTest: 'not controlled', modeLiveTag: 'controlled', costLast: 'Meter last', noBatMode: 'Without a home battery only "On surplus" is possible.',
       save: 'Save energy management settings', saved: 'Saved', saveDirty: 'Save changes ●', saveSec: 'Save', unsavedTag: '● unsaved', unsaved: 'Not saved yet: please press "Save".', error: 'Error', toggleFailed: 'Could not set the switch',
       modeNames: { disabled: 'Off', idle: 'Idle', holding: 'Waiting for surplus', solar_ev: 'Charging from solar', instant_ev: 'Charging at full power', battery_priority: 'Battery first', error: 'Error' },
@@ -477,7 +477,7 @@
       planBatHold: 'Maintien (décharge bloquée)',
       planBatNormal: 'Normal',
       planOn: 'activé',
-      planNote: 'La batterie montre le plan du planificateur (recalculé toutes les 15 minutes, à titre de comparaison). La wallbox et les consommateurs suivent le surplus actuel : vous voyez ici ce qu’ils ont fait. En mode test, c’est la simulation.',
+      planNote: 'La batterie montre le plan du planificateur (recalculé en continu). Il n’est exécuté que si la commande de la batterie est activée. La wallbox et les consommateurs suivent le surplus actuel : vous voyez ici ce qu’ils ont fait. En mode test, tout n’est que simulation.',
       carCal: 'Modèle hebdomadaire (lun. à dim.)',
       carCalHint: 'S’applique chaque semaine. Une entrée pour « Aujourd’hui » ou « Demain » ci-dessus remplace le jour. Les modifications sont enregistrées immédiatement.',
       carCalSaving: 'enregistrement …',
@@ -552,9 +552,9 @@
       },
       bpTitle: 'Planification',
       bpReserve: 'Couvrir les heures de pointe avec la batterie (h)',
-      bpReserveHint: 'Pendant ce nombre d’heures les plus chères des 24 prochaines heures, la batterie se décharge ; sinon elle garde sa charge.',
+      
       bpSolar: 'Pas de charge depuis le réseau avec le solaire (kWh)',
-      bpSolarHint: 'Si le soleil apporte au moins cette quantité dans les 24 prochaines heures, pas de charge depuis le réseau (0 = toujours charger).',
+      
       spreadLabel: 'Gain minimal par kWh (Rp.)',
       spreadHint: 'La batterie ne charge depuis le réseau que si chaque kWh chargé puis utilisé plus tard fait économiser au moins ce montant. L’usure de la batterie y est comprise : prix de la batterie ÷ (capacité × cycles), par exemple 7000 CHF ÷ (13,8 kWh × 6000) = 8,5 Rp. Le rendement est compté en plus. Plus élevé = charge moins souvent, seulement en cas de grand écart de prix. 0 = l’usure n’est pas comptée.',
       bufLabel: 'Marge',
@@ -568,7 +568,7 @@
       bufEvening: 'le soir',
       bufMorning: 'le matin',
       bpBridge: 'Passer la matinée',
-      bpBridgeHint: 'Même avec beaucoup de soleil, charger autant que nécessaire pour les heures chères jusqu’à ce que la production solaire prenne le relais.',
+      
       bpLoad: 'Consommation jusqu’à la reprise par le solaire',
       bpLoadSchedule: 'Consommation de la maison',
       bpDay1: '1 jour',
@@ -797,7 +797,7 @@
       calcCalls: 'requêtes par heure',
       calcAutoImpact: 'Selon la situation : au repos 5 min, avec des consommateurs 30 s, avec une voiture à la wallbox 15 s.',
       calcImpact: 'Plus court : réagit plus vite aux nuages et aux changements de charge, mais sollicite davantage Homey (un très grand nombre de requêtes peut atteindre la limite de Homey). Plus long : plus calme et plus ménageant, mais le système réagit plus lentement et une partie du surplus part vers le réseau. Les temps de maintien et de grâce (en secondes) n’agissent qu’au rythme du calcul.',
-      calcTickHint: 'Le plan de la batterie (à titre de comparaison) se calcule à ce rythme, de 1 à 15 minutes. Les prix ne changent que toutes les 15 minutes.',
+      calcTickHint: 'Le plan de la batterie se calcule à ce rythme, de 1 à 15 minutes. Les prix ne changent que toutes les 15 minutes.',
       pvTitle: 'APERÇU : PLANIFIER UNE TÂCHE',
       pvIntro: 'Indiquez ce qui doit se passer et pour quand. L’aperçu montre pendant quels quarts d’heure cela se ferait. Rien n’est enregistré et rien n’est commuté.',
       pvDevice: 'Appareil',
@@ -971,7 +971,7 @@
       sgTempH: 'Quand l’eau chaude atteint cette température, le pilotage revient au fonctionnement normal. La vraie cible se règle dans la pompe à chaleur elle-même (non lisible). Pendant SG-Ready, de nombreuses pompes à chaleur utilisent leur propre consigne d’eau chaude, plus élevée (p. ex. dans la gestion de l’énergie de la pompe à chaleur) : indiquez la même valeur ou un peu moins, la pompe à chaleur chauffe encore un peu après.',
       sgTgtFallbackH: 'Utilisée avant le démarrage et quand la valeur de la pompe à chaleur ne peut pas être lue. La consigne d’eau chaude lue ne compte qu’une fois SG-Ready en marche : avant, la pompe à chaleur affiche en général sa consigne normale.',
       sgTo: 'Heure de démarrage la plus tardive (soleil)',
-      sgToH: 'Après cette heure, aucun nouveau boost ne démarre à cause du soleil. Le déclencheur de prix en est indépendant.',
+      sgToH: 'Après cette heure, aucun nouveau boost ne démarre à cause du soleil.',
       sgStartDelay: 'Délai d’enclenchement (min)',
       sgStartDelayH: 'Les conditions de démarrage doivent être remplies aussi longtemps d’affilée avant que le boost démarre (évite d’enclencher sur de courtes pointes de soleil).',
       sgMinRun: 'Durée de fonctionnement minimale (min)',
@@ -1024,15 +1024,15 @@
         fullSoc: 'Enclencher dès que la batterie domestique est au moins aussi pleine.',
         socOn: 'Enclencher dès que la batterie domestique a au moins ce niveau de charge.',
         hysteresis: 'Ne s’éteint que lorsque le niveau de charge descend d’autant de points de pourcentage sous le seuil d’enclenchement.',
-        minSurplusW: 'Cette puissance doit s’écouler vers le réseau avant que l’appareil s’enclenche.',
+        minSurplusW: 'Cette puissance PV doit rester après la consommation de la maison avant que l’appareil s’enclenche. La part qui va à l’appareil avant la batterie domestique se règle sous « Qui reçoit le courant en premier ? ».',
         startSustainS: 'Le surplus doit durer aussi longtemps d’affilée pour que de courtes pointes ne commutent pas.',
         stopGraceS: 'Le surplus peut manquer aussi longtemps avant l’arrêt (absorbe les petits nuages).',
         assumedW: 'Ce que l’appareil consomme. Un Flow ne peut pas le mesurer, l’app calcule donc avec cette valeur.',
         minRunMin: 'Après l’enclenchement, il fonctionne au moins aussi longtemps, même si le surplus disparaît.',
         minOffMin: 'Après l’arrêt, il reste éteint au moins aussi longtemps (protège contre les commutations continuelles).',
-        protectSoc: 'Si la batterie domestique descend sous cette valeur, l’appareil s’arrête immédiatement, même pendant la durée de fonctionnement minimale.',
+        'accuMax': 'Sécurité si le niveau de charge n’arrive plus : après ce nombre de minutes d’affilée, l’appareil s’arrête. 0 = sans limite.', 'humOn': 'À partir de cette humidité, l’appareil fonctionne même sans surplus. Après une marche d’urgence, elle ne redémarre que si l’humidité est repassée sous cette valeur.', 'humWait': 'Attend le bloc le moins cher du reste de la journée. Sans prix, la marche démarre tout de suite ; dès l’humidité critique, toujours tout de suite.', protectSoc: 'Si la batterie domestique descend sous cette valeur, l’appareil s’arrête, même pendant la durée de fonctionnement minimale. La marche d’urgence humidité, les tâches planifiées et la protection de l’accu de l’appareil passent avant.',
         useGate: 'Avec une faible prévision solaire, aucun nouveau démarrage : la batterie garde sa charge pour le soir.',
-        pgSurplus: 'À partir de cette injection, le programme démarre immédiatement.',
+        pgSurplus: 'Dès que cette puissance PV reste après la consommation de la maison, le programme démarre tout de suite, même si elle part actuellement dans la batterie domestique.',
         pgSustain: 'Ce surplus doit durer aussi longtemps d’affilée.',
         pgFrom: 'Facultatif. Le bloc bon marché n’est cherché qu’à partir de cette heure, même si l’automatique est activé plus tôt (par exemple chargé à midi mais lancé le soir). Vide : tout de suite à l’activation de l’automatique. Avec un surplus PV, il démarre toujours immédiatement.',
         pgWait: 'Durée maximale pendant laquelle l’automatique attend le surplus ou le bloc le moins cher ; ensuite il démarre dans tous les cas. À l’activation dans le widget, vous pouvez choisir une autre attente, par exemple 8 heures si vous activez le soir et voulez un démarrage à 04:00. L’attente compte à partir de l’activation ; seulement si « Démarrage selon le prix au plus tôt à partir de » est défini et plus tardif, elle compte à partir de cette heure.',
@@ -1040,9 +1040,9 @@
         pgStartVal: 'Cette valeur est envoyée à la capability de démarrage (p. ex. START).',
         pgRemoteVal: 'Il ne peut démarrer que si la télécommande indique cette valeur.',
         pgDoorVal: 'Il ne démarre qu’à cette valeur de la porte (fermée).',
-        'bp-reserve': 'La batterie garde de la réserve pour ce nombre d’heures les plus chères de la journée au lieu de se vider avant.',
-        'bp-solar': 'À partir de cette quantité solaire attendue (kWh aujourd’hui), pas de charge depuis le réseau.',
-        'bp-bridge': 'Charge depuis le réseau si nécessaire pour que la batterie tienne jusqu’au lever du soleil.',
+        'bp-reserve': 'La batterie fournit du courant pendant ce nombre d’heures les plus chères des 24 prochaines heures, sinon elle garde sa charge.',
+        'bp-solar': 'Si le soleil apporte au moins ce nombre de kWh dans les 24 prochaines heures, pas de charge depuis le réseau (0 = toujours charger).',
+        'bp-bridge': 'Même avec beaucoup de soleil, charger depuis le réseau ce qu’il faut pour les heures chères jusqu’à la production solaire.',
         'bp-floor': 'Sous ce niveau de charge, la batterie n’est plus déchargée.',
         'bp-backupsoc': 'Cette quantité reste dans la batterie tant que la réserve de secours est activée.',
         'fuse-pct': 'Part du fusible que nous utilisons. Le reste sert de marge de sécurité.',
@@ -1074,7 +1074,7 @@
       whyPrice: 'Condition : l’appareil de prix de cette app est configuré. Les prix au quart d’heure en proviennent automatiquement, rien à choisir ici.',
       priceMissing: 'Appareil de prix manquant – d’abord l’ajouter dans Homey',
       noPriceDevice: 'La gestion de l’énergie a besoin de l’appareil de prix de cette app. Ajoutez-le dans Homey sous Appareils → « + » → « Tarif dynamique CH & EMS ».',
-      whyFc: 'Facultatif. Il alimente la porte de prévision et la vue du plan. Homey fournit des valeurs journalières (aujourd’hui, demain) que l’app répartit en une courbe journalière. Plus précise : votre propre prévision horaire transmise avec l’action Flow « Définir la prévision solaire ».',
+      whyFc: 'Facultatif. Il alimente la porte de prévision et la vue du plan. Votre propre prévision horaire, transmise avec l’action Flow « Définir la prévision solaire », peut être plus précise que celle de Homey.',
       fcSource: 'Source',
       fcSrcAuto: 'Automatique (transmise, sinon Homey)',
       fcSrcHomey: 'Homey (prévision énergétique)',
@@ -1091,7 +1091,7 @@
       },
       fcDays: 'aujourd’hui',
       fcDay2: 'demain',
-      fcCurveHint: 'Une valeur journalière devient une courbe entre le lever et le coucher du soleil. C’est une approximation sans couverture nuageuse.',
+      fcCurveHint: 'Si Homey fournit une courbe par quart d’heure, l’app l’utilise. Avec la seule valeur journalière, elle en fait une courbe entre le lever et le coucher du soleil, sans les nuages.',
       autoPrice: 'depuis cette app',
       fcNone: 'non transmise',
       fcAge: 'dernière',
@@ -1119,7 +1119,7 @@
       programWindow: 'Démarrage selon le prix au plus tôt à partir de (facultatif)',
       programMaxWait: 'Attente par défaut (h)',
       programDuration: 'Durée du programme (h)',
-      programHint: 'Vous activez l’automatique dans le widget avec l’interrupteur « Auto » une fois la machine chargée. Elle démarre tout de suite avec un surplus PV suffisant. Sinon elle choisit le bloc le moins cher de la durée du programme jusqu’à la fin de l’attente et démarre au plus tard alors (filet de sécurité). Ensuite l’automatique se désactive ; réactivez-la pour le cycle suivant. Autant de cycles par jour que souhaité, aussi au-delà de minuit.',
+      programHint: 'Activez « Auto » dans le widget dès que la machine est prête. Après le cycle, l’automatique se désactive. Le moment du démarrage est décrit plus bas sous « Fonctionnement ».',
       programStartCap: 'Capability de démarrage',
       programStartVal: 'Valeur de démarrage',
       programRemoteCap: 'Capability de télécommande (facultatif)',
@@ -1133,9 +1133,7 @@
       fullSoc: 'Plein à partir de SoC (%)',
       socOn: 'Activé à partir de SoC (%)',
       hysteresis: 'Arrêt en dessous (points sous cette valeur)',
-      batFirst: 'Batterie domestique d’abord jusqu’à (%, facultatif)',
-      batFirstPh: 'comme la wallbox',
-      batFirstHint: 'Vide : comme la wallbox (batterie domestique d’abord jusqu’à la limite commune). Un nombre : limite propre ; au-dessus, l’appareil prend aussi la puissance qui part actuellement dans la batterie domestique. Pour de petits appareils (vélo électrique), p. ex. 0.',
+      batWho: 'Qui reçoit le courant en premier ?', batWhoDevice: 'Cet appareil', batWhoSoc: 'D’abord la batterie domestique', batWhoShare: 'Répartition comme la wallbox', batFirst: 'Batterie domestique jusqu’à (%)', sumTitle: 'Fonctionnement', sumOn: 'Marche', sumOff: 'Arrêt', sumPrio: 'Priorité', sumPause: 'Pause', sumProtect: 'Arrêt immédiat', sumNoStart: 'Pas de nouveau départ', sumHum: 'Humidité', sumAccu: 'Accu', sumNeed: 'Condition', sumElse: 'Sinon', sumLatest: 'Au plus tard', sumOnly: 'Seulement si', sumSurplusOn: 'Au moins {w} W de courant PV restent après la consommation de la maison.', sumSurplusOnT: 'Au moins {w} W de courant PV restent après la consommation de la maison pendant {t}.', sumPrioDevice: 'Cet appareil, la batterie domestique charge avec le reste.', sumPrioSoc: 'Il ne fonctionne pas sous {soc} % de batterie domestique, au-dessus l’appareil passe avant la batterie.', sumPrioShare: 'Comme la wallbox : il ne fonctionne pas sous {lo} % de batterie, de {lo} à {hi} % il peut utiliser au plus {plo} à {phi} % de la puissance PV, au-dessus au plus {phi} %.', sumShareFc: 'Les limites se déplacent selon la prévision solaire.', sumSurplusOff: 'L’excédent manque pendant {t}', sumSurplusOff0: 'L’excédent manque', sumMinRun: ', au plus tôt après {run} min de fonctionnement', sumSocOn: 'Batterie domestique d’au moins {on} %.', sumSocOff: 'Batterie domestique sous {off} %', sumPauseT: 'Au moins {m} min après l’arrêt.', sumProtectT: 'Batterie domestique sous {soc} %.', sumGate: 'Quand la prévision solaire est faible.', sumHumNow: 'Dès {on} % il fonctionne aussi sans excédent, jusqu’à moins de {off} % ou pendant {run} min.', sumHumCheap: 'Dès {on} % il fonctionne aussi sans excédent dans le bloc le moins cher, dès {crit} % tout de suite (jusqu’à moins de {off} % ou pendant {run} min).', sumAccuStop: 'S’arrête à {stop} %, recharge sous {resume} %.', sumAccuLow: 'Sous {low} % aussi sans excédent.', sumAccuMax: 'Arrêt après {max} min au plus tard.', sumPgArm: 'Vous activez « Auto » dans le widget (valable pour un cycle).', sumPgSurplus: 'Tout de suite dès qu’au moins {w} W de courant PV restent après la consommation de la maison, même s’il part dans la batterie domestique.', sumPgSurplusT: 'Tout de suite dès qu’au moins {w} W de courant PV restent après la consommation de la maison pendant {t}, même s’il part dans la batterie domestique.', sumPgCheap: 'Dans le bloc de {d} h le moins cher pendant le temps d’attente.', sumPgCheapFrom: 'Dans le bloc de {d} h le moins cher pendant le temps d’attente, cherché dès {from}.', sumPgLatest: 'Après {h} h d’attente (standard) dans tous les cas.', sumPgReady: 'L’appareil se déclare prêt (télécommande, porte, état).',
       minSurplus: 'Surplus minimal (W)',
       startSustain: 'Le surplus doit durer (s)',
       stopGrace: 'Délai de grâce avant l’arrêt (s)',
@@ -1147,7 +1145,7 @@
       shareAt: 'Batterie à partir de (%)',
       shareGets: 'Part solaire (%)',
       shareLowRow: 'Limite inférieure : à partir d’ici la voiture reçoit du courant solaire',
-      shareHighRow: 'Limite supérieure : à partir d’ici elle reçoit tout le surplus',
+      shareHighRow: 'Limite supérieure : à partir d’ici la part reste la même',
       shareChartCap: 'Quelle part du courant solaire la voiture reçoit selon le niveau de la batterie',
       shareNow: 'Maintenant : batterie {soc} % → la voiture reçoit {pct} % du courant solaire.',
       shareBonusTitle: 'Bonus de prévision',
@@ -1166,11 +1164,11 @@
       paSumWait: 'Mesure depuis {n} jours, un verdict à partir de {m} jours',
       paSumBetter: '{k} prévisions sur {t} peuvent être améliorées',
       paSumNone: 'Les méthodes actuelles sont suffisamment bonnes',
-      paWhy: 'Mesure seulement, ne change rien : dans quelle mesure les prévisions du planificateur correspondent à ce qui s’est réellement passé. Erreur = écart en pourcentage de la valeur mesurée, plus petit est meilleur.',
-      paDays: 'Jours',
-      paNow: 'méthode actuelle',
-      paAlt: 'Alternative',
-      paBest: 'Meilleur',
+      paUsed: 'Utilisé', paKeep: 'convient', paAltBetter: '« {m} » serait meilleur', paDaysN: '{n} jours', extrasTitle: 'Options : accu de l’appareil, humidité', paWhy: 'Un simple rapport, rien à régler ici : la justesse des prévisions du planificateur. Le pourcentage est l’erreur, plus il est petit, mieux c’est.',
+      
+      
+      
+      
       paLoadM: 'Consommation matin 05-10',
       paLoadD: 'Consommation journée 10-17',
       paLoadE: 'Consommation soir 17-22',
@@ -1181,7 +1179,7 @@
       paPlain: 'inchangé',
       paNowcast: 'avec correction du matin',
       paSame: 'aussi bon',
-      paNote: 'Consommation : « moyenne » est la méthode actuelle (moyenne des 7 derniers jours), « robuste » est la médiane du même type de jour (jour ouvré/week-end), insensible aux gros consommateurs isolés. Solaire : « inchangé » est la prévision du reste de la journée, « avec correction du matin » est mise à l’échelle avec le rapport mesuré/prévu de 06:00 à 10:30. Une méthode ne compte comme meilleure que si son erreur est au moins 10 % plus petite.',
+      paNote: 'Consommation : « moyenne » = les 7 derniers jours, « robuste » = la médiane des jours du même type (semaine ou week-end). Solaire : « avec correction du matin » adapte le reste de la journée à ce qui est réellement arrivé le matin ; son interrupteur est auprès de la prévision solaire. « Meilleur » signifie au moins 10 % d’erreur en moins.',
       pvAccTitle: 'Recommandation d’après les derniers jours',
       pvAccNone: 'Pas encore assez de données : {n} jours complets sur au moins {m}. Chaque matin, l’app enregistre la prévision du jour et la compare le soir avec la production mesurée.',
       pvAccRec: 'Recommandation : {f} (médiane de {n} jours, le plus souvent entre {lo} et {hi}).',
@@ -1210,7 +1208,7 @@
       dlyFrom: 'Plage horaire de',
       dlyTo: 'à',
       dlyForecast: 'Assez de soleil à partir de la prévision (kWh)',
-      dlyForecastH: 'Prévision restante pour aujourd’hui. À partir de cette valeur, la pompe à chaleur attend le soleil (SG Ready) jusqu’à l’heure de libération. En novembre, la prévision est souvent trop élevée ; mieux vaut la régler plus bas.',
+      dlyForecastH: 'Prévision restante pour aujourd’hui. À partir de cette valeur, la pompe à chaleur attend le soleil (SG Ready) jusqu’à l’heure de libération. Si la prévision est souvent trop élevée (p. ex. en automne), mieux vaut régler une valeur plus haute.',
       dlyComfort: 'Limite de confort (°C)',
       dlyComfortH: 'Si l’eau chaude descend sous cette valeur, elle est libérée immédiatement (personne ne doit prendre une douche froide). Sous cette limite, rien n’est retardé non plus.',
       dlyRelWd: 'Libération lun. à ven.',
@@ -1242,7 +1240,7 @@
       curOn: 'marche',
       curOff: 'arrêt',
       shareTitle: 'Protection de la batterie domestique : quelle part du courant solaire reçoit la voiture ?',
-      shareWhy: 'Tant que la voiture est branchée, elle reçoit une part du courant solaire selon le niveau de la batterie. Sous le premier niveau, elle attend complètement (batterie d’abord) ; au-dessus, la part monte linéairement jusqu’au surplus complet. S’applique aussi aux appareils sans limite propre (« batterie domestique d’abord jusqu’à »).',
+      shareWhy: 'Tant que la voiture est branchée, elle reçoit une part du courant solaire selon le niveau de la batterie. Sous la limite inférieure, elle attend complètement (batterie d’abord), entre les deux la part monte linéairement, à partir de la limite supérieure elle reste la même. S’applique aussi aux appareils réglés sur « Répartition comme la wallbox ».',
       shareLo: 'La voiture charge à partir de la batterie (%)',
       sharePctLo: 'Part à ce niveau (%)',
       shareHi: 'Surplus complet à partir de la batterie (%)',
@@ -1284,10 +1282,10 @@
       accuResume: 'Recharger sous (%)',
       accuLow: 'Toujours charger sous (%)',
       accuMax: 'Arrêter au plus tard après (min)',
-      accuHint: 'S’arrête à la limite et ne recharge que lorsque la batterie descend en dessous. Sous la limite inférieure, il charge même sans surplus. La durée maximale coupe si le niveau de charge n’arrive plus (0 = aucune).',
+      
       humWait: 'Démarrer dans le bloc le moins cher (au lieu de tout de suite)',
       humCritical: 'Humidité critique (%, facultatif)',
-      humWaitHint: 'Au lieu de démarrer tout de suite à {on} %, le mode d’urgence attend le bloc le moins cher de sa durée de fonctionnement pour le reste de la journée. Entre-temps, l’appareil fonctionne avec le surplus PV comme d’habitude. Sans prix, il démarre tout de suite. À partir de l’humidité critique, il démarre toujours tout de suite.',
+      
       advConsumer: 'Avancé (durées de fonctionnement, niveau de protection, porte de prévision)',
       advSg: 'Avancé (hystérésis, délais, durée de fonctionnement minimale, pause, contrôle du mode de fonctionnement, retour d’état)',
       advDly: 'Avancé (libération avec peu de soleil, marge)',
@@ -1298,7 +1296,7 @@
       humOn: 'Mode d’urgence activé à partir de (%)',
       humOff: 'Mode d’urgence désactivé sous (%)',
       humRun: 'Durée maximale (min)',
-      humHint: 'Fonctionne indépendamment de la batterie et du surplus jusqu’à ce que l’humidité descende sous la valeur d’arrêt ou que la durée maximale soit écoulée. Il ne redémarre qu’après que l’humidité est passée entre-temps sous la valeur d’enclenchement.',
+      
       modeTest: 'non piloté',
       modeLiveTag: 'piloté',
       costLast: 'Compteur dernier',
@@ -1371,7 +1369,7 @@
       planBatHold: 'Mantenimento (scarica bloccata)',
       planBatNormal: 'Normale',
       planOn: 'attivo',
-      planNote: 'La batteria mostra il piano del pianificatore (ricalcolato ogni 15 minuti, solo come confronto). Wallbox e consumatori seguono l’eccedenza attuale: qui vedi cosa hanno fatto. In modalità test è la simulazione.',
+      planNote: 'La batteria mostra il piano del pianificatore (ricalcolato di continuo). Viene eseguito solo se il comando della batteria è attivo. Wallbox e consumatori seguono l’eccedenza attuale: qui vedi cosa hanno fatto. In modalità test è tutto solo simulazione.',
       carCal: 'Modello settimanale (lun.–dom.)',
       carCalHint: 'Vale ogni settimana. Una voce per «Oggi» o «Domani» sopra sostituisce il giorno. Le modifiche vengono salvate subito.',
       carCalSaving: 'salvataggio …',
@@ -1446,9 +1444,9 @@
       },
       bpTitle: 'Pianificazione',
       bpReserve: 'Coprire le ore di punta con la batteria (h)',
-      bpReserveHint: 'Durante questo numero di ore più care delle prossime 24 ore la batteria si scarica; altrimenti mantiene la carica.',
+      
       bpSolar: 'Nessuna carica dalla rete con il solare (kWh)',
-      bpSolarHint: 'Se il sole porta almeno questa quantità nelle prossime 24 ore, nessuna carica dalla rete (0 = carica sempre).',
+      
       spreadLabel: 'Guadagno minimo per kWh (Rp.)',
       spreadHint: 'La batteria carica dalla rete solo se ogni kWh caricato e usato più tardi fa risparmiare almeno questo importo. Qui rientra l’usura della batteria: prezzo della batteria ÷ (capacità × cicli), ad esempio 7000 CHF ÷ (13,8 kWh × 6000) = 8,5 Rp. Il rendimento viene calcolato in aggiunta. Più alto = carica meno spesso, solo con grande differenza di prezzo. 0 = l’usura non viene calcolata.',
       bufLabel: 'Margine',
@@ -1462,7 +1460,7 @@
       bufEvening: 'la sera',
       bufMorning: 'la mattina',
       bpBridge: 'Coprire la mattina',
-      bpBridgeHint: 'Anche con molto sole, carica quanto serve per le ore care fino a quando la produzione solare subentra.',
+      
       bpLoad: 'Consumo fino al subentro del solare',
       bpLoadSchedule: 'Consumo della casa',
       bpDay1: '1 giorno',
@@ -1691,7 +1689,7 @@
       calcCalls: 'richieste all’ora',
       calcAutoImpact: 'A seconda della situazione: a riposo 5 min, con consumatori 30 s, con un’auto alla wallbox 15 s.',
       calcImpact: 'Più breve: reagisce più rapidamente a nuvole e variazioni di carico, ma sollecita di più Homey (un numero molto elevato di richieste può raggiungere il limite di Homey). Più lungo: più calmo e più delicato, ma il sistema reagisce più lentamente e parte dell’eccedenza va alla rete. I tempi di mantenimento e di tolleranza (in secondi) agiscono solo al ritmo del calcolo.',
-      calcTickHint: 'Il piano della batteria (solo come confronto) si calcola a questo ritmo, da 1 a 15 minuti. I prezzi cambiano solo ogni 15 minuti.',
+      calcTickHint: 'Il piano della batteria si calcola a questo ritmo, da 1 a 15 minuti. I prezzi cambiano solo ogni 15 minuti.',
       pvTitle: 'ANTEPRIMA: PIANIFICARE UN’ATTIVITÀ',
       pvIntro: 'Indica cosa deve succedere e per quando. L’anteprima mostra in quali quarti d’ora avverrebbe. Nulla viene salvato e nulla viene commutato.',
       pvDevice: 'Dispositivo',
@@ -1865,7 +1863,7 @@
       sgTempH: 'Quando l’acqua calda raggiunge questa temperatura, il controllo torna al funzionamento normale. Il vero obiettivo si imposta nella pompa di calore stessa (non leggibile). Durante SG-Ready molte pompe di calore usano un proprio setpoint dell’acqua calda più alto (ad es. nella gestione dell’energia della pompa di calore): inserisci lo stesso valore o un po’ meno, la pompa di calore riscalda ancora un po’ dopo.',
       sgTgtFallbackH: 'Usato prima dell’avvio e quando il valore della pompa di calore non può essere letto. Il setpoint dell’acqua calda letto conta solo quando SG-Ready è in funzione: prima la pompa di calore mostra di solito il suo setpoint normale.',
       sgTo: 'Orario di avvio più tardo (sole)',
-      sgToH: 'Dopo quest’ora non parte più alcun nuovo boost a causa del sole. Il trigger del prezzo ne è indipendente.',
+      sgToH: 'Dopo quest’ora non parte più alcun nuovo boost a causa del sole.',
       sgStartDelay: 'Ritardo di accensione (min)',
       sgStartDelayH: 'Le condizioni di avvio devono essere soddisfatte per così tanto tempo di fila prima che il boost parta (evita di accendere per brevi picchi di sole).',
       sgMinRun: 'Durata minima di funzionamento (min)',
@@ -1918,15 +1916,15 @@
         fullSoc: 'Accendere non appena la batteria domestica è almeno così piena.',
         socOn: 'Accendere non appena la batteria domestica ha almeno questo livello di carica.',
         hysteresis: 'Si spegne solo quando il livello di carica scende di altrettanti punti percentuali sotto la soglia di accensione.',
-        minSurplusW: 'Questa potenza deve fluire verso la rete prima che il dispositivo si accenda.',
+        minSurplusW: 'Questa potenza FV deve avanzare dopo il consumo di casa prima che il dispositivo si accenda. Quanta ne va al dispositivo prima della batteria domestica si imposta in «Chi riceve la corrente per primo?».',
         startSustainS: 'L’eccedenza deve durare così a lungo di fila perché brevi picchi non commutino.',
         stopGraceS: 'L’eccedenza può mancare così a lungo prima dello spegnimento (assorbe le brevi nuvole).',
         assumedW: 'Ciò che il dispositivo consuma. Un Flow non può misurarlo, quindi l’app calcola con questo valore.',
         minRunMin: 'Dopo l’accensione funziona almeno per questo tempo, anche se l’eccedenza scompare.',
         minOffMin: 'Dopo lo spegnimento resta spento almeno per questo tempo (protegge da commutazioni continue).',
-        protectSoc: 'Se la batteria domestica scende sotto questo valore, il dispositivo si spegne subito, anche durante la durata minima di funzionamento.',
+        'accuMax': 'Sicurezza se il livello di carica non arriva più: dopo questi minuti di fila il dispositivo si spegne. 0 = senza limite.', 'humOn': 'Da questa umidità il dispositivo funziona anche senza eccedenza. Dopo un funzionamento d’emergenza riparte solo se l’umidità è scesa nel frattempo sotto questo valore.', 'humWait': 'Attende il blocco più conveniente nel resto della giornata. Senza prezzi parte subito; dall’umidità critica sempre subito.', protectSoc: 'Se la batteria domestica scende sotto questo valore, il dispositivo si spegne, anche durante la durata minima. Il funzionamento d’emergenza per l’umidità, i lavori pianificati e la protezione dell’accumulatore del dispositivo hanno la precedenza.',
         useGate: 'Con una previsione solare debole nessun nuovo avvio: la batteria mantiene la carica per la sera.',
-        pgSurplus: 'Da questa immissione il programma parte subito.',
+        pgSurplus: 'Appena avanza questa potenza FV dopo il consumo di casa, il programma parte subito, anche se sta fluendo nella batteria domestica.',
         pgSustain: 'Questa eccedenza deve durare così a lungo di fila.',
         pgFrom: 'Facoltativo. Il blocco conveniente viene cercato solo a partire da quest’ora, anche se l’automatico viene attivato prima (ad esempio caricato a mezzogiorno ma avviato la sera). Vuoto: subito all’attivazione dell’automatico. Con eccedenza FV parte sempre subito.',
         pgWait: 'Per quanto tempo al massimo l’automatico attende l’eccedenza o il blocco più conveniente; poi parte comunque. All’attivazione nel widget puoi scegliere un’altra attesa, ad esempio 8 ore se attivi la sera e vuoi che parta alle 04:00. L’attesa conta dall’attivazione; solo se « Avvio in base al prezzo al più presto dalle » è impostato e successivo, conta da quell’ora.',
@@ -1934,9 +1932,9 @@
         pgStartVal: 'Questo valore viene inviato alla capability di avvio (ad es. START).',
         pgRemoteVal: 'Può partire solo se il telecomando segnala questo valore.',
         pgDoorVal: 'Parte solo con questo valore dello sportello (chiuso).',
-        'bp-reserve': 'La batteria tiene in riserva questo numero di ore più care della giornata invece di svuotarsi prima.',
-        'bp-solar': 'Da questa quantità solare prevista (kWh oggi) non c’è carica dalla rete.',
-        'bp-bridge': 'Carica dalla rete se necessario affinché la batteria duri fino all’alba.',
+        'bp-reserve': 'La batteria eroga corrente in questo numero di ore più care delle prossime 24, altrimenti trattiene la carica.',
+        'bp-solar': 'Se nelle prossime 24 ore il sole porta almeno questi kWh, non si carica dalla rete (0 = carica sempre).',
+        'bp-bridge': 'Anche con molto sole, caricare dalla rete quanto serve per le ore care fino alla produzione solare.',
         'bp-floor': 'Sotto questo livello di carica la batteria non viene più scaricata.',
         'bp-backupsoc': 'Questa quantità resta nella batteria finché la riserva di emergenza è attiva.',
         'fuse-pct': 'Quota del fusibile che utilizziamo. Il resto resta come margine di sicurezza.',
@@ -1968,7 +1966,7 @@
       whyPrice: 'Presupposto: il dispositivo dei prezzi di questa app è configurato. I prezzi al quarto d’ora provengono automaticamente da lì, qui non c’è nulla da scegliere.',
       priceMissing: 'Dispositivo dei prezzi mancante – aggiungilo prima in Homey',
       noPriceDevice: 'La gestione dell’energia ha bisogno del dispositivo dei prezzi di questa app. Aggiungilo in Homey sotto Dispositivi → «+» → «Tariffa dinamica CH & EMS».',
-      whyFc: 'Facoltativo. Alimenta il filtro di previsione e la vista del piano. Homey fornisce valori giornalieri (oggi, domani) che l’app distribuisce in una curva giornaliera. Più precisa: la tua previsione oraria fornita con l’azione Flow «Imposta la previsione solare».',
+      whyFc: 'Facoltativo. Alimenta il filtro di previsione e la vista del piano. La tua previsione oraria, fornita con l’azione Flow «Imposta la previsione solare», può essere più precisa di quella di Homey.',
       fcSource: 'Fonte',
       fcSrcAuto: 'Automatica (fornita, altrimenti Homey)',
       fcSrcHomey: 'Homey (previsione energetica)',
@@ -1985,7 +1983,7 @@
       },
       fcDays: 'oggi',
       fcDay2: 'domani',
-      fcCurveHint: 'Un valore giornaliero diventa una curva tra alba e tramonto. È un’approssimazione senza copertura nuvolosa.',
+      fcCurveHint: 'Se Homey fornisce un andamento a quarti d’ora, l’app usa quello. Con il solo valore giornaliero ne ricava una curva tra alba e tramonto, senza le nuvole.',
       autoPrice: 'da questa app',
       fcNone: 'non fornita',
       fcAge: 'ultima',
@@ -2013,7 +2011,7 @@
       programWindow: 'Avvio in base al prezzo al più presto dalle (facoltativo)',
       programMaxWait: 'Attesa predefinita (h)',
       programDuration: 'Durata del programma (h)',
-      programHint: 'Attivi l’automatico nel widget con l’interruttore «Auto» una volta caricata la macchina. Parte subito con eccedenza FV sufficiente. Altrimenti sceglie il blocco più conveniente della durata del programma fino alla fine dell’attesa e parte al più tardi allora (rete di sicurezza). Poi l’automatico si disattiva; riattivalo per il ciclo successivo. Quanti cicli al giorno vuoi, anche oltre la mezzanotte.',
+      programHint: 'Attiva «Auto» nel widget quando la macchina è pronta. Dopo il ciclo l’automatico si disattiva. Quando parte è indicato sotto in «Come funziona».',
       programStartCap: 'Capability di avvio',
       programStartVal: 'Valore di avvio',
       programRemoteCap: 'Capability del telecomando (facoltativa)',
@@ -2027,9 +2025,7 @@
       fullSoc: 'Pieno dal SoC (%)',
       socOn: 'Attivo dal SoC (%)',
       hysteresis: 'Spegni sotto (punti sotto questo valore)',
-      batFirst: 'Prima la batteria domestica fino al (%, facoltativo)',
-      batFirstPh: 'come la wallbox',
-      batFirstHint: 'Vuoto: come la wallbox (prima la batteria domestica fino al limite comune). Un numero: limite proprio; sopra, il dispositivo prende anche la potenza che sta fluendo nella batteria domestica. Per piccoli dispositivi (e-bike), ad es. 0.',
+      batWho: 'Chi riceve la corrente per primo?', batWhoDevice: 'Questo dispositivo', batWhoSoc: 'Prima la batteria domestica', batWhoShare: 'Ripartizione come la wallbox', batFirst: 'Batteria domestica fino al (%)', sumTitle: 'Come funziona', sumOn: 'Acceso', sumOff: 'Spento', sumPrio: 'Precedenza', sumPause: 'Pausa', sumProtect: 'Spento subito', sumNoStart: 'Nessun nuovo avvio', sumHum: 'Umidità', sumAccu: 'Accumulatore', sumNeed: 'Condizione', sumElse: 'Altrimenti', sumLatest: 'Al più tardi', sumOnly: 'Solo se', sumSurplusOn: 'Dopo il consumo di casa restano almeno {w} W di corrente FV.', sumSurplusOnT: 'Dopo il consumo di casa restano almeno {w} W di corrente FV per {t}.', sumPrioDevice: 'Questo dispositivo, la batteria domestica si carica con il resto.', sumPrioSoc: 'Sotto il {soc} % di batteria domestica non funziona, sopra il dispositivo ha la precedenza sulla batteria.', sumPrioShare: 'Come la wallbox: sotto il {lo} % di batteria non funziona, dal {lo} al {hi} % può usare al massimo dal {plo} al {phi} % della potenza FV, sopra al massimo il {phi} %.', sumShareFc: 'I limiti si spostano secondo la previsione solare.', sumSurplusOff: 'L’eccedenza manca per {t}', sumSurplusOff0: 'L’eccedenza manca', sumMinRun: ', al più presto dopo {run} min di funzionamento', sumSocOn: 'Batteria domestica almeno al {on} %.', sumSocOff: 'Batteria domestica sotto il {off} %', sumPauseT: 'Almeno {m} min dopo lo spegnimento.', sumProtectT: 'Batteria domestica sotto il {soc} %.', sumGate: 'Quando la previsione solare è debole.', sumHumNow: 'Dal {on} % funziona anche senza eccedenza, fino a meno del {off} % o per {run} min.', sumHumCheap: 'Dal {on} % funziona anche senza eccedenza nel blocco più economico, dal {crit} % subito (fino a meno del {off} % o per {run} min).', sumAccuStop: 'Si ferma al {stop} %, ricarica sotto il {resume} %.', sumAccuLow: 'Sotto il {low} % anche senza eccedenza.', sumAccuMax: 'Spento al più tardi dopo {max} min.', sumPgArm: 'Attivi «Auto» nel widget (vale per un ciclo).', sumPgSurplus: 'Subito appena dopo il consumo di casa restano almeno {w} W di corrente FV, anche se sta fluendo nella batteria domestica.', sumPgSurplusT: 'Subito appena dopo il consumo di casa restano almeno {w} W di corrente FV per {t}, anche se sta fluendo nella batteria domestica.', sumPgCheap: 'Nel blocco di {d} h più economico entro il tempo di attesa.', sumPgCheapFrom: 'Nel blocco di {d} h più economico entro il tempo di attesa, cercato dalle {from}.', sumPgLatest: 'Dopo {h} h di attesa (standard) in ogni caso.', sumPgReady: 'L’apparecchio si dichiara pronto (telecomando, porta, stato).',
       minSurplus: 'Eccedenza minima (W)',
       startSustain: 'L’eccedenza deve durare (s)',
       stopGrace: 'Tolleranza prima dello spegnimento (s)',
@@ -2041,7 +2037,7 @@
       shareAt: 'Batteria dal (%)',
       shareGets: 'Quota solare (%)',
       shareLowRow: 'Limite inferiore: da qui l’auto riceve energia solare',
-      shareHighRow: 'Limite superiore: da qui riceve tutta l’eccedenza',
+      shareHighRow: 'Limite superiore: da qui la quota resta uguale',
       shareChartCap: 'Quanta energia solare riceve l’auto in base al livello della batteria',
       shareNow: 'Adesso: batteria {soc} % → l’auto riceve il {pct} % dell’energia solare.',
       shareBonusTitle: 'Bonus di previsione',
@@ -2060,11 +2056,11 @@
       paSumWait: 'Misura da {n} giorni, un giudizio da {m} giorni',
       paSumBetter: '{k} previsioni su {t} possono essere migliorate',
       paSumNone: 'I metodi attuali sono abbastanza buoni',
-      paWhy: 'Misura soltanto, non cambia nulla: quanto le previsioni del pianificatore corrispondono a ciò che è realmente accaduto. Errore = scostamento in percentuale del valore misurato, più piccolo è meglio.',
-      paDays: 'Giorni',
-      paNow: 'metodo attuale',
-      paAlt: 'Alternativa',
-      paBest: 'Migliore',
+      paUsed: 'In uso', paKeep: 'va bene', paAltBetter: '«{m}» sarebbe meglio', paDaysN: '{n} giorni', extrasTitle: 'Extra: accumulatore del dispositivo, umidità', paWhy: 'Solo un rapporto, qui non c’è niente da impostare: quanto erano corrette le previsioni del pianificatore. La percentuale è l’errore, più è piccola meglio è.',
+      
+      
+      
+      
       paLoadM: 'Consumo mattina 05-10',
       paLoadD: 'Consumo giornata 10-17',
       paLoadE: 'Consumo sera 17-22',
@@ -2075,7 +2071,7 @@
       paPlain: 'invariato',
       paNowcast: 'con correzione del mattino',
       paSame: 'ugualmente buono',
-      paNote: 'Consumo: «media» è il metodo attuale (media degli ultimi 7 giorni), «robusto» è la mediana dello stesso tipo di giorno (feriale/weekend), insensibile ai singoli grandi carichi. Solare: «invariato» è la previsione del resto della giornata, «con correzione del mattino» viene scalata con il rapporto misurato/previsto dalle 06:00 alle 10:30. Un metodo conta come migliore solo se il suo errore è almeno il 10 % più piccolo.',
+      paNote: 'Consumo: «media» è la media degli ultimi 7 giorni, «robusto» la mediana dei giorni dello stesso tipo (feriale o fine settimana). Solare: «con correzione del mattino» adatta il resto della giornata a quanto è arrivato davvero al mattino; l’interruttore è presso la previsione solare. «Meglio» significa almeno il 10 % di errore in meno.',
       pvAccTitle: 'Raccomandazione in base agli ultimi giorni',
       pvAccNone: 'Non ci sono ancora abbastanza dati: {n} giorni completi su almeno {m}. Ogni mattina l’app registra la previsione del giorno e la confronta la sera con la produzione misurata.',
       pvAccRec: 'Raccomandazione: {f} (mediana di {n} giorni, per lo più tra {lo} e {hi}).',
@@ -2104,7 +2100,7 @@
       dlyFrom: 'Fascia oraria dalle',
       dlyTo: 'alle',
       dlyForecast: 'Abbastanza sole dalla previsione (kWh)',
-      dlyForecastH: 'Previsione residua per oggi. Da questo valore la pompa di calore attende il sole (SG Ready) fino all’orario di rilascio. A novembre la previsione è spesso troppo alta, quindi meglio impostarla più bassa.',
+      dlyForecastH: 'Previsione residua per oggi. Da questo valore la pompa di calore attende il sole (SG Ready) fino all’orario di rilascio. Se la previsione è spesso troppo alta (p. es. in autunno), meglio impostare un valore più alto.',
       dlyComfort: 'Limite di comfort (°C)',
       dlyComfortH: 'Se l’acqua calda scende sotto questo valore, viene rilasciata subito (nessuno deve fare una doccia fredda). Sotto questo limite non si ritarda nulla.',
       dlyRelWd: 'Rilascio lun.–ven.',
@@ -2136,7 +2132,7 @@
       curOn: 'acceso',
       curOff: 'spento',
       shareTitle: 'Protezione della batteria domestica: quanta energia solare riceve l’auto?',
-      shareWhy: 'Finché l’auto è collegata, riceve una quota dell’energia solare in base al livello della batteria. Sotto il primo livello attende completamente (prima la batteria); sopra, la quota sale linearmente fino a tutta l’eccedenza. Vale anche per i dispositivi senza limite proprio («prima la batteria domestica fino al»).',
+      shareWhy: 'Finché l’auto è collegata, riceve una quota dell’energia solare in base al livello della batteria. Sotto il limite inferiore attende completamente (prima la batteria), in mezzo la quota sale linearmente, dal limite superiore resta uguale. Vale anche per i dispositivi impostati su «Ripartizione come la wallbox».',
       shareLo: 'L’auto carica dalla batteria al (%)',
       sharePctLo: 'Quota a quel livello (%)',
       shareHi: 'Eccedenza completa dalla batteria al (%)',
@@ -2178,10 +2174,10 @@
       accuResume: 'Ricaricare sotto il (%)',
       accuLow: 'Caricare sempre sotto il (%)',
       accuMax: 'Spegnere al più tardi dopo (min)',
-      accuHint: 'Si ferma al limite e ricarica solo quando la batteria scende sotto di esso. Sotto il limite inferiore carica anche senza eccedenza. La durata massima spegne se il livello di carica non arriva più (0 = nessuna).',
+      
       humWait: 'Avviare nel blocco più conveniente (invece che subito)',
       humCritical: 'Umidità critica (%, facoltativa)',
-      humWaitHint: 'Invece di partire subito al {on} %, il funzionamento di emergenza attende il blocco più conveniente della sua durata di funzionamento nel resto della giornata. Nel frattempo il dispositivo funziona con l’eccedenza FV come al solito. Senza prezzi parte subito. Dall’umidità critica parte sempre subito.',
+      
       advConsumer: 'Avanzate (durate di funzionamento, livello di protezione, filtro di previsione)',
       advSg: 'Avanzate (isteresi, ritardi, durata minima di funzionamento, pausa, controllo della modalità di funzionamento, riscontro)',
       advDly: 'Avanzate (rilascio con poco sole, margine)',
@@ -2192,7 +2188,7 @@
       humOn: 'Funzionamento di emergenza attivo dal (%)',
       humOff: 'Funzionamento di emergenza disattivato sotto il (%)',
       humRun: 'Durata massima (min)',
-      humHint: 'Funziona indipendentemente da batteria ed eccedenza finché l’umidità scende sotto il valore di spegnimento o la durata massima è trascorsa. Riparte solo dopo che nel frattempo l’umidità è scesa sotto il valore di accensione.',
+      
       modeTest: 'non controllato',
       modeLiveTag: 'controllato',
       costLast: 'Contatore ultimo',
@@ -2257,6 +2253,7 @@
     aquarium: 'M3 6h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM6 14c2-3 5-3 7 0-2 3-5 3-7 0zM13 14l3-2v4zM16 9h.01M18 11h.01',
     plus: 'M12 5v14M5 12h14',
     clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+    target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z',
     chevron: 'M6 9l6 6 6-6',
     check: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6',
     warn: 'M12 3 2 20h20zM12 10v5M12 17.5v.5',
@@ -2512,9 +2509,9 @@
       + '<div class="ems-row"><label class="ems-f ems-wide"><span>' + esc(S.bpMode) + '</span><select id="ems-bp-mode" data-ems-bpmode="1">'
       + '<option value="auto"' + (fixedMode ? '' : ' selected') + '>' + esc(S.bpModeAuto) + '</option><option value="fixed"' + (fixedMode ? ' selected' : '') + '>' + esc(S.bpModeFixed) + '</option></select></label>'
       + (fixedMode ? field(S.bpReserve, 'ems-bp-reserve', b.reserveHours, 'number', ' step="1" min="0" max="24"') : '') + '</div>'
-      + '<p class="ems-why">' + esc(fixedMode ? S.bpReserveHint : S.bpModeAutoHint) + '</p>'
+      + (fixedMode ? '' : '<p class="ems-why">' + esc(S.bpModeAutoHint) + '</p>')
       + '<div class="ems-row">' + field(S.batCtlTarget, 'ems-bp-target', b.targetSoc, 'number', ' step="5" min="10" max="100"') + field(S.batCtlPower, 'ems-bp-power', b.chargePowerKw, 'number', ' step="0.5" min="0.5" max="10"') + '</div>'
-      + (fixedMode ? '<div class="ems-row">' + field(S.bpSolar, 'ems-bp-solar', b.solarLimitKwh, 'number', ' step="1" min="0"') + '</div><p class="ems-why">' + esc(S.bpSolarHint) + '</p>'
+      + (fixedMode ? '<div class="ems-row">' + field(S.bpSolar, 'ems-bp-solar', b.solarLimitKwh, 'number', ' step="1" min="0"') + '</div>'
         + '<div class="ems-row">' + check(S.bpBridge, 'ems-bp-bridge', b.bridge !== false) + '</div>' : '')
       + (function () {
         var auto = b.bridgeLoadMode !== 'fixed';
@@ -2530,7 +2527,6 @@
           + (auto ? '' : field(S.bpLoadFixed, 'ems-bp-load', fixedKw, 'number', ' step="0.1" min="0.1" max="10"'))
           + field(S.bpFloor, 'ems-bp-floor', b.floorSoc !== undefined ? b.floorSoc : 10, 'number', ' step="5" min="0" max="50"') + '</div>'
           + (info ? '<p class="ems-why">' + esc(info) + '</p>' : '')
-          + (fixedMode ? '<p class="ems-why">' + esc(S.bpBridgeHint) + '</p>' : '')
           + (fixedMode ? '' : '<div class="ems-row">' + field(S.spreadLabel, 'ems-bp-spread', b.minSpreadRp !== undefined ? b.minSpreadRp : 5, 'number', ' step="0.5" min="0" max="20"') + '</div><p class="ems-why">' + esc(S.spreadHint) + '</p>')
           + (fixedMode ? '' : bufferHtml(b))
           + (preview ? '<p class="ems-why" style="color:var(--st-text)"><b>' + esc(preview) + '</b></p>' : '');
@@ -2687,7 +2683,7 @@
   function rowSub(r) {
     if (r.kind === 'charger') return r.deviceId ? (r.live ? S.modeLiveTag : S.modeTest) : S.notChosen;
     if (!r.control || !r.deviceId) return S.noCtrl;
-    var m = { full: S.modeFull, soc: S.modeSoc, surplus: S.modeSurplus }[r.mode] || r.mode;
+    var m = { full: S.modeFull, soc: S.modeSoc, surplus: S.modeSurplus, program: S.modeProgram }[r.mode] || r.mode;
     return m + ' - ' + (r.live ? S.modeLiveTag : S.modeTest);
   }
   var CONSUMER_ICONS = ['plug', 'bike', 'dehumidifier', 'dishwasher', 'boiler', 'washer', 'tumbler', 'fan', 'heatpump', 'pool', 'ac', 'heater', 'sauna', 'freezer', 'pump', 'light', 'mower', 'purifier', 'aquarium'];
@@ -2893,28 +2889,35 @@
     var days = Math.max.apply(null, wins.map(function (w) { return w.days; }).concat([pa.pv ? pa.pv.days : 0]));
     if (!judged) return { text: S.paSumWait.replace('{n}', days).replace('{m}', pa.needed), cls: 'muted' };
     // «verbessern» heisst: die ALTERNATIVE ist klar besser. Gewinnt die heutige Methode (mean/plain), ist nichts zu verbessern.
-    var better = wins.filter(function (w) { return w.better === 'robust'; }).length + (pa.pv && pa.pv.better === 'nowcast' ? 1 : 0);
+    var better = wins.filter(function (w) { return w.better === 'robust'; }).length + (pa.pv && pa.pv.better === pvMethods().other ? 1 : 0);
     return better ? { text: S.paSumBetter.replace('{k}', better).replace('{t}', total), cls: 'ok' } : { text: S.paSumNone, cls: 'muted' };
   }
 
-  /** Plan-Genauigkeit (Lernbericht): Fehler der Verbrauchs- und Solar-Prognose, heutige Methode gegen Alternative. Nur Anzeige. */
+  /** Solar: welche Methode die App gerade nutzt (Schalter «Prognose tagsüber nachführen»). */
+  function pvMethods() {
+    var on = !(state.cfg && state.cfg.pv && state.cfg.pv.nowcast === false);
+    return on ? { used: 'nowcast', other: 'plain' } : { used: 'plain', other: 'nowcast' };
+  }
+
+  /** Plan-Genauigkeit (Lernbericht): Fehler der Verbrauchs- und Solar-Prognose, genutzte Methode gegen die andere. Nur Anzeige. */
   function planAccuracyHtml() {
     var pa = state.shadow && state.shadow.planAccuracy;
     if (!pa) return '<p class="ems-why">' + esc(S.paWhy) + '</p>';
     var label = { mean: S.paMean, robust: S.paRobust, plain: S.paPlain, nowcast: S.paNowcast };
-    var cell = function (e) { return e ? e.errPct.toFixed(1) + ' %' : '–'; };
-    var best = function (b, enough) { return !enough ? '–' : (b ? esc(label[b]) : esc(S.paSame)); };
+    var line = function (name, m, entry, days, enough) {
+      var head = '<b>' + esc(name) + '</b>';
+      if (!enough) return '<div class="ems-pa">' + head + '<p class="ems-why">' + esc(S.paWait.replace('{n}', days || 0).replace('{m}', pa.needed)) + '</p></div>';
+      var err = function (k) { return entry[k] ? entry[k].errPct.toFixed(1) + ' %' : '–'; };
+      var verdict = entry.better === m.other ? fill(S.paAltBetter, { m: label[m.other] }) : (entry.better === m.used ? S.paKeep : S.paSame);
+      return '<div class="ems-pa">' + head + ' · <span class="' + (entry.better === m.other ? 'ems-warn' : 'ems-ok') + '">' + esc(verdict) + '</span>'
+        + '<p class="ems-why">' + esc(S.paUsed + ': ' + label[m.used] + ' ' + err(m.used) + ' · ' + label[m.other] + ' ' + err(m.other) + ' · ' + fill(S.paDaysN, { n: days })) + '</p></div>';
+    };
     var rows = (pa.load.windows || []).map(function (w) {
-      var enough = !!w.mean;
-      var name = { m: S.paLoadM, d: S.paLoadD, e: S.paLoadE }[w.key];
-      return '<tr><td>' + esc(name) + '</td><td>' + (enough ? w.days : esc(S.paWait.replace('{n}', w.days).replace('{m}', pa.needed))) + '</td><td>' + cell(w.mean) + '</td><td>' + cell(w.robust) + '</td><td class="' + (w.better ? 'ems-ok' : '') + '">' + best(w.better, enough) + '</td></tr>';
+      return line({ m: S.paLoadM, d: S.paLoadD, e: S.paLoadE }[w.key], { used: 'mean', other: 'robust' }, w, w.days, !!w.mean);
     });
     var pv = pa.pv || {};
-    var pvEnough = !!pv.plain;
-    rows.push('<tr><td>' + esc(S.paPvRest) + '</td><td>' + (pvEnough ? pv.days : esc(S.paWait.replace('{n}', pv.days || 0).replace('{m}', pa.needed))) + '</td><td>' + cell(pv.plain) + '</td><td>' + cell(pv.nowcast) + '</td><td class="' + (pv.better ? 'ems-ok' : '') + '">' + best(pv.better, pvEnough) + '</td></tr>');
-    return '<p class="ems-why">' + esc(S.paWhy) + '</p>'
-      + '<table class="ems-t"><thead><tr><th></th><th>' + esc(S.paDays) + '</th><th>' + esc(S.paNow) + '</th><th>' + esc(S.paAlt) + '</th><th>' + esc(S.paBest) + '</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>'
-      + '<p class="ems-why">' + esc(S.paNote) + '</p>';
+    rows.push(line(S.paPvRest, pvMethods(), pv, pv.days, !!pv.plain));
+    return '<p class="ems-why">' + esc(S.paWhy) + '</p>' + rows.join('') + '<p class="ems-why">' + esc(S.paNote) + '</p>';
   }
 
   // ------------------------------------------------------------ Anschluss der Wallbox (Capabilities und Flow-Karten)
@@ -3056,7 +3059,14 @@
     if (r.mode === 'soc') params += field(S.socOn, p + 'socOn', r.socOn) + field(S.hysteresis, p + 'hysteresis', r.hysteresis);
     if (r.mode === 'surplus') {
       params += field(S.minSurplus, p + 'minSurplusW', r.minSurplusW) + field(S.startSustain, p + 'startSustainS', r.startSustainS) + field(S.stopGrace, p + 'stopGraceS', r.stopGraceS);
-      if (hasBattery()) params += '<label class="ems-f"><span>' + esc(S.batFirst) + '</span><input type="number" id="' + p + 'batFirst" min="0" max="100" step="5" placeholder="' + esc(S.batFirstPh) + '" value="' + (r.batteryFirstSoc === null || r.batteryFirstSoc === undefined ? '' : esc(r.batteryFirstSoc)) + '"></label>';
+      if (hasBattery()) {
+        // Gespeichert: null = Aufteilung wie Wallbox, 0 = Gerät zuerst, Zahl = Hausbatterie bis dahin zuerst
+        var bfv = r.batteryFirstSoc === null || r.batteryFirstSoc === undefined ? null : Number(r.batteryFirstSoc);
+        var bm = bfv === null ? 'share' : (bfv > 0 ? 'soc' : 'device');
+        params += '<label class="ems-f ems-wide"><span>' + esc(S.batWho) + '</span><select id="' + p + 'batMode" data-ems-mode="' + i + '">'
+          + [['device', S.batWhoDevice], ['soc', S.batWhoSoc], ['share', S.batWhoShare]].map(function (m) { return '<option value="' + m[0] + '"' + (m[0] === bm ? ' selected' : '') + '>' + esc(m[1]) + '</option>'; }).join('') + '</select></label>'
+          + (bm === 'soc' ? field(S.batFirst, p + 'batFirst', bfv, 'number', ' min="1" max="100" step="5"') : '');
+      }
     }
     var viaFlow = r.controlKind === 'flow';
     var kindRow = '<div class="ems-row"><label class="ems-f ems-wide"><span>' + esc(S.ctrlKind) + '</span><select id="' + p + 'kind" data-ems-mode="' + i + '">'
@@ -3069,20 +3079,19 @@
     if (viaFlow || !!r.deviceId) {
       var h = r.humidity;
       var hum = true
-        ? '<details class="ems-adv"' + (state.open[p + 'hum'] ? ' open' : '') + '><summary data-ems-adv="' + p + 'hum">' + esc(S.humTitle) + ' (' + esc(String(S.tagOptional).toLowerCase()) + ') · ' + esc(h.enabled ? S.curOn : S.curOff) + '</summary>'
-          + '<div class="ems-box"><div class="ems-row">' + check(S.humEnable, p + 'humEnable', h.enabled) + '</div>'
+        ? '<div class="ems-box"><b>' + esc(S.humTitle) + '</b><div class="ems-row">' + check(S.humEnable, p + 'humEnable', h.enabled) + '</div>'
           + '<div class="ems-row"><label class="ems-f ems-wide"><span>' + esc(S.humSensor) + '</span><select id="' + p + 'humSensor">' + deviceOptions(h.sensorId, hasCap(/^measure_humidity$/), S.none) + '</select></label>'
-          + field(S.humOn, p + 'humOn', h.onAbove) + field(S.humOff, p + 'humOff', h.offBelow) + field(S.humRun, p + 'humRun', h.runMin) + '</div><p class="ems-why">' + esc(S.humHint) + '</p>'
-          + '<div class="ems-row">' + check(S.humWait, p + 'humWait', h.waitForCheap === true) + field(S.humCritical, p + 'humCrit', h.criticalAbove === undefined ? 75 : h.criticalAbove, 'number', ' step="1" min="10" max="100"') + '</div>'
-          + '<p class="ems-why">' + esc(S.humWaitHint.replace('{on}', String(h.onAbove))) + '</p></div></details>'
+          + field(S.humOn, p + 'humOn', h.onAbove) + field(S.humOff, p + 'humOff', h.offBelow) + field(S.humRun, p + 'humRun', h.runMin) + '</div>'
+          + '<div class="ems-row">' + check(S.humWait, p + 'humWait', h.waitForCheap === true) + field(S.humCritical, p + 'humCrit', h.criticalAbove === undefined ? 75 : h.criticalAbove, 'number', ' step="1" min="10" max="100"') + '</div></div>'
         : '';
       var ac = r.accu || newConsumerRow().accu;
       var accu = '<div class="ems-box"><b>' + esc(S.accuTitle) + '</b><div class="ems-row">' + check(S.accuEnable, p + 'accuEnable', ac.enabled) + '</div>'
         + (ac.enabled ? '<div class="ems-row"><label class="ems-f ems-wide"><span>' + esc(S.accuSensor) + '</span><select id="' + p + 'accuSensor" data-ems-mode="' + i + '">' + deviceOptions(ac.sensorId, hasCap(/^measure_battery/), S.none) + '</select></label>'
           + '<label class="ems-f"><span>' + esc(S.accuCap) + '</span><select id="' + p + 'accuCap">' + capOptions(ac.sensorId, /^measure_battery/, ac.capability) + '</select></label>' + (ac.sensorId && ac.capability ? curHtml(ac.sensorId, ac.capability) : '') + '</div>'
-          + '<div class="ems-row">' + field(S.accuStop, p + 'accuStop', ac.stopAt) + field(S.accuResume, p + 'accuResume', ac.resumeBelow) + field(S.accuLow, p + 'accuLow', ac.chargeBelow) + field(S.accuMax, p + 'accuMax', ac.maxRunMin) + '</div>'
-          + '<p class="ems-why">' + esc(S.accuHint) + '</p>' : '')
+          + '<div class="ems-row">' + field(S.accuStop, p + 'accuStop', ac.stopAt) + field(S.accuResume, p + 'accuResume', ac.resumeBelow) + field(S.accuLow, p + 'accuLow', ac.chargeBelow) + field(S.accuMax, p + 'accuMax', ac.maxRunMin) + '</div>' : '')
         + '</div>';
+      var extraOn = [ac.enabled ? S.sumAccu : '', h.enabled ? S.sumHum : ''].filter(Boolean).join(', ');
+      var extras = '<details class="ems-adv"' + (state.open[p + 'extra'] ? ' open' : '') + '><summary data-ems-adv="' + p + 'extra">' + esc(S.extrasTitle) + ' · ' + esc(extraOn ? S.curOn + ': ' + extraOn : S.curOff) + '</summary>' + accu + hum + '</details>';
       var pg = r.program || newConsumerRow().program;
       var program = '<div class="ems-box"><b>' + esc(S.programTitle) + '</b>'
         + '<div class="ems-row">' + field(S.minSurplus, p + 'pgSurplus', pg.minSurplusW) + field(S.startSustain, p + 'pgSustain', pg.startSustainS) + '</div>'
@@ -3101,10 +3110,10 @@
         + '</div>';
       ctrlBody = '<div class="ems-row"><label class="ems-f ems-wide"><span>' + esc(S.mode) + tipI(p + 'mode') + '</span><select id="' + p + 'mode" data-ems-mode="' + i + '">' + modeOpts + '</select></label>' + tipT(p + 'mode', S.tips.mode) + '</div>'
         + (hasBattery() ? '' : '<p class="ems-why">' + esc(S.noBatMode) + '</p>')
-        + (r.mode === 'program' ? program : ('<div class="ems-row">' + params + '</div>' + (r.mode === 'surplus' && hasBattery() ? '<p class="ems-why">' + esc(S.batFirstHint) + '</p>' : '') + accu
+        + (r.mode === 'program' ? program : ('<div class="ems-row">' + params + '</div>'
           + '<details class="ems-adv"' + (state.open[p + 'adv'] ? ' open' : '') + '><summary data-ems-adv="' + p + 'adv">' + esc(S.advConsumer) + '</summary><div class="ems-row">'
           + field(S.minRun, p + 'minRunMin', r.minRunMin) + field(S.minOff, p + 'minOffMin', r.minOffMin) + field(S.protect, p + 'protectSoc', r.protectSoc) + '</div>'
-          + '<div class="ems-row">' + check(S.useGate, p + 'useGate', r.useForecastGate) + '</div></details>' + hum));
+          + '<div class="ems-row">' + check(S.useGate, p + 'useGate', r.useForecastGate) + '</div></details>' + extras));
     }
     return '<div class="ems-row">'
       + field(S.name, p + 'name', r.name, 'text', ' style="max-width:115px"') + '</div>'
@@ -3113,7 +3122,77 @@
       }).join('') + '</div>'
       + prioRow(i)
       + ctrl + ctrlBody + meterRow + lastTxt
+      + (ctrlBody ? '<div class="ems-box" id="' + p + 'sum">' + summaryHtml(r) + '</div>' : '')
       + '<div class="ems-row"><button class="btn" data-ems-remove="' + i + '">' + esc(S.remove) + '</button></div>';
+  }
+
+  // ---------------------------------------------------------------- «So läuft es»: die eingestellte Regel in Worten
+
+  function dur(sec) { var n = Number(sec) || 0; return n >= 60 && n % 60 === 0 ? (n / 60) + ' min' : n + ' s'; }
+  function fill(text, values) { return String(text).replace(/\{(\w+)\}/g, function (all, k) { return values[k] === undefined ? all : values[k]; }); }
+
+  /** Zeilen [Stichwort, Satz] für einen Verbraucher, so wie ihn die Planer rechnen (consumer.js bzw. program.js). */
+  function summaryLines(r) {
+    var bat = hasBattery();
+    var out = [];
+    var add = function (label, text, values) { out.push([label, fill(text, values || {})]); };
+    if (r.mode === 'program') {
+      var pg = r.program || newConsumerRow().program;
+      add(S.sumNeed, S.sumPgArm);
+      add(S.sumOn, pg.startSustainS > 0 ? S.sumPgSurplusT : S.sumPgSurplus, { w: pg.minSurplusW, t: dur(pg.startSustainS) });
+      add(S.sumElse, pg.windowFrom ? S.sumPgCheapFrom : S.sumPgCheap, { d: pg.durationH, from: pg.windowFrom });
+      add(S.sumLatest, S.sumPgLatest, { h: pg.maxWaitH });
+      if (pg.remoteCapability || pg.doorCapability || pg.stateCapability) add(S.sumOnly, S.sumPgReady);
+      return out;
+    }
+    var run = r.minRunMin > 0 ? fill(S.sumMinRun, { run: r.minRunMin }) : '';
+    var hardStop = 0; // darunter läuft es ohnehin nicht: dann ist der Schutz-SoC keine eigene Zeile wert
+    if (r.mode === 'full' || r.mode === 'soc') {
+      var on = Number(r.mode === 'full' ? r.fullSoc : r.socOn);
+      hardStop = on - Number(r.hysteresis);
+      add(S.sumOn, S.sumSocOn, { on: on });
+      add(S.sumOff, S.sumSocOff + run + '.', { off: hardStop });
+    } else {
+      add(S.sumOn, r.startSustainS > 0 ? S.sumSurplusOnT : S.sumSurplusOn, { w: r.minSurplusW, t: dur(r.startSustainS) });
+      if (bat) {
+        var sh = (state.cfg && state.cfg.share) || {};
+        var lo = Number(sh.socLow) || 0;
+        var hi = Number(sh.socHigh) || 0;
+        var own = r.batteryFirstSoc !== null && r.batteryFirstSoc !== undefined;
+        if (!own && hi > lo) {
+          hardStop = lo;
+          add(S.sumPrio, S.sumPrioShare + (Number(sh.forecastBonus) > 0 ? ' ' + S.sumShareFc : ''), { lo: lo, hi: hi, plo: Number(sh.pctLow) || 0, phi: sh.pctHigh === undefined ? 100 : Number(sh.pctHigh) });
+        } else {
+          hardStop = own ? Number(r.batteryFirstSoc) : Number(sh.minSoc) || 0;
+          add(S.sumPrio, hardStop > 0 ? S.sumPrioSoc : S.sumPrioDevice, { soc: hardStop });
+        }
+      }
+      add(S.sumOff, (r.stopGraceS > 0 ? S.sumSurplusOff : S.sumSurplusOff0) + run + '.', { t: dur(r.stopGraceS) });
+    }
+    if (r.minOffMin > 0) add(S.sumPause, S.sumPauseT, { m: r.minOffMin });
+    if (bat && r.protectSoc > 0 && r.protectSoc > hardStop) add(S.sumProtect, S.sumProtectT, { soc: r.protectSoc });
+    var gate = state.cfg && state.cfg.forecastGate && state.cfg.forecastGate.mode;
+    if (bat && r.useForecastGate && gate !== 'off') add(S.sumNoStart, S.sumGate);
+    var h = r.humidity;
+    if (h && h.enabled && h.sensorId) add(S.sumHum, h.waitForCheap ? S.sumHumCheap : S.sumHumNow, { on: h.onAbove, off: h.offBelow, run: h.runMin, crit: h.criticalAbove === undefined ? 75 : h.criticalAbove });
+    var a = r.accu;
+    if (a && a.enabled && a.sensorId) {
+      add(S.sumAccu, S.sumAccuStop + (a.chargeBelow > 0 ? ' ' + S.sumAccuLow : '') + (a.maxRunMin > 0 ? ' ' + S.sumAccuMax : ''), { stop: a.stopAt, resume: a.resumeBelow, low: a.chargeBelow, max: a.maxRunMin });
+    }
+    return out;
+  }
+
+  function summaryHtml(r) {
+    return '<b>' + esc(S.sumTitle) + '</b><ul style="margin:6px 0 0;padding-left:18px">'
+      + summaryLines(r).map(function (l) { return '<li style="margin:3px 0"><b>' + esc(l[0]) + ':</b> ' + esc(l[1]) + '</li>'; }).join('') + '</ul>';
+  }
+
+  /** Beim Tippen nur die Zusammenfassung neu schreiben (die Karte bleibt stehen, der Cursor auch). */
+  function updateSummary(i) {
+    var el = $('row' + i + '-sum');
+    if (!el || !state.rows[i]) return;
+    sync();
+    el.innerHTML = summaryHtml(state.rows[i]);
   }
 
   // ---------------------------------------------------------------- Setup-Ansicht
@@ -3626,7 +3705,7 @@
       + '.ems-item-b{padding:4px 12px 12px;background:var(--st-card-bg)}'
       + '.ems-tag{font-size:10px;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}'
       + '.ems-tag-required{background:var(--st-lv-exp-bg);color:var(--st-lv-exp-fg)}.ems-tag-recommended{background:var(--st-lv-normal-bg);color:var(--st-lv-normal-fg)}.ems-tag-optional,.ems-tag-auto{background:var(--st-chip-bg);color:var(--st-muted)}'
-      + '.ems-why{font-size:12px;color:var(--st-muted);margin:6px 0}'
+      + '.ems-why{font-size:12px;color:var(--st-muted);margin:6px 0}.ems-pa{padding:8px 0 0;border-top:1px solid var(--st-seg-bg);font-size:13px}.ems-pa .ems-why{margin:3px 0 6px}'
       + '.ems-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}.ems-f{display:flex;flex-direction:column;font-size:12px;color:var(--st-muted);gap:2px}'
       + '.ems-f input,.ems-f select{font:inherit;padding:5px 7px;border:1px solid var(--st-border);border-radius:6px;background:var(--st-bg);color:var(--st-text);min-width:90px}.ems-wide{flex:1 1 200px}.ems-wide select{width:100%}'
       + '.ems-c{display:flex;align-items:center;gap:6px;font-size:13px}.ems-box{border:1px solid var(--st-border);border-radius:8px;padding:8px 10px;margin:8px 0}'
@@ -4529,7 +4608,15 @@
       r.mode = val(p + 'mode', r.mode);
       ['fullSoc', 'socOn', 'hysteresis', 'minSurplusW', 'startSustainS', 'stopGraceS', 'minRunMin', 'minOffMin', 'protectSoc'].forEach(function (k) { r[k] = num(p + k, r[k]); });
       if ($(p + 'useGate')) r.useForecastGate = chk(p + 'useGate');
-      if ($(p + 'batFirst')) { var bf = String($(p + 'batFirst').value || '').trim(); r.batteryFirstSoc = bf === '' || !isFinite(Number(bf)) ? null : Number(bf); }
+      if ($(p + 'batMode')) {
+        var bm = String($(p + 'batMode').value || '');
+        if (bm === 'device') r.batteryFirstSoc = 0;
+        else if (bm === 'share') r.batteryFirstSoc = null;
+        else if (bm === 'soc') {
+          var bf = num(p + 'batFirst', r.batteryFirstSoc);
+          r.batteryFirstSoc = bf > 0 ? Math.min(100, bf) : 50;
+        }
+      }
       if ($(p + 'accuEnable')) {
         var ac0 = r.accu || newConsumerRow().accu;
         var sensor = $(p + 'accuSensor') ? val(p + 'accuSensor', ac0.sensorId) : ac0.sensorId;
@@ -4752,6 +4839,8 @@
   function onEdit(ev) {
     if (ev && ev.target && /^ems-share-/.test(ev.target.id || '')) updateShareLive();
     if (editWanted(ev && ev.target)) markDirty(ev.target);
+    var row = /^row(\d+)-/.exec((ev && ev.target && ev.target.id) || '');
+    if (row) updateSummary(Number(row[1]));
   }
 
   function onToggle(t) {

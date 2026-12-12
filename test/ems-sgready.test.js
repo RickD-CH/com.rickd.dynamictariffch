@@ -1428,3 +1428,9 @@ test('Warmwasser verzögern: das Ziel des Programms bleibt der normale Soll (nic
   assert.equal(t.runner.dhwCurrent.target, 51, 'Ziel aus dem normalen Soll 48 + Hysterese 4 - Toleranz 1');
   assert.doesNotMatch(t.runner.dhwCurrent.reason, /Zieltemperatur erreicht/, 'Wasser 43 °C ist unter dem Ziel');
 });
+
+test('Wartegrund: ein günstiger Preis wird nur genannt, wenn er auch auslösen kann', () => {
+  const sun = decideSgReady(base({ cfg: { enabled: true } })).reason;
+  assert.equal(sun, 'wartet auf PV-Überschuss oder vollen Akku');
+  assert.match(decideSgReady(base({ cfg: { enabled: true, usePrice: true } })).reason, /oder einen günstigen Preis$/);
+});

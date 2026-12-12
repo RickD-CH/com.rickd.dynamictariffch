@@ -675,7 +675,7 @@ test('Wallbox: Hausbatterie-Schutz (Rampe) einstellbar - Felder sichtbar, Werte 
   const h = ui.setup();
   assert.match(h, /Hausbatterie-Schutz/);
   assert.match(h, /Untere Grenze: ab hier bekommt das Auto Solarstrom/);
-  assert.match(h, /Obere Grenze: ab hier bekommt es den vollen Überschuss/);
+  assert.match(h, /Obere Grenze: ab hier bleibt der Anteil gleich/);
   assert.match(h, /<svg viewBox="0 0 108 54" class="share-svg"/, 'Mini-Diagramm der Rampe');
   assert.match(h, /Prognose-Bonus/);
   assert.deepEqual(
@@ -950,7 +950,7 @@ test('Feuchte-Notlauf: Option «Im günstigsten Block starten» und «Kritische 
   const h = ui.setup();
   assert.match(h, /Im günstigsten Block starten \(statt sofort\)/);
   assert.match(h, /Kritische Feuchte \(%, optional\)/);
-  assert.match(h, /Statt sofort bei 65 %/);
+  assert.match(h, /Wartet auf den günstigsten Block im Rest des Tages/);
   const c = JSON.parse(JSON.stringify(ui.ctx.window.EmsUi._collect().ems.consumers[0].humidity));
   assert.equal(c.waitForCheap, true);
   assert.equal(c.criticalAbove, 80);

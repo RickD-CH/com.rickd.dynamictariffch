@@ -69,7 +69,7 @@ Verbraucher), optional Leistung, Höchstpreis und «am Stück». «Vorschau» re
 (`JobStore`, ein Auftrag je Ziel) und das EMS führt ihn aus.
 
 - **Planung** (`planner/jobs.js`): günstigste Viertelstunden vor der Frist (oder günstigster Block), unter der Preisgrenze.
-  `stepJob` plant bei jedem Lauf neu mit den aktuellen Preisen (neue Preise ab ca. 16 Uhr, Auto nicht angesteckt).
+  `stepJob` plant bei jedem Lauf neu mit den aktuellen Preisen (neue Preise ab ca. 17 Uhr, Auto nicht angesteckt).
   Gezählt werden nur **abgeschlossene Viertelstunden, in denen der Auftrag wirklich lief**; eine begonnene Viertelstunde
   wird zu Ende geführt, ein begonnener Block läuft am Stück weiter.
 - **Wallbox:** in der gewählten Viertelstunde wie «Sofort laden» (volle Leistung, Netzbezugsgrenze gilt), nur mit
@@ -288,9 +288,15 @@ Wallbox-Wechsel). Scharf schalten = Silent aus und das Gerät auf live.
 - Unter **chargeBelow** (20 %) wird auch ohne Überschuss geladen, bis chargeBelow + 10 %.
 - **maxRunMin** (240 min) am Stück: aus und gesperrt wie «voll» (Schutz bei ausfallendem Ladestand). Die Sperre endet
   unter resumeBelow, ohne lesbaren Ladestand nach 12 Stunden. 0 = ohne Höchstdauer.
-- **Hausbatterie zuerst bis … %** (`consumer.batteryFirstSoc`, nur Modus Überschuss): leer = gemeinsame Regel mit der
-  Wallbox (Hartstopp und Rampe). Eine Zahl = eigene Grenze; darüber zählt auch die Ladeleistung der Hausbatterie als
-  Überschuss, der Verbraucher kommt also vor der Batterie (sinnvoll für kleine Verbraucher wie das eBike, z. B. 0).
+- **Wer bekommt den Strom zuerst?** (`consumer.batteryFirstSoc`, nur Modus Überschuss; Auswahl «Dieses Gerät» = 0,
+  «Zuerst die Hausbatterie» = Zahl, «Aufteilung wie bei der Wallbox» = leer): leer = gemeinsame Regel mit der
+  Wallbox (Hartstopp und Rampe): von der Ladeleistung der Hausbatterie zählt derselbe Anteil wie bei der Wallbox als
+  Überschuss (ohne Rampe alles; korrigiert 12.12.2026, vorher zählte nur der Netz-Export). Eine Zahl = eigene Grenze;
+  darüber zählt die ganze Ladeleistung als Überschuss, der Verbraucher kommt also vor der Batterie (sinnvoll für
+  kleine Verbraucher wie das eBike, z. B. 0).
+- **«So läuft es»** (12.12.2026): zuunterst in jeder Verbraucher-Karte steht die eingestellte Regel in Worten
+  (`summaryLines` in `settings/ems.js`), beim Ändern sofort nachgeführt. Ändert sich die Logik in
+  `planner/consumer.js` oder `program.js`, muss diese Zusammenfassung mit angepasst werden.
 
 ## Solarprognose: echter Verlauf von Homey (12.11.2026)
 
@@ -696,7 +702,7 @@ Die App selbst sendet nichts: Der Nutzer liest den Text und fügt ihn selbst ein
 
 ### Feuchte-Notlauf im günstigsten Block (Option)
 
-Beim Verbraucher gibt es unter «Feuchte-Notlauf» die Option **«Im günstigsten Block starten (statt sofort)»** (Standard aus, wie im alten Flow bei aktivem dynamischem Tarif).
+Beim Verbraucher gibt es unter «Extras» (zugeklappt, zusammen mit dem Akku am Gerät) im Kasten «Feuchte-Notlauf» die Option **«Im günstigsten Block starten (statt sofort)»** (Standard aus, wie im alten Flow bei aktivem dynamischem Tarif).
 
 - Steigt die Feuchte auf «ein» (65 %), wartet der Notlauf auf den **günstigsten Block der Notlaufdauer** (Standard 60 min) im **Rest des heutigen Tages** (`EmsRunner._humidityBlock`, nutzt `cheapestBlock` aus `planner/program.js`).
   Der Grund nennt den Block: «Feuchte 68% (ab 65%): Notlauf wartet auf den günstigsten Block 14:00-15:00 (Ø 11.2 Rp.)». Zu Beginn des Blocks startet er und läuft wie bisher, bis die Feuchte unter «aus» fällt oder die Zeit um ist.
@@ -736,7 +742,7 @@ Die Warnung «Weicht ab!» gibt es weiterhin nur live.
 
 In den Einstellungen unter «Wallbox» gibt es jetzt vier Felder: **Auto lädt ab Batterie (%)**, **Anteil dort (%)**, **Voller Überschuss ab Batterie (%)** und **Anteil dort (%)**.
 Unterhalb des ersten Werts wartet das Auto ganz (Batterie zuerst), darüber steigt der Anteil des Solarstroms linear bis zum zweiten Wert. Standard 50 / 0 / 80 / 100.
-Beispiel «etwas laden»: 30 / 30 / 70 / 100. Die Werte werden auf 0 bis 100 begrenzt. Die gleiche Regel gilt für Geräte ohne eigene Grenze («Hausbatterie zuerst bis»).
+Beispiel «etwas laden»: 30 / 30 / 70 / 100. Die Werte werden auf 0 bis 100 begrenzt. Die gleiche Regel gilt für Geräte mit «Aufteilung wie bei der Wallbox».
 
 ### Prognose-Bonus der Hausbatterie-Rampe
 
@@ -811,7 +817,7 @@ Die App führt eine Tagesbilanz (`lib/ems/PvAccuracy.js`, Speicher `pvAccuracy`,
 
 ## Plan-Genauigkeit (Lernbericht) (17.11.2026)
 
-Ziel: nur die Werte lernen, die einen Plan besser machen, und zuerst messen, welcher Eingang den Plan verschlechtert. `lib/ems/PlanAccuracy.js` misst und ändert nichts. Ansicht: Einrichten, Energiemanagement, eigene Box «LERNBERICHT» mit der Zeile «Plan-Genauigkeit» (unter den Verbrauchern, vor der Berechnung; nur Anzeige, ohne Speichern-Knopf). Die Daten kommen in der Shadow-Antwort als `planAccuracy`.
+Ziel: nur die Werte lernen, die einen Plan besser machen, und zuerst messen, welcher Eingang den Plan verschlechtert. `lib/ems/PlanAccuracy.js` misst und ändert nichts. Ansicht: Einrichten, Energiemanagement, eigene Box «LERNBERICHT» mit der Zeile «Plan-Genauigkeit» (unter den Verbrauchern, vor der Berechnung; nur Anzeige, ohne Speichern-Knopf). Seit 12.12.2026 als Liste statt Tabelle (die war am Handy abgeschnitten): je Prognose Urteil und beide Fehler, die genutzte Methode zuerst. «Wäre besser» und die Zahl im Zeilentitel gelten nur für die Methode, die **nicht** in Gebrauch ist (Solar hängt am Schalter `pv.nowcast`). Die Daten kommen in der Shadow-Antwort als `planAccuracy`.
 
 - **Hausverbrauch** je Fenster (Morgen 05-10, Tag 10-17, Abend 17-22): In der ersten Stunde des Fensters wird festgehalten, was zwei Methoden bis zum Fensterende erwarten (`LoadProfile.kwAt` = Durchschnitt der letzten 7 Tage, wie ihn der Planer heute nutzt; `LoadProfile.kwAtRobust` = Median der gleichen Tagesart Werktag/Wochenende, wenn mindestens 3 solche Tage da sind, sonst alle Tage). Gemessen wird ab demselben Zeitpunkt. Ein Fenster mit mehr als 20 Minuten Messlücke zählt nicht.
 - **Solar:** Um 06:00 und um 10:30 wird die Rest-Prognose festgehalten. Das Verhältnis gemessen/prognostiziert von 06:00 bis 10:30 (auf 0.3 bis 2 begrenzt) wird auf den Rest des Tages angewendet («Nowcast»). Verglichen wird der Fehler der unveränderten Rest-Prognose mit dem Fehler der korrigierten. Es zählen nur Tage mit mindestens 0.5 kWh Prognose am Morgen und 1 kWh Rest.

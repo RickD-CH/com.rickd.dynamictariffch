@@ -285,3 +285,54 @@ test('Feuchte-Notlauf mit Option: fällt die Feuchte während des Wartens unter 
   const again = run(waitCfg(), st, he(67, { humidityBlock: blockAt(150) }), t0 + 60 * MIN);
   assert.match(again.reason, /wartet auf den günstigsten Block/);
 });
+
+// ---- Ladeleistung der Hausbatterie als Überschuss (ohne eigene Grenze wie bei der Wallbox)
+
+const wallboxShare = { socLow: 70, socHigh: 80, pctLow: 20, pctHigh: 80, minSoc: 0 };
+const surplusCfg = { mode: 'surplus', minSurplusW: 1200, startSustainS: 0, protectSoc: 0 };
+const charging = (o = {}) => env({
+  soc: 96, share: wallboxShare, gridW: 0, batteryW: 2500, pvW: 3500, ...o,
+});
+
+test('Überschuss ohne eigene Grenze: der Anteil der Wallbox vom Batterie-Ladestrom zählt', () => {
+  const r = run(surplusCfg, makeConsumerState(), charging(), t0);
+  assert.equal(r.wantOn, true); // 80 % von 3500 W = 2800 W, begrenzt durch die 2500 W Ladeleistung
+  assert.match(r.reason, /2500 W/);
+});
+
+test('Überschuss ohne eigene Grenze: höchstens der Anteil, der Export wird nicht doppelt gezählt', () => {
+  const r = run(surplusCfg, makeConsumerState(), charging({ gridW: -500, batteryW: 3000 }), t0);
+  assert.match(r.reason, /2800 W/); // 500 W Export + 2300 W aus der Ladeleistung
+});
+
+test('Überschuss ohne eigene Grenze: unter der unteren Grenze nichts, dazwischen nur ein Teil', () => {
+  assert.equal(run(surplusCfg, makeConsumerState(), charging({ soc: 69 }), t0).wantOn, false);
+  const r = run(surplusCfg, makeConsumerState(), charging({ soc: 70 }), t0); // 20 % von 3500 W = 700 W
+  assert.equal(r.wantOn, false);
+  assert.match(r.reason, /700 W < 1200 W/);
+});
+
+test('Überschuss ohne eigene Grenze: Netzladen der Batterie ist kein Überschuss', () => {
+  const r = run(surplusCfg, makeConsumerState(), charging({ gridW: 3200, batteryW: 5000 }), t0);
+  assert.equal(r.wantOn, false);
+});
+
+test('Überschuss ohne Rampe: die ganze Ladeleistung zählt wie bei der Wallbox', () => {
+  const r = run(surplusCfg, makeConsumerState(), charging({ share: { minSoc: 0 }, batteryW: 1500, pvW: 1600 }), t0);
+  assert.equal(r.wantOn, true);
+  assert.match(r.reason, /1500 W/);
+});
+
+test('Überschuss mit eigener Grenze: die ganze Ladeleistung zählt (PV minus Haus)', () => {
+  const r = run({ ...surplusCfg, batteryFirstSoc: 0 }, makeConsumerState(), charging({ soc: 40, batteryW: 2500, pvW: 2600 }), t0);
+  assert.equal(r.wantOn, true);
+  assert.match(r.reason, /2500 W/);
+});
+
+test('Überschuss ohne eigene Grenze: läuft weiter, solange eigene Leistung und Anteil reichen', () => {
+  const st = makeConsumerState();
+  const cfg = { ...surplusCfg, minRunMin: 0, stopGraceS: 0 };
+  run(cfg, st, charging(), t0);
+  const r = run(cfg, st, charging({ batteryW: 900, powerW: 600, actualOn: true }), t0 + MIN);
+  assert.equal(r.wantOn, true); // 600 W eigene Leistung + 900 W Ladeleistung
+});
