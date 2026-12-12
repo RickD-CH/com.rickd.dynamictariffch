@@ -907,7 +907,7 @@ Befehle aus, ein Flow des Nutzers führt die Karte seines Geräts aus (jede Mark
   (`EmsController._releaseTransitions` → `EmsRunner.releaseAreas`, die Befehle gehen mit dem Zustand VOR dem Wechsel live raus): Batterie auf «Normal» (Entladegrenze zurück),
   Warmwasser-Soll auf Normal (wenn Programm oder Verzögerung aktiv war), SG-Ready auf Normalbetrieb, und Verbraucher, die die App selbst eingeschaltet hat (`byApp`), aus. Programm-Geräte, von Hand eingeschaltete Geräte und die Wallbox bleiben, wie sie sind. Ohne eigenen Eingriff wird nichts gesendet. Wird das EMS-Gerät gelöscht, gilt dasselbe.
 - **Gespeichert** (übersteht einen Neustart): Hausanschluss-Schutz (`fuseState`: abgeschaltete Geräte, Stufe), Soll-Prüfung nach «zurück auf Normal» (`dhwNormalCheck`), dazu wie bisher
-  Warmwasser-Zustand, Verzögerung, SG-Ready, Pausen und Verbraucher-Zustände. Nur im Speicher: der zuletzt gesendete Batterie- und SG-Ready-Zustand (wird im ersten Lauf neu gesendet, idempotent).
+  Warmwasser-Zustand, Verzögerung, SG-Ready, Pausen und Verbraucher-Zustände. Gespeichert sind auch der zuletzt gesendete Batterie-Modus und das selbst gestartete Wallbox-Laden. Nur im Speicher: der zuletzt an SG-Ready ausgegebene Zustand (wird im ersten Lauf neu gesendet, idempotent).
 - **Altlasten entfernt:** Wallbox-Kartenfelder (`startCard`, `powerCard`, `powerArg`), Batterie-Vorlagen und -Zuordnung (`preset`, `custom`), die Karten-Abfragen der Einstellungen, tote Funktionen und etwa 40 ungenutzte Texte.
 
 ## Ausnahmefälle (Gegenprüfung 12.12.2026)

@@ -299,7 +299,10 @@ test('Wallbox: eigenes Laden ist nach 10 Minuten ohne Leistung vorbei, ein spät
     inputs: { chargerInputs: async () => inp },
     actuators: { charger: async (id, c) => { cmds.push(c); return { cmd: c.type, live: true }; } },
   });
-  await makeRunner(opts()).runner.tickCharger(at(10)); // Auto voll, Wallbox hat selbst beendet
+  const full = makeRunner(opts()).runner; // Auto voll, Wallbox hat selbst beendet
+  await full.tickCharger(at(10));
+  assert.ok(store.get('chargerSent'), 'ein einzelner Messwert genügt nicht');
+  await full.tickCharger(at(10, 10));
   assert.equal(store.get('chargerSent'), null);
 
   // Am Morgen: Laden von Hand, dann Neustart und Netzzähler weg
@@ -350,4 +353,43 @@ test('Wallbox: der Merker einer anderen Wallbox löst keinen Notfallschutz aus',
   await runner.tickCharger(at(10, 2));
   await runner.tickCharger(at(10, 6));
   assert.deepEqual(cmds, []);
+});
+
+test('Wallbox: eine kurze Ladepause lange nach dem eigenen Befehl behält das eigene Laden', async () => {
+  const store = memStore();
+  store.set('chargerSent', {
+    id: 'wb', amps: 16, phases: 3, at: at(8),
+  });
+  let power = 0;
+  const { runner } = makeRunner({
+    config: base({ charger: { enabled: true, id: 'wb', live: false } }),
+    store,
+    inputs: {
+      chargerInputs: async () => ({
+        gridW: -500, pvW: 0, houseW: 300, batterySoc: null, batteryW: null, chargerRead: true, chargerConnected: true, chargerPowerW: power,
+      }),
+    },
+  });
+  await runner.tickCharger(at(10));
+  power = 11000;
+  await runner.tickCharger(at(10, 5));
+  power = 0;
+  await runner.tickCharger(at(10, 11));
+  assert.ok(store.get('chargerSent'));
+});
+
+test('Batterie-Freigabe wartet auf einen laufenden Batterie-Lauf; ein Testmodus-Lauf dazwischen verdeckt nichts', async () => {
+  const sent = [];
+  const config = base({ battery: { deviceId: 'bat', capacityKwh: 13.8, control: { enabled: true, live: true } } });
+  const { runner } = makeRunner({ config, actuators: { battery: async (id, cmds) => { sent.push(cmds[0].id); return []; } } });
+  // laufender Batterie-Lauf, der erst noch «Halten» sendet
+  const running = runner._serial('battery', async () => {
+    await new Promise((r) => { setTimeout(r, 10); });
+    runner._batterySent = 'hold';
+    runner.batteryCtl.lastMode = 'normal'; // Stand eines Testmodus-Laufs
+  });
+  const done = await runner.releaseAreas(normalizeConfig(config), ['battery'], at(18));
+  await running;
+  assert.deepEqual(done, ['battery']);
+  assert.deepEqual(sent, ['battery.normal']);
 });

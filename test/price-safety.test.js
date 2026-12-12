@@ -16,6 +16,7 @@ Module._load = origLoad;
 
 const { PriceStore } = require('../lib/PriceStore');
 const { CostTracker } = require('../lib/CostTracker');
+const { pack, unpack, summarize } = require('../lib/CostBackup');
 const { localTimeOn } = require('../lib/ems/planner/program');
 const { fromLocal, localParts, SLOT_MS } = require('../lib/time');
 
@@ -210,4 +211,30 @@ test('Tagespreise: was der Preisspeicher noch kennt, kommt frisch von dort', () 
   const rows = t.dayPriceRows('2026-12-10');
   assert.equal(rows[8].price, 20, 'aus dem Preisspeicher, nicht umgerechnet');
   assert.equal(rows[8].feedIn, 0, 'API ohne Einspeisepreis');
+});
+
+test('Hoch-/Niedertarif neu aufteilen: Viertelstunden ohne Preis zählen nicht mit', () => {
+  const t = new CostTracker({ tz });
+  // 01:00 ohne Preis (Niedertarif), 12:00 mit Preis (Hochtarif)
+  const priceAt = (s) => ({ dyn: localParts(s, tz).hour === 1 ? null : 26, feedIn: 0 });
+  t.report('import', 0, at(10, 1), priceAt, []);
+  t.report('import', 10, at(10, 1, 15), priceAt, []);
+  t.report('import', 10, at(10, 12), priceAt, []);
+  t.report('import', 20, at(10, 12, 15), priceAt, []);
+  const ref = [{
+    from: '', price: 26, ntPrice: 16, ntFrom: '21:00', ntTo: '07:00',
+  }];
+  t.resplitTariff(ref);
+  assert.ok(Math.abs(t.summary('2026-12-10', '2026-12-10', ref).netCostRef - 260) < 1e-6);
+});
+
+test('Backup-Vorschau rechnet die Vergütung wie der Reiter Kosten', () => {
+  const t = new CostTracker({ tz });
+  t.feedInFromRef = true;
+  t.report('export', 100, at(10, 10), costAt(0), []);
+  t.report('export', 120, at(10, 11), costAt(0), []);
+  const ref_periods = [{ from: '', price: 26, feedIn: 10 }];
+  const read = (settings) => summarize(unpack(pack({ cost: t.toJSON(), settings }))).preview.total.netCostDyn;
+  assert.equal(read({ ref_periods }), t.summary('2026-12-10', '2026-12-10', ref_periods).netCostDyn);
+  assert.equal(read({ ref_periods, feed_in_mode: 'api' }), 0);
 });
