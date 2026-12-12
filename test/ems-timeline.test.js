@@ -12,7 +12,7 @@ function fakeCtl(notify = true) {
   ctl.homey = {
     __: (key, vars) => {
       const s = key.split('.').reduce((o, k) => o && o[k], de) || key;
-      return s.replace(/\{\{(\w+)\}\}/g, (m, k) => String(vars[k]));
+      return s.replace(/__(\w+)__/g, (m, k) => String(vars[k])); // wie Homey
     },
     notifications: { createNotification: async (n) => { sent.push(n.excerpt); } },
     settings: { get: () => null, set: () => {} },

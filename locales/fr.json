@@ -8,7 +8,7 @@
     "errorInvalidCounter": "Valeur de compteur invalide (doit être un nombre, 0 ou plus).",
     "errorPricesIncomplete": "Prix horaires incomplets (données manquantes et aucun prix de remplacement configuré).",
     "errorConsumerLimit": "Trop de consommateurs (maximum 6). Supprimez les données de coûts pour recommencer.",
-    "reportsMissing": "Aucun relevé de compteur reçu depuis {{age}} ({{kinds}}). Vérifiez le Flow qui transmet vos compteurs.",
+    "reportsMissing": "Aucun relevé de compteur reçu depuis __age__ (__kinds__). Vérifiez le Flow qui transmet vos compteurs.",
     "kindImport": "soutirage au réseau",
     "kindExport": "injection dans le réseau",
     "kindBatteryCharge": "charge de la batterie",
@@ -299,13 +299,13 @@
   },
   "ems": {
     "notify": {
-      "error": "Gestion de l’énergie : {{message}}",
-      "fuseShed": "Protection du raccordement : {{name}} désactivé (phase {{phase}} à {{amps}} A).",
-      "sgMismatch": "SG Ready : la pompe à chaleur indique « {{reported}} » au lieu de l’état envoyé. Veuillez vérifier le raccordement et les réglages de la pompe à chaleur.",
-      "dhwSetpoint": "Eau chaude : la consigne est à {{actual}} °C au lieu de {{expected}} °C et n’a pas pu être rétablie. Veuillez vérifier la pompe à chaleur.",
+      "error": "Gestion de l’énergie : __message__",
+      "fuseShed": "Protection du raccordement : __name__ désactivé (phase __phase__ à __amps__ A).",
+      "sgMismatch": "SG Ready : la pompe à chaleur indique « __reported__ » au lieu de l’état envoyé. Veuillez vérifier le raccordement et les réglages de la pompe à chaleur.",
+      "dhwSetpoint": "Eau chaude : la consigne est à __actual__ °C au lieu de __expected__ °C et n’a pas pu être rétablie. Veuillez vérifier la pompe à chaleur.",
       "batteryFollowCharge": "Batterie : la commande de charge reste sans effet (l’état de charge et la puissance ne changent pas). Causes possibles : pilotage à distance chez le fabricant, limite de puissance de l’appareil ou connexion interrompue. Veuillez vérifier la batterie et le Flow.",
       "batteryFollowLock": "Batterie : la batterie se décharge malgré le blocage de décharge envoyé. Causes possibles : pilotage à distance chez le fabricant, limite de puissance de l’appareil ou connexion interrompue. Veuillez vérifier la batterie et le Flow.",
-      "refs": "Gestion de l’énergie : {{n}} référence(s) à des appareils ou Flows supprimés. Veuillez vérifier les réglages de l’app sous Setup → EMS."
+      "refs": "Gestion de l’énergie : __n__ référence(s) à des appareils ou Flows supprimés. Veuillez vérifier les réglages de l’app sous Setup → EMS."
     }
   },
   "pair": {

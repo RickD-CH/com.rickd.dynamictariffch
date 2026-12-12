@@ -8,7 +8,7 @@
     "errorInvalidCounter": "Valore del contatore non valido (deve essere un numero, 0 o più).",
     "errorPricesIncomplete": "Prezzi orari incompleti (dati mancanti e nessun prezzo sostitutivo configurato).",
     "errorConsumerLimit": "Troppi consumatori (massimo 6). Elimina i dati dei costi per ricominciare.",
-    "reportsMissing": "Nessuna lettura dei contatori ricevuta da {{age}} ({{kinds}}). Controlla il Flow che comunica i tuoi contatori.",
+    "reportsMissing": "Nessuna lettura dei contatori ricevuta da __age__ (__kinds__). Controlla il Flow che comunica i tuoi contatori.",
     "kindImport": "prelievo dalla rete",
     "kindExport": "immissione in rete",
     "kindBatteryCharge": "carica della batteria",
@@ -299,13 +299,13 @@
   },
   "ems": {
     "notify": {
-      "error": "Gestione dell’energia: {{message}}",
-      "fuseShed": "Protezione dell’allacciamento: {{name}} spento (fase {{phase}} a {{amps}} A).",
-      "sgMismatch": "SG Ready: la pompa di calore segnala «{{reported}}» invece dello stato inviato. Controlla il collegamento e le impostazioni della pompa di calore.",
-      "dhwSetpoint": "Acqua calda: il setpoint è a {{actual}} °C invece di {{expected}} °C e non è stato possibile ripristinarlo. Controlla la pompa di calore.",
+      "error": "Gestione dell’energia: __message__",
+      "fuseShed": "Protezione dell’allacciamento: __name__ spento (fase __phase__ a __amps__ A).",
+      "sgMismatch": "SG Ready: la pompa di calore segnala «__reported__» invece dello stato inviato. Controlla il collegamento e le impostazioni della pompa di calore.",
+      "dhwSetpoint": "Acqua calda: il setpoint è a __actual__ °C invece di __expected__ °C e non è stato possibile ripristinarlo. Controlla la pompa di calore.",
       "batteryFollowCharge": "Batteria: il comando di carica non ha effetto (stato di carica e potenza non cambiano). Cause possibili: controllo remoto presso il produttore, limite di potenza del dispositivo o connessione interrotta. Controlla la batteria e il Flow.",
       "batteryFollowLock": "Batteria: la batteria si scarica nonostante il blocco di scarica inviato. Cause possibili: controllo remoto presso il produttore, limite di potenza del dispositivo o connessione interrotta. Controlla la batteria e il Flow.",
-      "refs": "Gestione dell’energia: {{n}} riferimento/i a dispositivi o Flow eliminati. Controlla le impostazioni dell’app in Setup → EMS."
+      "refs": "Gestione dell’energia: __n__ riferimento/i a dispositivi o Flow eliminati. Controlla le impostazioni dell’app in Setup → EMS."
     }
   },
   "pair": {

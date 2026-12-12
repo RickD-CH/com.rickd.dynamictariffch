@@ -8,7 +8,7 @@
     "errorInvalidCounter": "Ungültiger Zählerstand (muss eine Zahl von 0 oder mehr sein).",
     "errorPricesIncomplete": "Stundenpreise unvollständig (Daten fehlen und kein Einheitstarif als Fallback eingestellt).",
     "errorConsumerLimit": "Zu viele Verbraucher (maximal 6). Kostendaten zurücksetzen, um neu zu beginnen.",
-    "reportsMissing": "Seit {{age}} keine Zählermeldungen mehr ({{kinds}}). Prüfe den Flow, der deine Zähler meldet.",
+    "reportsMissing": "Seit __age__ keine Zählermeldungen mehr (__kinds__). Prüfe den Flow, der deine Zähler meldet.",
     "kindImport": "Netzbezug",
     "kindExport": "Einspeisung",
     "kindBatteryCharge": "Batterie laden",
@@ -299,13 +299,13 @@
   },
   "ems": {
     "notify": {
-      "error": "Energiemanagement: {{message}}",
-      "fuseShed": "Hausanschluss-Schutz: {{name}} ausgeschaltet (Phase {{phase}} bei {{amps}} A).",
-      "sgMismatch": "SG-Ready: Die Wärmepumpe meldet «{{reported}}» statt des gesendeten Zustands. Bitte Anschluss und Einstellung der Wärmepumpe prüfen.",
-      "dhwSetpoint": "Warmwasser: Der Soll steht bei {{actual}} °C statt {{expected}} °C und liess sich nicht zurückstellen. Bitte an der Wärmepumpe prüfen.",
+      "error": "Energiemanagement: __message__",
+      "fuseShed": "Hausanschluss-Schutz: __name__ ausgeschaltet (Phase __phase__ bei __amps__ A).",
+      "sgMismatch": "SG-Ready: Die Wärmepumpe meldet «__reported__» statt des gesendeten Zustands. Bitte Anschluss und Einstellung der Wärmepumpe prüfen.",
+      "dhwSetpoint": "Warmwasser: Der Soll steht bei __actual__ °C statt __expected__ °C und liess sich nicht zurückstellen. Bitte an der Wärmepumpe prüfen.",
       "batteryFollowCharge": "Batterie: Der Ladebefehl zeigt keine Wirkung (Ladestand und Leistung ändern sich nicht). Mögliche Ursachen: Fernsteuerung beim Hersteller, Leistungsgrenze des Geräts oder unterbrochene Verbindung. Bitte Batterie und Flow prüfen.",
       "batteryFollowLock": "Batterie: Die Batterie entlädt trotz gesendeter Entladesperre. Mögliche Ursachen: Fernsteuerung beim Hersteller, Leistungsgrenze des Geräts oder unterbrochene Verbindung. Bitte Batterie und Flow prüfen.",
-      "refs": "Energiemanagement: {{n}} Verweis(e) auf gelöschte Geräte oder Flows. Bitte in den App-Einstellungen unter Einrichten → EMS prüfen."
+      "refs": "Energiemanagement: __n__ Verweis(e) auf gelöschte Geräte oder Flows. Bitte in den App-Einstellungen unter Einrichten → EMS prüfen."
     }
   },
   "pair": {

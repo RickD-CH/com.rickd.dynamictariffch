@@ -180,3 +180,11 @@ test('Einstellungen auf Französisch und Italienisch: Texte erscheinen, keine de
   const xx = await openSetup('xx');
   assert.match(xx.setup, /DATA SOURCES/);
 });
+
+test('Platzhalter: Homey ersetzt __name__, nicht {{name}}', () => {
+  const root = require('node:path').join(__dirname, '..');
+  const fsx = require('node:fs');
+  for (const lang of ['de', 'en', 'fr', 'it']) {
+    assert.doesNotMatch(fsx.readFileSync(`${root}/locales/${lang}.json`, 'utf8'), /\{\{\w+\}\}/, lang);
+  }
+});

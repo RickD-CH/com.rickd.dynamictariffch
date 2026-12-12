@@ -8,7 +8,7 @@
     "errorInvalidCounter": "Invalid counter value (must be a number, 0 or more).",
     "errorPricesIncomplete": "Hourly prices incomplete (data missing and no fallback flat rate configured).",
     "errorConsumerLimit": "Too many consumers (maximum 6). Remove cost data to start over.",
-    "reportsMissing": "No meter readings received for {{age}} ({{kinds}}). Check the Flow that reports your meters.",
+    "reportsMissing": "No meter readings received for __age__ (__kinds__). Check the Flow that reports your meters.",
     "kindImport": "grid import",
     "kindExport": "grid export",
     "kindBatteryCharge": "battery charge",
@@ -299,13 +299,13 @@
   },
   "ems": {
     "notify": {
-      "error": "Energy management: {{message}}",
-      "fuseShed": "House connection protection: {{name}} switched off (phase {{phase}} at {{amps}} A).",
-      "sgMismatch": "SG Ready: the heat pump reports \"{{reported}}\" instead of the state sent. Please check the wiring and the heat pump settings.",
-      "dhwSetpoint": "Hot water: the setpoint is at {{actual}} °C instead of {{expected}} °C and could not be reset. Please check the heat pump.",
+      "error": "Energy management: __message__",
+      "fuseShed": "House connection protection: __name__ switched off (phase __phase__ at __amps__ A).",
+      "sgMismatch": "SG Ready: the heat pump reports \"__reported__\" instead of the state sent. Please check the wiring and the heat pump settings.",
+      "dhwSetpoint": "Hot water: the setpoint is at __actual__ °C instead of __expected__ °C and could not be reset. Please check the heat pump.",
       "batteryFollowCharge": "Battery: the charge command has no effect (state of charge and power do not change). Possible causes: remote control at the manufacturer, a power limit of the device or a lost connection. Please check the battery and the flow.",
       "batteryFollowLock": "Battery: the battery keeps discharging although the discharge lock was sent. Possible causes: remote control at the manufacturer, a power limit of the device or a lost connection. Please check the battery and the flow.",
-      "refs": "Energy management: {{n}} reference(s) to deleted devices or flows. Please check the app settings under Set up → EMS."
+      "refs": "Energy management: __n__ reference(s) to deleted devices or flows. Please check the app settings under Set up → EMS."
     }
   },
   "pair": {
