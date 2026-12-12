@@ -9,7 +9,7 @@ const { fetchUtilityList } = require('../../lib/Utilities');
 const PAIR_TEXT_KEYS = [
   'pair.chooseTitle', 'pair.chooseUtility', 'pair.chooseUtilityPlaceholder', 'pair.chooseLogin', 'pair.chooseLoginHint', 'pair.chooseToken', 'pair.chooseTokenHint',
   'pair.pendingTitle', 'pair.pendingText', 'pair.pendingResume', 'pair.pendingRestart',
-  'pair.linkIntro', 'pair.linkStep1', 'pair.linkStep2', 'pair.linkStep3', 'pair.linkOpen', 'pair.linkPreparing',
+  'pair.linkTitle', 'pair.linkIntro', 'pair.linkStep1', 'pair.linkStep2', 'pair.linkStep3', 'pair.linkOpen', 'pair.linkPreparing',
   'pair.linkWaiting', 'pair.linkConnected', 'pair.linkTimeout', 'pair.linkFailed', 'pair.linkRetry',
 ];
 

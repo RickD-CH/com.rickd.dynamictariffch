@@ -20,11 +20,12 @@
   var TIMEOUT_MS = 2 * 60 * 1000;
   var POLL_MS = 3000;
   var FALLBACK = {
-    'pair.linkIntro': 'You are signed in. Now connect the app to your metering point:',
-    'pair.linkStep1': 'Tap "Connect metering point" below.',
-    'pair.linkStep2': 'Tap your metering point (circle on the right) and tap "Connect".',
-    'pair.linkStep3': 'A page "Connected" appears. Tap the × at the top left there.',
-    'pair.linkOpen': 'Connect metering point',
+    'pair.linkTitle': 'Connect your electricity supply',
+    'pair.linkIntro': 'You are signed in. Have your electricity bill ready: depending on the utility you need the metering point number or other details.',
+    'pair.linkStep1': 'Tap "Connect now" below.',
+    'pair.linkStep2': 'On your utility\'s page choose your connection or enter the requested details, then tap "Connect".',
+    'pair.linkStep3': 'When "Connected" appears, close the window with the ×.',
+    'pair.linkOpen': 'Connect now',
     'pair.linkPreparing': 'Preparing …',
     'pair.linkWaiting': 'Waiting for the connection …',
     'pair.linkConnected': 'Connected.',
@@ -41,6 +42,8 @@
   function say(text, isError) { byId('msg').className = isError ? 'err' : ''; byId('msg').textContent = text; }
 
   function fill() {
+    // Eigener Titel statt Homeys «Mit deinem Konto einloggen»
+    if (Homey.setTitle) Homey.setTitle(tr('pair.linkTitle'));
     byId('intro').textContent = tr('pair.linkIntro');
     byId('s1').textContent = tr('pair.linkStep1');
     byId('s2').textContent = tr('pair.linkStep2');
