@@ -1,4 +1,10 @@
 {
+  "0.9.1": {
+    "en": "Fixed: energy management now shows and uses prices including VAT, like the price device. The solar forecast curve in the energy plan widget is no longer cut off.",
+    "de": "Behoben: Das Energiemanagement zeigt und verwendet die Preise jetzt inkl. MWST, wie das Preisgerät. Die PV-Kurve im Widget «Energieplan» wird nicht mehr abgeschnitten.",
+    "fr": "Corrigé : la gestion de l’énergie affiche et utilise désormais les prix TVA comprise, comme l’appareil de prix. La courbe solaire du widget « Plan énergétique » n’est plus coupée.",
+    "it": "Corretto: la gestione dell’energia mostra e usa ora i prezzi IVA inclusa, come il dispositivo dei prezzi. La curva solare del widget «Piano energetico» non viene più tagliata."
+  },
   "0.9.0": {
     "en": "New: sign in with your utility and a guided setup in 3 steps. New: \"Log\" widget and a solar forecast adjusted during the day for energy management (optional add-on). Plus many improvements and fixes for switching, prices, costs and messages.",
     "de": "Neu: Anmeldung beim Netzbetreiber und geführte Einrichtung in 3 Schritten. Neu: Widget «Protokoll» und tagsüber nachgeführte Solarprognose für das Energiemanagement (optionaler Zusatz). Dazu viele Verbesserungen und Korrekturen beim Schalten, bei Preisen, Kosten und Meldungen.",

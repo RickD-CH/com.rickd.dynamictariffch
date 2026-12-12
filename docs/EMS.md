@@ -20,7 +20,7 @@ lib/ems/
   planner/        reine Entscheidungslogik, ohne Homey, ohne feste IDs (getestet)
     slots.js battery.js charger.js consumer.js forecastGate.js
   Config.js       Standardwerte (Richards Haus) + Prüfung der Konfiguration
-  PriceFeed.js    15-min-Preise aus dem eigenen PriceStore
+  PriceFeed.js    15-min-Preise aus dem eigenen PriceStore, Rp./kWh inkl. MWST (auch Preisgrenzen und Mindest-Gewinn)
   PvFeed.js       PV-Prognose (Homey, Gerät oder eingeliefert)
   Inputs.js       Messwerte lesen (homey-api)
   Actuators.js    EINZIGE Stelle, die Geräte schaltet (Befehle an Flows, onoff)
