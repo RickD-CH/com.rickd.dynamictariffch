@@ -287,6 +287,8 @@ test('Widget «Verbraucher»: Start-Knopf (canStart) nur bei eingeschaltetem, ni
   assert.equal(mk({}, { on: false, reason: 'x' }).canStart, true);
   assert.equal(mk({}, { on: true, reason: 'x' }).canStart, false, 'läuft schon');
   assert.equal(mk({}, { on: false, paused: true }).canStart, false, 'pausiert');
+  assert.equal(mk({}, { on: false, tempWW: 56.6, target: 56 }).canStart, false, 'Ziel schon erreicht');
+  assert.equal(mk({}, { on: false, tempWW: 49, target: 56 }).canStart, true);
   assert.equal(mk({}, null).canStart, false, 'noch kein Zustand');
   assert.equal(mk({ enabled: false }, null).canStart, false, 'ausgeschaltet');
   assert.equal(mk({}, { on: false }, true).canStart, false, 'Testmodus (silent): kein Knopf');
