@@ -31,6 +31,10 @@
       "method": "POST",
       "path": "/car-tomorrow-off"
     },
+    "postCarChargeNow": {
+      "method": "POST",
+      "path": "/car-charge-now"
+    },
     "postArm": {
       "method": "POST",
       "path": "/arm"

@@ -1,5 +1,6 @@
 'use strict';
 
+const { localized } = require('./lib/ems/reasons');
 const { sanitizeRefPeriods } = require('./lib/CostTracker');
 const { addPlan } = require('./lib/ShadowPlan');
 const { normalizeHourlyOutput, parseHourlyOutput } = require('./lib/HourlyOutput');
@@ -157,19 +158,27 @@ module.exports = {
 
   // --- EMS (Energiemanagement) ---
   async getEmsShadow({ homey }) {
-    return homey.app.ems.getShadow();
+    return localized(homey, async () => {
+      return homey.app.ems.getShadow();
+    });
   },
 
   async getEmsPlan({ homey }) {
-    return homey.app.ems.getPlan();
+    return localized(homey, async () => {
+      return homey.app.ems.getPlan();
+    });
   },
 
   async getEmsJobs({ homey }) {
-    return homey.app.ems.listJobs();
+    return localized(homey, async () => {
+      return homey.app.ems.listJobs();
+    });
   },
 
   async postEmsJob({ homey, body }) {
-    return homey.app.ems.saveJob(body);
+    return localized(homey, async () => {
+      return homey.app.ems.saveJob(body);
+    });
   },
 
   async deleteEmsJob({ homey, params }) {
@@ -177,7 +186,9 @@ module.exports = {
   },
 
   async postEmsPlanPreview({ homey, body }) {
-    return homey.app.ems.previewPlan(body);
+    return localized(homey, async () => {
+      return homey.app.ems.previewPlan(body);
+    });
   },
 
   async postEmsCommandTest({ homey, body }) {
@@ -193,8 +204,10 @@ module.exports = {
   },
 
   async postEmsRun({ homey }) {
-    await homey.app.ems.runNow();
-    return homey.app.ems.getShadow();
+    return localized(homey, async () => {
+      await homey.app.ems.runNow();
+      return homey.app.ems.getShadow();
+    });
   },
 
   async getEmsConfig({ homey }) {
@@ -231,10 +244,12 @@ module.exports = {
   },
 
   async getEmsConsumers({ homey }) {
-    const r = homey.app.ems.runner;
-    return {
-      current: r ? r.consumerCurrent : [], events: r ? r.consumerEvents.slice(-60).reverse() : [], batteryEvents: r && r.batteryEvents ? r.batteryEvents.slice(-50).reverse() : [], fuseEvents: r && r.fuseEvents ? r.fuseEvents.slice(-50).reverse() : [], hwEvents: r && r.hwEvents ? r.hwEvents.slice(-50).reverse() : [], sunEvents: r && r.sunEvents ? r.sunEvents.slice(-30).reverse() : [],
-    };
+    return localized(homey, async () => {
+      const r = homey.app.ems.runner;
+      return {
+        current: r ? r.consumerCurrent : [], events: r ? r.consumerEvents.slice(-60).reverse() : [], batteryEvents: r && r.batteryEvents ? r.batteryEvents.slice(-50).reverse() : [], fuseEvents: r && r.fuseEvents ? r.fuseEvents.slice(-50).reverse() : [], hwEvents: r && r.hwEvents ? r.hwEvents.slice(-50).reverse() : [], sunEvents: r && r.sunEvents ? r.sunEvents.slice(-30).reverse() : [],
+      };
+    });
   },
 
   async putEmsPvHistory({ homey, body }) {
@@ -322,7 +337,7 @@ module.exports = {
     // Mit Energiemanagement: Spalte «Fahrplan (Modell)» aus der Franken-Auswertung
     const { ems } = homey.app;
     const ledger = ems && ems.runner && ems.runner.ledger ? ems.runner.ledger.days : null;
-    return { paired: true, ...addPlan(device.getShadow(), ems && ems.hasDevice && ems.hasDevice() ? ledger : null) };
+    return { paired: true, hasBattery: device.hasBattery(), ...addPlan(device.getShadow(), ems && ems.hasDevice && ems.hasDevice() ? ledger : null) };
   },
 
   async putCostConfig({ homey, body }) {

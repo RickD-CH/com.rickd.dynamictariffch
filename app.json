@@ -694,10 +694,10 @@
           "it": "Un consumatore è stato commutato"
         },
         "hint": {
-          "en": "Fires when the energy management switches a consumer on or off. Also in silent mode and for devices it does not control: then it is only simulated and \"really switched\" is no.",
-          "de": "Wird ausgelöst, wenn das Energiemanagement einen Verbraucher ein- oder ausschaltet. Auch im Silent-Modus und bei nicht gesteuerten Geräten: dann wird nur simuliert und «wirklich geschaltet» ist nein.",
-          "fr": "Se déclenche quand la gestion de l’énergie active ou désactive un consommateur. Aussi en mode silencieux et pour les appareils qu’elle ne pilote pas : c’est alors seulement simulé et « réellement commuté » vaut non.",
-          "it": "Scatta quando la gestione dell’energia accende o spegne un consumatore. Anche in modalità silenziosa e per i dispositivi che non controlla: allora è solo simulato e «commutato davvero» vale no."
+          "en": "Fires when the energy management switches a consumer on or off. Also in test mode and for devices it does not control: then it is only simulated and \"really switched\" is no.",
+          "de": "Wird ausgelöst, wenn das Energiemanagement einen Verbraucher ein- oder ausschaltet. Auch im Testmodus und bei nicht gesteuerten Geräten: dann wird nur simuliert und «wirklich geschaltet» ist nein.",
+          "fr": "Se déclenche quand la gestion de l’énergie active ou désactive un consommateur. Aussi en mode test et pour les appareils qu’elle ne pilote pas : c’est alors seulement simulé et « réellement commuté » vaut non.",
+          "it": "Scatta quando la gestione dell’energia accende o spegne un consumatore. Anche in modalità test e per i dispositivi che non controlla: allora è solo simulato e «commutato davvero» vale no."
         },
         "args": [
           {
@@ -904,10 +904,10 @@
           "it": "L’allacciamento è sovraccarico"
         },
         "hint": {
-          "en": "Fires when a phase goes over the limit, when the EV charger is throttled and when a device is switched off. Also in silent mode or while the protection is not live: then it is only simulated and \"really switched\" is no.",
-          "de": "Wird ausgelöst, wenn eine Phase über die Grenze geht, wenn die Wallbox gedrosselt und wenn ein Gerät ausgeschaltet wird. Auch im Silent-Modus oder solange der Schutz nicht live ist: dann wird nur simuliert und «wirklich geschaltet» ist nein.",
-          "fr": "Se déclenche quand une phase dépasse la limite, quand la wallbox est limitée et quand un appareil est coupé. Aussi en mode silencieux ou tant que la protection n’est pas en mode réel : c’est alors seulement simulé et « réellement commuté » vaut non.",
-          "it": "Scatta quando una fase supera il limite, quando la wallbox viene limitata e quando un dispositivo viene spento. Anche in modalità silenziosa o finché la protezione non è in modalità reale: allora è solo simulato e «commutato davvero» vale no."
+          "en": "Fires when a phase goes over the limit, when the EV charger is throttled and when a device is switched off. Also in test mode or while the protection is not live: then it is only simulated and \"really switched\" is no.",
+          "de": "Wird ausgelöst, wenn eine Phase über die Grenze geht, wenn die Wallbox gedrosselt und wenn ein Gerät ausgeschaltet wird. Auch im Testmodus oder solange der Schutz nicht live ist: dann wird nur simuliert und «wirklich geschaltet» ist nein.",
+          "fr": "Se déclenche quand une phase dépasse la limite, quand la wallbox est limitée et quand un appareil est coupé. Aussi en mode test ou tant que la protection n’est pas en mode réel : c’est alors seulement simulé et « réellement commuté » vaut non.",
+          "it": "Scatta quando una fase supera il limite, quando la wallbox viene limitata e quando un dispositivo viene spento. Anche in modalità test o finché la protezione non è in modalità reale: allora è solo simulato e «commutato davvero» vale no."
         },
         "args": [
           {
@@ -1765,16 +1765,16 @@
       },
       {
         "title": {
-          "en": "Silent mode !{{is|is not}} on",
-          "de": "Silent-Modus !{{ist|ist nicht}} an",
-          "fr": "Le mode silencieux !{{est|n'est pas}} activé",
-          "it": "La modalità silenziosa !{{è|non è}} attiva"
+          "en": "Test mode !{{is|is not}} on",
+          "de": "Testmodus !{{ist|ist nicht}} an",
+          "fr": "Le mode test !{{est|n'est pas}} activé",
+          "it": "La modalità test !{{è|non è}} attiva"
         },
         "hint": {
-          "en": "Silent mode: everything is only simulated, nothing is switched.",
-          "de": "Silent-Modus: alles wird nur simuliert, nichts wird geschaltet.",
-          "fr": "Mode silencieux : tout est seulement simulé, rien n’est commuté.",
-          "it": "Modalità silenziosa: tutto viene solo simulato, nulla viene commutato."
+          "en": "Test mode: everything is only simulated, nothing is switched.",
+          "de": "Testmodus: alles wird nur simuliert, nichts wird geschaltet.",
+          "fr": "Mode test : tout est seulement simulé, rien n’est commuté.",
+          "it": "Modalità test: tutto viene solo simulato, nulla viene commutato."
         },
         "args": [
           {
@@ -2718,16 +2718,16 @@
       },
       {
         "title": {
-          "en": "Set silent mode",
-          "de": "Silent-Modus setzen",
-          "fr": "Définir le mode silencieux",
-          "it": "Imposta la modalità silenziosa"
+          "en": "Set test mode",
+          "de": "Testmodus setzen",
+          "fr": "Définir le mode test",
+          "it": "Imposta la modalità test"
         },
         "titleFormatted": {
-          "en": "Set silent mode [[mode]]",
-          "de": "Silent-Modus [[mode]]",
-          "fr": "Mode silencieux : [[mode]]",
-          "it": "Modalità silenziosa: [[mode]]"
+          "en": "Set test mode [[mode]]",
+          "de": "Testmodus [[mode]]",
+          "fr": "Mode test : [[mode]]",
+          "it": "Modalità test: [[mode]]"
         },
         "args": [
           {
@@ -3876,6 +3876,10 @@
         "postCarTomorrowOff": {
           "method": "POST",
           "path": "/car-tomorrow-off"
+        },
+        "postCarChargeNow": {
+          "method": "POST",
+          "path": "/car-charge-now"
         },
         "postArm": {
           "method": "POST",

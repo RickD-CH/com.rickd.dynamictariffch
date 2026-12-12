@@ -1125,6 +1125,13 @@ class InnostromDevice extends Homey.Device {
   }
 
   /** Battery parameters for the shadow analysis (app settings, with defaults for a typical home battery). */
+  /** Gibt es eine Hausbatterie? (Zählerwerte oder im Energiemanagement gewählt) */
+  hasBattery() {
+    const c = this.costTracker.counters;
+    const ems = (this.homey.settings.get('ems.config') || {}).battery || {};
+    return Boolean(c.battery_charge || c.battery_discharge || ems.deviceId);
+  }
+
   _batteryParams() {
     const p = this.homey.settings.get('battery_params') || {};
     const num = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);

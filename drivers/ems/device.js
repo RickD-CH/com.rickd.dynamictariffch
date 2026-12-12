@@ -1,6 +1,7 @@
 'use strict';
 
 const Homey = require('homey');
+const { translate, userLang } = require('../../lib/ems/reasons');
 
 /**
  * Gerät "Energiemanagement": zeigt den Zustand des EMS-Moduls und schaltet es ein/aus.
@@ -132,7 +133,7 @@ class EmsDevice extends Homey.Device {
   /** Die Automatik eines Programm-Geräts ist abgelaufen (Wartezeit vorbei, nicht gestartet). */
   fireProgramExpired(e) {
     this.homey.flow.getDeviceTriggerCard('ems_program_expired')
-      .trigger(this, { name: String(e.name || ''), reason: String(e.reason || '') })
+      .trigger(this, { name: String(e.name || ''), reason: translate(String(e.reason || ''), userLang(this.homey)) })
       .catch((err) => this.error('Trigger ems_program_expired:', err && err.message));
   }
 
