@@ -42,7 +42,7 @@ class EmsDevice extends Homey.Device {
 
   async onDeleted() {
     try {
-      this._ems().detachDevice(this);
+      this._ems().deleteDevice(this);
     } catch (err) { /* App wird gerade beendet */ }
   }
 

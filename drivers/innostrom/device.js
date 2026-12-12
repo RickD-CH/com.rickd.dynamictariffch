@@ -73,6 +73,7 @@ class InnostromDevice extends Homey.Device {
       this.error('Tagesliste:', err.message);
     }
     this.costTracker = CostTracker.fromJSON(this.getStoreValue('cost'), { tz: this.tz });
+    this._applyCostSettings();
     this._costTimer = null;
     this._backupTimer = null;
     this._restoring = false;
@@ -87,14 +88,19 @@ class InnostromDevice extends Homey.Device {
       }
       if (key === 'feed_in_mode' || key === 'ref_periods') {
         // Stored per-day prices include the feed-in price: recompute them with the new setting.
-        this.costTracker.dayPrices = {};
-        const now = new Date();
-        this.costTracker.ensureDayPrices(localDateKey(now, this.tz), now, (st) => this._costPricesAt(st));
-        this._markCostDirty();
+        this._applyCostSettings();
+        if (key === 'ref_periods') this.costTracker.resplitTariff(this._refPeriods());
+        this._refreshDayPrices();
         return;
       }
       if (key !== 'vat_percent') return;
+      const before = this._vatPercent;
       this._vatPercent = this._readVat(this.getSettings());
+      // Wechsel zwischen «mit» und «ohne MWST» gilt auch für die erfassten Tage (ein neuer Satz nur ab jetzt)
+      if ((before === 0) !== (this._vatPercent === 0)) {
+        this.costTracker.rescaleDynamic((1 + this._vatPercent / 100) / (1 + before / 100));
+        this._refreshDayPrices();
+      }
       this._updateCapabilities(new Date()).catch((err) => this.error('MWST-Update fehlgeschlagen:', err));
     };
     this.homey.settings.on('set', this._onAppSetting);
@@ -267,6 +273,19 @@ class InnostromDevice extends Homey.Device {
     return ref && ref.price > 0 ? refImportPrice(start, ref, this.tz) : null;
   }
 
+  /** Vergütung «wie Referenztarif» wird beim Auswerten gerechnet und gilt damit auch rückwirkend. */
+  _applyCostSettings() {
+    this.costTracker.feedInFromRef = this.homey.settings.get('feed_in_mode') !== 'api';
+  }
+
+  /** Gespeicherte Tagespreise nach geänderten Einstellungen neu aufbauen. */
+  _refreshDayPrices() {
+    this.costTracker.dayPrices = {};
+    const now = new Date();
+    this.costTracker.ensureDayPrices(localDateKey(now, this.tz), now, (st) => this._costPricesAt(st));
+    this._markCostDirty();
+  }
+
   async onSettings({ newSettings, changedKeys }) {
     const credentialsChanged = ['token', 'environment'].some((k) => changedKeys.includes(k));
     this._applySettings(newSettings);
@@ -315,9 +334,12 @@ class InnostromDevice extends Homey.Device {
   }
 
   async _runDailyFetch() {
+    this._scheduleDailyFetch(); // der nächste Tagesauftrag steht immer; Wiederholungen kommen dazu
     const tomorrow = addLocalDays(new Date(), 1, this.tz);
-    const from = startOfLocalDay(tomorrow, this.tz);
-    const to = addLocalDays(from, 1, this.tz);
+    const tomorrowStart = startOfLocalDay(tomorrow, this.tz);
+    // Fehlt auch heute etwas (Ausfall, App-Start ohne Netz), gleich mitholen
+    const from = this.priceStore.hasFullDay(new Date()) ? tomorrowStart : startOfLocalDay(new Date(), this.tz);
+    const to = addLocalDays(tomorrowStart, 1, this.tz);
 
     try {
       await this._fetchRange(from, to);
@@ -342,8 +364,7 @@ class InnostromDevice extends Homey.Device {
       this._scheduleDailyFetch();
     } else if (shouldRetryTomorrow(new Date(), this.tz)) {
       this.log('Tagesabruf: Folgetag fehlt noch, neuer Versuch in 15 Min.');
-      this._retryTimer = this.homey.setTimeout(() => this._runDailyFetch(), 15 * 60 * 1000);
-      this._status.nextPlanned = Date.now() + 15 * 60 * 1000;
+      this._scheduleRetry(() => this._runDailyFetch(), 15 * 60 * 1000);
     } else {
       this.log('Tagesabruf: Folgetag fehlt, nächster Versuch zum Tagesabruf (17:05)');
       this._scheduleDailyFetch();
@@ -368,6 +389,16 @@ class InnostromDevice extends Homey.Device {
     await this._recordFetch(null);
   }
 
+  /** Genau eine Wiederholung gleichzeitig. */
+  _scheduleRetry(fn, ms) {
+    if (this._retryTimer) this.homey.clearTimeout(this._retryTimer);
+    this._retryTimer = this.homey.setTimeout(() => {
+      this._retryTimer = null;
+      fn();
+    }, ms);
+    this._status.nextPlanned = Date.now() + ms;
+  }
+
   /** @returns {Promise<'auth'|'retrying'|'gave-up'>} */
   async _handleFetchError(err, retryFn) {
     await this._recordFetch(err);
@@ -389,8 +420,7 @@ class InnostromDevice extends Homey.Device {
     if (err instanceof InnostromError && err.retryable && this._backoffIndex < BACKOFF_MAX_TRIES) {
       const minutes = BACKOFF_MINUTES[Math.min(this._backoffIndex, BACKOFF_MINUTES.length - 1)];
       this._backoffIndex += 1;
-      this._retryTimer = this.homey.setTimeout(() => retryFn(), minutes * 60 * 1000);
-      this._status.nextPlanned = Date.now() + minutes * 60 * 1000;
+      this._scheduleRetry(retryFn, minutes * 60 * 1000);
       this.error(`Abruf fehlgeschlagen (${err.code}), neuer Versuch in ${minutes} Min.:`, err.message);
       return 'retrying';
     }
@@ -593,7 +623,7 @@ class InnostromDevice extends Homey.Device {
       haveCurrentPrice: Boolean(this.priceStore.at(now)),
       failures: s.failures || 0,
       lastOkAgeMin,
-      tomorrowMissingAfterCutoff: !tomorrowFull && isAtOrAfterLocal(now, this.tz, { hour: 16, minute: 30 }),
+      tomorrowMissingAfterCutoff: !tomorrowFull && isAtOrAfterLocal(now, this.tz, { hour: 17, minute: 30 }),
     });
     const reports = this._assessReports(nowMs);
     const backups = this._readBackups();
@@ -672,6 +702,8 @@ class InnostromDevice extends Homey.Device {
 
   async _onTick() {
     const now = new Date();
+    // Für jetzt fehlt der Preis (Ausfall, verpasster Abruf): nachladen, ausser es läuft schon eine Wiederholung
+    if (this.getAvailable() && !this._retryTimer) this.ensureFresh();
     await this._syncOptionalCapabilities();
     await this._updateCapabilities(now);
     await this._checkCheapestBlockStarts(now);
@@ -732,13 +764,13 @@ class InnostromDevice extends Homey.Device {
     if (!shouldAlarm) this._noTomorrowAlarmDate = null;
 
     const rank = this.getCapabilityValue('price_rank_today');
-    if (total !== this._previousDisplayPrice) {
-      this._triggerPriceChanged.trigger(this, { price: total ?? 0, level: level || 'normal', rank: rank ?? 0 }, {})
+    if (total !== null && total !== this._previousDisplayPrice) {
+      this._triggerPriceChanged.trigger(this, { price: total, level: level || 'normal', rank: rank ?? 0 }, {})
         .catch((err) => this.error('Trigger price_changed fehlgeschlagen:', err));
 
       const state = { price: total, previousPrice: this._previousDisplayPrice };
-      this._triggerPriceBelow.trigger(this, { price: total ?? 0 }, state).catch((err) => this.error('Trigger price_below fehlgeschlagen:', err));
-      this._triggerPriceAbove.trigger(this, { price: total ?? 0 }, state).catch((err) => this.error('Trigger price_above fehlgeschlagen:', err));
+      this._triggerPriceBelow.trigger(this, { price: total }, state).catch((err) => this.error('Trigger price_below fehlgeschlagen:', err));
+      this._triggerPriceAbove.trigger(this, { price: total }, state).catch((err) => this.error('Trigger price_above fehlgeschlagen:', err));
       this._previousDisplayPrice = total;
     }
   }
@@ -788,6 +820,7 @@ class InnostromDevice extends Homey.Device {
       } catch (err) {
         continue;
       }
+      if (!this._windowPriced(window)) continue; // wie die Bedingung: erst wenn alle Preise des Fensters bekannt sind
       const block = this.priceStore.cheapestBlock(window.from, window.to, durationSlots);
       if (!block || block.start.getTime() !== slotStart) continue;
 
@@ -821,13 +854,16 @@ class InnostromDevice extends Homey.Device {
     return result;
   }
 
+  /** Sind für jede Viertelstunde des Zeitfensters Preise bekannt? */
+  _windowPriced({ from, to }) {
+    return this.priceStore.range(from, to).filter((s) => this.priceStore.value(s) !== null).length >= Math.round((to - from) / SLOT_MS);
+  }
+
   conditionIsInCheapestBlock(args) {
     const now = new Date();
     const durationSlots = Math.round(Number(args.hours) * 4);
     const window = windowAround(now, args.from, args.to, this.tz);
-    const expected = Math.round((window.to - window.from) / SLOT_MS);
-    const have = this.priceStore.range(window.from, window.to).filter((s) => this.priceStore.value(s) !== null).length;
-    if (have < expected) {
+    if (!this._windowPriced(window)) {
       this.log(this.homey.__('device.logInCheapestBlockIncomplete'));
       return false;
     }
@@ -1080,7 +1116,7 @@ class InnostromDevice extends Homey.Device {
     const minSocPct = pct(p.minSocPct, 5, 0, 50);
     const maxSocPct = pct(p.maxSocPct, 90, 50, 100);
     return {
-      capacityKwh: num(p.capacityKwh, 13.8),
+      capacityKwh: num(p.capacityKwh, num(((this.homey.settings.get('ems.config') || {}).battery || {}).capacityKwh, 10)),
       powerKw: num(p.powerKw, 5),
       roundTrip: Math.min(1, num(p.roundTrip, 0.9)),
       minSocPct,
@@ -1262,6 +1298,7 @@ class InnostromDevice extends Homey.Device {
     if (this._hasCostData()) await this.writeBackup();
 
     this.costTracker = CostTracker.fromJSON(next, { tz: this.tz });
+    this._applyCostSettings();
     await this._flushCost();
 
     const applied = [];
@@ -1276,6 +1313,7 @@ class InnostromDevice extends Homey.Device {
         this._restoring = false;
       }
       this._vatPercent = this._readVat(this.getSettings());
+      this._applyCostSettings(); // Vergütungsart kann mit dem Backup gewechselt haben
       await this._updateCapabilities(new Date());
     }
     return { summary: CostBackup.summarize({ ...backup, cost: next }), settings: applied };

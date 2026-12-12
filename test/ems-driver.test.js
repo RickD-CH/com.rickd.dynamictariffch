@@ -159,6 +159,7 @@ const emsStub = () => {
     calls,
     attachDevice: (d) => calls.push(['attach']),
     detachDevice: (d) => calls.push(['detach']),
+    deleteDevice: (d) => calls.push(['delete']),
     setEnabled: (v) => calls.push(['enabled', v]),
     setChargeNow: async (v) => calls.push(['chargeNow', v]),
   };
@@ -180,7 +181,7 @@ test('Gerät: meldet sich beim EMS an und leitet Schalter weiter', async () => {
   await dev.listeners.ems_charge_now(true);
   assert.deepEqual(ems.calls.slice(1), [['enabled', true], ['chargeNow', true]]);
   await dev.onDeleted();
-  assert.deepEqual(ems.calls.at(-1), ['detach']);
+  assert.deepEqual(ems.calls.at(-1), ['delete']);
 });
 
 test('Gerät: publish setzt Capabilities, Modus-Auslöser nur bei echtem Wechsel', async () => {

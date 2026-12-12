@@ -905,10 +905,19 @@ Befehle aus, ein Flow des Nutzers führt die Karte seines Geräts aus (jede Mark
 
 - **Freigabe:** Wechselt ein Bereich von «gesteuert» auf «nicht gesteuert» (Silent an, «Befehle senden» aus, EMS aus), gibt die App ihre letzten Eingriffe wieder frei
   (`EmsController._releaseTransitions` → `EmsRunner.releaseAreas`, die Befehle gehen mit dem Zustand VOR dem Wechsel live raus): Batterie auf «Normal» (Entladegrenze zurück),
-  Warmwasser-Soll auf Normal (wenn Programm oder Verzögerung aktiv war), SG-Ready auf Normalbetrieb. Wallbox und Verbraucher bleiben, wie sie sind. Ohne eigenen Eingriff wird nichts gesendet.
+  Warmwasser-Soll auf Normal (wenn Programm oder Verzögerung aktiv war), SG-Ready auf Normalbetrieb, und Verbraucher, die die App selbst eingeschaltet hat (`byApp`), aus. Programm-Geräte, von Hand eingeschaltete Geräte und die Wallbox bleiben, wie sie sind. Ohne eigenen Eingriff wird nichts gesendet. Wird das EMS-Gerät gelöscht, gilt dasselbe.
 - **Gespeichert** (übersteht einen Neustart): Hausanschluss-Schutz (`fuseState`: abgeschaltete Geräte, Stufe), Soll-Prüfung nach «zurück auf Normal» (`dhwNormalCheck`), dazu wie bisher
   Warmwasser-Zustand, Verzögerung, SG-Ready, Pausen und Verbraucher-Zustände. Nur im Speicher: der zuletzt gesendete Batterie- und SG-Ready-Zustand (wird im ersten Lauf neu gesendet, idempotent).
 - **Altlasten entfernt:** Wallbox-Kartenfelder (`startCard`, `powerCard`, `powerArg`), Batterie-Vorlagen und -Zuordnung (`preset`, `custom`), die Karten-Abfragen der Einstellungen, tote Funktionen und etwa 40 ungenutzte Texte.
+
+## Ausnahmefälle (Gegenprüfung 12.12.2026)
+
+- **Netzzähler nicht lesbar:** Der Überschuss gilt als unbekannt. Kein neuer Start (Verbraucher, Programme), ein laufender Überschuss-Verbraucher geht nach der Karenz aus.
+- **Programmstart scheitert:** Automatik bleibt an, neuer Versuch nach 5 Minuten, nach drei Fehlschlägen aus; Auslöser «Ein Fehler ist aufgetreten».
+- **Test → live:** SG-Ready und Warmwasser geben den aktuellen Zustand nochmals wirklich aus.
+- **Neustart:** Gespeichert sind zusätzlich der zuletzt gesendete Batterie-Modus und das selbst gestartete Wallbox-Laden; Freigabe und Notfallschutz wirken damit auch danach.
+- **Hausanschluss-Schutz ohne Phasenströme:** nach 5 Minuten Meldung über den Fehler-Auslöser.
+- Läufe derselben Art (Batterie bzw. Wallbox und Verbraucher) laufen nacheinander, auch wenn Zeitplan, Widget und Flow gleichzeitig kommen.
 
 ## Vergleich mit dem anderen Energiemanagement entfernt (23.11.2026)
 
