@@ -104,7 +104,7 @@
     var x = t(lang);
     var target = s.meters ? 'ref' : 'meters';
     return '<div class="next-step">' + button(target, x.next + ' ' + (s.meters ? x.ref : x.meters) + ' ›')
-      + '<button class="next-dismiss" data-setup-dismiss="1">' + esc(x.dismiss) + '</button></div>';
+      + '<button class="next-dismiss" data-setup-dismiss="1" title="' + esc(x.dismiss) + '" aria-label="' + esc(x.dismiss) + '">×</button></div>';
   }
 
   window.SetupGuide = {

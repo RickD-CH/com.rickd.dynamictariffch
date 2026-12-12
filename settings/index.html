@@ -359,9 +359,9 @@
     .checklist .d { color: var(--st-muted); font-size: 13px; line-height: 1.4; }
     .checklist .setup-go { margin-top: 6px; }
     .setup-empty > .t { font-weight: 600; }
-    .next-step { margin: 0 0 12px; }
-    .next-step .setup-go { width: 100%; text-align: left; }
-    .next-dismiss { background: none; border: 0; padding: 4px 0; color: var(--st-muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
+    .next-step { display: flex; gap: 4px; align-items: center; margin: 0 0 12px; }
+    .next-step .setup-go { flex: 1; min-width: 0; text-align: left; }
+    .next-step .next-dismiss { flex: none !important; width: 36px !important; min-width: 0 !important; height: 36px !important; margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--st-muted) !important; font-size: 22px !important; line-height: 1 !important; cursor: pointer; }
     .setup-adv { margin-top: 20px; }
     .period { border: 1px solid var(--st-border); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: var(--st-bg); }
     .inline { display: flex; gap: 8px; align-items: center; }
@@ -1645,7 +1645,7 @@
       var card = $('card-' + target);
       if (!card) return;
       card.open = true;
-      if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (card.scrollIntoView) card.scrollIntoView({ block: 'start' }); // ohne Animation: weiches Scrollen ist nicht überall verlässlich
     }
 
     // The periods are loaded once (and after saving) so the periodic refresh never overwrites input.
