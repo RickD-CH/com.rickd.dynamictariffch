@@ -858,10 +858,10 @@
           "it": "Si è verificato un errore"
         },
         "hint": {
-          "en": "Fires once when a new problem appears (meter or charger not readable, battery command failed, prices or forecast missing).",
-          "de": "Wird einmal ausgelöst, wenn ein neues Problem auftritt (Zähler oder Wallbox nicht lesbar, Batterie-Befehl fehlgeschlagen, Preise oder Prognose fehlen).",
-          "fr": "Se déclenche une fois quand un nouveau problème apparaît (compteur ou wallbox illisible, commande de batterie échouée, prix ou prévision manquants).",
-          "it": "Scatta una volta quando compare un nuovo problema (contatore o wallbox non leggibile, comando della batteria non riuscito, prezzi o previsione mancanti)."
+          "en": "Fires once when a new problem appears (meter or charger not readable, battery command failed, prices or forecast missing). \"Not readable\" is only reported if it lasts longer than 2 minutes.",
+          "de": "Wird einmal ausgelöst, wenn ein neues Problem auftritt (Zähler oder Wallbox nicht lesbar, Batterie-Befehl fehlgeschlagen, Preise oder Prognose fehlen). «Nicht lesbar» wird erst gemeldet, wenn es länger als 2 Minuten anhält.",
+          "fr": "Se déclenche une fois quand un nouveau problème apparaît (compteur ou wallbox illisible, commande de batterie échouée, prix ou prévision manquants). « Illisible » n’est signalé que si cela dure plus de 2 minutes.",
+          "it": "Scatta una volta quando compare un nuovo problema (contatore o wallbox non leggibile, comando della batteria non riuscito, prezzi o previsione mancanti). «Non leggibile» viene segnalato solo se dura più di 2 minuti."
         },
         "args": [
           {

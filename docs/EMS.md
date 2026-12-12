@@ -222,6 +222,8 @@ Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
 
 - Auslöser **«Ein Fehler ist aufgetreten»** (`ems_error`, Tokens Bereich `charger|battery|data` und Meldung): je neues
   Problem einmal. «Geräte noch nicht gewählt» zählt nicht, Zusätze wie « - Mindeststrom» ergeben kein neues Problem.
+  «… nicht lesbar» (Zähler, Wallbox, Batterie) wird erst gemeldet, wenn es 2 Minuten anhält, weil beim Update einer
+  Geräte-App der Wert kurz fehlt. Anzeige und Verhalten beim Laden reagieren weiterhin sofort.
 - Auslöser **«Das E-Auto hat sein Ziel erreicht»** (`ems_car_target_reached`, Ladestand und Ziel): beim Wechsel auf
   «erreicht», nicht beim Start der App.
 - Aktionen **«Testmodus setzen»** (`ems_set_silent`), **«Ziel des E-Autos für heute oder morgen setzen»**

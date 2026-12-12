@@ -132,20 +132,34 @@ test('Fehler-Auslöser: je neues Problem einmal; Zusätze und «nicht gewählt»
   ctrl._fireEvents();
   assert.deepEqual(fired, [], 'Einrichtung ist kein Fehler');
   r.chargerCurrent = { mine: { mode: 'error', reason: 'Netzzähler nicht lesbar' } };
-  ctrl._fireEvents();
+  ctrl._fireEvents(0);
+  assert.deepEqual(fired, [], 'kurzer Aussetzer: noch nichts');
   r.chargerCurrent = { mine: { mode: 'error', reason: 'Netzzähler nicht lesbar - Mindeststrom' } };
-  ctrl._fireEvents();
+  ctrl._fireEvents(2 * 60 * 1000);
   assert.deepEqual(fired, [['error', 'charger', 'Netzzähler nicht lesbar']]);
   r.batteryControl = { error: 'Karte fehlt' };
   r.current.errors = ['Keine Preise'];
-  ctrl._fireEvents();
+  ctrl._fireEvents(3 * 60 * 1000);
   assert.deepEqual(fired.slice(1), [['error', 'battery', 'Karte fehlt'], ['error', 'data', 'Keine Preise']]);
   // Problem weg und wieder da: neu ausgelöst
   r.chargerCurrent = { mine: { mode: 'idle', reason: '' } };
-  ctrl._fireEvents();
+  ctrl._fireEvents(4 * 60 * 1000);
   r.chargerCurrent = { mine: { mode: 'error', reason: 'Netzzähler nicht lesbar' } };
-  ctrl._fireEvents();
+  ctrl._fireEvents(5 * 60 * 1000);
+  ctrl._fireEvents(7 * 60 * 1000);
   assert.equal(fired.filter((f) => f[1] === 'charger').length, 2);
+});
+
+test('Netzzähler nur kurz nicht lesbar (App-Update): kein Auslöser; die Frist beginnt danach neu', () => {
+  const { ctrl, fired } = makeCtrl();
+  const r = ctrl.runner;
+  const bad = { mine: { mode: 'error', reason: 'Netzzähler nicht lesbar' } };
+  const good = { mine: { mode: 'idle', reason: '' } };
+  for (const [t, state] of [[0, bad], [90000, bad], [100000, good], [200000, bad], [260000, bad]]) {
+    r.chargerCurrent = state;
+    ctrl._fireEvents(t);
+  }
+  assert.deepEqual(fired, []);
 });
 
 test('Auto-Ziel erreicht: löst beim Wechsel auf «erreicht» einmal aus, nicht beim Start', () => {
