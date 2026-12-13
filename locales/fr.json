@@ -140,8 +140,8 @@
     "chargeNow": "Charger maintenant",
     "start": "Démarrer maintenant",
     "startedToday": "démarré aujourd’hui à {time}",
-    "untilTime": "Démarre au plus tard à {time}",
-    "waitTitle": "Durée maximale d’attente de l’automatique (surplus ou bloc le moins cher) avant qu’il démarre dans tous les cas",
+    "planned": "prévu à {time}",
+    "chooseTime": "Heure",
     "durationInfo": "env. {h} h",
     "sgTitle": "Chauffe-eau (SG Ready)",
     "sgNormal": "Fonctionnement normal",
@@ -173,11 +173,11 @@
     "moduleOff": "Désactivé",
     "pauseOn": "Fonctionne automatiquement. Désactiver met en pause et termine un cycle en cours.",
     "pauseOff": "En pause : ne démarre pas. L’activer le libère à nouveau.",
-    "autoOn": "Automatique activé : démarre une fois de lui-même, en cas de surplus PV ou dans le bloc le moins cher, puis se désactive",
-    "autoOff": "Automatique désactivé : choisissez l’attente et activez, il démarre alors une fois de lui-même. Sinon uniquement manuellement avec « Démarrer maintenant »",
+    "autoOn": "Automatique activé : démarre une fois de lui-même, à l’heure prévue ou plus tôt en cas de surplus PV, puis se désactive",
+    "autoOff": "Automatique désactivé : choisissez une heure ou activez (prend la moins chère). Sinon uniquement avec « Démarrer maintenant »",
     "autoLabel": "Auto",
-    "autoInfoOff": "Auto : démarre avec le soleil ou dans le bloc le moins cher, au plus tard après {h} h",
-    "autoInfoOn": "Auto activé, démarre au plus tard à {time}"
+    "timesHead": "Démarrage à · Ø Rp./kWh sur {h} h · plus tôt en cas de surplus PV",
+    "timesNa": "n/a : prix de demain dès 17 h environ"
   },
   "protocolWidget": {
     "loading": "Chargement…",

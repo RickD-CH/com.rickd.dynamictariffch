@@ -1,9 +1,9 @@
 {
   "0.9.1": {
-    "en": "Fixed: energy management now shows and uses prices including VAT, like the price device. The solar forecast curve in the energy plan widget is no longer cut off.",
-    "de": "Behoben: Das Energiemanagement zeigt und verwendet die Preise jetzt inkl. MWST, wie das Preisgerät. Die PV-Kurve im Widget «Energieplan» wird nicht mehr abgeschnitten.",
-    "fr": "Corrigé : la gestion de l’énergie affiche et utilise désormais les prix TVA comprise, comme l’appareil de prix. La courbe solaire du widget « Plan énergétique » n’est plus coupée.",
-    "it": "Corretto: la gestione dell’energia mostra e usa ora i prezzi IVA inclusa, come il dispositivo dei prezzi. La curva solare del widget «Piano energetico» non viene più tagliata."
+    "en": "Fixed: energy management now shows and uses prices including VAT, like the price device. The solar forecast curve in the energy plan widget is no longer cut off. Program devices: you choose the start time in the consumer widget, with the average price per hour (new flow card “start at”). PV surplus still starts them earlier.",
+    "de": "Behoben: Das Energiemanagement zeigt und verwendet die Preise jetzt inkl. MWST, wie das Preisgerät. Die PV-Kurve im Widget «Energieplan» wird nicht mehr abgeschnitten. Programm-Geräte: Du wählst die Startzeit im Widget «Verbraucher», mit dem Durchschnittspreis je Stunde (neue Flow-Karte «um Uhrzeit starten»). PV-Überschuss startet weiterhin früher.",
+    "fr": "Corrigé : la gestion de l’énergie affiche et utilise désormais les prix TVA comprise, comme l’appareil de prix. La courbe solaire du widget « Plan énergétique » n’est plus coupée. Appareils à programme : vous choisissez l’heure de départ dans le widget « Consommateurs », avec le prix moyen par heure (nouvelle carte de flow « démarrer à »). Un surplus PV les démarre toujours plus tôt.",
+    "it": "Corretto: la gestione dell’energia mostra e usa ora i prezzi IVA inclusa, come il dispositivo dei prezzi. La curva solare del widget «Piano energetico» non viene più tagliata. Dispositivi a programma: scegli l’ora di avvio nel widget «Consumatori», con il prezzo medio per ora (nuova scheda flow «avvia alle»). L’eccedenza FV li avvia comunque prima."
   },
   "0.9.0": {
     "en": "New: sign in with your utility and a guided setup in 3 steps. New: \"Log\" widget and a solar forecast adjusted during the day for energy management (optional add-on). Plus many improvements and fixes for switching, prices, costs and messages.",

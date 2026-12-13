@@ -11,6 +11,7 @@ module.exports = {
       if (!ems || !ems.hasDevice()) return { ems: false };
       return consumersWidget({
         shadow: ems.getShadow(), consumerCurrent: ems.runner ? ems.runner.consumerCurrent : [], tz: homey.clock.getTimezone(), refCheck: ems.refCheckResult(),
+        slots: ems.runner ? ems.runner.prices.getSlots() : [],
       });
     });
   },
@@ -73,7 +74,7 @@ module.exports = {
     return localized(homey, async () => {
       const ems = homey.app && homey.app.ems;
       if (!ems || !ems.hasDevice()) throw new Error('Energiemanagement nicht bereit');
-      await ems.setProgramArmed(body && body.id, body && body.on === true, body && body.waitH);
+      await ems.setProgramArmed(body && body.id, body && body.on === true, null, body && body.startAt);
       return { ok: true };
     });
   },

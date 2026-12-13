@@ -38,7 +38,15 @@
     .chip { font-size: 9.5px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--cw-test-bg); color: var(--cw-test); white-space: nowrap; }
     .btn { font: inherit; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 7px; border: none; background: var(--cw-accent); color: var(--cw-btn-text, #fff); cursor: pointer; flex: 0 0 auto; }
     .btn:disabled { background: var(--cw-disabled); color: var(--cw-muted); cursor: default; }
-    select.wait { font: inherit; font-size: 11px; padding: 4px 4px; border-radius: 7px; border: 1px solid var(--cw-border); background: var(--cw-bg); color: var(--cw-text); cursor: pointer; }
+    .tbtn { font: inherit; font-size: 11px; padding: 4px 8px; border-radius: 7px; border: 1px solid var(--cw-border); background: var(--cw-bg); color: var(--cw-text); cursor: pointer; flex: 0 0 auto; white-space: nowrap; }
+    .tbtn.on { border-color: var(--cw-ok); font-weight: 600; }
+    .times { margin-top: 6px; }
+    .thead { color: var(--cw-muted); font-size: 10.5px; margin-bottom: 4px; }
+    .tgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .tchip { font: inherit; font-size: 11px; display: flex; justify-content: space-between; gap: 4px; padding: 6px 7px; border-radius: 7px; border: 1px solid transparent; background: var(--cw-chip); color: var(--cw-text); cursor: pointer; }
+    .tchip b { font-weight: 600; }
+    .tchip.best { border-color: var(--cw-ok); }
+    .tchip.sel { background: var(--cw-accent); color: var(--cw-btn-text, #fff); }
     .item.citem { display: block; }
     .citem .ctop { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .citem .cgrp { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -93,7 +101,8 @@
       aquarium: 'M3 6h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM6 14c2-3 5-3 7 0-2 3-5 3-7 0zM13 14l3-2v4zM16 9h.01M18 11h.01',
     };
     var lastJson = null;
-    var waitChoice = {}; // gewählte Wartezeit je Gerät (bleibt beim Neuzeichnen erhalten)
+    var openTimes = {}; // aufgeklappte Zeitauswahl je Gerät (bleibt beim Neuzeichnen erhalten)
+    var lastData = null;
     var HomeyRef = null;
 
     function esc(str) {
@@ -189,9 +198,8 @@
       var sub = esc(c.reason || '');
       var extra = [];
       if (c.startedToday) extra.push(esc(fill(Homey.__('consumersWidget.startedToday'), { time: c.startedAtHm })));
-      if (c.isProgram && c.armed && c.deadlineHm) extra.push(esc(fill(Homey.__('consumersWidget.autoInfoOn'), { time: c.deadlineHm })));
-      else if (c.armed && c.deadlineHm) extra.push(esc(fill(Homey.__('consumersWidget.untilTime'), { time: c.deadlineHm })));
-      else if (c.isProgram && c.live) extra.push('<span data-autoinfo="' + esc(c.id) + '">' + esc(fill(Homey.__('consumersWidget.autoInfoOff'), { h: waitChoice[c.id] || c.maxWaitH || 8 })) + '</span>');
+      // Die geplante Zeit steht meist schon im Grund; bei einer Sperre (Tür, Fernbedienung …) zusätzlich nennen
+      if (c.isProgram && c.armed && c.blocked && c.startHm) extra.push(esc(fill(Homey.__('consumersWidget.planned'), { time: c.startHm })));
       if (c.durationH) extra.push(esc(fill(Homey.__('consumersWidget.durationInfo'), { h: c.durationH })));
       var btn = '';
       var auto = '';
@@ -201,16 +209,9 @@
         var disabled = (!!c.blocked && c.blocked !== 'armed' && c.blocked !== 'cooldown') || !c.live;
         btn = '<button class="btn" data-id="' + esc(c.id) + '"' + (disabled ? ' disabled title="' + sub + '"' : '') + '>' + esc(Homey.__('consumersWidget.start')) + '</button>';
         var autoTitle = esc(c.armed ? Homey.__('consumersWidget.autoOn') : Homey.__('consumersWidget.autoOff'));
-        // Wartezeit für diesen Lauf (nur solange die Automatik aus ist): gilt ab dem Einschalten, z. B. abends 8 h für einen Start um 04:00
-        var waitSel = '';
-        if (!c.armed) {
-          var curW = waitChoice[c.id] || c.maxWaitH || 8;
-          var opts = [1, 2, 4, 6, 8, 10, 12];
-          if (opts.indexOf(curW) < 0) { opts.push(curW); opts.sort(function (a, b) { return a - b; }); }
-          waitSel = '<select class="wait" data-wait="' + esc(c.id) + '" title="' + esc(Homey.__('consumersWidget.waitTitle')) + '">'
-            + opts.map(function (h) { return '<option value="' + h + '"' + (h === curW ? ' selected' : '') + '>' + h + ' h</option>'; }).join('') + '</select>';
-        }
-        auto = waitSel + '<span class="swl" title="' + autoTitle + '">' + esc(Homey.__('consumersWidget.autoLabel')) + '</span><label class="sw" title="' + autoTitle + '">'
+        var timeBtn = '<button class="tbtn' + (c.armed && c.startHm ? ' on' : '') + '" data-times="' + esc(c.id) + '">'
+          + esc(c.armed && c.startHm ? c.startHm : Homey.__('consumersWidget.chooseTime')) + (openTimes[c.id] ? ' ▴' : ' ▾') + '</button>';
+        auto = timeBtn + '<span class="swl" title="' + autoTitle + '">' + esc(Homey.__('consumersWidget.autoLabel')) + '</span><label class="sw" title="' + autoTitle + '">'
           + '<input type="checkbox" data-arm="' + esc(c.id) + '"' + (c.armed ? ' checked' : '') + '>'
           + '<span class="slider"></span></label>';
       }
@@ -229,10 +230,21 @@
         return '<div class="item citem"><div class="ctop"><span class="ic">' + icon(c.icon) + '</span>'
           + '<span class="name">' + esc(c.name) + testChip + '</span>'
           + '<span class="cgrp">' + btn + auto + '</span></div>'
-          + subHtml + '</div>';
+          + subHtml + (openTimes[c.id] ? timesHtml(Homey, c) : '') + '</div>';
       }
       return '<div class="item"><span class="ic">' + icon(c.icon) + '</span>'
         + '<span class="body"><span class="name">' + esc(c.name) + testChip + '</span>' + subHtml + '</span></div>';
+    }
+
+    // Nächste volle Stunden mit Ø-Preis über die Programmdauer: antippen plant den Start (★ = günstigste)
+    function timesHtml(Homey, c) {
+      var chips = (c.times || []).map(function (t) {
+        var cls = 'tchip' + (t.best ? ' best' : '') + (c.armed && c.startAt === t.at ? ' sel' : '');
+        return '<button class="' + cls + '" data-id-at="' + esc(c.id) + '" data-at="' + t.at + '"><b>' + esc(t.hm) + '</b><span>'
+          + (t.rp === null ? 'n/a' : t.rp.toFixed(1)) + (t.best ? ' ★' : '') + '</span></button>';
+      }).join('');
+      return '<div class="times"><div class="thead">' + esc(fill(Homey.__('consumersWidget.timesHead'), { h: c.durationH })) + '</div><div class="tgrid">' + chips + '</div>'
+        + ((c.times || []).some(function (t) { return t.rp === null; }) ? '<div class="thead" style="margin:4px 0 0">' + esc(Homey.__('consumersWidget.timesNa')) + '</div>' : '') + '</div>';
     }
 
     // Gelöschte Geräte/Flows: Liste mit dem, was in Homey fehlt (höchstens 4 Zeilen)
@@ -294,12 +306,20 @@
           Homey.api('POST', '/pause', { module: inp.getAttribute('data-pause'), paused: !on }).then(function () { load(Homey); }).catch(function () { inp.disabled = false; inp.checked = !on; });
         });
       });
-      root.querySelectorAll('select[data-wait]').forEach(function (sel) {
-        sel.addEventListener('change', function () {
-          var id = sel.getAttribute('data-wait');
-          waitChoice[id] = Number(sel.value);
-          var info = root.querySelector('[data-autoinfo="' + id + '"]');
-          if (info) info.textContent = fill(Homey.__('consumersWidget.autoInfoOff'), { h: waitChoice[id] });
+      root.querySelectorAll('button[data-times]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-times');
+          openTimes[id] = !openTimes[id];
+          render(Homey, lastData);
+        });
+      });
+      root.querySelectorAll('button[data-id-at]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-id-at');
+          b.disabled = true;
+          var done = function () { openTimes[id] = false; lastJson = null; load(Homey); };
+          // Fehler (z. B. Zeit inzwischen vorbei): neu laden, die Liste bleibt offen
+          Homey.api('POST', '/arm', { id: id, on: true, startAt: Number(b.getAttribute('data-at')) }).then(done).catch(function () { lastJson = null; load(Homey); });
         });
       });
       root.querySelectorAll('input[data-arm]').forEach(function (inp) {
@@ -307,7 +327,7 @@
           var id = inp.getAttribute('data-arm');
           var on = inp.checked;
           inp.disabled = true;
-          Homey.api('POST', '/arm', { id: id, on: on, waitH: waitChoice[id] || null }).then(function () { load(Homey); }).catch(function () { inp.disabled = false; inp.checked = !on; });
+          Homey.api('POST', '/arm', { id: id, on: on }).then(function () { load(Homey); }).catch(function () { inp.disabled = false; inp.checked = !on; });
         });
       });
       fit();
@@ -319,6 +339,7 @@
           var json = JSON.stringify(d);
           if (json === lastJson) return;
           lastJson = json;
+          lastData = d;
           render(Homey, d);
         })
         .catch(function (err) {

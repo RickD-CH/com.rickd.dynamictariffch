@@ -357,16 +357,22 @@ test('Widget «Verbraucher»: Solaranteil des Autos (sharePct) aus der Rampe', (
   assert.equal(w(null).sharePct, null);
 });
 
-test('Verbraucher-Widget: Programm-Verbraucher liefert die Wartezeit (gewählte, sonst Standard) und die Frist nur bei eingeschalteter Automatik', () => {
+test('Verbraucher-Widget: Programm-Verbraucher liefert die geplante Zeit und die wählbaren Stunden mit Ø-Preis', () => {
   const shadow = {
     deviceExists: true,
-    config: { silent: false, consumers: [{ id: 'g', name: 'GWA', enabled: true, mode: 'program', live: true, program: { durationH: 3, maxWaitH: 4 } }] },
+    config: { silent: false, consumers: [{ id: 'g', name: 'GWA', enabled: true, mode: 'program', live: true, program: { durationH: 1 } }] },
   };
-  const off = consumersWidget({ shadow, consumerCurrent: [{ id: 'g', armed: false, blocked: 'armed', deadlineMs: null }], tz: TZ, nowMs: Date.UTC(2026, 10, 14, 12) }).consumers[0];
-  assert.equal(off.maxWaitH, 4);
-  assert.equal(off.deadlineHm, null);
-  const on = consumersWidget({ shadow, consumerCurrent: [{ id: 'g', armed: true, armWaitH: 8, deadlineMs: Date.UTC(2026, 10, 15, 3) }], tz: TZ, nowMs: Date.UTC(2026, 10, 14, 19) }).consumers[0];
-  assert.equal(on.maxWaitH, 8);
-  assert.equal(on.deadlineHm, '04:00');
+  const nowMs = Date.UTC(2026, 10, 14, 19, 20); // 20:20 Zürich
+  const from = Date.UTC(2026, 10, 14, 19);
+  const slots = Array.from({ length: 24 }, (_, k) => ({ start: from + k * 900000, end: from + (k + 1) * 900000, price: k >= 12 && k < 16 ? 14 : 30 }));
+  const off = consumersWidget({ shadow, consumerCurrent: [{ id: 'g', armed: false, blocked: 'armed' }], tz: TZ, nowMs, slots }).consumers[0];
+  assert.equal(off.startAt, null);
+  assert.equal(off.times.length, 12);
+  assert.deepEqual(off.times[0], { at: Date.UTC(2026, 10, 14, 20), hm: '21:00', rp: 30, best: false });
+  assert.deepEqual(off.times[2], { at: Date.UTC(2026, 10, 14, 22), hm: '23:00', rp: 14, best: true });
+  assert.equal(off.times[11].rp, null);
+  const on = consumersWidget({ shadow, consumerCurrent: [{ id: 'g', armed: true, startAt: Date.UTC(2026, 10, 14, 22) }], tz: TZ, nowMs, slots }).consumers[0];
+  assert.equal(on.startHm, '23:00');
   assert.equal(on.armed, true);
 });
+

@@ -1018,10 +1018,10 @@
           "it": "L’automatico di un dispositivo a programma è scaduto"
         },
         "hint": {
-          "en": "Fires when the wait (plus 1 hour) is over and the device did not start, for example because it never reported ready. The automatic is then off.",
-          "de": "Wird ausgelöst, wenn die Wartezeit (plus 1 Stunde) vorbei ist und das Gerät nicht gestartet ist, zum Beispiel weil es nie «bereit» gemeldet hat. Die Automatik ist danach aus.",
-          "fr": "Se déclenche quand l’attente (plus 1 heure) est écoulée et que l’appareil n’a pas démarré, par exemple parce qu’il ne s’est jamais déclaré prêt. L’automatique est alors désactivé.",
-          "it": "Scatta quando l’attesa (più 1 ora) è terminata e il dispositivo non è partito, ad esempio perché non si è mai segnalato pronto. L’automatico è allora disattivato."
+          "en": "Fires when the start time (plus 1 hour) has passed and the device did not start, for example because it never reported ready. The automatic is then off.",
+          "de": "Wird ausgelöst, wenn die Startzeit (plus 1 Stunde) vorbei ist und das Gerät nicht gestartet ist, zum Beispiel weil es nie «bereit» gemeldet hat. Die Automatik ist danach aus.",
+          "fr": "Se déclenche quand l’heure de départ (plus 1 heure) est passée et que l’appareil n’a pas démarré, par exemple parce qu’il ne s’est jamais déclaré prêt. L’automatique est alors désactivé.",
+          "it": "Scatta quando l’ora di avvio (più 1 ora) è passata e il dispositivo non è partito, ad esempio perché non si è mai segnalato pronto. L’automatico è allora disattivato."
         },
         "args": [
           {
@@ -1051,7 +1051,7 @@
               "fr": "Raison",
               "it": "Motivo"
             },
-            "example": "Automatik abgelaufen: die Wartezeit ist vorbei, es wurde nicht gestartet"
+            "example": "Automatik abgelaufen: die Startzeit ist vorbei, es wurde nicht gestartet"
           }
         ],
         "id": "ems_program_expired"
@@ -2495,16 +2495,16 @@
           "it": "Attiva o disattiva l’automatico di un dispositivo a programma"
         },
         "titleFormatted": {
-          "en": "Automatic of [[consumer]] [[mode]], wait [[wait]] h",
-          "de": "Automatik von [[consumer]] [[mode]], Wartezeit [[wait]] h",
-          "fr": "Automatique de [[consumer]] : [[mode]], attente [[wait]] h",
-          "it": "Automatico di [[consumer]]: [[mode]], attesa [[wait]] h"
+          "en": "Automatic of [[consumer]] [[mode]], cheapest start within [[wait]] h",
+          "de": "Automatik von [[consumer]] [[mode]], günstigste Startzeit innert [[wait]] h",
+          "fr": "Automatique de [[consumer]] : [[mode]], départ le moins cher sous [[wait]] h",
+          "it": "Automatico di [[consumer]]: [[mode]], avvio più conveniente entro [[wait]] h"
         },
         "hint": {
-          "en": "With the automatic on, the device starts once by itself: on PV surplus, in the cheapest block of the program duration, or at the latest when the wait is over. Then the automatic switches itself off. The wait (1 to 12 h) is optional; without it the default wait of the device applies.",
-          "de": "Mit eingeschalteter Automatik startet das Gerät einmal selbst: bei PV-Überschuss, im günstigsten Block der Programmdauer oder spätestens am Ende der Wartezeit. Danach geht die Automatik von selbst aus. Die Wartezeit (1 bis 12 h) ist optional, ohne sie gilt die Standard-Wartezeit des Geräts.",
-          "fr": "Avec l’automatique activé, l’appareil démarre une fois de lui-même : en cas de surplus PV, dans le bloc le moins cher de la durée du programme, ou au plus tard à la fin de l’attente. Ensuite l’automatique se désactive. L’attente (1 à 12 h) est facultative ; sans elle, l’attente par défaut de l’appareil s’applique.",
-          "it": "Con l’automatico attivo, il dispositivo parte una volta da solo: con eccedenza FV, nel blocco più conveniente della durata del programma o al più tardi alla fine dell’attesa. Poi l’automatico si disattiva da solo. L’attesa (da 1 a 12 h) è facoltativa; senza di essa vale l’attesa predefinita del dispositivo."
+          "en": "With the automatic on, the device starts once by itself: at the cheapest full hour within the given hours (1 to 12, default 12), or earlier on PV surplus. Then the automatic switches itself off.",
+          "de": "Mit eingeschalteter Automatik startet das Gerät einmal selbst: zur günstigsten vollen Stunde innerhalb der angegebenen Stunden (1 bis 12, Standard 12) oder früher bei PV-Überschuss. Danach geht die Automatik von selbst aus.",
+          "fr": "Avec l’automatique activé, l’appareil démarre une fois de lui-même : à l’heure pleine la moins chère dans le nombre d’heures indiqué (1 à 12, 12 par défaut), ou plus tôt en cas de surplus PV. Ensuite l’automatique se désactive.",
+          "it": "Con l’automatico attivo, il dispositivo parte una volta da solo: all’ora intera più conveniente entro le ore indicate (da 1 a 12, predefinito 12) o prima con eccedenza FV. Poi l’automatico si disattiva da solo."
         },
         "args": [
           {
@@ -2566,16 +2566,16 @@
             "max": 12,
             "step": 1,
             "title": {
-              "en": "Wait (h, optional)",
-              "de": "Wartezeit (h, optional)",
-              "fr": "Attente (h, facultatif)",
-              "it": "Attesa (h, facoltativa)"
+              "en": "Within (h, optional)",
+              "de": "Innert (h, optional)",
+              "fr": "Sous (h, facultatif)",
+              "it": "Entro (h, facoltativo)"
             },
             "placeholder": {
-              "en": "default wait",
-              "de": "Standard-Wartezeit",
-              "fr": "attente par défaut",
-              "it": "attesa predefinita"
+              "en": "12",
+              "de": "12",
+              "fr": "12",
+              "it": "12"
             }
           }
         ],
@@ -2624,6 +2624,54 @@
           }
         ],
         "id": "ems_program_start"
+      },
+      {
+        "title": {
+          "en": "Start a program device at a time",
+          "de": "Programm-Gerät zu einer Uhrzeit starten",
+          "fr": "Démarrer un appareil à programme à une heure donnée",
+          "it": "Avvia un dispositivo a programma a un’ora"
+        },
+        "titleFormatted": {
+          "en": "Start [[consumer]] at [[time]]",
+          "de": "[[consumer]] um [[time]] starten",
+          "fr": "Démarrer [[consumer]] à [[time]]",
+          "it": "Avvia [[consumer]] alle [[time]]"
+        },
+        "hint": {
+          "en": "Switches the automatic on with a fixed start time (the next time it is that time). The device starts then, or earlier on PV surplus. Remote control, door and status of the device are still checked; if it is not ready, the app keeps trying for 1 hour.",
+          "de": "Schaltet die Automatik mit fester Startzeit ein (das nächste Mal, dass es diese Uhrzeit ist). Das Gerät startet dann, oder früher bei PV-Überschuss. Fernbedienung, Tür und Status werden weiterhin geprüft; ist es nicht bereit, versucht es die App noch 1 Stunde.",
+          "fr": "Active l’automatique avec une heure de départ fixe (la prochaine fois qu’il sera cette heure). L’appareil démarre alors, ou plus tôt en cas de surplus PV. Télécommande, porte et état sont toujours vérifiés ; s’il n’est pas prêt, l’app réessaie pendant 1 heure.",
+          "it": "Attiva l’automatico con un’ora di avvio fissa (la prossima volta che sarà quell’ora). Il dispositivo parte allora, o prima con eccedenza FV. Telecomando, sportello e stato vengono comunque controllati; se non è pronto, l’app riprova per 1 ora."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ems"
+          },
+          {
+            "type": "autocomplete",
+            "name": "consumer",
+            "title": {
+              "en": "Program device",
+              "de": "Programm-Gerät",
+              "fr": "Appareil à programme",
+              "it": "Dispositivo a programma"
+            },
+            "placeholder": {
+              "en": "Choose a device",
+              "de": "Gerät wählen",
+              "fr": "Choisir un appareil",
+              "it": "Scegli un dispositivo"
+            }
+          },
+          {
+            "type": "time",
+            "name": "time"
+          }
+        ],
+        "id": "ems_program_start_at"
       },
       {
         "title": {

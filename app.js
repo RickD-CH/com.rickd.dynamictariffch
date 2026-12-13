@@ -118,7 +118,7 @@ class DynamicTariffApp extends Homey.App {
       const list = (this.ems.getConfig().consumers || []).filter((c) => c.enabled && (!onlyProgram || c.mode === 'program'));
       return list.map((c) => ({ id: c.id, name: c.name })).filter((i) => !q || i.name.toLowerCase().includes(q));
     };
-    for (const [kind, id, onlyProgram] of [['Action', 'ems_program_start', true], ['Action', 'ems_program_arm', true], ['Condition', 'ems_program_armed', true], ['Condition', 'ems_consumer_running', false]]) {
+    for (const [kind, id, onlyProgram] of [['Action', 'ems_program_start', true], ['Action', 'ems_program_arm', true], ['Action', 'ems_program_start_at', true], ['Condition', 'ems_program_armed', true], ['Condition', 'ems_consumer_running', false]]) {
       this.homey.flow[`get${kind}Card`](id).registerArgumentAutocompleteListener('consumer', consumerItems(onlyProgram));
     }
     this.homey.flow.getActionCard('ems_program_start')
@@ -128,6 +128,8 @@ class DynamicTariffApp extends Homey.App {
         const w = Number(args.wait);
         return this.ems.setProgramArmed(args.consumer && args.consumer.id, args.mode === 'on', Number.isFinite(w) && w > 0 ? w : null);
       });
+    this.homey.flow.getActionCard('ems_program_start_at')
+      .registerRunListener(async (args) => this.ems.startProgramAt(args.consumer && args.consumer.id, args.time));
     this.homey.flow.getActionCard('ems_module_pause')
       .registerRunListener(async (args) => this.ems.setModulePaused(args.module, args.mode === 'pause', false));
     this.homey.flow.getConditionCard('ems_program_armed')

@@ -646,11 +646,10 @@ test('So läuft es: Programm, SoC-Modus und alle Sprachen ohne offene Platzhalte
   const soc = sumText(await surplusCard({ mode: 'soc', socOn: 85, hysteresis: 5 }));
   assert.match(soc, /Ein: Hausbatterie mindestens 85 %/);
   assert.match(soc, /Aus: Hausbatterie unter 80 %, frühestens nach 30 min Laufzeit/);
-  const pg = sumText(await surplusCard({ mode: 'program', program: { enabled: true, minSurplusW: 2000, startSustainS: 300, maxWaitH: 8, durationH: 3, windowFrom: '18:00' } }));
-  assert.match(pg, /«Auto» im Widget/);
+  const pg = sumText(await surplusCard({ mode: 'program', program: { enabled: true, minSurplusW: 2000, startSustainS: 300, durationH: 3 } }));
+  assert.match(pg, /Startzeit oder schaltest «Auto» ein/);
   assert.match(pg, /5 min lang mindestens 2000 W/);
-  assert.match(pg, /3-h-Block innerhalb der Wartezeit, gesucht ab 18:00 Uhr/);
-  assert.match(pg, /Nach 8 h Wartezeit/);
+  assert.match(pg, /Zur gewählten Zeit.*Schnitt über 3 h/);
   for (const lang of ['de', 'en', 'fr', 'it']) {
     for (const c of [{ batteryFirstSoc: 0 }, { batteryFirstSoc: null }, { batteryFirstSoc: 40 }, { mode: 'full' }, { mode: 'program' }]) {
       const text = sumText(await surplusCard(c, lang));

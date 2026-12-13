@@ -6,16 +6,16 @@
     "it": "Attiva o disattiva l’automatico di un dispositivo a programma"
   },
   "titleFormatted": {
-    "en": "Automatic of [[consumer]] [[mode]], wait [[wait]] h",
-    "de": "Automatik von [[consumer]] [[mode]], Wartezeit [[wait]] h",
-    "fr": "Automatique de [[consumer]] : [[mode]], attente [[wait]] h",
-    "it": "Automatico di [[consumer]]: [[mode]], attesa [[wait]] h"
+    "en": "Automatic of [[consumer]] [[mode]], cheapest start within [[wait]] h",
+    "de": "Automatik von [[consumer]] [[mode]], günstigste Startzeit innert [[wait]] h",
+    "fr": "Automatique de [[consumer]] : [[mode]], départ le moins cher sous [[wait]] h",
+    "it": "Automatico di [[consumer]]: [[mode]], avvio più conveniente entro [[wait]] h"
   },
   "hint": {
-    "en": "With the automatic on, the device starts once by itself: on PV surplus, in the cheapest block of the program duration, or at the latest when the wait is over. Then the automatic switches itself off. The wait (1 to 12 h) is optional; without it the default wait of the device applies.",
-    "de": "Mit eingeschalteter Automatik startet das Gerät einmal selbst: bei PV-Überschuss, im günstigsten Block der Programmdauer oder spätestens am Ende der Wartezeit. Danach geht die Automatik von selbst aus. Die Wartezeit (1 bis 12 h) ist optional, ohne sie gilt die Standard-Wartezeit des Geräts.",
-    "fr": "Avec l’automatique activé, l’appareil démarre une fois de lui-même : en cas de surplus PV, dans le bloc le moins cher de la durée du programme, ou au plus tard à la fin de l’attente. Ensuite l’automatique se désactive. L’attente (1 à 12 h) est facultative ; sans elle, l’attente par défaut de l’appareil s’applique.",
-    "it": "Con l’automatico attivo, il dispositivo parte una volta da solo: con eccedenza FV, nel blocco più conveniente della durata del programma o al più tardi alla fine dell’attesa. Poi l’automatico si disattiva da solo. L’attesa (da 1 a 12 h) è facoltativa; senza di essa vale l’attesa predefinita del dispositivo."
+    "en": "With the automatic on, the device starts once by itself: at the cheapest full hour within the given hours (1 to 12, default 12), or earlier on PV surplus. Then the automatic switches itself off.",
+    "de": "Mit eingeschalteter Automatik startet das Gerät einmal selbst: zur günstigsten vollen Stunde innerhalb der angegebenen Stunden (1 bis 12, Standard 12) oder früher bei PV-Überschuss. Danach geht die Automatik von selbst aus.",
+    "fr": "Avec l’automatique activé, l’appareil démarre une fois de lui-même : à l’heure pleine la moins chère dans le nombre d’heures indiqué (1 à 12, 12 par défaut), ou plus tôt en cas de surplus PV. Ensuite l’automatique se désactive.",
+    "it": "Con l’automatico attivo, il dispositivo parte una volta da solo: all’ora intera più conveniente entro le ore indicate (da 1 a 12, predefinito 12) o prima con eccedenza FV. Poi l’automatico si disattiva da solo."
   },
   "args": [
     {
@@ -77,16 +77,16 @@
       "max": 12,
       "step": 1,
       "title": {
-        "en": "Wait (h, optional)",
-        "de": "Wartezeit (h, optional)",
-        "fr": "Attente (h, facultatif)",
-        "it": "Attesa (h, facoltativa)"
+        "en": "Within (h, optional)",
+        "de": "Innert (h, optional)",
+        "fr": "Sous (h, facultatif)",
+        "it": "Entro (h, facoltativo)"
       },
       "placeholder": {
-        "en": "default wait",
-        "de": "Standard-Wartezeit",
-        "fr": "attente par défaut",
-        "it": "attesa predefinita"
+        "en": "12",
+        "de": "12",
+        "fr": "12",
+        "it": "12"
       }
     }
   ]

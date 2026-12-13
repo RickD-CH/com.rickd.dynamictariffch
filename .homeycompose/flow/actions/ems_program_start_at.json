@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Start a program device at a time",
+    "de": "Programm-Gerät zu einer Uhrzeit starten",
+    "fr": "Démarrer un appareil à programme à une heure donnée",
+    "it": "Avvia un dispositivo a programma a un’ora"
+  },
+  "titleFormatted": {
+    "en": "Start [[consumer]] at [[time]]",
+    "de": "[[consumer]] um [[time]] starten",
+    "fr": "Démarrer [[consumer]] à [[time]]",
+    "it": "Avvia [[consumer]] alle [[time]]"
+  },
+  "hint": {
+    "en": "Switches the automatic on with a fixed start time (the next time it is that time). The device starts then, or earlier on PV surplus. Remote control, door and status of the device are still checked; if it is not ready, the app keeps trying for 1 hour.",
+    "de": "Schaltet die Automatik mit fester Startzeit ein (das nächste Mal, dass es diese Uhrzeit ist). Das Gerät startet dann, oder früher bei PV-Überschuss. Fernbedienung, Tür und Status werden weiterhin geprüft; ist es nicht bereit, versucht es die App noch 1 Stunde.",
+    "fr": "Active l’automatique avec une heure de départ fixe (la prochaine fois qu’il sera cette heure). L’appareil démarre alors, ou plus tôt en cas de surplus PV. Télécommande, porte et état sont toujours vérifiés ; s’il n’est pas prêt, l’app réessaie pendant 1 heure.",
+    "it": "Attiva l’automatico con un’ora di avvio fissa (la prossima volta che sarà quell’ora). Il dispositivo parte allora, o prima con eccedenza FV. Telecomando, sportello e stato vengono comunque controllati; se non è pronto, l’app riprova per 1 ora."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=ems"
+    },
+    {
+      "type": "autocomplete",
+      "name": "consumer",
+      "title": {
+        "en": "Program device",
+        "de": "Programm-Gerät",
+        "fr": "Appareil à programme",
+        "it": "Dispositivo a programma"
+      },
+      "placeholder": {
+        "en": "Choose a device",
+        "de": "Gerät wählen",
+        "fr": "Choisir un appareil",
+        "it": "Scegli un dispositivo"
+      }
+    },
+    {
+      "type": "time",
+      "name": "time"
+    }
+  ]
+}

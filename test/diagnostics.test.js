@@ -104,7 +104,7 @@ test('buildReport: Zusammenfassung ohne Namen und Zugangsdaten, mit den letzten 
       sgready: { enabled: true, live: false, output: 'flows' },
       fuse: { enabled: false },
       consumers: [
-        { name: 'Mein Geschirrspüler', mode: 'program', enabled: true, live: false, program: { durationH: 3, maxWaitH: 4 } },
+        { name: 'Mein Geschirrspüler', mode: 'program', enabled: true, live: false, program: { durationH: 3 } },
         { name: 'eBike', mode: 'surplus', enabled: true, live: true },
       ],
     },
@@ -120,7 +120,7 @@ test('buildReport: Zusammenfassung ohne Namen und Zugangsdaten, mit den letzten 
   assert.match(text, /EMS ein: ja \| Testmodus \(Silent\): ja/);
   assert.match(text, /Warmwasser-Programm: ein ja, live nein, Ausgabe card, Verzögern nein/);
   assert.match(text, /Verbraucher 2: Typ surplus, ein ja, live ja/);
-  assert.match(text, /Verbraucher 1: Typ program, ein ja, live nein, Programmdauer 3 h, Wartezeit 4 h/);
+  assert.match(text, /Verbraucher 1: Typ program, ein ja, live nein, Programmdauer 3 h/);
   assert.match(text, /environment=prod, vat=8\.1/, 'harmlose Einstellungen stehen drin');
   assert.match(text, /\[FEHLER\] Aktion Flow 1 fehlgeschlagen, Token <geheim>/);
   assert.match(text, /\[log\] \[EMS\] Verbraucher 1: Start/);

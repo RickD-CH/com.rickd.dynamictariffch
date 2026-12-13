@@ -140,8 +140,8 @@
     "chargeNow": "Carica ora",
     "start": "Avvia ora",
     "startedToday": "avviato oggi alle {time}",
-    "untilTime": "Parte al più tardi alle {time}",
-    "waitTitle": "Per quanto tempo l’automatico attende al massimo (eccedenza o blocco più conveniente) prima di partire comunque",
+    "planned": "previsto alle {time}",
+    "chooseTime": "Ora",
     "durationInfo": "circa {h} h",
     "sgTitle": "Boiler (SG Ready)",
     "sgNormal": "Funzionamento normale",
@@ -173,11 +173,11 @@
     "moduleOff": "Spento",
     "pauseOn": "Funziona automaticamente. Disattivando si mette in pausa e si termina un ciclo in corso.",
     "pauseOff": "In pausa: non parte. Attivando si sblocca di nuovo.",
-    "autoOn": "Automatico attivo: parte una volta da solo, con eccedenza FV o nel blocco più conveniente, poi si disattiva",
-    "autoOff": "Automatico disattivo: scegli l’attesa e attiva, poi parte una volta da solo. Altrimenti solo manualmente con «Avvia ora»",
+    "autoOn": "Automatico attivo: parte una volta da solo, all’ora prevista o prima con eccedenza FV, poi si disattiva",
+    "autoOff": "Automatico disattivo: scegli un’ora o attiva (prende la più conveniente). Altrimenti solo con «Avvia ora»",
     "autoLabel": "Auto",
-    "autoInfoOff": "Auto: parte con il sole o nel blocco più conveniente, al più tardi dopo {h} h",
-    "autoInfoOn": "Auto attivo, parte al più tardi alle {time}"
+    "timesHead": "Avvio alle · Ø Rp./kWh su {h} h · prima con eccedenza FV",
+    "timesNa": "n/a: prezzi di domani dalle 17 circa"
   },
   "protocolWidget": {
     "loading": "Caricamento…",

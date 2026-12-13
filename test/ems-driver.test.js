@@ -392,8 +392,8 @@ test('Auslöser «Ein Verbraucher wurde geschaltet»: ein Programm-Start (Geschi
 test('Auslöser «Automatik abgelaufen»: Name und Grund als Werte', () => {
   const homey = makeHomey();
   const dev = new EmsDevice(homey, CAPS);
-  dev.fireProgramExpired({ name: 'Tumbler', reason: 'Automatik abgelaufen: die Wartezeit ist vorbei, es wurde nicht gestartet' });
-  assert.deepEqual(homey.fired, [['ems_program_expired', { name: 'Tumbler', reason: 'Automatik abgelaufen: die Wartezeit ist vorbei, es wurde nicht gestartet' }]]);
+  dev.fireProgramExpired({ name: 'Tumbler', reason: 'Automatik abgelaufen: die Startzeit ist vorbei, es wurde nicht gestartet' });
+  assert.deepEqual(homey.fired, [['ems_program_expired', { name: 'Tumbler', reason: 'Automatik abgelaufen: die Startzeit ist vorbei, es wurde nicht gestartet' }]]);
 });
 
 test('Flow-Karten für Programm-Geräte und Module: Dateien vollständig (de/en), Gerät und Auswahlfeld vorhanden, in app.js registriert', () => {
@@ -403,6 +403,7 @@ test('Flow-Karten für Programm-Geräte und Module: Dateien vollständig (de/en)
   const cards = [
     ['actions', 'ems_program_start', ['device', 'consumer']],
     ['actions', 'ems_program_arm', ['device', 'consumer', 'mode', 'wait']],
+    ['actions', 'ems_program_start_at', ['device', 'consumer', 'time']],
     ['actions', 'ems_module_pause', ['device', 'module', 'mode']],
     ['actions', 'ems_module_start', ['device', 'module']],
     ['conditions', 'ems_program_armed', ['device', 'consumer']],

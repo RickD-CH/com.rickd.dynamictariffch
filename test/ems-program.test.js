@@ -4,7 +4,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { normalizeProgram, decideProgram, windowOf } = require('../lib/ems/planner/program');
+const {
+  normalizeProgram, decideProgram, startOptions, pickStart, nextLocalTime,
+} = require('../lib/ems/planner/program');
 const { fromLocal } = require('../lib/time');
 
 const TZ = 'Europe/Zurich';
@@ -17,15 +19,14 @@ function slots(from, to, priceAt) {
   return out;
 }
 
-test('normalizeProgram: Grenzen und Standardwerte, ungültige Fensterzeit fällt zurück', () => {
+test('normalizeProgram: Grenzen und Standardwerte; Wartezeit und «frühestens ab» gibt es nicht mehr', () => {
   const p = normalizeProgram({
-    maxWaitH: 99, durationH: 0, minSurplusW: -5, windowFrom: 'kaputt',
+    maxWaitH: 99, durationH: 0, minSurplusW: -5, windowFrom: '18:00',
   });
-  assert.equal(p.maxWaitH, 12);
   assert.equal(p.durationH, 0.5);
   assert.equal(p.minSurplusW, 0);
-  assert.equal(p.windowFrom, '', 'ungültig: leer (sofort ab dem Einschalten)');
-  assert.equal(normalizeProgram({ windowFrom: '18:30' }).windowFrom, '18:30');
+  assert.equal('maxWaitH' in p, false);
+  assert.equal('windowFrom' in p, false);
   assert.equal(normalizeProgram({}).enabled, false);
 });
 
@@ -78,80 +79,92 @@ test('Überschuss fällt zwischenzeitlich weg: Uhr beginnt neu', () => {
   assert.equal(r.start, false, 'okSince wurde zurückgesetzt, erst wieder 5 Minuten nötig');
 });
 
-test('Vor dem Zeitfenster: warten, auch ohne PV und ohne Preise', () => {
-  const p = normalizeProgram({ windowFrom: '18:00', maxWaitH: 4 });
+test('Vor der gewählten Zeit: warten, der Grund nennt Zeit und Durchschnittspreis', () => {
+  const p = normalizeProgram({ durationH: 1 });
+  const all = slots(at(12), at(20), (t) => (t >= at(15) && t < at(16) ? 12 : 30));
+  const st = { programArmed: true, armedAt: at(12), startAt: at(15) };
   const r = decideProgram({
-    cfg: p, st: { programArmed: true }, remoteValue: null, doorValue: null, exportW: 0, slots: [], nowMs: at(12), tz: TZ,
+    cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(12), tz: TZ,
   });
   assert.equal(r.start, false);
-  assert.match(r.reason, /Zeitfenster ab 18:00/);
+  assert.equal(r.reason, 'wartet auf PV-Überschuss oder die gewählte Zeit (15:00, Ø 12.0 Rp.)');
+  assert.equal(r.deadlineMs, at(15));
 });
 
-test('Im Zeitfenster: startet am Anfang des günstigsten Blocks der Programmdauer (nicht in der einzelnen billigsten Viertelstunde)', () => {
-  const p = normalizeProgram({ windowFrom: '18:00', maxWaitH: 4, durationH: 1 });
-  const all = slots(at(18), at(23), (t) => (t >= at(20, 30) && t < at(21, 30) ? 8 : 25));
-  let r = decideProgram({
-    cfg: p, st: { programArmed: true }, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(18), tz: TZ,
+test('Startet zur gewählten Zeit, auch wenn eine andere günstiger wäre', () => {
+  const p = normalizeProgram({ durationH: 1 });
+  const all = slots(at(18), at(23), (t) => (t >= at(20) && t < at(21) ? 40 : 8));
+  const st = { programArmed: true, armedAt: at(18), startAt: at(20) };
+  const run = (nowMs) => decideProgram({
+    cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs, tz: TZ,
   });
-  assert.equal(r.start, false, 'der günstigste Block beginnt erst um 20:30');
-  assert.equal(r.plannedStartMs, at(20, 30));
-  assert.match(r.reason, /20:30-21:30, Ø 8\.0 Rp\./);
-  const st2 = { programArmed: true };
-  r = decideProgram({
-    cfg: p, st: st2, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(20, 30), tz: TZ,
-  });
+  assert.equal(run(at(19, 45)).start, false);
+  const r = run(at(20));
   assert.equal(r.start, true);
-  assert.match(r.reason, /günstigster 1-h-Block/);
-  assert.equal(st2.programStartedAt, at(20, 30));
+  assert.equal(r.reason, 'Start: gewählte Zeit erreicht (20:00, Ø 40.0 Rp.)');
+  assert.equal(st.programStartedAt, at(20));
+  assert.equal(st.programArmed, false);
 });
 
-test('Block statt Einzel-Slot: eine einzelne billige Viertelstunde mitten in teuren Stunden gewinnt nicht gegen einen durchgehend günstigen 3-h-Block', () => {
-  const p = normalizeProgram({ windowFrom: '18:00', maxWaitH: 4, durationH: 3 });
-  // 19:00 eine Viertelstunde für 1 Rp., sonst 30; ab 21:00 für 3 Stunden durchgehend 10 Rp. (der Block darf über das Fensterende 22:00 hinausreichen)
-  const all = slots(at(18), at(18) + 8 * 3600000, (t) => (t === at(19) ? 1 : (t >= at(21) && t < at(21) + 3 * 3600000 ? 10 : 30)));
-  const early = decideProgram({
-    cfg: p, st: { programArmed: true }, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(19), tz: TZ,
-  });
-  assert.equal(early.start, false, 'um 19:00 nicht starten, obwohl die Viertelstunde dort am billigsten ist');
-  assert.equal(early.plannedStartMs, at(21));
-  const st = { programArmed: true };
-  const on = decideProgram({
-    cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(21), tz: TZ,
-  });
-  assert.equal(on.start, true);
-  assert.match(on.reason, /21:00-00:00, Ø 10\.0 Rp\./);
+test('startOptions: nächste 12 volle Stunden mit Durchschnitt über die Programmdauer, die günstigste markiert', () => {
+  // eine einzelne billige Viertelstunde um 19:00 zählt wenig, der durchgehend günstige Block ab 21:00 gewinnt
+  const all = slots(at(18), at(18) + 9 * 3600000, (t) => (t === at(19) ? 1 : (t >= at(21) && t < at(24) ? 10 : 30)));
+  const o = startOptions(all, at(18, 20), 3);
+  assert.equal(o.length, 12);
+  assert.equal(o[0].start, at(19), 'die nächste volle Stunde');
+  assert.equal(o[11].start, at(19) + 11 * 3600000);
+  assert.equal(o.filter((x) => x.best).length, 1);
+  assert.equal(o.find((x) => x.best).start, at(21));
+  assert.equal(o.find((x) => x.best).avg, 10);
+  assert.equal(o.find((x) => x.start === at(24)).avg, 30);
+  assert.equal(o[11].avg, null, 'Preise nicht vollständig bekannt');
+  assert.equal(pickStart(all, at(18, 20), 3), at(21));
+  assert.equal(pickStart(all, at(18, 20), 3, 2), at(20), 'nur innerhalb von 2 Stunden gesucht (20:00-23:00 ist günstiger als 19:00)');
+  assert.equal(pickStart([], at(18, 20), 3), null);
+  assert.equal(startOptions(slots(at(18), at(24), () => 20), at(18, 20), 1).find((x) => x.best).start, at(19), 'Gleichstand: die frühere');
 });
 
-test('Block: unvollständige Preise (Block nicht bis zum Ende bekannt) zählen nicht; ohne vollständigen Block wird gewartet, die Frist bleibt das Sicherheitsnetz', () => {
-  const p = normalizeProgram({ windowFrom: '18:00', maxWaitH: 4, durationH: 3 });
-  const short = slots(at(18), at(20), () => 10); // nur 2 h Preise, ein 3-h-Block passt nirgends
-  const r = decideProgram({
-    cfg: p, st: { programArmed: true }, remoteValue: null, doorValue: null, exportW: 0, slots: short, nowMs: at(18), tz: TZ,
-  });
-  assert.equal(r.start, false);
-  assert.match(r.reason, /Preise für das Zeitfenster/);
-  const net = decideProgram({
-    cfg: p, st: { programArmed: true }, remoteValue: null, doorValue: null, exportW: 0, slots: short, nowMs: at(22), tz: TZ,
-  });
-  assert.equal(net.start, true, 'Frist: Sicherheitsnetz');
+test('nextLocalTime: heute, sonst morgen; ungültige Eingabe ergibt null', () => {
+  assert.equal(nextLocalTime(at(18), '20:30', TZ), at(20, 30));
+  assert.equal(nextLocalTime(at(18), '02:00', TZ), at(26));
+  assert.equal(nextLocalTime(at(18, 0) + 20000, '18:00', TZ), at(18), 'Flow genau zur Uhrzeit: jetzt, nicht morgen');
+  assert.equal(nextLocalTime(at(18), '7:15', TZ), at(31, 15));
+  assert.equal(nextLocalTime(at(18), '25:00', TZ), null);
+  assert.equal(nextLocalTime(at(18), '', TZ), null);
 });
 
-test('Block: bei gleichem Preis der früheste; der Start liegt im Zeitfenster, auch wenn es danach noch günstiger wird', () => {
+test('Ohne gewählte Zeit nimmt die App einmal die günstigste Stunde und bleibt dabei', () => {
+  const p = normalizeProgram({ durationH: 1 });
+  const first = slots(at(12), at(24), (t) => (t >= at(16) && t < at(17) ? 10 : 30));
+  const st = { programArmed: true, armedAt: at(12, 5) };
+  const run = (nowMs, all) => decideProgram({
+    cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs, tz: TZ,
+  });
+  assert.equal(run(at(12, 5), first).deadlineMs, at(16));
+  assert.equal(st.startAt, at(16));
+  const later = slots(at(12), at(24), (t) => (t >= at(14) && t < at(15) ? 1 : 30));
+  assert.equal(run(at(13), later).deadlineMs, at(16), 'nicht neu gesucht');
+  assert.equal(run(at(16), later).start, true);
+});
+
+test('Ohne Preise bleibt die Zeit offen; nach Ablauf der Stunden startet sie trotzdem', () => {
+  const p = normalizeProgram({ durationH: 3 });
+  const st = { programArmed: true, armedAt: at(10), armWaitH: 2 };
+  const run = (nowMs) => decideProgram({
+    cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: [], nowMs, tz: TZ,
+  });
+  const waiting = run(at(10));
+  assert.equal(waiting.start, false);
+  assert.equal(waiting.reason, 'wartet auf PV-Überschuss oder Preise für die Startzeit');
+  assert.equal(run(at(12)).start, true);
+});
+
+test('cheapestBlock: bei gleichem Preis der früheste; der Start liegt im Fenster, auch wenn es danach noch günstiger wird', () => {
   const { cheapestBlock } = require('../lib/ems/planner/program');
   const flat = slots(at(18), at(24), () => 20);
   assert.equal(cheapestBlock(flat, at(18), at(20) - Q, 1).start, at(18), 'Gleichstand: der früheste');
   const cheapLate = slots(at(18), at(24), (t) => (t >= at(21) ? 1 : 20));
   assert.equal(cheapestBlock(cheapLate, at(18), at(20) - Q, 1).start, at(18), 'ab 21:00 günstiger, aber der Start muss vor 20:00 liegen');
-});
-
-test('Frist erreicht (Fensterende): startet als Sicherheitsnetz, egal zu welchem Preis', () => {
-  const p = normalizeProgram({ windowFrom: '18:00', maxWaitH: 4 });
-  const all = slots(at(18), at(23), () => 45); // überall teuer
-  const r = decideProgram({
-    cfg: p, st: { programArmed: true }, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(22), tz: TZ,
-  });
-  assert.equal(r.start, true);
-  assert.match(r.reason, /maximale Wartezeit/);
 });
 
 test('Nach dem Start: Abkühlpause für die übliche Dauer (durationH), kein Takten bei neuem PV-Überschuss', () => {
@@ -190,66 +203,42 @@ test('Kein Tages-Limit: nach Ablauf der Abkühlpause (durationH) darf das Gerät
   assert.equal(rearmed.start, true, 'nach 2 Stunden (durationH) und erneutem Einschalten ist ein weiterer Lauf am selben Tag möglich');
 });
 
-test('Automatik gilt über Mitternacht: abends eingeschaltet, startet sie im günstigsten Block um 04:00 (Wartezeit 8 h, vom Einschalten an gerechnet)', () => {
-  const p = normalizeProgram({
-    maxWaitH: 4, durationH: 1, minSurplusW: 2000, startSustainS: 0,
+test('Automatik gilt über Mitternacht: abends 04:00 gewählt, startet dann', () => {
+  const p = normalizeProgram({ durationH: 1, startSustainS: 0 });
+  const st = { programArmed: true, armedAt: at(22), startAt: at(28) };
+  const run = (nowMs) => decideProgram({
+    cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: [], nowMs, tz: TZ,
   });
-  const st = { programArmed: true, armedAt: at(22), armWaitH: 8 };
-  const day1 = (h, m = 0) => at(22) + ((h * 60 + m) - 22 * 60) * 60000; // h in [22, 30): 30 = 06:00 am nächsten Tag
-  const all = slots(at(22), at(22) + 9 * 3600000, (t) => (t >= day1(28) && t < day1(29) ? 5 : 20)); // 04:00-05:00 günstig
-  const evening = decideProgram({
-    cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(23), tz: TZ,
-  });
-  assert.equal(evening.start, false);
-  assert.equal(evening.plannedStartMs, day1(28));
-  assert.equal(evening.deadlineMs, at(22) + 8 * 3600000, 'Start spätestens um 06:00');
+  assert.equal(run(at(23)).start, false);
+  assert.equal(run(at(25)).start, false);
   assert.equal(st.programArmed, true);
-  const morning = decideProgram({
-    cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: day1(28), tz: TZ,
-  });
-  assert.equal(morning.start, true, 'nach Mitternacht bleibt die Automatik an und startet im günstigen Block');
-  assert.match(morning.reason, /günstigster 1-h-Block/);
-  assert.equal(st.programArmed, false, 'der Lauf beendet die Automatik');
+  const r = run(at(28));
+  assert.equal(r.start, true);
+  assert.equal(r.reason, 'Start: gewählte Zeit erreicht (04:00)');
 });
 
-test('Das Fenster beginnt beim Einschalten (mittags startet es nicht erst um 18:00); «frühestens ab» schiebt den Beginn nach hinten', () => {
-  const noon = normalizeProgram({ maxWaitH: 4 });
-  assert.deepEqual(windowOf(noon, at(12, 30), TZ, { armedAt: at(12, 30) }), { fromMs: at(12, 30), toMs: at(16, 30) });
-  const evening = normalizeProgram({ windowFrom: '18:00', maxWaitH: 4 });
-  assert.deepEqual(windowOf(evening, at(12), TZ, { armedAt: at(12) }), { fromMs: at(18), toMs: at(22) }, 'frühestens ab 18:00');
-  assert.deepEqual(windowOf(evening, at(20), TZ, { armedAt: at(20) }), { fromMs: at(20), toMs: at(20) + 4 * 3600000 }, 'schon nach 18:00: sofort');
-  assert.equal(windowOf(noon, at(12), TZ, { armedAt: at(12), armWaitH: 8 }).toMs, at(20), 'die im Widget gewählte Wartezeit gilt');
-});
-
-test('Jeder automatische Start beendet die Automatik (Überschuss, günstiger Block, Frist) und der manuelle ebenfalls; für den nächsten Lauf wieder einschalten', () => {
-  const base = (over) => normalizeProgram({
-    maxWaitH: 4, durationH: 1, minSurplusW: 2000, startSustainS: 0, ...over,
-  });
-  const run = (p, st, o) => decideProgram({
+test('Jeder Start beendet die Automatik (Überschuss, gewählte Zeit) und der manuelle ebenfalls; für den nächsten Lauf wieder einschalten', () => {
+  const p = normalizeProgram({ durationH: 1, minSurplusW: 2000, startSustainS: 0 });
+  const run = (st, o) => decideProgram({
     cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: [], nowMs: at(12), tz: TZ, ...o,
   });
-  const a = { programArmed: true, armedAt: at(12) };
-  assert.equal(run(base(), a, { exportW: 3000 }).start, true);
-  assert.equal(a.programArmed, false, 'Überschuss-Start');
-  const b = { programArmed: true, armedAt: at(12) };
-  assert.equal(run(base(), b, { slots: slots(at(12), at(18), (t) => (t === at(12) ? 3 : 20)), nowMs: at(12) }).start, true);
-  assert.equal(b.programArmed, false, 'Block-Start');
-  const c = { programArmed: true, armedAt: at(12) };
-  assert.equal(run(base(), c, { slots: slots(at(12), at(18), () => 30), nowMs: at(16) }).start, true);
-  assert.equal(c.programArmed, false, 'Frist');
-  const d = { programArmed: true, armedAt: at(12) };
-  assert.equal(run(base(), d, { forceNow: true }).start, true);
+  const a = { programArmed: true, armedAt: at(12), startAt: at(16) };
+  assert.equal(run(a, { exportW: 3000 }).start, true, 'PV-Überschuss startet vor der gewählten Zeit');
+  assert.equal(a.programArmed, false);
+  assert.equal(a.startAt, null);
+  const c = { programArmed: true, armedAt: at(12), startAt: at(16) };
+  assert.equal(run(c, { nowMs: at(16) }).start, true);
+  assert.equal(c.programArmed, false, 'gewählte Zeit');
+  const d = { programArmed: true, armedAt: at(12), startAt: at(16) };
+  assert.equal(run(d, { forceNow: true }).start, true);
   assert.equal(d.programArmed, false, 'manueller Start');
-  // zweiter Lauf am selben Tag: einschalten, Abkühlpause (1 h) abwarten, wieder Überschuss
   d.programArmed = true; d.armedAt = at(14);
-  assert.equal(run(base(), d, { exportW: 3000, nowMs: at(14) }).start, true, 'zweiter Lauf am selben Tag');
+  assert.equal(run(d, { exportW: 3000, nowMs: at(14) }).start, true, 'zweiter Lauf am selben Tag');
 });
 
-test('Automatik verfällt, wenn die Wartezeit samt Nachfrist (1 h) ohne Start vorbei ist; vorher bleibt sie auch bei nicht bereiter Maschine an', () => {
-  const p = normalizeProgram({
-    maxWaitH: 2, stateCapability: 'measure_applianceState', stateIdleValue: 'Idle',
-  });
-  const st = { programArmed: true, armedAt: at(12) };
+test('Automatik verfällt, wenn die Startzeit samt Nachfrist (1 h) ohne Start vorbei ist; vorher bleibt sie auch bei nicht bereiter Maschine an', () => {
+  const p = normalizeProgram({ stateCapability: 'measure_applianceState', stateIdleValue: 'Idle' });
+  const st = { programArmed: true, armedAt: at(12), startAt: at(14) };
   const run = (nowMs) => decideProgram({
     cfg: p, st, remoteValue: null, doorValue: null, stateValue: 'Running', exportW: 0, slots: [], nowMs, tz: TZ,
   });
@@ -257,7 +246,7 @@ test('Automatik verfällt, wenn die Wartezeit samt Nachfrist (1 h) ohne Start vo
   assert.equal(st.programArmed, true, 'noch in der Nachfrist');
   const expired = run(at(15, 1));
   assert.equal(expired.disarmed, true);
-  assert.match(expired.reason, /Automatik abgelaufen/);
+  assert.equal(expired.reason, 'Automatik abgelaufen: die Startzeit ist vorbei, es wurde nicht gestartet');
   assert.equal(st.programArmed, false);
   assert.equal(st.armedAt, null);
 });
@@ -302,8 +291,6 @@ function makeRunner({
         enabled: true,
         minSurplusW: 2000,
         startSustainS: 0,
-        windowFrom: '18:00',
-        maxWaitH: 4,
         remoteCapability: 'measure_remoteControl',
         remoteOkValue: 'Enabled',
         doorCapability: 'measure_doorState',
@@ -516,21 +503,18 @@ test('Runner: forceProgramStart löst einen manuellen Start aus, unabhängig von
   assert.equal(runner.consumerCurrent[0].blocked, null);
 });
 
-test('deadlineMs/blocked: immer das heutige Fensterende, auch beim Warten oder bei einer Sperre', () => {
-  const p = normalizeProgram({
-    windowFrom: '18:00', maxWaitH: 4, doorCapability: 'measure_doorState', doorOkValue: 'Closed',
+test('deadlineMs/blocked: die geplante Startzeit, auch beim Warten oder bei einer Sperre', () => {
+  const p = normalizeProgram({ doorCapability: 'measure_doorState', doorOkValue: 'Closed' });
+  const run = (st, doorValue) => decideProgram({
+    cfg: p, st, remoteValue: null, doorValue, exportW: 0, slots: [], nowMs: at(10), tz: TZ,
   });
-  const { toMs } = windowOf(p, at(10), TZ);
-  const waiting = decideProgram({
-    cfg: p, st: { programArmed: true }, remoteValue: null, doorValue: 'Closed', exportW: 0, slots: [], nowMs: at(10), tz: TZ,
-  });
-  assert.equal(waiting.deadlineMs, toMs);
+  const waiting = run({ programArmed: true, armedAt: at(10), startAt: at(15) }, 'Closed');
+  assert.equal(waiting.deadlineMs, at(15));
   assert.equal(waiting.blocked, null);
-  const doorOpen = decideProgram({
-    cfg: p, st: {}, remoteValue: null, doorValue: 'Open', exportW: 0, slots: [], nowMs: at(10), tz: TZ,
-  });
+  const doorOpen = run({ programArmed: true, armedAt: at(10), startAt: at(15) }, 'Open');
   assert.equal(doorOpen.blocked, 'door');
-  assert.equal(doorOpen.deadlineMs, toMs);
+  assert.equal(doorOpen.deadlineMs, at(15));
+  assert.equal(run({}, 'Open').deadlineMs, null, 'ohne Automatik keine Zeit');
 });
 
 test('Runner: «läuft» (isOn) nur innerhalb der üblichen Programmdauer, danach nicht mehr für immer an', async () => {
@@ -568,26 +552,25 @@ async function withFixedNow(ms, fn) {
   }
 }
 
-test('Runner: setProgramArmed merkt Einschaltzeit und gewählte Wartezeit (1 bis 12 h), ohne Angabe gilt die Standard-Wartezeit; Ausschalten räumt auf', () => withFixedNow(at(19) + 5000, async () => {
+test('Runner: setProgramArmed merkt die gewählte Zeit (oder die Suchstunden 1 bis 12); Ausschalten räumt auf', () => withFixedNow(at(19) + 5000, async () => {
   const { runner } = makeRunner({ armed: false, gridW: 0 });
   await runner.tickCharger(at(19));
-  runner.setProgramArmed('gwa', true, 8);
+  runner.setProgramArmed('gwa', true, null, at(23));
   const st = runner.consumerStates.get('gwa');
   assert.equal(st.programArmed, true);
-  assert.equal(st.armWaitH, 8);
-  assert.ok(Number.isFinite(st.armedAt));
+  assert.equal(st.startAt, at(23));
   await runner.tickCharger(at(19) + 5000);
   const row = runner.consumerCurrent[0];
   assert.equal(row.armed, true);
-  assert.equal(row.armWaitH, 8);
-  assert.equal(row.deadlineMs, st.armedAt + 8 * 3600000, 'Start spätestens 8 h nach dem Einschalten');
+  assert.equal(row.startAt, at(23));
+  assert.equal(row.deadlineMs, at(23));
   runner.setProgramArmed('gwa', true, 99);
   assert.equal(st.armWaitH, 12, 'auf 12 h begrenzt');
-  runner.setProgramArmed('gwa', true);
-  assert.equal(st.armWaitH, null, 'ohne Angabe: Standard-Wartezeit des Geräts');
+  assert.equal(st.startAt, null, 'ohne Zeit: die App wählt beim nächsten Lauf');
   runner.setProgramArmed('gwa', false);
   assert.equal(st.programArmed, false);
   assert.equal(st.armedAt, null);
+  assert.equal(st.startAt, null);
 }));
 
 test('Runner: läuft die Automatik ohne Start ab, wird der Rückruf «Automatik abgelaufen» einmal aufgerufen und der Startversuch bleibt aus', () => withFixedNow(at(19), async () => {
@@ -691,16 +674,14 @@ test('Lief das Gerät schon beim Einschalten der Automatik (nie bereit gesehen),
   assert.ok(!r.disarmed);
 });
 
-test('Standard-Wartezeit ist 8 Stunden, ohne «frühestens ab» zählt sie ab dem Einschalten (mittags einschalten, bis abends den günstigsten Block)', () => {
+test('Ohne Angabe sucht die Automatik in den nächsten 12 Stunden (mittags einschalten, günstig am Nachmittag)', () => {
   const p = normalizeProgram({});
-  assert.equal(p.maxWaitH, 8);
-  assert.equal(p.windowFrom, '');
-  assert.deepEqual(windowOf(p, at(13, 15), TZ, { armedAt: at(13, 15) }), { fromMs: at(13, 15), toMs: at(21, 15) });
-  const all = slots(at(13), at(24), (t) => (t >= at(15) && t < at(18) ? 10 : 30)); // 15-18 Uhr günstig
+  const all = slots(at(13), at(24), (t) => (t >= at(15) && t < at(18) ? 10 : 30));
   const st = { programArmed: true, armedAt: at(13, 15) };
   const r = decideProgram({
     cfg: p, st, remoteValue: null, doorValue: null, exportW: 0, slots: all, nowMs: at(13, 15), tz: TZ,
   });
   assert.equal(r.start, false);
-  assert.equal(r.plannedStartMs, at(15), 'günstigster Block über Mittag/Nachmittag, nicht erst am Abend');
+  assert.equal(r.deadlineMs, at(15));
 });
+

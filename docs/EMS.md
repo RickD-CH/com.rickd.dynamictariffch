@@ -393,10 +393,7 @@ Warum: Solange das andere EMS die echte Batterie steuert, sieht unser Planer der
   ein einziger Start-Befehl statt Dauerschalten. `mode === 'program'`, reine Logik in
   `lib/ems/planner/program.js` (`decideProgram`), läuft in `EmsRunner._runProgram` statt `evaluateConsumer`
   (kein Ein/Aus, kein Akku-/Feuchte-Block).
-- **Ablauf pro Tag:** genug PV-Überschuss (`minSurplusW`, `startSustainS` am Stück) startet sofort. Sonst gilt ab dem Einschalten der Automatik (frühestens `windowFrom`, falls gesetzt) ein Zeitfenster von `maxWaitH` Stunden (Standard 8 h; im Widget pro Lauf wählbar): darin wird der **günstigste zusammenhängende Block der Programmdauer**
-  (`durationH`, Standard 3 h) gewählt (siehe unten), am Fensterende wird notfalls gestartet (Preis-Sicherheitsnetz, egal zu welchem
-  Preis). Höchstens einmal pro Tag (`st.programDay`/`st.programStartedAt`, übersteht einen Neustart der App). Das Gerät managt seine
-  Laufzeit selbst; `durationH` bestimmt die Blocklänge der Preiswahl und die Abkühlpause.
+- **Ablauf:** genug PV-Überschuss (`minSurplusW`, `startSustainS` am Stück) startet sofort, sonst zur **gewählten Startzeit** (siehe unten «Startzeit wählen»). `durationH` (Standard 3 h) bestimmt den Durchschnittspreis je Startzeit und die Abkühlpause; das Gerät managt seine Laufzeit selbst.
 - **Fernbedienung-Capability (`remoteCapability`/`remoteOkValue`):** zwingende Voraussetzung bei manchen Geräten
   (z. B. Electrolux Geschirrspüler: ohne «Fernbedienung» auf `Enabled` kommt gar kein Befehl an). Blockiert den
   Start unabhängig von allem anderen, wenn gesetzt und nicht erfüllt. Ohne Auswahl keine Prüfung (Warnung in der
@@ -411,6 +408,8 @@ Warum: Solange das andere EMS die echte Batterie steuert, sieht unser Planer der
 
 ## Programm starten: günstigster Block statt günstigster Viertelstunde (14.11.2026)
 
+**Abgelöst am 13.12.2026** durch «Startzeit wählen» (unten); die Fensterregeln gelten nicht mehr.
+
 - Der Preisfallback wählt den **günstigsten zusammenhängenden Block** von `durationH` Stunden (Durchschnittspreis). Vorher zählte nur die einzelne
   billigste Viertelstunde, das Programm lief dann womöglich in teuren Stunden weiter.
 - Der **Start** des Blocks muss im Zeitfenster liegen (`windowFrom` bis `windowFrom` + `maxWaitH`), der Block darf über das Fensterende hinausreichen.
@@ -422,6 +421,8 @@ Warum: Solange das andere EMS die echte Batterie steuert, sieht unser Planer der
   Die App verschiebt den Start der Maschine nicht selbst.
 
 ## Programm starten: Automatik gilt für einen Lauf (14.11.2026)
+
+Wartezeit und «frühestens ab» sind seit dem 13.12.2026 durch die gewählte Startzeit ersetzt; «ein Lauf» gilt weiter.
 
 Ersetzt die früheren Regeln «Automatik bis Mitternacht» und «Zeitplan-Starts höchstens einmal pro Tag».
 
@@ -942,3 +943,15 @@ Die Einstellungen speichern Geräte-IDs, Capability-Namen und Flow-IDs. Wird ein
 Ablauf: Der `EmsController` prüft 5 s nach jeder Konfigurationsänderung und danach alle 10 Minuten, solange das EMS aktiv ist (`checkRefs`); das Ergebnis liegt für die Widgets im Speicher. Kann die Prüfung nicht lesen, bleibt das letzte Ergebnis (`ok: false`), die App behauptet dann nicht «alles in Ordnung». Routen: `GET /ems/ref-check` (`?fresh=1` prüft sofort), `POST /ems/ref-clear` (`{key}`).
 
 Anzeige: **Widgets** «Plan» (eine Zeile «Gelöscht: …», rot bei Zähler, Batterie oder Wallbox) und «Verbraucher» (Liste mit Hinweis auf die Einstellungen); **Einstellungen** (Kasten oben in der Einrichtung mit «Verweis entfernen», rotes Abzeichen an der betroffenen Zeile, Zusammenfassung «Gerät gelöscht» statt der Geräte-ID). Tests: `test/ems-ref-check.test.js`, `ems-ref-controller.test.js`, `ems-ref-ui.test.js`, `widgets-refs-render.test.js`.
+
+## Programm starten: Startzeit wählen (13.12.2026)
+
+Ersetzt die Wartezeit (1 bis 12 h), «Preis-Start frühestens ab» und die laufende Suche nach dem günstigsten Block: Der Nutzer wählt die Zeit selbst.
+
+- **Widget «Verbraucher»:** Der Knopf «Zeit» klappt die nächsten 12 vollen Stunden auf, je mit dem Durchschnittspreis über die Programmdauer (inkl. MWST), die günstigste mit ★
+  (`startOptions`). Antippen schaltet die Automatik mit dieser Startzeit ein. Unbekannte Preise: «–», die Zeit bleibt wählbar.
+- **Start:** zur gewählten Zeit, oder früher bei PV-Überschuss. Fernbedienung, Tür und Status müssen passen; sonst gilt die Planung noch 1 Stunde und verfällt dann.
+- **«Auto» ohne Zeit** (Schalter oder ältere Flow-Karte, dort «innert x h»): nimmt **einmal** die günstigste dieser Stunden (`pickStart`) und zeigt sie an. Ohne Preise bleibt sie
+  offen und startet nach Ablauf der Stunden.
+- **Flow-Karten:** neu «[Gerät] um [Uhrzeit] starten» (`ems_program_start_at`, das nächste Mal, dass es diese Zeit ist). «Automatik ein/aus» bleibt.
+- Die Planung wird wie bisher nicht gespeichert: nach einem Neustart der App ist die Automatik aus.
