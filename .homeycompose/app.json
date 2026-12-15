@@ -223,6 +223,10 @@
       "method": "post",
       "path": "/ems/run"
     },
+    "postEmsClearPvHistory": {
+      "method": "post",
+      "path": "/ems/pv-history/clear"
+    },
     "postEmsResetLedger": {
       "method": "post",
       "path": "/ems/reset-ledger"

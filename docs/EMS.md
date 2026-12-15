@@ -990,3 +990,31 @@ Eine Wahl mit drei Stufen, am Gerät Energiemanagement (`ems_charge_mode`, eigen
 
 Ohne eingerichtetes Auto plant «Automatik» nichts und lädt wie «Nur Überschuss»; das Widget sagt das. Die Schalter «Nur Solar»
 und «Sofort laden» im Widget entfallen, «Morgen nicht laden» bleibt. Der Schalter «Sofort laden» am Gerät und seine Flow-Karten bleiben.
+
+## PV-Verlauf je Viertelstunde (15.12.2026, Schritt 1 für eine Abschattungs-Erkennung)
+
+Anlass: Bei Wald oder Nachbarhaus im Südwesten bricht die Leistung im Winter am Nachmittag abrupt ein (am 15.12. von 3.3 kW um
+13:45 auf 0.45 kW um 14:00), die Prognose kennt den Horizont nicht und rechnet weiter mit voller Sonne (4.9 kWh prognostiziert,
+0.5 kWh gemessen).
+
+`lib/ems/PvHistory.js` zeichnet je abgeschlossener Viertelstunde auf: Prognose (kW, roh: ohne Korrekturfaktor und ohne
+Tages-Nachführung, `PvFeed.rawKwAt`) und gemessene Leistung (Mittel aus dem Planverlauf). **Opt-in** (`pv.history`, Standard aus,
+Schalter unter Solarprognose → «PV-Verlauf je Viertelstunde»). Je Tag `{ s, f[], a[] }` (92/96/100 Einträge), gespeichert nur der
+Teil mit Sonne (`o` = erster Index). 60 Tage roh (Speicher `pvHistory`), ältere Tage werden zu einem Tageswert
+`[Prognose kWh, gemessen kWh, Viertelstunden]` verdichtet (Speicher `pvDaily`, rund 30 Byte je Tag, 20 Jahre). Geschrieben höchstens alle
+30 Minuten und beim Beenden; die Einstellungen zeigen Tage und Grösse und haben einen Löschen-Knopf (`POST /ems/pv-history/clear`).
+Nur wenn die Solarleistung gemessen wird und eine frische Prognose da ist. Die Daten bleiben auf dem Homey.
+
+**Sonnenstand:** `sunPosition(ms, lat, lon)` in `lib/ems/SolarCurve.js` (NOAA-Näherung, Azimut ab Norden, Süden = 180°), Ort aus
+`homey.geolocation` (`PvFeed.geo()`). **Einbruch-Hinweis** (nur Anzeige, `PvHistory.findDrop`): erster Zeitpunkt, ab dem die Messung
+vier Viertelstunden lang unter 40 % des üblichen Verhältnisses Messung/Prognose des Tages liegt, nachdem sie davor bei mindestens 70 % lag;
+nur Viertelstunden ab 0.5 kW Prognose, mindestens 16 davon. Dazu Richtung und Höhe der Sonne.
+
+**Warum nicht in `/userdata`:** die Doku nennt es nur für Homey Pro, die Dateien sind über eine Adresse des Homey abrufbar, und zu
+Grösse, Update, Deinstallation und Backup steht nichts. Darum Einstellungen mit kompakter, abgeschnittener Form.
+
+**Noch nicht gebaut (Baustein 3 bis 5):** ein selbstlernendes Modell der Abschattung (Tabelle nach Sonnenstand, nach Jahreszeit getrennt, dauerhaft, nur beobachten, Korrektur erst nach Selbstprüfung wie bei der Plan-Genauigkeit, Sicherung in der Datensicherung). Es wird über Jahre lernen, Rohdaten braucht es dafür nicht dauerhaft. Anforderungen: Anforderungen aus der
+Besprechung: allgemein für alle Nutzer, **Opt-in (Standard aus)**, Standort aus der Homey-Einstellung (`homey.geolocation`,
+wie bei Sonnenaufgang/-untergang), Handeingabe als Alternative. Entweder gelernt (Verhältnis Messung/Prognose je Sonnenstand
+aus Richtung und Höhe, Median über mehrere Tage, nur Abschlag, kein Aufschlag) oder als einfache Einstellung («Sonne weg unter
+X° in Richtung Y»). Über die Sonnenhöhe löst sich die Wirkung im Frühling von selbst auf.

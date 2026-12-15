@@ -195,6 +195,10 @@ module.exports = {
     return homey.app.ems.testCommand(body && body.id);
   },
 
+  async postEmsClearPvHistory({ homey }) {
+    return homey.app.ems.clearPvHistory();
+  },
+
   async postEmsResetLedger({ homey }) {
     return homey.app.ems.resetLedger();
   },
