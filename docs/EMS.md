@@ -955,3 +955,38 @@ Ersetzt die Wartezeit (1 bis 12 h), «Preis-Start frühestens ab» und die laufe
   offen und startet nach Ablauf der Stunden.
 - **Flow-Karten:** neu «[Gerät] um [Uhrzeit] starten» (`ems_program_start_at`, das nächste Mal, dass es diese Zeit ist). «Automatik ein/aus» bleibt.
 - Die Planung wird wie bisher nicht gespeichert: nach einem Neustart der App ist die Automatik aus.
+
+## Fahrplan: keine einzelne Viertelstunde Pause beim Netzladen (14.12.2026)
+
+Laden, eine Viertelstunde halten, wieder laden spart ein paar Zehntel Rappen und kostet zwei Umschaltungen (Nächte 12.12. und
+15.12.2026). Der Fahrplan schliesst eine solche Lücke, wenn die Viertelstunde höchstens 1 Rp./kWh mehr kostet (`gapCloseRp`,
+keine Einstellung in der App): die Ladung der ersten Viertelstunde davor oder der letzten danach rückt in die Lücke. Läuft die
+Lücke schon, zählt die eben geladene Viertelstunde als «davor». Lücken, in denen die Batterie entlädt, bleiben unverändert.
+
+## Fahrplan: an der Reserve kein Hin und Her (14.12.2026)
+
+Liegt nur noch ein kleiner Rest über der Reserve, teilte der Planer ihn immer wieder der laufenden Viertelstunde zu, und die
+Batterie wechselte alle paar Minuten zwischen Halten und Entladen (13.12.). War die Reserve erreicht (`atReserve`), wird
+jetzt erst wieder entladen, wenn mindestens 0.5 kWh darüber liegen. Deckt die Sonne das Haus oder wird geladen, gilt das nicht.
+
+Nachtrag 15.12.: Wird bereits entladen, nutzt die Batterie den Rest über der Reserve am Stück (bis 0.1 kWh darüber) und hält
+erst dann; so bleibt nichts Teures liegen.
+
+## Fahrplan: winzige Reste beim Nachladen (15.12.2026)
+
+Fehlte beim Nachladen nur noch ein Rest unter 0.06 kWh, wurde er abgelehnt, und danach fiel die ganze Entladung der
+betreffenden Viertelstunde weg (mit dem schon ergänzten Laden war jedes kleinere Entladen «zu voll»). Jetzt werden auch
+kleine Reste nachgeladen, und wenn es nicht ganz reicht, werden Entladen und ergänztes Laden gemeinsam anteilig verkleinert.
+
+## Lademodus für das E-Auto (15.12.2026)
+
+Eine Wahl mit drei Stufen, am Gerät Energiemanagement (`ems_charge_mode`, eigener Reiter mit Listenauswahl), im Widget
+«Verbraucher» und per Flow (`ems_charge_mode_set`, Auslöser `ems_charge_mode_changed`):
+
+- **Automatik** (`auto`): PV-Überschuss, dazu günstige Viertelstunden bis zum Ziel aus Wochenplan oder «heute/morgen».
+- **Nur Überschuss** (`surplus`): entspricht «Netz nachladen» aus; das Ziel kann verfehlt werden.
+- **Sofort laden** (`now`): entspricht dem Schalter «Sofort laden» (inkl. Grenze «bis % / kWh»). Endet beim Abstecken, danach gilt
+  wieder der Modus davor.
+
+Ohne eingerichtetes Auto plant «Automatik» nichts und lädt wie «Nur Überschuss»; das Widget sagt das. Die Schalter «Nur Solar»
+und «Sofort laden» im Widget entfallen, «Morgen nicht laden» bleibt. Der Schalter «Sofort laden» am Gerät und seine Flow-Karten bleiben.

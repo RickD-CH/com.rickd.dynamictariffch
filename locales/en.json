@@ -137,7 +137,6 @@
     "target": "Target",
     "window": "Charging window",
     "needKwh": "{kwh} kWh left",
-    "chargeNow": "Charge now",
     "start": "Start now",
     "startedToday": "started today {time}",
     "planned": "planned for {time}",
@@ -162,8 +161,6 @@
     "dhwDelayed": "Delayed until {time} (PV first)",
     "sgStart": "Start SG Ready now",
     "dhwStart": "Heat hot water now",
-    "carSolarOnly": "Solar only",
-    "carSolarOnlyHint": "On: the car charges with solar power only, the cheapest tariff is ignored. Stays on until you switch it off.",
     "carTomorrowOff": "No charging tomorrow",
     "carTomorrowOffHint": "On: the car is not charged tomorrow (switch off to undo).",
     "remoteOff": "Remote control off",
@@ -177,7 +174,15 @@
     "autoOff": "Auto mode off: choose a time or switch on (takes the cheapest). Otherwise only manually with \"Start now\"",
     "autoLabel": "Auto",
     "timesHead": "Start at · avg Rp./kWh over {h} h · earlier on solar surplus",
-    "timesNa": "n/a: tomorrow’s prices from about 5 pm"
+    "timesNa": "n/a: tomorrow’s prices from about 5 pm",
+    "chargeMode": "Charge mode",
+    "modeAuto": "Automatic",
+    "modeSurplus": "Surplus only",
+    "modeNow": "Now",
+    "modeSurplusHint": "Solar power only, the target can be missed.",
+    "modeSurplusOnlyHint": "Solar power only.",
+    "modeNowHint": "Full power until you change it or unplug the car.",
+    "modeAutoNoCarHint": "No car set up yet: “Automatic” charges from surplus only for now."
   },
   "protocolWidget": {
     "loading": "Loading…",

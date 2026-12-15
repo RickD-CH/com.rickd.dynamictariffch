@@ -1,0 +1,66 @@
+{
+  "title": {
+    "en": "Set the charge mode",
+    "de": "Lademodus setzen",
+    "fr": "Définir le mode de charge",
+    "it": "Imposta la modalità di carica"
+  },
+  "titleFormatted": {
+    "en": "Set charge mode to [[mode]]",
+    "de": "Lademodus auf [[mode]] setzen",
+    "fr": "Mode de charge : [[mode]]",
+    "it": "Modalità di carica: [[mode]]"
+  },
+  "hint": {
+    "en": "Automatic: solar surplus and cheap hours up to the target. Surplus only: solar power only, the target can be missed. Charge now: full power until you change it or unplug the car.",
+    "de": "Automatik: PV-Überschuss und günstige Stunden bis zum Ziel. Nur Überschuss: nur Solarstrom, das Ziel kann verfehlt werden. Sofort laden: volle Leistung, bis du umschaltest oder das Auto absteckst.",
+    "fr": "Automatique : surplus solaire et heures bon marché jusqu’à l’objectif. Surplus seulement : uniquement le solaire, l’objectif peut être manqué. Charger maintenant : pleine puissance jusqu’au changement ou au débranchement.",
+    "it": "Automatico: surplus solare e ore economiche fino all’obiettivo. Solo surplus: solo energia solare, l’obiettivo può essere mancato. Ricarica subito: piena potenza finché non cambi o scolleghi l’auto."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=ems"
+    },
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": {
+        "en": "Mode",
+        "de": "Modus",
+        "fr": "Mode",
+        "it": "Modalità"
+      },
+      "values": [
+        {
+          "id": "auto",
+          "title": {
+            "en": "Automatic",
+            "de": "Automatik",
+            "fr": "Automatique",
+            "it": "Automatico"
+          }
+        },
+        {
+          "id": "surplus",
+          "title": {
+            "en": "Surplus only",
+            "de": "Nur Überschuss",
+            "fr": "Surplus seulement",
+            "it": "Solo surplus"
+          }
+        },
+        {
+          "id": "now",
+          "title": {
+            "en": "Charge now",
+            "de": "Sofort laden",
+            "fr": "Charger maintenant",
+            "it": "Ricarica subito"
+          }
+        }
+      ]
+    }
+  ]
+}

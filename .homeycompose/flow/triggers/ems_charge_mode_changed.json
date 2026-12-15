@@ -1,0 +1,39 @@
+{
+  "title": {
+    "en": "The charge mode changed",
+    "de": "Der Lademodus hat gewechselt",
+    "fr": "Le mode de charge a changé",
+    "it": "La modalità di carica è cambiata"
+  },
+  "hint": {
+    "en": "Fires when the charge mode changes, also when “Charge now” ends after unplugging.",
+    "de": "Wird ausgelöst, wenn der Lademodus wechselt, auch wenn «Sofort laden» nach dem Ausstecken endet.",
+    "fr": "Se déclenche quand le mode de charge change, aussi quand « Charger maintenant » se termine après le débranchement.",
+    "it": "Scatta quando cambia la modalità di carica, anche quando «Ricarica subito» termina dopo aver scollegato l’auto."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=ems"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "mode",
+      "type": "string",
+      "title": {
+        "en": "Charge mode",
+        "de": "Lademodus",
+        "fr": "Mode de charge",
+        "it": "Modalità di carica"
+      },
+      "example": {
+        "en": "Automatic",
+        "de": "Automatik",
+        "fr": "Automatique",
+        "it": "Automatico"
+      }
+    }
+  ]
+}

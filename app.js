@@ -168,6 +168,8 @@ class DynamicTariffApp extends Homey.App {
       .registerRunListener(async () => this.ems.getConfig().silent === true);
     this.homey.flow.getActionCard('ems_charge_now_set')
       .registerRunListener(async (args) => this.ems.setChargeNow(args.mode === 'on'));
+    this.homey.flow.getActionCard('ems_charge_mode_set')
+      .registerRunListener(async (args) => this.ems.setChargeMode(args.mode));
     this.homey.flow.getConditionCard('ems_charge_now_is_on')
       .registerRunListener(async () => this.ems.getConfig().charger.chargeNow === true);
     this.homey.flow.getActionCard('ems_backup_reserve_set')

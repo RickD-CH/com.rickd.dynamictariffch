@@ -10,7 +10,7 @@ const { translate, userLang } = require('../../lib/ems/reasons');
 // Alle Capabilities des Geräts in Anzeigereihenfolge. Fehlende werden beim Start ergänzt, damit ein
 // schon gekoppeltes Gerät nach einem Update die neuen Werte bekommt.
 const CAPABILITIES = [
-  'onoff', 'ems_charge_now', 'ems_backup_reserve', 'ems_mode', 'ems_status_text', 'ems_surplus', 'ems_released',
+  'onoff', 'ems_charge_now', 'ems_charge_mode', 'ems_backup_reserve', 'ems_mode', 'ems_status_text', 'ems_surplus', 'ems_released',
   'ems_pv_power', 'ems_house_power', 'ems_grid_power', 'ems_battery_power', 'ems_price',
   'ems_pv_today', 'ems_pv_tomorrow', 'ems_pv_now',
 ];
@@ -21,12 +21,18 @@ class EmsDevice extends Homey.Device {
       if (!this.hasCapability(cap)) await this.addCapability(cap).catch((err) => this.error(`Capability ${cap} ergänzen:`, err && err.message));
     }
     this._lastMode = this.getCapabilityValue('ems_mode');
+    this._lastChargeMode = this.getCapabilityValue('ems_charge_mode');
 
     this.registerCapabilityListener('onoff', async (value) => {
       this._ems().setEnabled(value === true);
     });
     this.registerCapabilityListener('ems_charge_now', async (value) => {
       await this._ems().setChargeNow(value === true);
+    });
+    this.registerCapabilityListener('ems_charge_mode', async (value) => {
+      this._lastChargeMode = value; // die eigene Wahl löst den Auslöser nicht doppelt aus
+      await this._ems().setChargeMode(value);
+      this._fireChargeMode(value);
     });
     this.registerCapabilityListener('ems_backup_reserve', async (value) => {
       await this._ems().setBackupReserve(value === true);
@@ -68,6 +74,12 @@ class EmsDevice extends Homey.Device {
     await this._set('ems_surplus', s.surplusW);
     await this._set('ems_charge_now', s.chargeNow);
     await this._set('ems_backup_reserve', s.backupReserve);
+    if (s.chargeMode) {
+      const switched = !!this._lastChargeMode && this._lastChargeMode !== s.chargeMode;
+      this._lastChargeMode = s.chargeMode;
+      await this._set('ems_charge_mode', s.chargeMode);
+      if (switched) this._fireChargeMode(s.chargeMode);
+    }
     // Messwerte und Prognose: nur setzen, was gerade vorliegt
     const values = {
       ems_released: s.releasedW,
@@ -91,6 +103,19 @@ class EmsDevice extends Homey.Device {
         .trigger(this, { mode: s.mode, status: s.text || '' })
         .catch((err) => this.error('Trigger ems_mode_changed:', err && err.message));
     }
+  }
+
+  /** Lademodus gewechselt (Auslöser mit dem Namen des Modus in der Sprache der Nutzerin). */
+  _fireChargeMode(mode) {
+    const names = {
+      auto: { en: 'Automatic', de: 'Automatik', fr: 'Automatique', it: 'Automatico' },
+      surplus: { en: 'Surplus only', de: 'Nur Überschuss', fr: 'Surplus seulement', it: 'Solo surplus' },
+      now: { en: 'Charge now', de: 'Sofort laden', fr: 'Charger maintenant', it: 'Ricarica subito' },
+    };
+    const name = (names[mode] && (names[mode][userLang(this.homey)] || names[mode].en)) || String(mode);
+    this.homey.flow.getDeviceTriggerCard('ems_charge_mode_changed')
+      .trigger(this, { mode: name })
+      .catch((err) => this.error('Trigger ems_charge_mode_changed:', err && err.message));
   }
 
   /** SG-Ready-Zustand gewechselt (normal, boost, forced). */

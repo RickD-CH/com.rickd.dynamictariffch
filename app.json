@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.rickd.dynamictariffch",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -567,6 +567,46 @@
           }
         ],
         "id": "ems_car_target_reached"
+      },
+      {
+        "title": {
+          "en": "The charge mode changed",
+          "de": "Der Lademodus hat gewechselt",
+          "fr": "Le mode de charge a changé",
+          "it": "La modalità di carica è cambiata"
+        },
+        "hint": {
+          "en": "Fires when the charge mode changes, also when “Charge now” ends after unplugging.",
+          "de": "Wird ausgelöst, wenn der Lademodus wechselt, auch wenn «Sofort laden» nach dem Ausstecken endet.",
+          "fr": "Se déclenche quand le mode de charge change, aussi quand « Charger maintenant » se termine après le débranchement.",
+          "it": "Scatta quando cambia la modalità di carica, anche quando «Ricarica subito» termina dopo aver scollegato l’auto."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ems"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Charge mode",
+              "de": "Lademodus",
+              "fr": "Mode de charge",
+              "it": "Modalità di carica"
+            },
+            "example": {
+              "en": "Automatic",
+              "de": "Automatik",
+              "fr": "Automatique",
+              "it": "Automatico"
+            }
+          }
+        ],
+        "id": "ems_charge_mode_changed"
       },
       {
         "title": {
@@ -2285,6 +2325,73 @@
       },
       {
         "title": {
+          "en": "Set the charge mode",
+          "de": "Lademodus setzen",
+          "fr": "Définir le mode de charge",
+          "it": "Imposta la modalità di carica"
+        },
+        "titleFormatted": {
+          "en": "Set charge mode to [[mode]]",
+          "de": "Lademodus auf [[mode]] setzen",
+          "fr": "Mode de charge : [[mode]]",
+          "it": "Modalità di carica: [[mode]]"
+        },
+        "hint": {
+          "en": "Automatic: solar surplus and cheap hours up to the target. Surplus only: solar power only, the target can be missed. Charge now: full power until you change it or unplug the car.",
+          "de": "Automatik: PV-Überschuss und günstige Stunden bis zum Ziel. Nur Überschuss: nur Solarstrom, das Ziel kann verfehlt werden. Sofort laden: volle Leistung, bis du umschaltest oder das Auto absteckst.",
+          "fr": "Automatique : surplus solaire et heures bon marché jusqu’à l’objectif. Surplus seulement : uniquement le solaire, l’objectif peut être manqué. Charger maintenant : pleine puissance jusqu’au changement ou au débranchement.",
+          "it": "Automatico: surplus solare e ore economiche fino all’obiettivo. Solo surplus: solo energia solare, l’obiettivo può essere mancato. Ricarica subito: piena potenza finché non cambi o scolleghi l’auto."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ems"
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "de": "Modus",
+              "fr": "Mode",
+              "it": "Modalità"
+            },
+            "values": [
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Automatic",
+                  "de": "Automatik",
+                  "fr": "Automatique",
+                  "it": "Automatico"
+                }
+              },
+              {
+                "id": "surplus",
+                "title": {
+                  "en": "Surplus only",
+                  "de": "Nur Überschuss",
+                  "fr": "Surplus seulement",
+                  "it": "Solo surplus"
+                }
+              },
+              {
+                "id": "now",
+                "title": {
+                  "en": "Charge now",
+                  "de": "Sofort laden",
+                  "fr": "Charger maintenant",
+                  "it": "Ricarica subito"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "ems_charge_mode_set"
+      },
+      {
+        "title": {
           "en": "Turn charge now on or off",
           "de": "Sofort laden ein- oder ausschalten",
           "fr": "Activer ou désactiver la charge immédiate",
@@ -3390,6 +3497,7 @@
       "capabilities": [
         "onoff",
         "ems_charge_now",
+        "ems_charge_mode",
         "ems_backup_reserve",
         "ems_mode",
         "ems_status_text",
@@ -3941,21 +4049,17 @@
           "method": "POST",
           "path": "/pause"
         },
-        "postCarSolarOnly": {
-          "method": "POST",
-          "path": "/car-solar-only"
-        },
         "postCarTomorrowOff": {
           "method": "POST",
           "path": "/car-tomorrow-off"
         },
-        "postCarChargeNow": {
-          "method": "POST",
-          "path": "/car-charge-now"
-        },
         "postArm": {
           "method": "POST",
           "path": "/arm"
+        },
+        "postCarMode": {
+          "method": "POST",
+          "path": "/car-mode"
         }
       },
       "id": "consumers",
@@ -4325,6 +4429,54 @@
       "uiComponent": "sensor",
       "insights": true,
       "icon": "/assets/capabilities/ems_battery.svg"
+    },
+    "ems_charge_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Charge mode",
+        "de": "Lademodus",
+        "fr": "Mode de charge",
+        "it": "Modalità di carica"
+      },
+      "desc": {
+        "en": "How the car is charged: automatic (solar surplus and cheap hours up to the target), surplus only, or immediately at full power.",
+        "de": "Wie das Auto geladen wird: Automatik (PV-Überschuss und günstige Stunden bis zum Ziel), nur Überschuss oder sofort mit voller Leistung.",
+        "fr": "Comment la voiture est chargée : automatique (surplus solaire et heures bon marché jusqu’à l’objectif), surplus seulement ou immédiatement à pleine puissance.",
+        "it": "Come viene caricata l’auto: automatico (surplus solare e ore economiche fino all’obiettivo), solo surplus o subito a piena potenza."
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/capabilities/ems_charge_now.svg",
+      "values": [
+        {
+          "id": "auto",
+          "title": {
+            "en": "Automatic",
+            "de": "Automatik",
+            "fr": "Automatique",
+            "it": "Automatico"
+          }
+        },
+        {
+          "id": "surplus",
+          "title": {
+            "en": "Surplus only",
+            "de": "Nur Überschuss",
+            "fr": "Surplus seulement",
+            "it": "Solo surplus"
+          }
+        },
+        {
+          "id": "now",
+          "title": {
+            "en": "Charge now",
+            "de": "Sofort laden",
+            "fr": "Charger maintenant",
+            "it": "Ricarica subito"
+          }
+        }
+      ]
     },
     "ems_charge_now": {
       "type": "boolean",

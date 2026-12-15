@@ -52,6 +52,9 @@
     .citem .cgrp { display: flex; align-items: center; gap: 8px; margin-left: auto; }
     .citem .sub { white-space: normal; }
     .citem .cctrl { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--cw-chip); border-radius: 8px; padding: 3px; margin: 8px 0 6px; }
+    .seg button { font: inherit; font-size: 11.5px; line-height: 1.2; padding: 6px 3px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--cw-text); cursor: pointer; }
+    .seg button.on { background: var(--cw-bg); border-color: var(--cw-border); font-weight: 600; }
     .car { padding-bottom: 10px; margin-bottom: 4px; border-bottom: 2px solid var(--cw-border); }
     .car .top { display: flex; align-items: baseline; gap: 8px; }
     .car .soc { font-size: 20px; font-weight: 700; }
@@ -128,16 +131,22 @@
       if (car.needKwh !== null) sub.push(esc(fill(Homey.__('consumersWidget.needKwh'), { kwh: car.needKwh })));
       if (car.connected && car.sharePct !== null && car.sharePct !== undefined) sub.push(esc(fill(Homey.__('consumersWidget.carShare'), { pct: car.sharePct })));
       var testChip = !car.live ? '<span class="chip">' + esc(Homey.__('consumersWidget.test')) + '</span>' : '';
+      var seg = '<div class="seg" role="group" aria-label="' + esc(Homey.__('consumersWidget.chargeMode')) + '">'
+        + [['auto', 'modeAuto'], ['surplus', 'modeSurplus'], ['now', 'modeNow']].map(function (m) {
+          var on = car.chargeMode === m[0];
+          return '<button type="button" data-mode="' + m[0] + '" aria-pressed="' + on + '"' + (on ? ' class="on"' : '') + '>' + esc(Homey.__('consumersWidget.' + m[1])) + '</button>';
+        }).join('') + '</div>';
+      // Erklärzeile: nur, wenn die Wahl eine Einschränkung hat (oder «Automatik» mangels Auto noch nichts plant)
+      var hintKey = car.chargeMode === 'surplus' ? (car.carReady ? 'modeSurplusHint' : 'modeSurplusOnlyHint')
+        : car.chargeMode === 'now' ? 'modeNowHint' : (car.carReady ? null : 'modeAutoNoCarHint');
       return '<div class="car">'
-        + '<div class="name" style="margin-bottom:3px"><span class="ic" style="width:18px;height:18px;background:none;color:var(--cw-muted)">' + icon('car') + '</span>' + esc(Homey.__('consumersWidget.car')) + '</div>'
+        + '<div class="name" style="margin-bottom:3px"><span class="ic" style="width:18px;height:18px;background:none;color:var(--cw-muted)">' + icon('car') + '</span>' + esc(Homey.__('consumersWidget.car')) + testChip + '</div>'
         + '<div class="top"><span class="soc">' + (car.soc === null ? '–' : car.soc + '%') + '</span><span class="badge">' + badge + '</span></div>'
+        + seg
+        + (hintKey ? '<div class="sub" style="white-space:normal">' + esc(Homey.__('consumersWidget.' + hintKey)) + '</div>' : '')
         + '<div class="sub" style="white-space:normal">' + esc(car.reason || '') + '</div>'
         + (sub.length ? '<div class="sub" style="white-space:normal">' + sub.join(' · ') + '</div>' : '')
-        // «Sofort laden» nur, wenn das Auto angesteckt ist (sonst gibt es nichts zu laden)
-        + (car.connected ? '<div class="item" style="padding:6px 0 0;border:none"><span class="body" style="font-weight:600">' + esc(Homey.__('consumersWidget.chargeNow')) + '</span>' + testChip
-          + '<label class="sw"><input type="checkbox" data-car="now"' + (car.chargeNow ? ' checked' : '') + '><span class="slider"></span></label></div>' : '')
-        + (car.controls ? '<div style="display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px">'
-          + carSwitch(Homey, 'solar', car.controls.solarOnly, 'consumersWidget.carSolarOnly', 'consumersWidget.carSolarOnlyHint')
+        + (car.controls ? '<div style="margin-top:8px">'
           + carSwitch(Homey, 'tomorrow', car.controls.tomorrowOff, 'consumersWidget.carTomorrowOff', 'consumersWidget.carTomorrowOffHint') + '</div>' : '')
         + '</div>';
     }
@@ -291,12 +300,18 @@
           Homey.api('POST', '/start-module', { module: b.getAttribute('data-mod') }).then(function () { load(Homey); }).catch(function () { b.disabled = false; });
         });
       });
+      root.querySelectorAll('button[data-mode]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.className === 'on') return;
+          root.querySelectorAll('button[data-mode]').forEach(function (x) { x.disabled = true; });
+          Homey.api('POST', '/car-mode', { mode: b.getAttribute('data-mode') }).then(function () { load(Homey); }).catch(function () { load(Homey); });
+        });
+      });
       root.querySelectorAll('input[data-car]').forEach(function (inp) {
         inp.addEventListener('change', function () {
           var on = inp.checked;
           inp.disabled = true;
-          var path = { solar: '/car-solar-only', tomorrow: '/car-tomorrow-off', now: '/car-charge-now' }[inp.getAttribute('data-car')];
-          Homey.api('POST', path, { on: on }).then(function () { load(Homey); }).catch(function () { inp.disabled = false; inp.checked = !on; });
+          Homey.api('POST', '/car-tomorrow-off', { on: on }).then(function () { load(Homey); }).catch(function () { inp.disabled = false; inp.checked = !on; });
         });
       });
       root.querySelectorAll('input[data-pause]').forEach(function (inp) {

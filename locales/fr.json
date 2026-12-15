@@ -137,7 +137,6 @@
     "target": "Objectif",
     "window": "Plage de charge",
     "needKwh": "encore {kwh} kWh",
-    "chargeNow": "Charger maintenant",
     "start": "Démarrer maintenant",
     "startedToday": "démarré aujourd’hui à {time}",
     "planned": "prévu à {time}",
@@ -162,8 +161,6 @@
     "dhwDelayed": "Retardé jusqu’à {time} (PV d’abord)",
     "sgStart": "Démarrer SG Ready maintenant",
     "dhwStart": "Chauffer l’eau chaude maintenant",
-    "carSolarOnly": "Solaire uniquement",
-    "carSolarOnlyHint": "Activé : la voiture ne se charge qu’avec le courant solaire, le tarif le plus bas est ignoré. Reste activé jusqu’à ce que vous le désactiviez.",
     "carTomorrowOff": "Pas de charge demain",
     "carTomorrowOffHint": "Activé : la voiture n’est pas chargée demain (désactiver pour annuler).",
     "remoteOff": "Télécommande désactivée",
@@ -177,7 +174,15 @@
     "autoOff": "Automatique désactivé : choisissez une heure ou activez (prend la moins chère). Sinon uniquement avec « Démarrer maintenant »",
     "autoLabel": "Auto",
     "timesHead": "Démarrage à · Ø Rp./kWh sur {h} h · plus tôt en cas de surplus PV",
-    "timesNa": "n/a : prix de demain dès 17 h environ"
+    "timesNa": "n/a : prix de demain dès 17 h environ",
+    "chargeMode": "Mode de charge",
+    "modeAuto": "Auto",
+    "modeSurplus": "Surplus seul",
+    "modeNow": "Immédiat",
+    "modeSurplusHint": "Solaire uniquement, l’objectif peut être manqué.",
+    "modeSurplusOnlyHint": "Solaire uniquement.",
+    "modeNowHint": "Pleine puissance jusqu’au changement ou au débranchement.",
+    "modeAutoNoCarHint": "Aucune voiture configurée : « Auto » ne charge pour l’instant que sur surplus."
   },
   "protocolWidget": {
     "loading": "Chargement…",

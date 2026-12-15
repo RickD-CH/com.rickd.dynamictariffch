@@ -42,12 +42,11 @@ module.exports = {
     });
   },
 
-  async postCarSolarOnly({ homey, body }) {
+  async postCarMode({ homey, body }) {
     return localized(homey, async () => {
       const ems = homey.app && homey.app.ems;
       if (!ems || !ems.hasDevice()) throw new Error('Energiemanagement nicht bereit');
-      // Schalter «Nur Solar» an = Netz nachladen aus
-      await ems.setCarGridCharge(!(body && body.on === true));
+      await ems.setChargeMode(body && body.mode);
       return { ok: true };
     });
   },
@@ -57,15 +56,6 @@ module.exports = {
       const ems = homey.app && homey.app.ems;
       if (!ems || !ems.hasDevice()) throw new Error('Energiemanagement nicht bereit');
       await ems.setCarTomorrowOff(body && body.on === true);
-      return { ok: true };
-    });
-  },
-
-  async postCarChargeNow({ homey, body }) {
-    return localized(homey, async () => {
-      const ems = homey.app && homey.app.ems;
-      if (!ems || !ems.hasDevice()) throw new Error('Energiemanagement nicht bereit');
-      await ems.setChargeNow(body && body.on === true);
       return { ok: true };
     });
   },

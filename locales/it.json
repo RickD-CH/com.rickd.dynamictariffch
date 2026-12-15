@@ -137,7 +137,6 @@
     "target": "Obiettivo",
     "window": "Finestra di carica",
     "needKwh": "ancora {kwh} kWh",
-    "chargeNow": "Carica ora",
     "start": "Avvia ora",
     "startedToday": "avviato oggi alle {time}",
     "planned": "previsto alle {time}",
@@ -162,8 +161,6 @@
     "dhwDelayed": "Ritardato fino alle {time} (prima FV)",
     "sgStart": "Avvia SG Ready ora",
     "dhwStart": "Scalda l’acqua calda ora",
-    "carSolarOnly": "Solo solare",
-    "carSolarOnlyHint": "Attivo: l’auto si carica solo con energia solare, la tariffa più conveniente viene ignorata. Resta attivo finché non lo disattivi.",
     "carTomorrowOff": "Nessuna carica domani",
     "carTomorrowOffHint": "Attivo: domani l’auto non viene caricata (disattiva per annullare).",
     "remoteOff": "Telecomando disattivato",
@@ -177,7 +174,15 @@
     "autoOff": "Automatico disattivo: scegli un’ora o attiva (prende la più conveniente). Altrimenti solo con «Avvia ora»",
     "autoLabel": "Auto",
     "timesHead": "Avvio alle · Ø Rp./kWh su {h} h · prima con eccedenza FV",
-    "timesNa": "n/a: prezzi di domani dalle 17 circa"
+    "timesNa": "n/a: prezzi di domani dalle 17 circa",
+    "chargeMode": "Modalità di carica",
+    "modeAuto": "Auto",
+    "modeSurplus": "Solo surplus",
+    "modeNow": "Subito",
+    "modeSurplusHint": "Solo solare, l’obiettivo può essere mancato.",
+    "modeSurplusOnlyHint": "Solo solare.",
+    "modeNowHint": "Piena potenza finché non cambi o scolleghi l’auto.",
+    "modeAutoNoCarHint": "Nessuna auto configurata: «Auto» per ora carica solo col surplus."
   },
   "protocolWidget": {
     "loading": "Caricamento…",

@@ -1,11 +1,12 @@
 'use strict';
 
-// Schnellschalter im Verbraucher-Widget: «Nur Solar» und «Morgen nicht laden».
+// Verbraucher-Widget fürs E-Auto: Lademodus und «Morgen nicht laden».
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { EmsController } = require('../lib/ems/EmsController');
 const { consumersWidget } = require('../lib/WidgetData');
+const { chargeModeOf } = require('../lib/ems/DeviceState');
 const { normalizeConfig } = require('../lib/ems/Config');
 const { localDateKey, addLocalDays } = require('../lib/time');
 
@@ -17,23 +18,41 @@ function fake(carCfg) {
   const f = {
     getConfig: () => cfg,
     homey: { clock: { getTimezone: () => TZ } },
-    putConfig: (patch) => { cfg = normalizeConfig({ ...cfg, ...patch }); return cfg; },
+    putConfig: (patch) => { f.writes += 1; cfg = normalizeConfig({ ...cfg, ...patch }); return cfg; },
     setCarTarget: (o) => EmsController.prototype.setCarTarget.call(f, o),
     clearCarTarget: () => EmsController.prototype.clearCarTarget.call(f),
+    writes: 0,
+    _tickChargerSoon: () => {},
   };
   return f;
 }
 
-test('«Nur Solar»: schaltet Netz nachladen aus und wieder ein, ohne die Wochenvorlage anzufassen', () => {
+test('Lademodus: Automatik, nur Überschuss und Sofort, ohne die Wochenvorlage anzufassen; «Sofort» merkt sich den Modus davor', async () => {
   const f = fake({ deviceId: 'car', capacityKwh: 52, schedule: { days: { mon: { on: true, time: '07:00', soc: 70 } } } });
-  assert.equal(f.getConfig().car.schedule.gridCharge, true, 'Standard: Netz erlaubt');
-  EmsController.prototype.setCarGridCharge.call(f, false); // Netz nachladen aus = «Nur Solar» an
+  const set = (m) => EmsController.prototype.setChargeMode.call(f, m);
+  assert.equal(chargeModeOf(f.getConfig()), 'auto', 'Standard');
+  await set('surplus');
+  assert.equal(chargeModeOf(f.getConfig()), 'surplus');
   assert.equal(f.getConfig().car.schedule.gridCharge, false);
-  EmsController.prototype.setCarGridCharge.call(f, true);
-  assert.equal(f.getConfig().car.schedule.gridCharge, true);
+  await set('now');
+  assert.equal(chargeModeOf(f.getConfig()), 'now');
+  assert.equal(f.getConfig().charger.chargeNow, true);
+  f.putConfig({ charger: { ...f.getConfig().charger, chargeNow: false } }); // Abstecken beendet «Sofort»
+  assert.equal(chargeModeOf(f.getConfig()), 'surplus', 'zurück zum Modus davor');
+  await set('now');
+  const before = f.writes;
+  await set('auto');
+  assert.equal(f.writes - before, 1, 'ein einziges Speichern, keine Zwischenmeldung');
+  assert.equal(chargeModeOf(f.getConfig()), 'auto');
   assert.equal(f.getConfig().car.schedule.days.mon.time, '07:00');
   assert.equal(f.getConfig().car.schedule.days.mon.soc, 70);
-  assert.throws(() => EmsController.prototype.setCarGridCharge.call(fake({}), true), /Kein E-Auto/);
+  await assert.rejects(() => set('turbo'), /Unbekannter Lademodus/);
+});
+
+test('Lademodus geht auch ohne eingerichtetes Auto', async () => {
+  const f = fake({});
+  await EmsController.prototype.setChargeMode.call(f, 'surplus');
+  assert.equal(chargeModeOf(f.getConfig()), 'surplus');
 });
 
 test('«Morgen nicht laden»: setzt den Eintrag für morgen mit Laden aus, löscht ihn wieder; ein fremder Eintrag bleibt', () => {
@@ -59,7 +78,11 @@ test('Widget-Daten: controls nur mit eingerichtetem Auto; Zustand aus Konfigurat
     nowMs,
   }).car;
   assert.equal(base(undefined).controls, null);
-  assert.deepEqual(base({ deviceId: 'car', schedule: { gridCharge: true, override: null } }).controls, { solarOnly: false, tomorrowOff: false });
-  assert.deepEqual(base({ deviceId: 'car', schedule: { gridCharge: false, override: { date: tomorrowKey(nowMs), on: false } } }).controls, { solarOnly: true, tomorrowOff: true });
+  assert.deepEqual(base({ deviceId: 'car', schedule: { gridCharge: true, override: null } }).controls, { tomorrowOff: false });
+  assert.deepEqual(base({ deviceId: 'car', schedule: { gridCharge: false, override: { date: tomorrowKey(nowMs), on: false } } }).controls, { tomorrowOff: true });
+  assert.equal(base({ deviceId: 'car', schedule: { gridCharge: false } }).chargeMode, 'surplus');
+  assert.equal(base({ deviceId: 'car', schedule: {} }).carReady, true);
+  assert.equal(base(undefined).carReady, false);
+  assert.equal(base(undefined).chargeMode, 'auto');
   assert.equal(base({ deviceId: 'car', schedule: { override: { date: '2000-01-01', on: false } } }).controls.tomorrowOff, false, 'Eintrag für einen anderen Tag zählt nicht');
 });

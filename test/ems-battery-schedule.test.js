@@ -12,6 +12,7 @@ const { normalizeConfig } = require('../lib/ems/Config');
 const { fromLocal } = require('../lib/time');
 const NIGHT_1129 = require('./fixtures/night-2026-11-29.json');
 const NIGHT_1201 = require('./fixtures/night-2026-12-01.json');
+const EVENING_1214 = require('./fixtures/evening-2026-12-14.json');
 
 const Q = 900000;
 const at = (d, h, m = 0) => fromLocal(2026, 11, d, h, m).getTime();
@@ -292,6 +293,45 @@ test('decideBattery automatisch: eine begonnene Lade-Viertelstunde wird bis zum 
   assert.equal(d(49, { mode: 'charge', slotStart: slot, target: 95 }).targetEff, 90, 'nie über das eingestellte Ziel');
 });
 
+// Befund Nacht 14./15.12.2026: geplant war 02:45 laden, 03:00 Pause, ab 03:15 wieder laden (13.48 / 13.72 / 13.07 Rp.)
+test('Fahrplan: eine einzelne Viertelstunde Pause im Netzladen wird geschlossen, wenn das höchstens 1 Rp. mehr kostet', () => {
+  const night = (gapPrice, extra = {}) => {
+    // 02:00 bis 04:00 günstig mit einer etwas teureren Viertelstunde bei 02:30, ab 06:00 teuer
+    const price = (h, m) => {
+      if (h === 2) return m === 30 ? gapPrice : 12.5;
+      if (h === 3) return 12;
+      if (h >= 6 && h < 9) return 40;
+      return 25;
+    };
+    const sl = [];
+    for (let h = 0; h < 10; h++) for (let q = 0; q < 4; q++) sl.push({ start: at(13, h, q * 15), end: at(13, h, q * 15) + Q, price: price(h, q * 15) });
+    const r = planSchedule({
+      // Verbrauch nur am teuren Morgen (sonst deckt die Sonne genau das Haus): dafür reichen sieben der acht günstigen
+      slots: sl, nowMs: at(13, 1), soc: 15, c: { ...c, ...extra }, loadKwAt: () => 2.7, pvKwAt: (t) => (t >= at(13, 6) && t < at(13, 9) ? 0 : 2.7),
+    });
+    return r.slots.filter((s, i) => r.charge[i] > 1e-3).map((s) => s.start);
+  };
+  const gaps = (list) => list.slice(1).filter((t, i) => t - list[i] === 2 * Q).length;
+  const open = night(13, { gapCloseRp: 0 });
+  assert.equal(gaps(open), 1, 'ohne Schliessen bleibt die Lücke');
+  const closed = night(13);
+  assert.equal(gaps(closed), 0, 'Lücke geschlossen');
+  assert.equal(closed.length, open.length, 'gleich viele Ladeviertelstunden');
+  assert.ok(closed.includes(at(13, 2, 30)));
+  assert.equal(gaps(night(14)), 1, 'über 1 Rp. Aufpreis bleibt die Pause');
+});
+
+// Läuft die Lücke schon (Sekunden nach dem Beginn), passt nicht mehr die ganze Menge hinein: trotzdem weiterladen
+test('Fahrplan: nach einer Lade-Viertelstunde wird eine einzelne Pause auch in der laufenden Viertelstunde geschlossen', () => {
+  const sl = [13, 12.5, 12, 12].map((price, q) => ({ start: at(13, 2, 30 + q * 15), end: at(13, 2, 30 + q * 15) + Q, price }));
+  for (let q = 0; q < 12; q++) sl.push({ start: at(13, 6, q * 15), end: at(13, 6, q * 15) + Q, price: 40 });
+  const run = (chargingSlot) => planSchedule({
+    slots: sl, nowMs: at(13, 2, 30) + 2000, soc: 15, c, loadKwAt: () => 1.3, pvKwAt: (t) => (t >= at(13, 6) ? 0 : 1.3), chargingSlot,
+  });
+  assert.equal(run(null).charge[0], 0, 'ohne Ladung davor: die teurere Viertelstunde bleibt frei');
+  assert.ok(run(at(13, 2, 15)).charge[0] > 1, 'eben geladen: ohne Pause weiterladen');
+});
+
 // Befund Nacht 30.11./1.12.2026: nach dem Laden auf 90 % fiel der Ladestand beim Halten auf 89 %, darauf folgten
 // 5-Minuten-Ladestösse «bis 90 %» (4 von 8 Wechseln). Nachgespielt mit ganzen Prozent und dem gemessenen Absinken
 // beim Halten (etwa 1 % pro Stunde), von 23:05 bis 08:15.
@@ -356,4 +396,41 @@ test('decideBattery automatisch: auf der Planungs-Untergrenze (mit Puffer) heiss
   const started = d(80, slot + 5 * 60000, { mode: 'hold', slotStart: slot, target: null });
   assert.equal(started.mode, 'charge');
   assert.ok(started.chargeSlots.some((x) => x.start === slot), 'bei einer echten Ladung bleibt sie im Plan');
+});
+
+// Befund 13.12.2026: an der Reserve wechselte die Batterie um 19:45, 19:55 und 20:05 zwischen Halten und Entladen
+test('decideBattery automatisch: ist die Reserve erreicht, bleibt die Batterie auf Halten, bis wieder nachgeladen ist', () => {
+  const sl = [];
+  for (let q = 0; q < 16; q++) sl.push({ start: at(13, 17, q * 15), end: at(13, 17, q * 15) + Q, price: 40 });
+  const cfg = { ...c, enabled: true, bufferPct: 9 };
+  const d = (soc, prev) => decideBattery({
+    cfg, soc, slots: sl, prev, nowMs: at(13, 17, 1), loadKwAt: () => 1.5, pvKwAt: () => 0, tz: 'Europe/Zurich',
+  });
+  const reached = d(19, { mode: 'normal', slotStart: at(13, 17), target: null });
+  assert.equal(reached.mode, 'hold');
+  assert.match(reached.reason, /^Reserve erreicht \(19 %\)/);
+  assert.equal(reached.atReserve, true);
+  const held = { mode: 'hold', slotStart: at(13, 17), target: null, atReserve: true };
+  assert.equal(d(22, null).mode, 'normal', 'ohne Vorgeschichte: 0.4 kWh über der Reserve werden entladen');
+  assert.equal(d(22, held).mode, 'hold', 'Reserve war erreicht: nicht für den Rest wieder entladen');
+  assert.equal(d(22, held).atReserve, true);
+  assert.equal(d(30, held).mode, 'normal', 'nach dem Nachladen wieder entladen');
+  assert.equal(d(22, { ...held, atReserve: false }).mode, 'normal', 'sonst gehaltene Ladung darf raus');
+  const draining = d(22, { mode: 'normal', slotStart: at(13, 17), target: null });
+  assert.equal(draining.mode, 'normal', 'wird schon entladen: den Rest am Stück nutzen');
+  assert.equal(draining.reason, 'teure Zeit: entladen (Rest bis zur Reserve)');
+});
+
+// Befund 14.12.2026 (Simulation mit den echten Preisen): Fehlte beim ergänzten Nachladen nur noch ein winziger Rest, fiel die
+// ganze Entladung der laufenden Viertelstunde weg, obwohl 0.4 kWh frei waren, und die Batterie wechselte im Minutentakt
+test('Fahrplan: ein winziger Rest beim Nachladen streicht nicht die ganze Entladung der teuren Viertelstunde', () => {
+  const sl = EVENING_1214.rows.map((r) => ({ start: r[0], end: r[0] + Q, price: r[1] }));
+  const cfg = { ...EVENING_1214.cfg };
+  const from = Date.UTC(2026, 11, 14, 18, 50); // 19:50 MEZ
+  for (let t = from; t <= from + 20 * 60000; t += 60000) {
+    const r = planSchedule({
+      slots: sl, nowMs: t + 2000, soc: 22, c: cfg, loadKwAt: () => 1.8, pvKwAt: () => 0, feedInRp: 10.2,
+    });
+    assert.ok(r.discharge[r.index] > 0.01, `${new Date(t).toISOString()}: laufende Viertelstunde wird entladen (${r.discharge[r.index].toFixed(3)} kWh)`);
+  }
 });

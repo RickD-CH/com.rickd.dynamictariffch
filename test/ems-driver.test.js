@@ -66,7 +66,7 @@ test('DeviceState: ausgeschaltet, vor dem ersten Lauf, bekannter und unbekannter
   });
   assert.deepEqual(s, {
     enabled: true, mode: 'solar_ev', text: '16A/3ph', surplusW: 3250, pvW: 6401, houseW: 1200, gridW: -3250, batteryW: -45, releasedW: 3300,
-    chargeNow: true, backupReserve: false, priceRp: 31.5, pvTodayKwh: 12.3, pvTomorrowKwh: 20, pvNowKw: 3.46,
+    chargeNow: true, chargeMode: 'now', backupReserve: false, priceRp: 31.5, pvTodayKwh: 12.3, pvTomorrowKwh: 20, pvNowKw: 3.46,
   });
   assert.equal(buildDeviceState({
     enabled: true, charger: null, chargeNow: false, backupReserve: true,
@@ -162,6 +162,7 @@ const emsStub = () => {
     deleteDevice: (d) => calls.push(['delete']),
     setEnabled: (v) => calls.push(['enabled', v]),
     setChargeNow: async (v) => calls.push(['chargeNow', v]),
+    setChargeMode: async (v) => calls.push(['chargeMode', v]),
   };
 };
 
@@ -179,7 +180,8 @@ test('Gerät: meldet sich beim EMS an und leitet Schalter weiter', async () => {
   assert.deepEqual(ems.calls[0], ['attach']);
   await dev.listeners.onoff(true);
   await dev.listeners.ems_charge_now(true);
-  assert.deepEqual(ems.calls.slice(1), [['enabled', true], ['chargeNow', true]]);
+  await dev.listeners.ems_charge_mode('surplus');
+  assert.deepEqual(ems.calls.slice(1), [['enabled', true], ['chargeNow', true], ['chargeMode', 'surplus']]);
   await dev.onDeleted();
   assert.deepEqual(ems.calls.at(-1), ['delete']);
 });
@@ -420,4 +422,16 @@ test('Flow-Karten für Programm-Geräte und Module: Dateien vollständig (de/en)
   assert.equal(read('actions', 'ems_program_arm').args.find((a) => a.name === 'wait').required, false, 'Wartezeit ist optional');
   const t = read('triggers', 'ems_program_expired');
   assert.deepEqual(t.tokens.map((x) => x.name), ['name', 'reason']);
+});
+
+test('Gerät: Lademodus wird übernommen, Auslöser nur bei echtem Wechsel und mit dem Namen in der Sprache', async () => {
+  const { dev, homey } = makeDevice(emsStub());
+  await dev.onInit();
+  const st = (chargeMode) => ({ enabled: true, mode: 'idle', text: '', surplusW: 0, chargeNow: chargeMode === 'now', chargeMode });
+  await dev.publish(st('auto'));
+  assert.equal(dev.getCapabilityValue('ems_charge_mode'), 'auto');
+  assert.equal(homey.fired.filter((f) => f[0] === 'ems_charge_mode_changed').length, 0, 'erster Wert ist kein Wechsel');
+  await dev.publish(st('now'));
+  await dev.publish(st('now'));
+  assert.deepEqual(homey.fired.filter((f) => f[0] === 'ems_charge_mode_changed'), [['ems_charge_mode_changed', { mode: 'Sofort laden' }]]);
 });

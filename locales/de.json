@@ -137,7 +137,6 @@
     "target": "Ziel",
     "window": "Ladefenster",
     "needKwh": "noch {kwh} kWh",
-    "chargeNow": "Sofort laden",
     "start": "Jetzt starten",
     "startedToday": "heute {time} gestartet",
     "planned": "geplant um {time}",
@@ -162,8 +161,6 @@
     "dhwDelayed": "Verzögert bis {time} (PV zuerst)",
     "sgStart": "SG-Ready jetzt starten",
     "dhwStart": "Warmwasser jetzt bereiten",
-    "carSolarOnly": "Nur Solar",
-    "carSolarOnlyHint": "An: das Auto lädt nur mit Solarstrom, der günstigste Tarif wird ignoriert. Bleibt an, bis du es ausschaltest.",
     "carTomorrowOff": "Morgen nicht laden",
     "carTomorrowOffHint": "An: morgen wird das Auto nicht geladen (zum Rückgängigmachen ausschalten).",
     "remoteOff": "Fernbedienung aus",
@@ -177,7 +174,15 @@
     "autoOff": "Automatik aus: Zeit wählen oder einschalten (nimmt die günstigste). Sonst nur manuell mit «Jetzt starten»",
     "autoLabel": "Auto",
     "timesHead": "Start um · Ø Rp./kWh über {h} h · bei PV-Überschuss früher",
-    "timesNa": "n/a: Preise für morgen ab etwa 17 Uhr"
+    "timesNa": "n/a: Preise für morgen ab etwa 17 Uhr",
+    "chargeMode": "Lademodus",
+    "modeAuto": "Automatik",
+    "modeSurplus": "Nur Überschuss",
+    "modeNow": "Sofort",
+    "modeSurplusHint": "Nur Solarstrom, das Ziel kann verfehlt werden.",
+    "modeSurplusOnlyHint": "Nur Solarstrom.",
+    "modeNowHint": "Volle Leistung, bis du umschaltest oder das Auto absteckst.",
+    "modeAutoNoCarHint": "Noch kein Auto eingerichtet: «Automatik» lädt vorerst nur Überschuss."
   },
   "protocolWidget": {
     "loading": "Lädt…",
