@@ -38,7 +38,7 @@ Module._load = origLoad;
 const { buildDeviceState, MODES } = require('../lib/ems/DeviceState');
 const { EmsController } = require('../lib/ems/EmsController');
 
-const CAPS = { onoff: false, ems_mode: null, ems_status_text: null, ems_surplus: null, ems_charge_now: false };
+const CAPS = { onoff: false, ems_mode: null, ems_status_text: null, ems_surplus: null };
 
 function makeHomey({ ems = null, priceDevices = [{}] } = {}) {
   const fired = [];
@@ -110,6 +110,9 @@ test('Treiber-Konfiguration: eigene Capabilities und Flow-Karten für den Treibe
   }
   // Die App-weiten Sofortladen-Karten gibt es nicht mehr (Capability ersetzt sie)
   assert.ok(!fs.existsSync(path.join(root, '.homeycompose/flow/actions/ems_charge_now_on.json')));
+  // Den Schalter «Sofort laden» am Gerät gibt es nicht mehr (der Lademodus ersetzt ihn); die Flow-Karten bleiben
+  assert.ok(!CAPABILITIES.includes('ems_charge_now'));
+  assert.ok(!fs.existsSync(path.join(root, '.homeycompose/capabilities/ems_charge_now.json')));
   // Bilder für den Treiber
   for (const f of ['small', 'large', 'xlarge']) assert.ok(fs.existsSync(path.join(root, 'drivers/ems/assets/images', f + '.png')));
 });
@@ -173,15 +176,23 @@ test('Gerät: ergänzt beim Start fehlende Capabilities (Update eines gekoppelte
   assert.deepEqual(dev.added.sort(), CAPABILITIES.filter((c) => !(c in CAPS)).sort());
 });
 
+test('Gerät: entfernt beim Start den alten Schalter «Sofort laden» (Update eines gekoppelten Geräts)', async () => {
+  const { dev } = makeDevice(emsStub());
+  dev._caps.ems_charge_now = true;
+  dev.removeCapability = async (c) => { delete dev._caps[c]; };
+  await dev.onInit();
+  assert.equal(dev.hasCapability('ems_charge_now'), false);
+  assert.deepEqual(dev.errors, []);
+});
+
 test('Gerät: meldet sich beim EMS an und leitet Schalter weiter', async () => {
   const ems = emsStub();
   const { dev } = makeDevice(ems);
   await dev.onInit();
   assert.deepEqual(ems.calls[0], ['attach']);
   await dev.listeners.onoff(true);
-  await dev.listeners.ems_charge_now(true);
   await dev.listeners.ems_charge_mode('surplus');
-  assert.deepEqual(ems.calls.slice(1), [['enabled', true], ['chargeNow', true], ['chargeMode', 'surplus']]);
+  assert.deepEqual(ems.calls.slice(1), [['enabled', true], ['chargeMode', 'surplus']]);
   await dev.onDeleted();
   assert.deepEqual(ems.calls.at(-1), ['delete']);
 });

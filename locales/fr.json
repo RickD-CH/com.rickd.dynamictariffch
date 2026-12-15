@@ -106,6 +106,8 @@
     }
   },
   "fuseWidget": {
+    "emsOff": "Gestion de l’énergie désactivée",
+    "stale": "Valeurs obsolètes",
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger le raccordement.",
     "noEms": "La gestion de l’énergie n’est pas configurée (réglages de l’app → Setup → EMS).",

@@ -106,6 +106,8 @@
     }
   },
   "fuseWidget": {
+    "emsOff": "Energy management is off",
+    "stale": "Data out of date",
     "loading": "Loading…",
     "loadFailed": "Could not load the house connection.",
     "noEms": "Energy management is not set up (app settings → Set up → EMS).",

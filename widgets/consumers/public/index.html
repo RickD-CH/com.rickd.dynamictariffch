@@ -104,6 +104,7 @@
       aquarium: 'M3 6h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM6 14c2-3 5-3 7 0-2 3-5 3-7 0zM13 14l3-2v4zM16 9h.01M18 11h.01',
     };
     var lastJson = null;
+    var holdUntil = 0; // während einer offenen Bestätigung («Jetzt starten») nicht neu zeichnen, sonst verschwindet sie
     var openTimes = {}; // aufgeklappte Zeitauswahl je Gerät (bleibt beim Neuzeichnen erhalten)
     var lastData = null;
     var HomeyRef = null;
@@ -281,6 +282,7 @@
         if (b.getAttribute('data-armed') === '1') return true;
         var orig = b.textContent;
         b.setAttribute('data-armed', '1');
+        holdUntil = Date.now() + 6000;
         b.textContent = Homey.__('consumersWidget.confirmStart');
         b.style.outline = '2px solid #d98a1a';
         setTimeout(function () { b.removeAttribute('data-armed'); b.textContent = orig; b.style.outline = ''; }, 6000);
@@ -353,6 +355,7 @@
         .then(function (d) {
           var json = JSON.stringify(d);
           if (json === lastJson) return;
+          if (Date.now() < holdUntil) return; // wird beim nächsten Abruf nachgeholt
           lastJson = json;
           lastData = d;
           render(Homey, d);

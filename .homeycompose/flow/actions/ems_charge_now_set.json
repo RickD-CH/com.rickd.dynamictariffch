@@ -12,10 +12,10 @@
     "it": "Carica immediata: [[mode]]"
   },
   "hint": {
-    "en": "Charge now: the wallbox charges the car at full power, regardless of price and solar. Like the switch on the energy management device.",
-    "de": "Sofort laden: die Wallbox lädt das Auto mit voller Leistung, egal ob Preis oder Sonne passen. Wie der Schalter am Gerät Energiemanagement.",
-    "fr": "Charge immédiate : la wallbox charge la voiture à pleine puissance, quel que soit le prix et le solaire. Comme l’interrupteur de l’appareil de gestion de l’énergie.",
-    "it": "Carica immediata: la wallbox carica l’auto a piena potenza, indipendentemente da prezzo e solare. Come l’interruttore del dispositivo di gestione dell’energia."
+    "en": "Charge now: the wallbox charges the car at full power, regardless of price and solar. Same as the charge mode “Charge now” on the energy management device.",
+    "de": "Sofort laden: die Wallbox lädt das Auto mit voller Leistung, egal ob Preis oder Sonne passen. Wie der Lademodus «Sofort laden» am Gerät Energiemanagement.",
+    "fr": "Charge immédiate : la wallbox charge la voiture à pleine puissance, quel que soit le prix et le solaire. Comme le mode de charge « Charge maintenant » de l’appareil de gestion de l’énergie.",
+    "it": "Carica immediata: la wallbox carica l’auto a piena potenza, indipendentemente da prezzo e solare. Come la modalità di ricarica « Ricarica subito » del dispositivo di gestione dell’energia."
   },
   "args": [
     {

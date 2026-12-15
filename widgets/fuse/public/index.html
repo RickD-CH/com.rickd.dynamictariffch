@@ -93,6 +93,7 @@
       var root = document.getElementById('root');
       if (!d.ems) { root.innerHTML = '<div class="msg">' + esc(Homey.__('fuseWidget.noEms')) + '</div>'; return fit(); }
       if (!d.enabled) { root.innerHTML = '<div class="msg">' + esc(Homey.__('fuseWidget.off')) + '</div>'; return fit(); }
+      if (d.active === false) { root.innerHTML = '<div class="msg">' + esc(Homey.__('fuseWidget.emsOff')) + '</div>'; return fit(); }
       if (d.maxA === null) {
         root.innerHTML = '<div class="msg">' + esc(Homey.__(d.error === 'wait' ? 'fuseWidget.wait' : 'fuseWidget.noPhases')) + '</div>';
         return fit();
@@ -117,6 +118,7 @@
       if (d.over) foot.push('<span class="chip bad">' + esc(Homey.__('fuseWidget.over')) + '</span>');
       if (d.capAmps !== null) foot.push('<span class="chip">' + esc(Homey.__('fuseWidget.throttled').replace('{a}', d.capAmps)) + '</span>');
       if (d.shed && d.shed.length) foot.push('<span class="chip bad">' + esc(Homey.__('fuseWidget.shed')) + ' ' + esc(d.shed.join(', ')) + '</span>');
+      if (d.ageS !== null && d.ageS > 300) foot.push('<span class="chip bad">' + esc(Homey.__('fuseWidget.stale')) + '</span>');
       if (!d.live) foot.push('<span class="chip test">' + esc(Homey.__('fuseWidget.test')) + '</span>');
       if (foot.length) html += '<div class="foot">' + foot.join('') + '</div>';
       if (d.outlook) html += outlookHtml(Homey, d.outlook);

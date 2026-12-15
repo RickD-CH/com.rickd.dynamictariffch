@@ -1332,6 +1332,9 @@ class InnostromDevice extends Homey.Device {
 
     const applied = [];
     if (includeSettings) {
+      const ems = this.homey.app && this.homey.app.ems;
+      let emsBefore = null;
+      try { emsBefore = ems ? ems.getConfig() : null; } catch (err) { /* EMS noch nicht bereit */ }
       this._restoring = true;
       try {
         for (const [k, v] of Object.entries(backup.settings)) {
@@ -1340,6 +1343,10 @@ class InnostromDevice extends Homey.Device {
         }
       } finally {
         this._restoring = false;
+      }
+      // Die EMS-Konfiguration wurde ersetzt, nicht über putConfig geändert: Freigabe der bisherigen Eingriffe, Planung und Gerät nachführen
+      if (ems && applied.includes('ems.config') && typeof ems.configReplaced === 'function') {
+        try { ems.configReplaced(emsBefore); } catch (err) { this.error('EMS nach Wiederherstellung:', err && err.message); }
       }
       this._vatPercent = this._readVat(this.getSettings());
       this._applyCostSettings(); // Vergütungsart kann mit dem Backup gewechselt haben

@@ -10,24 +10,28 @@ const { translate, userLang } = require('../../lib/ems/reasons');
 // Alle Capabilities des Geräts in Anzeigereihenfolge. Fehlende werden beim Start ergänzt, damit ein
 // schon gekoppeltes Gerät nach einem Update die neuen Werte bekommt.
 const CAPABILITIES = [
-  'onoff', 'ems_charge_now', 'ems_charge_mode', 'ems_backup_reserve', 'ems_mode', 'ems_status_text', 'ems_surplus', 'ems_released',
+  'onoff', 'ems_charge_mode', 'ems_backup_reserve', 'ems_mode', 'ems_status_text', 'ems_surplus', 'ems_released',
   'ems_pv_power', 'ems_house_power', 'ems_grid_power', 'ems_battery_power', 'ems_price',
   'ems_pv_today', 'ems_pv_tomorrow', 'ems_pv_now',
 ];
+
+// Capabilities, die es früher gab: werden bei einem schon gekoppelten Gerät beim Start entfernt.
+// ems_charge_now (Schalter «Sofort laden») ist im Lademodus aufgegangen; die Flow-Karten dazu bleiben.
+const REMOVED = ['ems_charge_now'];
 
 class EmsDevice extends Homey.Device {
   async onInit() {
     for (const cap of CAPABILITIES) {
       if (!this.hasCapability(cap)) await this.addCapability(cap).catch((err) => this.error(`Capability ${cap} ergänzen:`, err && err.message));
     }
+    for (const cap of REMOVED) {
+      if (this.hasCapability(cap)) await this.removeCapability(cap).catch((err) => this.error(`Capability ${cap} entfernen:`, err && err.message));
+    }
     this._lastMode = this.getCapabilityValue('ems_mode');
     this._lastChargeMode = this.getCapabilityValue('ems_charge_mode');
 
     this.registerCapabilityListener('onoff', async (value) => {
       this._ems().setEnabled(value === true);
-    });
-    this.registerCapabilityListener('ems_charge_now', async (value) => {
-      await this._ems().setChargeNow(value === true);
     });
     this.registerCapabilityListener('ems_charge_mode', async (value) => {
       this._lastChargeMode = value; // die eigene Wahl löst den Auslöser nicht doppelt aus
@@ -72,7 +76,6 @@ class EmsDevice extends Homey.Device {
     await this._set('onoff', s.enabled);
     await this._set('ems_status_text', s.text || '');
     await this._set('ems_surplus', s.surplusW);
-    await this._set('ems_charge_now', s.chargeNow);
     await this._set('ems_backup_reserve', s.backupReserve);
     if (s.chargeMode) {
       const switched = !!this._lastChargeMode && this._lastChargeMode !== s.chargeMode;

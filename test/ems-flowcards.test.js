@@ -313,6 +313,7 @@ test('Controller.setModulePaused: ein Flow hebt nur die Pause auf (schaltet kein
   const { ctrl, settings } = makeCtrl();
   const puts = [];
   ctrl.putConfig = (b) => { puts.push(b); };
+  ctrl.isActive = () => true;
   const paused = [];
   ctrl.runner = { setPaused: (w, p) => paused.push([w, p]), tickCharger: async () => {} };
   ctrl._publish = () => {};

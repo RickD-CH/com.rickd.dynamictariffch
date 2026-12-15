@@ -106,6 +106,8 @@
     }
   },
   "fuseWidget": {
+    "emsOff": "Energiemanagement ist aus",
+    "stale": "Werte veraltet",
     "loading": "Lädt…",
     "loadFailed": "Hausanschluss konnte nicht geladen werden.",
     "noEms": "Energiemanagement nicht eingerichtet (App-Einstellungen → Einrichten → EMS).",

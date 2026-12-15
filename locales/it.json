@@ -106,6 +106,8 @@
     }
   },
   "fuseWidget": {
+    "emsOff": "Gestione dell’energia disattivata",
+    "stale": "Valori non aggiornati",
     "loading": "Caricamento…",
     "loadFailed": "Impossibile caricare l’allacciamento.",
     "noEms": "La gestione dell’energia non è configurata (impostazioni dell’app → Setup → EMS).",

@@ -393,3 +393,225 @@ test('Batterie-Freigabe wartet auf einen laufenden Batterie-Lauf; ein Testmodus-
   assert.deepEqual(done, ['battery']);
   assert.deepEqual(sent, ['battery.normal']);
 });
+
+// ---------------------------------------------------------------- EMS aus: nichts mehr schalten (Review 15.12.2026, Paket P2)
+
+test('EMS aus: Handbefehle (Jetzt rechnen, Programm starten, Automatik, SG-Ready/Warmwasser) schalten nichts und melden es', async () => {
+  const ticks = [];
+  const ctl = Object.create(EmsController.prototype);
+  ctl.runner = { tickCharger: async () => ticks.push('charger'), tick: async () => ticks.push('tick'), forceProgramStart: async () => ticks.push('force'), setProgramArmed: () => ticks.push('arm'), requestManualStart: () => ticks.push('manual'), setPaused: () => ticks.push('pause') };
+  ctl.getConfig = () => normalizeConfig(base({ enabled: false, consumers: [dishwasher], dhw: { enabled: true, live: true } }));
+  ctl.emsDevice = {};
+  ctl._publish = () => {};
+  assert.equal(ctl.isActive(), false);
+  for (const run of [
+    () => ctl.runNow(),
+    () => ctl.startProgramNow('gwa'),
+    () => ctl.setProgramArmed('gwa', true),
+    () => ctl.startModuleNow('dhw'),
+    () => ctl.setModulePaused('dhw', true),
+  ]) await assert.rejects(run, /ausgeschaltet/);
+  assert.deepEqual(ticks, [], 'kein Lauf, kein Befehl');
+  // eingeschaltet geht es wie bisher
+  ctl.getConfig = () => normalizeConfig(base({ enabled: true, consumers: [dishwasher], dhw: { enabled: true, live: true } }));
+  await ctl.setModulePaused('dhw', true);
+  assert.deepEqual(ticks, ['pause', 'charger']);
+});
+
+test('Batterie freigeben: auch «Normal» mit gesperrter Entladung (Auto lud) wird freigegeben, auch nach einem Neustart', async () => {
+  const sent = [];
+  const mk = (store) => {
+    const config = base({ battery: { deviceId: 'bat', control: { enabled: true, live: true, normalDischargeW: 7000 } } });
+    return {
+      config,
+      ...makeRunner({ config, store, actuators: { battery: async (id, cmds, { live }) => { cmds.forEach((c) => sent.push([c.id, c.values.discharge, live])); return []; } } }),
+    };
+  };
+  const store = memStore();
+  const a = mk(store);
+  // zuletzt gesendet: «Normal» mit gesperrter Entladung
+  a.runner.batteryCtl.lastMode = 'normal'; a.runner.batteryCtl.pendingRestore = true; a.runner._noteBatterySent('normal', true);
+  assert.equal(store.get('batterySent'), 'normal_locked');
+  await a.runner.releaseBattery(normalizeConfig(a.config), at(3, 6));
+  assert.deepEqual(sent, [['battery.normal', 7000, true]]);
+  assert.equal(store.get('batterySent'), 'normal', 'danach gilt «Normal» ohne Sperre');
+  sent.length = 0;
+  assert.equal(await a.runner.releaseBattery(normalizeConfig(a.config), at(3, 7)), null, 'nichts mehr freizugeben');
+  // nach einem Neustart: nur der Speicher weiss es
+  const store2 = memStore();
+  store2.set('batterySent', 'normal_locked');
+  const b = mk(store2);
+  assert.equal(b.runner.batteryCtl.pendingRestore, false);
+  await b.runner.releaseBattery(normalizeConfig(b.config), at(3, 8));
+  assert.deepEqual(sent, [['battery.normal', 7000, true]]);
+  // ein ungesperrtes «Normal» bleibt wie bisher unberührt
+  sent.length = 0;
+  const store3 = memStore();
+  store3.set('batterySent', 'normal');
+  const c = mk(store3);
+  assert.equal(await c.runner.releaseBattery(normalizeConfig(c.config), at(3, 9)), null);
+  assert.deepEqual(sent, []);
+});
+
+test('Wallbox freigeben: lädt die App selbst, wird beim Ausschalten, Silent oder «Befehle senden» aus gestoppt; Laden von Hand bleibt', async () => {
+  const cmds = [];
+  const config = base({ charger: { enabled: true, id: 'wb', live: true } });
+  const mk = (store) => makeRunner({ config, store, actuators: { charger: async (id, c) => { cmds.push([id, c.type]); return { cmd: c.type, live: true }; } } });
+  // die App hat Strom gesetzt
+  const store = memStore();
+  store.set('chargerSent', { id: 'wb', amps: 10, phases: 3 });
+  const a = mk(store);
+  assert.deepEqual(await a.runner.releaseAreas(normalizeConfig(config), ['charger'], at(12)), ['charger']);
+  assert.deepEqual(cmds, [['wb', 'stop']]);
+  assert.equal(store.get('chargerSent'), null);
+  // von Hand gestartet (die App hat nichts gesendet): nichts tun
+  cmds.length = 0;
+  const b = mk(memStore());
+  assert.deepEqual(await b.runner.releaseAreas(normalizeConfig(config), ['charger'], at(12)), []);
+  // eine andere Wallbox gehört der App nicht
+  const store3 = memStore();
+  store3.set('chargerSent', { id: 'other', amps: 10, phases: 3 });
+  const c = mk(store3);
+  assert.deepEqual(await c.runner.releaseAreas(normalizeConfig(config), ['charger'], at(12)), []);
+  assert.deepEqual(cmds, []);
+  // der Controller zählt die Wallbox zu den gesteuerten Bereichen
+  const ctl = Object.create(EmsController.prototype);
+  const live = normalizeConfig(base({ charger: { enabled: true, id: 'wb', live: true } }));
+  assert.equal(ctl._liveAreas(live).charger, true);
+  assert.equal(ctl._liveAreas({ ...live, silent: true }).charger, false);
+  assert.equal(ctl._liveAreas({ ...live, enabled: false }).charger, false);
+  assert.equal(ctl._liveAreas({ ...live, charger: { ...live.charger, live: false } }).charger, false);
+});
+
+test('Fehlgeschlagenes «aus»: das Gerät gilt nicht als von Hand eingeschaltet, der Befehl wird wiederholt', async () => {
+  const calls = [];
+  let failOff = true;
+  let grid = -2000;
+  const { runner } = makeRunner({
+    config: base({
+      battery: { deviceId: 'bat' },
+      consumers: [{
+        id: 'ebike', name: 'eBike', mode: 'surplus', live: true, batteryFirstSoc: 0, startSustainS: 0, stopGraceS: 120, minRunMin: 0, minSurplusW: 200, useForecastGate: false,
+      }],
+    }),
+    inputs: {
+      chargerInputs: async () => ({
+        gridW: grid, houseW: 300, pvW: 3000, batterySoc: 50, batteryW: 5000, chargerRead: false,
+      }),
+      consumerStates: async () => new Map([['ebike', {
+        actualOn: calls.length ? calls[calls.length - 1] : false, powerW: 0, available: true, values: {},
+      }]]),
+    },
+    actuators: {
+      consumer: async (id, on) => {
+        if (!on && failOff) { failOff = false; throw new Error('Rate-Limit'); }
+        calls.push(on); return { live: true };
+      },
+    },
+  });
+  await runner.tickCharger(at(23));
+  await runner.tickCharger(at(23, 1));
+  await runner.tickCharger(at(23, 2));
+  await runner.tickCharger(at(23, 3));
+  assert.deepEqual(calls, [true]);
+  grid = null;
+  await runner.tickCharger(at(23, 4));
+  await runner.tickCharger(at(23, 7)); // nach der Karenz: «aus» scheitert
+  assert.deepEqual(calls, [true]);
+  assert.equal(runner.consumerStates.get('ebike').isOn, true, 'weiter als eingeschaltet geführt');
+  await runner.tickCharger(at(23, 8));
+  assert.deepEqual(calls, [true, false], 'neuer Versuch klappt');
+});
+
+test('Hausanschluss-Abwurf der Wallbox: ist die Wallbox-Steuerung aus, stoppt der Abwurf die Wallbox selbst', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../lib/ems/EmsRunner.js'), 'utf8');
+  assert.match(src, /const chargerByEms = cfg\.charger\.enabled !== false && cfg\.charger\.live === true/);
+});
+
+// ---------------------------------------------------------------- Silent schlägt live, in jedem Bereich (Testlücke aus dem Review, Paket P5)
+
+function spyActuators(calls) {
+  return new Proxy({}, {
+    get: (t, name) => async (...args) => {
+      const opts = args.find((a) => a && typeof a === 'object' && !Array.isArray(a) && 'live' in a) || {};
+      calls.push([String(name), opts.live === true, typeof args[0] === 'string' ? args[0] : (opts.command || '')]);
+      return { live: opts.live === true };
+    },
+  });
+}
+
+async function driveAreas(silent, area) {
+  const calls = [];
+  let grid = -2000;
+  const sensor = { sensorId: 'ww', tempCapability: 'measure_temperature' };
+  const { runner } = makeRunner({
+    config: base({
+      silent,
+      battery: { deviceId: 'bat' },
+      consumers: area === 'consumer' ? [{
+        id: 'ebike', name: 'eBike', mode: 'surplus', live: true, batteryFirstSoc: 0, startSustainS: 0, stopGraceS: 120, minRunMin: 0, minSurplusW: 200, useForecastGate: false,
+      }] : [],
+      sgready: { enabled: area === 'sg', live: true, output: 'flows', ...sensor },
+      dhw: {
+        enabled: area === 'dhw', live: true, output: 'trigger', ...sensor, setpoint: { programC: 52, delayC: 30, normalC: 48 },
+      },
+    }),
+    inputs: {
+      chargerInputs: async () => ({
+        gridW: grid, houseW: 300, pvW: 3000, batterySoc: 50, batteryW: 5000, chargerRead: false,
+      }),
+      readNumber: async () => 40,
+      readValue: async () => null,
+    },
+    actuators: spyActuators(calls),
+  });
+  if (area === 'sg') runner.requestManualStart('sgready');
+  if (area === 'dhw') runner.requestManualStart('dhw');
+  for (let m = 0; m < 6; m += 1) await runner.tickCharger(at(23, m));
+  grid = null;
+  for (let m = 6; m < 12; m += 1) await runner.tickCharger(at(23, m));
+  return calls;
+}
+
+for (const [area, label] of [['consumer', 'Verbraucher'], ['sg', 'SG-Ready'], ['dhw', 'Warmwasser']]) {
+  test(`Silent schlägt live: ${label} sendet bei Silent nie einen echten Befehl`, async () => {
+    const live = await driveAreas(false, area);
+    assert.ok(live.some(([, l]) => l), `ohne Silent geht bei ${label} ein echter Befehl raus (sonst prüft der Test nichts)`);
+    const silent = await driveAreas(true, area);
+    assert.deepEqual(silent.filter(([, l]) => l), [], 'bei Silent geht nichts live raus');
+  });
+}
+
+// ---------------------------------------------------------------- erster Lauf nach dem Start (Testlücke aus dem Review, Paket P5)
+
+test('Wallbox: der erste Lauf nach dem Start oder Umschalten auf live beobachtet nur, erst der zweite sendet (auch bei «Sofort laden»)', async () => {
+  const cmds = [];
+  const { runner } = makeRunner({
+    config: base({ charger: { enabled: true, id: 'wb', live: true, chargeNow: true } }),
+    inputs: {
+      chargerInputs: async () => ({
+        gridW: 800, pvW: 0, houseW: 800, batterySoc: 60, batteryW: 0, chargerRead: true, chargerConnected: true, chargerPowerW: 0,
+      }),
+    },
+    actuators: { charger: async (id, c) => { cmds.push(c.type); return { cmd: c.type, live: true }; } },
+  });
+  await runner.tickCharger(at(10));
+  assert.deepEqual(cmds, [], 'erster Lauf: nur beobachten');
+  await runner.tickCharger(at(10, 1));
+  assert.ok(cmds.includes('start') || cmds.includes('set'), `zweiter Lauf sendet: ${JSON.stringify(cmds)}`);
+});
+
+test('Wallbox: im Trockenlauf wird auch bei «Sofort laden» nie ein Befehl gesendet', async () => {
+  const cmds = [];
+  const { runner } = makeRunner({
+    config: base({ charger: { enabled: true, id: 'wb', live: false, chargeNow: true } }),
+    inputs: {
+      chargerInputs: async () => ({
+        gridW: 800, pvW: 0, houseW: 800, batterySoc: 60, batteryW: 0, chargerRead: true, chargerConnected: true, chargerPowerW: 0,
+      }),
+    },
+    actuators: { charger: async (id, c) => { cmds.push(c.type); return { cmd: c.type, live: true }; } },
+  });
+  for (let m = 0; m < 5; m += 1) await runner.tickCharger(at(10, m));
+  assert.deepEqual(cmds, []);
+});

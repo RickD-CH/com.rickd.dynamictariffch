@@ -9,7 +9,6 @@
   "class": "other",
   "capabilities": [
     "onoff",
-    "ems_charge_now",
     "ems_charge_mode",
     "ems_backup_reserve",
     "ems_mode",

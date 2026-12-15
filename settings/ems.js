@@ -4656,6 +4656,8 @@
       if (!state.open['row' + i]) return;
       r.name = val(p + 'name', r.name);
       if ($(p + 'dev')) r.deviceId = val(p + 'dev', r.deviceId);
+      // Ein Verbraucher, der bisher nur als Kostenzähler da war: mit einem gewählten Gerät wird er gesteuert (sonst fällt er beim Speichern still weg)
+      if (r.kind === 'consumer' && r.control === false && r.deviceId) r.control = true;
       r.meterDeviceId = val(p + 'mdev', r.meterDeviceId);
       r.meterCap = val(p + 'mcap', r.meterCap);
       if (r.kind === 'charger') {
@@ -4737,14 +4739,14 @@
     var ems = {
       devices: { meter: c.devices.meter, house: c.devices.house, inverter: c.devices.inverter },
       battery: {
-        deviceId: c.battery.deviceId, socCapability: c.battery.socCapability, targetSoc: c.battery.targetSoc, reserveHours: c.battery.reserveHours, solarLimitKwh: c.battery.solarLimitKwh, chargePowerKw: c.battery.chargePowerKw, bridge: c.battery.bridge !== false, bridgeLoadKw: c.battery.bridgeLoadKw, bridgeLoadMode: c.battery.bridgeLoadMode || 'auto', reserveMode: c.battery.reserveMode === 'fixed' ? 'fixed' : 'auto', floorSoc: c.battery.floorSoc, bufferMode: c.battery.bufferMode === 'fixed' ? 'fixed' : 'auto', bufferPct: c.battery.bufferPct !== undefined ? c.battery.bufferPct : 3,
+        deviceId: c.battery.deviceId, socCapability: c.battery.socCapability, targetSoc: c.battery.targetSoc, reserveHours: c.battery.reserveHours, solarLimitKwh: c.battery.solarLimitKwh, chargePowerKw: c.battery.chargePowerKw, bridge: c.battery.bridge !== false, bridgeLoadKw: c.battery.bridgeLoadKw, bridgeLoadMode: c.battery.bridgeLoadMode || 'auto', reserveMode: c.battery.reserveMode === 'fixed' ? 'fixed' : 'auto', floorSoc: c.battery.floorSoc, bufferMode: c.battery.bufferMode === 'fixed' ? 'fixed' : 'auto', bufferPct: c.battery.bufferPct !== undefined ? c.battery.bufferPct : 3, minSpreadRp: c.battery.minSpreadRp !== undefined ? c.battery.minSpreadRp : 5,
         power: c.battery.power || undefined,
         backupReserve: { soc: c.battery.backupReserve ? c.battery.backupReserve.soc : 50 }, // active geht nur über «Heute» oder einen Flow, nie über diesen Speichern-Knopf
         control: { enabled: !!(c.battery.control && c.battery.control.enabled), normalDischargeW: c.battery.control ? c.battery.control.normalDischargeW : 7000, repeatMin: c.battery.control ? c.battery.control.repeatMin : 10 },
       },
       charger: { id: charger ? charger.deviceId : c.charger.id, costName: charger ? charger.name : c.charger.costName, maxAmps: charger ? charger.maxAmps : c.charger.maxAmps, stepHoldS: charger ? charger.stepHoldS : c.charger.stepHoldS, minAmps: charger ? charger.minAmps : c.charger.minAmps, phases: charger ? charger.phases : c.charger.phases, phaseSwitch: charger ? charger.phaseSwitch === true : c.charger.phaseSwitch === true, chargeNowAutoOff: charger ? charger.autoOff !== false : c.charger.chargeNowAutoOff !== false, stateCapability: c.charger.stateCapability, powerCapability: c.charger.powerCapability, phaseCapability: c.charger.phaseCapability },
       pv: { factor: c.pv ? c.pv.factor : 1, factorAuto: !!(c.pv && c.pv.factorAuto), nowcast: !(c.pv && c.pv.nowcast === false), history: !!(c.pv && c.pv.history), source: (c.pv && c.pv.source) || 'auto', device: (c.pv && c.pv.device) || { id: '', today: '', tomorrow: '' } },
-      car: { schedule: c.car && c.car.schedule ? c.car.schedule : undefined, deviceId: c.car ? c.car.deviceId : '', socCapability: c.car ? c.car.socCapability : 'measure_battery', capacityKwh: c.car ? Number(c.car.capacityKwh) || 0 : 0, fallbackKwh: c.car ? Number(c.car.fallbackKwh) || 0 : 0 },
+      car: { deviceId: c.car ? c.car.deviceId : '', socCapability: c.car ? c.car.socCapability : 'measure_battery', capacityKwh: c.car ? Number(c.car.capacityKwh) || 0 : 0, fallbackKwh: c.car ? Number(c.car.fallbackKwh) || 0 : 0 },
       share: shareCollect(c.share),
       refreshS: Number(c.refreshS) || 0,
       notify: c.notify !== false,
@@ -4824,6 +4826,13 @@
         if (sc.battery && sc.battery.control) state.cfg.battery.control = Object.assign({}, state.cfg.battery.control, { live: sc.battery.control.live === true });
         state.cfg.charger.live = sc.charger.live;
         state.cfg.charger.chargeNow = sc.charger.chargeNow;
+        // Was das Gerät, ein Widget oder ein Flow zwischenzeitlich geändert hat, darf das Speichern nicht zurücksetzen:
+        // Wochenplan und Tageseintrag des Autos (der Lademodus steckt darin), Ein/Aus von SG-Ready und Warmwasser
+        // (ein offener Bereich zeigt seinen eigenen Wert, den der Benutzer gerade ändert) und der von Hand gesetzte Prognose-Faktor.
+        if (sc.car && state.cfg.car) state.cfg.car.schedule = sc.car.schedule ? JSON.parse(JSON.stringify(sc.car.schedule)) : undefined;
+        if (sc.sgready && state.cfg.sgready && !$('ems-sg-on')) state.cfg.sgready.enabled = sc.sgready.enabled === true;
+        if (sc.dhw && state.cfg.dhw && !$('ems-dhw-on')) state.cfg.dhw.enabled = sc.dhw.enabled === true;
+        if (sc.pv && state.cfg.pv && !sc.pv.factorAuto && !$('ems-pv-factor')) state.cfg.pv.factor = sc.pv.factor;
         // Korrekturfaktor automatisch: den von der App selbst eingetragenen Wert übernehmen (sonst würde Speichern ihn zurücksetzen)
         if (sc.pv && sc.pv.factorAuto && state.cfg.pv && state.cfg.pv.factorAuto) state.cfg.pv.factor = sc.pv.factor;
       }
@@ -4852,9 +4861,10 @@
     if (b.ems.consumers.length > MAX_CTRL) { setMsg(S.maxConsumers); return Promise.resolve(); }
     var metersCfg = state.meters && state.meters.config ? state.meters.config : null;
     var anyMeter = b.meters.consumers.length > 0;
+    var metersErr = null; // ein Fehler bei den Kosten-Zählern darf nicht als «Gespeichert» durchgehen
     setMsg('...');
     var putMeters = (metersCfg || anyMeter)
-      ? api('PUT', '/meters', { consumers: b.meters.consumers, enabled: metersCfg ? (metersCfg.enabled || anyMeter) : anyMeter }).catch(function () { return null; })
+      ? api('PUT', '/meters', { consumers: b.meters.consumers, enabled: metersCfg ? (metersCfg.enabled || anyMeter) : anyMeter }).catch(function (e) { metersErr = e || new Error('?'); return null; })
       : Promise.resolve(null);
     return api('PUT', '/ems/config', b.ems).then(function (cfg) {
       state.cfg = JSON.parse(JSON.stringify(cfg));
@@ -4864,9 +4874,9 @@
       state.built = false;
       return load();
     }).then(function () {
-      state.dirty = false;
+      state.dirty = metersErr !== null;
       state.suggested = {};
-      setMsg(S.saved);
+      setMsg(metersErr ? S.error + ': ' + (metersErr.message || metersErr) : S.saved);
       render();
     }).catch(function (e) { setMsg(S.error + ': ' + (e && e.message || e)); });
   }
@@ -4978,6 +4988,7 @@
     }
     var icPick = up(t, 'data-ems-icon');
     if (icPick) {
+      var wasDirty = state.dirty === true; // offene Eingaben (auch halb getippte) dürfen nicht nebenbei gespeichert werden
       sync();
       var ip = icPick.split(':');
       var icRow = state.rows[Number(ip[0])];
@@ -4987,6 +4998,7 @@
       // nur für einen schon vollständigen Verbraucher (Gerät gewählt) - sonst fliegt die Zeile beim Speichern
       // komplett raus (collect() verlangt ein Gerät) und die Auswahl geht dadurch sofort wieder verloren.
       // Auch ein reiner Kostenzähler (ohne steuerbares Gerät) speichert das Symbol bei den Zählern, wenn Name und Zähler gewählt sind
+      if (wasDirty) { markDirty(); return; }
       if (icRow && (icRow.deviceId || (icRow.name && icRow.meterDeviceId && icRow.meterCap))) save();
       return;
     }

@@ -12,7 +12,7 @@ module.exports = {
       const { runner } = ems;
       const shadow = { deviceExists: true, config: ems.getConfig(), fuse: runner ? runner.fuseCurrent : null };
       return fuseWidget({
-        shadow, peak: runner ? runner.fusePeak : null, tz: homey.clock.getTimezone(), outlook: ems.getOutlook(),
+        shadow, peak: runner ? runner.fusePeak : null, tz: homey.clock.getTimezone(), outlook: ems.getOutlook(), active: ems.isActive(),
       });
     });
   },

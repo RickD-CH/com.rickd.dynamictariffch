@@ -228,7 +228,7 @@ Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
   «erreicht», nicht beim Start der App.
 - Aktionen **«Testmodus setzen»** (`ems_set_silent`), **«Ziel des E-Autos für heute oder morgen setzen»**
   (`ems_car_set_target`, übersteuert die Vorlage an diesem Tag), **«E-Auto: Wochenvorlage gilt wieder»**
-  (`ems_car_clear_target`), **«Sofort laden ein- oder ausschalten»** (`ems_charge_now_set`, wie der Schalter am Gerät);
+  (`ems_car_clear_target`), **«Sofort laden ein- oder ausschalten»** (`ems_charge_now_set`, wie der Lademodus «Sofort laden» am Gerät; der frühere Schalter `ems_charge_now` am Gerät ist seit 0.9.2 weg);
   Bedingungen **«Testmodus ist an»** (`ems_silent_is_on`), **«Sofort laden ist ein»** (`ems_charge_now_is_on`). Die
   eigene Capability `ems_charge_now` bekommt von Homey keine automatischen Flow-Karten (nur Standard-Capabilities wie
   `onoff` haben das), darum diese zwei eigenen Karten (13.11.2026).
@@ -1018,3 +1018,27 @@ Besprechung: allgemein für alle Nutzer, **Opt-in (Standard aus)**, Standort aus
 wie bei Sonnenaufgang/-untergang), Handeingabe als Alternative. Entweder gelernt (Verhältnis Messung/Prognose je Sonnenstand
 aus Richtung und Höhe, Median über mehrere Tage, nur Abschlag, kein Aufschlag) oder als einfache Einstellung («Sonne weg unter
 X° in Richtung Y»). Über die Sonnenhöhe löst sich die Wirkung im Frühling von selbst auf.
+
+## Prüfung vom 15.12.2026 (sechsfache Durchsicht, nur lesend, danach Paket P1 bis P5)
+
+Gelesen wurden Geräte und Einstellungen, Widgets, Tests, Datensicherung, schreibende Wege und Speicher. Behoben (mit Tests):
+
+- **Einstellungsseite (P1):** «Mindest-Gewinn je kWh» wird gespeichert; Wochenplan und Tageseintrag des Autos (der Lademodus steckt darin) werden beim
+  Speichern nicht mehr mitgeschickt und beim Auffrischen vom Server übernommen, ebenso Ein/Aus von SG-Ready und Warmwasser und ein von Hand gesetzter
+  Prognose-Faktor; ein Verbraucher aus den Zählerständen mit gewähltem Gerät wird gesteuert; die Symbol-Wahl speichert keine offenen Eingaben mit; ein
+  Fehler beim Speichern der Kosten-Zähler steht da.
+- **EMS aus (P2):** «Jetzt rechnen», «Programm starten», Automatik und SG-Ready/Warmwasser starten/pausieren gehen nur bei laufendem EMS
+  (`_requireActive`); die Batterie wird auch nach «Normal» mit gesperrter Entladung freigegeben (`batterySent = normal_locked`, übersteht einen
+  Neustart); die Wallbox wird beim Ausschalten, bei Silent oder «Befehle senden» aus gestoppt, wenn die App selbst geladen hat
+  (`_releaseCharger`); ein fehlgeschlagener «aus»-Befehl lässt das Gerät nicht als von Hand eingeschaltet gelten (Wiederholung im nächsten Lauf);
+  der Hausanschluss-Abwurf der Wallbox gilt nur bei eingeschalteter Wallbox-Steuerung.
+- **Wiederherstellen (P3):** «Befehle senden» (alle Bereiche), «Sofort laden» und Notstrom-Reserve sind nach einer Wiederherstellung aus
+  (`withoutLiveSwitches`); die ersetzte EMS-Konfiguration gibt frei, plant neu und führt das Gerät nach (`EmsController.configReplaced`).
+- **Widgets (P4):** Hausanschluss zeigt bei ausgeschaltetem EMS einen Hinweis und markiert veraltete Werte (älter als 5 Minuten); das Verbraucher-Widget
+  zeichnet während einer offenen Bestätigung nicht neu; das Protokoll beschriftet Wallbox-Einträge nach dem Stand zum Zeitpunkt (`live` im Eintrag).
+- **Tests (P5):** Silent schlägt live (Verbraucher, SG-Ready, Warmwasser), erster Lauf nur beobachten, Netzbezugsgrenze, einphasig höchstens 16 A,
+  Anlauf-Wache, Hausanschluss-Grenzen, Prognose-Sperre. Jeder neue Test wurde gegen eine absichtlich eingebaute Abweichung geprüft.
+
+Offen (bewusst nicht umgesetzt): Widget «Verbraucher» ohne «EMS aus»-Hinweis, Hinweis bei «Sofort laden» (Ende-Bedingungen), Sicherung kennt neuere
+Formatversionen nicht, unbekannte Felder in der Sicherung, Schreibhäufigkeit (`planLog` alle 2 Minuten, Kosten bei jeder Zählermeldung: zuerst messen),
+Freigabe beim Beenden der App, doppelte Batterie-Timer bei `putConfig` während eines Laufs (nicht nachgestellt).

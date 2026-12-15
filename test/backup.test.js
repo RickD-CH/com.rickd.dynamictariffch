@@ -183,10 +183,90 @@ test('Sicherung enthält EMS- und Zähler-Konfiguration; nach dem Wiederherstell
   assert.equal(s['ems.config'].charger.id, 'wb');
   assert.equal(s['ems.config'].consumers[0].name, 'Entfeuchter');
   assert.equal(s['ems.config'].silent, true, 'Silent erzwungen');
+  assert.equal(s['ems.config'].charger.live, false, '«Befehle senden» ist nach dem Wiederherstellen aus');
+  assert.equal(s['ems.config'].consumers[0].live, false);
   assert.equal(s['meters.config'].intervalMin, 30);
   assert.equal(s['meters.config'].sources.import.deviceId, 'em');
   // ungültige Werte werden bereinigt, nicht übernommen
   const bad = unpack(pack({ cost: t.toJSON(), settings: { 'ems.config': 'kaputt', 'meters.config': { intervalMin: 999 } }, now: 1000 })).settings;
   assert.equal(bad['ems.config'], undefined);
   assert.equal(bad['meters.config'].intervalMin, 15);
+});
+
+// ---------------------------------------------------------------- Wiederherstellen schaltet nichts von selbst (Review 15.12.2026, Paket P3)
+
+test('Wiederherstellen: «Befehle senden», Sofort laden und Notstrom-Reserve aus der Sicherung sind aus', () => {
+  const { normalizeConfig } = require('../lib/ems/Config');
+  const t = new (require('../lib/CostTracker').CostTracker)({ tz: 'Europe/Zurich' });
+  const ems = normalizeConfig({
+    enabled: true,
+    silent: false,
+    charger: { id: 'wb', live: true, chargeNow: true },
+    battery: { deviceId: 'bat', control: { enabled: true, live: true }, backupReserve: { active: true, soc: 60 } },
+    sgready: { enabled: true, live: true },
+    dhw: { enabled: true, live: true },
+    fuse: { enabled: true, live: true },
+    consumers: [{ id: 'a', name: 'A', live: true }, { id: 'b', name: 'B', live: true }],
+  });
+  assert.equal(ems.charger.chargeNow, true);
+  assert.equal(ems.battery.backupReserve.active, true);
+  const c = unpack(pack({ cost: t.toJSON(), settings: { 'ems.config': ems }, now: 1000 })).settings['ems.config'];
+  assert.equal(c.silent, true);
+  assert.equal(c.charger.live, false);
+  assert.equal(c.charger.chargeNow, false);
+  assert.equal(c.battery.control.live, false);
+  assert.equal(c.battery.backupReserve.active, false);
+  assert.equal(c.battery.backupReserve.soc, 60, 'der eingestellte Wert bleibt, nur «aktiv» geht aus');
+  assert.equal(c.sgready.live, false);
+  assert.equal(c.dhw.live, false);
+  assert.equal(c.fuse.live, false);
+  assert.deepEqual(c.consumers.map((x) => x.live), [false, false]);
+  // Einstellungen und Geräte bleiben
+  assert.equal(c.charger.id, 'wb');
+  assert.equal(c.battery.control.enabled, true);
+  assert.equal(c.consumers.length, 2);
+});
+
+test('Wiederherstellen am Gerät: die EMS-Konfiguration ersetzt gibt frei, plant neu und führt das Gerät nach', async () => {
+  const Module = require('node:module');
+  const origLoad = Module._load;
+  Module._load = function patched(request, ...rest) {
+    if (request === 'homey') return { Device: class {}, Driver: class {}, App: class {} };
+    return origLoad.call(this, request, ...rest);
+  };
+  let Dev;
+  try { Dev = require('../drivers/innostrom/device'); } finally { Module._load = origLoad; }
+  const { normalizeConfig } = require('../lib/ems/Config');
+  const { CostTracker } = require('../lib/CostTracker');
+  const t = new CostTracker({ tz: 'Europe/Zurich' });
+  const live = normalizeConfig({ enabled: true, silent: false, charger: { id: 'wb', live: true, chargeNow: true } });
+  const text = pack({ cost: t.toJSON(), settings: { 'ems.config': live }, now: 1000 });
+  const store = new Map();
+  const calls = [];
+  const before = normalizeConfig({ enabled: true, silent: false, charger: { id: 'wb', live: true } });
+  const dev = Object.create(Dev.prototype);
+  Object.assign(dev, {
+    tz: 'Europe/Zurich',
+    costTracker: new CostTracker({ tz: 'Europe/Zurich' }),
+    homey: {
+      settings: { get: (k) => store.get(k), set: (k, v) => store.set(k, JSON.parse(JSON.stringify(v))) },
+      app: { ems: { getConfig: () => before, configReplaced: (b) => calls.push(['replaced', b === before, JSON.parse(JSON.stringify(store.get('ems.config')))]) } },
+    },
+    _hasCostData: () => false,
+    _applyCostSettings() {},
+    _flushCost: async () => {},
+    _readVat: () => 0,
+    getSettings: () => ({}),
+    _updateCapabilities: async () => {},
+    error() {},
+  });
+  const res = await dev.restoreBackup({ source: 'text', text, mode: 'replace', includeSettings: true });
+  assert.ok(res.settings.includes('ems.config'));
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][1], true, 'die Konfiguration vor dem Ersetzen wird mitgegeben');
+  assert.equal(calls[0][2].charger.live, false, 'geschrieben ist die bereinigte Konfiguration');
+  // ohne Einstellungen: nichts an der EMS-Konfiguration
+  calls.length = 0;
+  await dev.restoreBackup({ source: 'text', text, mode: 'replace', includeSettings: false });
+  assert.equal(calls.length, 0);
 });
