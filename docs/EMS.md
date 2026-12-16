@@ -633,9 +633,12 @@ Quellen: Bedienungsanleitung und Montageanleitung LWZ 5-8 CS Premium / LWZ 5 S P
 
 ### Start von Hand (Widget-Knopf und Flow-Aktion)
 
-SG-Ready («SG-Ready jetzt starten») und das Warmwasser-Programm («Warmwasser jetzt bereiten») lassen sich von Hand starten: im Widget «Verbraucher»
-(Knopf im jeweiligen Block, nur bei eingeschaltetem, nicht pausiertem und gerade nicht laufendem Modul) oder per Flow-Aktion
-«Boiler / Wärmepumpe jetzt aufheizen (SG-Ready)» bzw. «Warmwasser-Programm jetzt starten».
+Das Warmwasser-Programm («Warmwasser jetzt bereiten») lässt sich von Hand starten: im Widget «Verbraucher» (nur bei eingeschaltetem, nicht
+pausiertem und gerade nicht laufendem Modul und nur, wenn das Warmwasser unter «Nur starten unter» liegt, wie beim automatischen Start; 0 oder
+kein Messwert: immer) oder per Flow-Aktion «Warmwasser-Programm jetzt starten». SG-Ready hat im Widget bewusst **keinen** Knopf (die Empfehlung ist
+für Überschuss gedacht); von Hand geht es mit der Flow-Aktion «Boiler / Wärmepumpe jetzt aufheizen (SG-Ready)». Die Flow-Aktionen kennen die
+Grenze «Nur starten unter» nicht.
+Der Pfeil «Warmwasser x °C → Ziel» erscheint im Widget nur, während der Lauf läuft.
 
 - Startet sofort: ohne Sonne, Preis oder Einschaltverzögerung und auch mitten in der Abkühlpause.
 - Hält, bis die Zieltemperatur erreicht ist oder die Höchstdauer abläuft (ohne eigene Einstellung 180 Min.). Ist das Ziel schon erreicht, passiert nichts.

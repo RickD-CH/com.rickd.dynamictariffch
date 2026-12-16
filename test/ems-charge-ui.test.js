@@ -121,3 +121,22 @@ test('Einstellungen: Ladevorgänge beim Auto, Zeile im Protokoll und CSV mit all
   assert.ok(csv.includes('16.12.2026 15:00;16.12.2026 17:00;12.4;4.6;7.8;0;0;63;1.9;0.8'), csv.slice(0, 400));
   assert.equal(csv.slice(0, csv.indexOf('</textarea>')).split('\n').length, 4);
 });
+
+test('Widget «Verbraucher»: Pfeil zur Zieltemperatur nur während eines Laufs, kein SG-Ready-Knopf', async () => {
+  const base = (sgState, dhwOn) => consumersWidget({
+    shadow: {
+      deviceExists: true,
+      config: { silent: false, consumers: [], sgready: { enabled: true, live: true, targetTemp: 58 }, dhw: { enabled: true, live: true, belowTemp: 45, flowOn: { id: 'f' } } },
+      sgready: { state: sgState, reason: 'x', tempWW: 51.1, target: 58 },
+      dhw: { on: dhwOn, reason: 'x', tempWW: 44, target: 51 },
+    },
+    consumerCurrent: [],
+    tz: TZ,
+  });
+  const idle = await runWidget('widgets/consumers/public/index.html', base('off', false));
+  assert.ok(idle.includes('Warmwasser 51.1 °C') && !idle.includes('→'), idle);
+  assert.ok(!idle.includes('data-mod="sgready"'));
+  assert.ok(idle.includes('data-mod="dhw"'), 'Warmwasser unter 45 °C: Knopf da');
+  assert.ok((await runWidget('widgets/consumers/public/index.html', base('boost', false))).includes('51.1 °C → 58'));
+  assert.ok((await runWidget('widgets/consumers/public/index.html', base('off', true))).includes('44 °C → 51'));
+});

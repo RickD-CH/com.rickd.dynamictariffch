@@ -161,7 +161,6 @@
     "paused": "In pausa",
     "carShare": "Quota solare auto {pct} %",
     "dhwDelayed": "Ritardato fino alle {time} (prima FV)",
-    "sgStart": "Avvia SG Ready ora",
     "dhwStart": "Scalda l’acqua calda ora",
     "carTomorrowOff": "Nessuna carica domani",
     "carTomorrowOffHint": "Attivo: domani l’auto non viene caricata (disattiva per annullare).",

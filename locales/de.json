@@ -161,7 +161,6 @@
     "paused": "Pausiert",
     "carShare": "Solaranteil Auto {pct} %",
     "dhwDelayed": "Verzögert bis {time} (PV zuerst)",
-    "sgStart": "SG-Ready jetzt starten",
     "dhwStart": "Warmwasser jetzt bereiten",
     "carTomorrowOff": "Morgen nicht laden",
     "carTomorrowOffHint": "An: morgen wird das Auto nicht geladen (zum Rückgängigmachen ausschalten).",

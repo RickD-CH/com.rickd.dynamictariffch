@@ -161,7 +161,6 @@
     "paused": "Paused",
     "carShare": "Solar share car {pct} %",
     "dhwDelayed": "Delayed until {time} (PV first)",
-    "sgStart": "Start SG Ready now",
     "dhwStart": "Heat hot water now",
     "carTomorrowOff": "No charging tomorrow",
     "carTomorrowOffHint": "On: the car is not charged tomorrow (switch off to undo).",

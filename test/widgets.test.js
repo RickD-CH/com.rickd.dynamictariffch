@@ -298,7 +298,7 @@ test('Widget «Verbraucher»: eingerichtete, aber ausgeschaltete Module erschein
 test('Widget «Verbraucher»: Start-Knopf (canStart) nur bei eingeschaltetem, nicht pausiertem und gerade nicht laufendem Modul', () => {
   const mk = (cfg, cur, silent = false) => consumersWidget({
     shadow: {
-      deviceExists: true, silent, config: { consumers: [], silent, dhw: { enabled: true, live: true, flowOn: { id: 'f' }, ...cfg } }, dhw: cur,
+      deviceExists: true, silent, config: { consumers: [], silent, dhw: { enabled: true, live: true, belowTemp: 45, flowOn: { id: 'f' }, ...cfg } }, dhw: cur,
     },
     consumerCurrent: [],
     tz: TZ,
@@ -307,7 +307,10 @@ test('Widget «Verbraucher»: Start-Knopf (canStart) nur bei eingeschaltetem, ni
   assert.equal(mk({}, { on: true, reason: 'x' }).canStart, false, 'läuft schon');
   assert.equal(mk({}, { on: false, paused: true }).canStart, false, 'pausiert');
   assert.equal(mk({}, { on: false, tempWW: 56.6, target: 56 }).canStart, false, 'Ziel schon erreicht');
-  assert.equal(mk({}, { on: false, tempWW: 49, target: 56 }).canStart, true);
+  assert.equal(mk({}, { on: false, tempWW: 44, target: 51 }).canStart, true, 'unter «Nur starten unter» (45)');
+  assert.equal(mk({}, { on: false, tempWW: 50.4, target: 51 }).canStart, false, 'kurz unter dem Ziel: kein Knopf');
+  assert.equal(mk({ belowTemp: 0 }, { on: false, tempWW: 50.4, target: 51 }).canStart, true, '0 = immer');
+  assert.equal(mk({ belowTemp: 40 }, { on: false, tempWW: 44, target: 51 }).canStart, false, 'eigene Grenze');
   assert.equal(mk({}, null).canStart, false, 'noch kein Zustand');
   assert.equal(mk({ enabled: false }, null).canStart, false, 'ausgeschaltet');
   assert.equal(mk({}, { on: false }, true).canStart, false, 'Testmodus (silent): kein Knopf');
@@ -326,10 +329,9 @@ test('Widget «Verbraucher»: kein Start-Knopf für das eine Modul, solange das 
     consumerCurrent: [],
     tz: TZ,
   });
-  assert.equal(w('off', false).sgready.canStart, true);
+  assert.equal(w('off', false).sgready.canStart, undefined, 'SG-Ready hat keinen Knopf im Widget');
   assert.equal(w('off', false).dhw.canStart, true);
   assert.equal(w('boost', false).dhw.canStart, false, 'SG-Ready läuft: kein Warmwasser-Knopf');
-  assert.equal(w('off', true).sgready.canStart, false, 'Warmwasser läuft: kein SG-Ready-Knopf');
 });
 
 test('Widget «Verbraucher»: meldet die Wärmepumpe Empfehlung/Zwang, obwohl wir nichts geschaltet haben, steht «extern» (external)', () => {
