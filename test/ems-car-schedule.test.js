@@ -160,7 +160,7 @@ async function ui(car, carState) {
     'GET /ems/shadow': { enabled: true, deviceExists: true, shadow: true, config, pv: {}, current: null, charger: { current: null }, car: carState },
     'GET /ems/consumers': { current: [], events: [] }, 'GET /ems/flows': { flows: [] }, 'GET /meters': null,
     'GET /ems/devices': { devices: [{ id: 'car', name: 'Auto', cls: 'car', caps: ['measure_battery'] }] },
-    'PUT /ems/config': (b) => normalizeConfig({ ...config, ...b }),
+    'PUT /ems/config': (b) => normalizeConfig({ ...config, ...b, car: { ...config.car, ...(b && b.car) } }),
   };
   await ctx.window.EmsUi.init((m, p, b) => { calls.push([m, p, b]); const x = res[`${m} ${p}`]; return Promise.resolve(typeof x === 'function' ? x(b) : x); }, 'de');
   return { ctx, els, el, handlers, calls };
@@ -174,14 +174,15 @@ test('Anzeige: «Heute» zeigt eine kurze Auto-Zeile; «Ausblick» die Auto-Kart
   assert.match(today, /id="ems-car-line"/);
   assert.match(today, /<p class="lbl">E-AUTO<\/p><div class="ems-list"><div class="ems-item" id="ems-car-line">/, 'eigener Abschnitt E-Auto');
   assert.match(today, /Auto 40 % <span class="car-badge"[^>]*>nicht angesteckt<\/span><\/span>/, 'Name, Ladestand und Zustand als Badge');
-  assert.match(today, /80 % bis .* - Geplant 00:00-00:30<\/span>/, 'Zustand nicht mehr im Text');
+  assert.match(today, /80 % bis .* - Geplant: 11\.11\. 00:00–00:30<\/span>/, 'Zustand nicht mehr im Text');
   assert.doesNotMatch(today, /data-ems-carf|Wochenvorlage/, 'kein Formular unter «Heute»');
   const plan = u.els.get('ems-view-plan').innerHTML;
   assert.match(plan, /E-AUTO/);
   assert.match(plan, /<b>Auto 40 %<\/b><span class="car-badge"[^>]*>nicht angesteckt<\/span>/, 'Name, Ladestand und Badge');
   assert.match(plan, /Nächstes Ziel: 80 % bis .*\(Vorlage\)/);
-  assert.match(plan, /Geplant: 00:00 - 00:30 \(24 kWh\)/);
-  assert.ok(plan.indexOf('Heute oder morgen anders') < plan.indexOf('Wochenvorlage (Mo bis So)'), '«Heute/Morgen» oben, Vorlage darunter');
+  assert.match(plan, /Netzladen: 11\.11\. 00:00–00:30 \(24 kWh\)/);
+  assert.match(plan, /Heute oder morgen anders/);
+  assert.doesNotMatch(plan, /Wochenvorlage \(|data-ems-carcal="mon:/, 'die Wochentage stehen unter «Einrichten»');
   const change = (f, value, checked) => u.handlers['ems-view-plan:change']({ target: { getAttribute: (n) => (n === 'data-ems-carf' ? f : null), value, checked, parentNode: null } });
   change('time', '07:30');
   change('soc', '60');
@@ -193,59 +194,68 @@ test('Anzeige: «Heute» zeigt eine kurze Auto-Zeile; «Ausblick» die Auto-Kart
   assert.equal(o.soc, 60);
   assert.equal(o.on, true);
   assert.match(o.date, /^\d{4}-\d{2}-\d{2}$/);
-  assert.equal(put[2].car.deviceId, 'car', 'restliche Auto-Einstellungen bleiben');
+  assert.deepEqual(Object.keys(put[2].car), ['schedule'], 'nur der Wochenplan wird geschickt, Ungespeichertes bleibt unberührt');
   assert.equal(put[2].car.schedule.days.mon.on, true, 'Vorlage bleibt');
 });
 
-test('Anzeige: Wochenvorlage einklappbar unter «Ausblick», je Tag eigenes Ziel; jede Änderung wird sofort gespeichert und behält «Heute/Morgen»', async () => {
+test('Anzeige: Ladeziele als eigene Zeile unter «Einrichten», je Tag eigenes Ziel; jede Änderung wird sofort gespeichert und behält «Heute/Morgen»', async () => {
   const car = { deviceId: 'car', capacityKwh: 60, schedule: { ...weekdays(true), override: { date: '2026-11-11', on: true, time: '07:00', soc: 70 } } };
   const u = await ui(car, null);
-  let plan = u.els.get('ems-view-plan').innerHTML;
-  assert.match(plan, /<details class="ems-adv car-tpl"><summary data-ems-carcalopen="1">Wochenvorlage \(Mo bis So\) <span id="ems-carcal-st"/, 'eingeklappt');
-  assert.doesNotMatch(plan, /Vorlage speichern|Verwerfen/, 'kein Speichern-Knopf mehr');
-  for (const d of ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']) assert.match(plan, new RegExp('<td>' + d + '</td>'));
-  assert.match(plan, /Ferien: keine Ladeziele \(Solar lädt weiter\)/);
-  assert.match(plan, /data-ems-carcal="grid" checked/, 'Netz nachladen standardmässig an');
+  const click = (name, value) => u.handlers['ems-view-devices:click']({ target: { getAttribute: (n) => (n === name ? value : null), parentNode: null } });
+  let setup = u.els.get('ems-view-devices').innerHTML;
+  assert.match(setup, /<p class="lbl">E-AUTO LADEZIELE<\/p>/);
+  assert.match(setup, /id="ems-cartpl-sum">Mo–Fr 06:00 auf 80 %</, 'Kurzfassung in der Zeile');
+  assert.doesNotMatch(setup, /data-ems-carcal/, 'zugeklappt');
+  click('data-ems-open', 'cartpl');
+  setup = u.els.get('ems-view-devices').innerHTML;
+  assert.doesNotMatch(setup, /Vorlage speichern|Verwerfen/, 'kein Speichern-Knopf für die Vorlage');
+  for (const d of ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']) assert.match(setup, new RegExp('<td>' + d + '</td>'));
+  assert.match(setup, /data-ems-carcal="grid" checked/, 'Netz nachladen standardmässig an');
+  assert.doesNotMatch(setup, /data-ems-carcal="holiday"/, 'Ferien bleiben im Ausblick');
   // Freitag: anderes Ziel, Samstag einschalten
-  const change = (cc, value, checked) => u.handlers['ems-view-plan:change']({ target: { getAttribute: (n) => (n === 'data-ems-carcal' ? cc : null), value, checked, parentNode: null } });
+  const change = (cc, value, checked) => u.handlers['ems-view-devices:change']({ target: { getAttribute: (n) => (n === 'data-ems-carcal' ? cc : null), value, checked, parentNode: null } });
   change('fri:soc', '100');
   change('fri:time', '05:30');
   change('sat:on', null, true);
   change('sat:time', '09:00');
   u.ctx.window.EmsUi._render();
-  plan = u.els.get('ems-view-plan').innerHTML;
-  assert.match(plan, /data-ems-carcal="fri:soc" value="100"/, 'noch nicht gespeicherte Änderung übersteht das Neuzeichnen');
+  assert.match(u.els.get('ems-view-devices').innerHTML, /data-ems-carcal="fri:soc" value="100"/, 'noch nicht gespeicherte Änderung übersteht das Neuzeichnen');
   assert.equal(u.calls.filter((c) => c[0] === 'PUT').length, 0, 'mehrere schnelle Änderungen werden gebündelt');
   await new Promise((r) => setTimeout(r, 650));
   const puts = u.calls.filter((c) => c[0] === 'PUT' && c[1] === '/ems/config');
   assert.equal(puts.length, 1, 'ein Speichern für vier Änderungen');
-  const put = puts[0];
-  const sc = put[2].car.schedule;
+  assert.deepEqual(Object.keys(puts[0][2].car), ['schedule']);
+  const sc = puts[0][2].car.schedule;
   assert.deepEqual(JSON.parse(JSON.stringify(sc.days.fri)), { on: true, time: '05:30', soc: 100 });
   assert.deepEqual(JSON.parse(JSON.stringify(sc.days.sat)), { on: true, time: '09:00', soc: 80 });
   assert.equal(sc.days.mon.soc, 80);
   assert.equal(sc.override.time, '07:00', '«Heute/Morgen» bleibt beim Speichern der Vorlage');
-  // Einrichten: nur noch Gerät, Wert, Grösse und Hinweis
-  u.handlers['ems-view-devices:click']({ target: { getAttribute: (n) => (n === 'data-ems-open' ? 'src-car' : null), parentNode: null } });
-  const setup = u.els.get('ems-view-devices').innerHTML;
-  assert.match(setup, /unter «Ausblick» ein/);
+  assert.equal(u.els.get('ems-cartpl-sum').textContent, 'Mo–Do 06:00 auf 80 %, Fr 05:30 auf 100 %, Sa 09:00 auf 80 %');
+  // Datenquelle «E-Auto»: nur Gerät, Wert, Grösse und Hinweis
+  click('data-ems-open', 'cartpl');
+  click('data-ems-open', 'src-car');
+  setup = u.els.get('ems-view-devices').innerHTML;
+  assert.match(setup, /unter «E-Auto Ladeziele» ein/);
   assert.doesNotMatch(setup, /data-ems-carcal/);
   const none = await ui({}, null);
-  assert.doesNotMatch(none.els.get('ems-view-main').innerHTML + none.els.get('ems-view-plan').innerHTML, /E-AUTO|ems-car-line/);
+  assert.doesNotMatch(none.els.get('ems-view-main').innerHTML + none.els.get('ems-view-plan').innerHTML + none.els.get('ems-view-devices').innerHTML, /E-AUTO|ems-car-line/);
 });
 
-test('Anzeige: Ferien-Schalter sichtbar unter der eingeklappten Vorlage; aktive Ferien stehen auf der Karte und unter «Heute»', async () => {
+test('Anzeige: Ferien-Schalter im Ausblick; aktive Ferien stehen auf der Karte und unter «Heute»', async () => {
   const u = await ui({ deviceId: 'car', capacityKwh: 60, schedule: { ...weekdays(true), holiday: true, holidayUntil: '2099-11-20' } }, null);
   const plan = u.els.get('ems-view-plan').innerHTML;
-  const detailsEnd = plan.indexOf('</details>', plan.indexOf('car-tpl'));
-  assert.ok(plan.indexOf('data-ems-carcal="holiday"') > detailsEnd, 'Ferien nicht mehr in der eingeklappten Vorlage');
   assert.match(plan, /data-ems-carcal="holiday" checked/);
   assert.match(plan, /Ferien bis 20\.11\./);
   assert.match(u.els.get('ems-view-main').innerHTML, /Ferien bis 20\.11\./);
-  const open = await ui({ deviceId: 'car', capacityKwh: 60, schedule: { ...weekdays(true), holiday: true } }, null);
-  assert.match(open.els.get('ems-view-plan').innerHTML, /Ferien bis ausgeschaltet/);
-  const past = await ui({ deviceId: 'car', capacityKwh: 60, schedule: { ...weekdays(true), holiday: true, holidayUntil: '2020-01-01' } }, null);
-  assert.doesNotMatch(past.els.get('ems-view-plan').innerHTML, /Ferien bis/, 'abgelaufene Ferien zeigen nichts');
+});
+
+test('Anzeige: Netzladen mit Pausen erscheint in einzelnen Blöcken; ohne Bedarf steht der Grund da', async () => {
+  const car = { deviceId: 'car', capacityKwh: 60, schedule: weekdays(true) };
+  const departure = { at: wed(6), soc: 80, source: 'calendar', date: '2026-11-11' };
+  const gaps = await ui(car, { state: 'planned', soc: 40, connected: true, needKwh: 24, starts: [wed(3, 30), wed(1), wed(1, 15)], departure });
+  assert.match(gaps.els.get('ems-view-plan').innerHTML, /Netzladen: 11\.11\. 01:00–01:30, 03:30–03:45 \(24 kWh\)/);
+  const full = await ui(car, { state: 'reached', soc: 96.5, connected: true, needKwh: null, starts: [], departure });
+  assert.match(full.els.get('ems-view-plan').innerHTML, /Kein Netzladen nötig: Auto 97 %, Ziel 80 %/);
 });
 
 test('carPlan: Abfahrt weit hinter den bekannten Preisen - nur den Anteil der bekannten Zeit belegen, Rest wenn neue Preise da sind', () => {

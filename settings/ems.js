@@ -20,9 +20,10 @@
       planBat: 'Batterie (Plan)', planBatAdvice: 'Empfehlung, wird nicht gesteuert', planBatLive: 'gesteuert', planWallbox: 'Wallbox (Verlauf)', planWallboxCar: 'Wallbox und E-Auto (Verlauf und Plan)', planChError: 'Fehler', planTo: 'bis', planTest: 'simuliert', planPlanned: 'geplant',
       planCheap: 'günstig', planNormal: 'normal', planExp: 'teuer', planBatCharge: 'Netzladen', planBatHold: 'Halten (Entladung gesperrt)', planBatNormal: 'Normal', planOn: 'ein',
       planNote: 'Die Batterie zeigt den Plan des Planers (laufend neu gerechnet). Ausgeführt wird er nur, wenn die Batteriesteuerung eingeschaltet ist. Wallbox und Verbraucher regeln nach dem aktuellen Überschuss: hier siehst du, was sie getan haben. Im Testmodus ist alles nur Simulation.',
-            carCal: 'Wochenvorlage (Mo bis So)', carCalHint: 'Gilt jede Woche. Ein Eintrag für «Heute» oder «Morgen» oben übersteuert den Tag. Änderungen werden sofort gespeichert.', carCalSaving: 'speichert ...', carCalSaved: 'gespeichert', carSetupHint: 'Ziele, «Heute/Morgen» und die Wochenvorlage stellst du unter «Ausblick» ein.',
+            carCal: 'Wochenvorlage (Mo bis So)', carCalHint: 'Gilt jede Woche. Ein Eintrag für «Heute» oder «Morgen» unter «Ausblick» übersteuert den Tag. Änderungen werden sofort gespeichert.', carCalSaving: 'speichert ...', carCalSaved: 'gespeichert', carSetupHint: 'Die Wochentage stellst du weiter unten unter «E-Auto Ladeziele» ein, «Heute/Morgen» unter «Ausblick».',
       carDays: { mon: 'Mo', tue: 'Di', wed: 'Mi', thu: 'Do', fri: 'Fr', sat: 'Sa', sun: 'So' }, carTime: 'Abfahrt', carSoc: 'Ziel %',
       carHoliday: 'Ferien: keine Ladeziele (Solar lädt weiter)', carHolidayOn: 'Ferien', carHolidayUntilShort: 'bis', carHolidayOpen: 'bis ausgeschaltet', carHolidayUntil: 'bis und mit (optional, leer = bis ausgeschaltet)', carGrid: 'Netz nachladen, wenn die Sonne bis zur Abfahrt nicht reicht', carGridHint: 'Ein: die App lädt in den günstigsten Viertelstunden bis zur Abfahrt. Aus: nur Solarstrom.',
+      carGoals: 'E-AUTO LADEZIELE', carNoGoals: 'keine Ziele', carTo: 'auf', carSunOnly: 'nur Solarstrom', carGridPlan: 'Netzladen', carGridNone: 'Kein Netzladen nötig: Auto {soc} %, Ziel {target} %', carProvisional: 'vorläufig, es fehlen noch Preise bis zur Abfahrt',
       carCard: 'E-AUTO', carNext: 'Nächstes Ziel', carNone: 'kein Ziel geplant', carFromCal: 'Vorlage', carFromOverride: 'übersteuert',
       carSt: { none: 'Kein Ziel', no_soc: 'Ladestand unbekannt', no_capacity: 'Batteriegrösse fehlt (Einrichten → E-Auto)', reached: 'Ziel erreicht', solar_only: 'Nur Solarstrom', planned: 'Geplant', short: 'Reicht nicht ganz bis zur Abfahrt' },
       carNotConnected: 'nicht angesteckt', carBadgeCharging: 'lädt', carBadgePlugged: 'angesteckt', carBadgeReached: 'Ziel erreicht', carOverride: 'Heute oder morgen anders (übersteuert die Vorlage)', carToday: 'Heute', carTomorrow: 'Morgen', carCharge: 'laden',
@@ -91,7 +92,7 @@
       pvTitle: 'VORSCHAU: AUFTRAG PLANEN', pvIntro: 'Gib ein, was bis wann passieren soll. Die Vorschau zeigt, in welchen Viertelstunden es laufen würde. Es wird nichts gespeichert und nichts geschaltet.',
       pvDevice: 'Gerät', pvUntil: 'Fertig bis', pvKwh: 'Energie (kWh)', pvHours: 'Laufzeit (h)', pvPower: 'Leistung (kW, optional, leer = automatisch)', pvMaxPrice: 'Höchstpreis (Rp./kWh, optional, leer = egal)',
       pvBlock: 'am Stück laufen', pvRun: 'Vorschau', pvClear: 'Zurücksetzen', pvPreviewLbl: 'Vorschau', pvRunsFrom: 'Läuft von', pvTo: 'bis', pvIn: 'in', pvQuarters: 'Viertelstunden zwischen',
-      pvAvg: 'Durchschnitt', pvCost: 'Kosten ca.', pvNeedAmount: 'Menge eingeben', pvBadTime: 'Uhrzeit ungültig', pvRepeat: 'Wiederholen', pvRep: { once: 'einmalig', daily: 'täglich', weekdays: 'Mo bis Fr', weekend: 'Sa und So' }, pvRepeatSoc: 'Ein Ziel-Ladestand gilt nur einmalig. Jede Woche gleich: Wochenvorlage unter «E-Auto».', pvRepeatHint: 'Wiederkehrend: geplant wird jeweils in den 24 Stunden vor der Frist.',
+      pvAvg: 'Durchschnitt', pvCost: 'Kosten ca.', pvNeedAmount: 'Menge eingeben', pvBadTime: 'Uhrzeit ungültig', pvRepeat: 'Wiederholen', pvRep: { once: 'einmalig', daily: 'täglich', weekdays: 'Mo bis Fr', weekend: 'Sa und So' }, pvRepeatSoc: 'Ein Ziel-Ladestand gilt nur einmalig. Jede Woche gleich: «E-Auto Ladeziele» unter «Einrichten».', pvRepeatHint: 'Wiederkehrend: geplant wird jeweils in den 24 Stunden vor der Frist.',
       pvR_prices_missing: 'Für diese Frist sind noch nicht alle Preise bekannt', pvR_too_expensive: 'Unter dem Höchstpreis gibt es nicht genug Viertelstunden', pvR_too_short: 'Bis dahin reicht die Zeit nicht',
       pvR_no_block: 'Es gibt keinen zusammenhängenden Block unter dem Höchstpreis', pvR_deadline_passed: 'Die Frist ist schon vorbei', pvHave: 'möglich', pvOf: 'von',
       pvSave: 'Übernehmen', pvJobs: 'AKTIVE AUFTRÄGE', pvJobWord: 'Auftrag', pvRemove: 'Entfernen', pvUntilShort: 'bis', pvRunningNow: 'läuft jetzt', pvPlannedAt: 'geplant', pvWaiting: 'wartet auf Preise',
@@ -236,9 +237,10 @@
       planBat: 'Battery (plan)', planBatAdvice: 'recommendation, not controlled', planBatLive: 'controlled', planWallbox: 'EV charger (history)', planWallboxCar: 'EV charger and EV (history and plan)', planChError: 'error', planTo: 'to', planTest: 'simulated', planPlanned: 'planned',
       planCheap: 'cheap', planNormal: 'normal', planExp: 'expensive', planBatCharge: 'Grid charging', planBatHold: 'Hold (discharge blocked)', planBatNormal: 'Normal', planOn: 'on',
       planNote: 'The battery shows the planner\'s plan (recalculated continuously). It is only executed when battery control is switched on. EV charger and consumers follow the current surplus: here you see what they did. In test mode everything is a simulation only.',
-            carCal: 'Weekly template (Mon to Sun)', carCalHint: 'Applies every week. An entry for "Today" or "Tomorrow" above overrides the day. Changes are saved right away.', carCalSaving: 'saving ...', carCalSaved: 'saved', carSetupHint: 'Targets, "Today/Tomorrow" and the weekly template are set under "Outlook".',
+            carCal: 'Weekly template (Mon to Sun)', carCalHint: 'Applies every week. An entry for "Today" or "Tomorrow" under "Outlook" overrides the day. Changes are saved right away.', carCalSaving: 'saving ...', carCalSaved: 'saved', carSetupHint: 'Set the weekdays further down under "EV charging targets", and "Today/Tomorrow" under "Outlook".',
       carDays: { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' }, carTime: 'Departure', carSoc: 'Target %',
       carHoliday: 'Holiday: no charging targets (solar keeps charging)', carHolidayOn: 'Holiday', carHolidayUntilShort: 'until', carHolidayOpen: 'until switched off', carHolidayUntil: 'until and including (optional, empty = until switched off)', carGrid: 'Charge from the grid if the sun is not enough by departure', carGridHint: 'On: the app charges in the cheapest quarter-hours before departure. Off: solar only.',
+      carGoals: 'EV CHARGING TARGETS', carNoGoals: 'no targets', carTo: 'to', carSunOnly: 'solar only', carGridPlan: 'Grid charging', carGridNone: 'No grid charging needed: car {soc} %, target {target} %', carProvisional: 'provisional, prices up to departure are still missing',
       carCard: 'EV', carNext: 'Next target', carNone: 'no target planned', carFromCal: 'template', carFromOverride: 'override',
       carSt: { none: 'No target', no_soc: 'Charge level unknown', no_capacity: 'Battery size missing (Set up → EV)', reached: 'Target reached', solar_only: 'Solar only', planned: 'Planned', short: 'Not quite enough before departure' },
       carNotConnected: 'not plugged in', carBadgeCharging: 'charging', carBadgePlugged: 'plugged in', carBadgeReached: 'target reached', carOverride: 'Different today or tomorrow (overrides the template)', carToday: 'Today', carTomorrow: 'Tomorrow', carCharge: 'charge',
@@ -307,7 +309,7 @@
       pvTitle: 'PREVIEW: PLAN A JOB', pvIntro: 'Enter what should happen by when. The preview shows in which quarter-hours it would run. Nothing is saved and nothing is switched.',
       pvDevice: 'Device', pvUntil: 'Done by', pvKwh: 'Energy (kWh)', pvHours: 'Run time (h)', pvPower: 'Power (kW, optional, empty = automatic)', pvMaxPrice: 'Maximum price (Rp./kWh, optional, empty = any)',
       pvBlock: 'run in one block', pvRun: 'Preview', pvClear: 'Reset', pvPreviewLbl: 'preview', pvRunsFrom: 'Runs from', pvTo: 'to', pvIn: 'in', pvQuarters: 'quarter-hours between',
-      pvAvg: 'Average', pvCost: 'Cost approx.', pvNeedAmount: 'Enter an amount', pvBadTime: 'Invalid time', pvRepeat: 'Repeat', pvRep: { once: 'once', daily: 'daily', weekdays: 'Mon to Fri', weekend: 'Sat and Sun' }, pvRepeatSoc: 'A target charge applies once only. Same every week: weekly template under "EV".', pvRepeatHint: 'Recurring: planned within the 24 hours before the deadline.',
+      pvAvg: 'Average', pvCost: 'Cost approx.', pvNeedAmount: 'Enter an amount', pvBadTime: 'Invalid time', pvRepeat: 'Repeat', pvRep: { once: 'once', daily: 'daily', weekdays: 'Mon to Fri', weekend: 'Sat and Sun' }, pvRepeatSoc: 'A target charge applies once only. Same every week: "EV charging targets" under "Set up".', pvRepeatHint: 'Recurring: planned within the 24 hours before the deadline.',
       pvR_prices_missing: 'Not all prices are known for this deadline yet', pvR_too_expensive: 'Not enough quarter-hours under the maximum price', pvR_too_short: 'There is not enough time until then',
       pvR_no_block: 'There is no continuous block under the maximum price', pvR_deadline_passed: 'The deadline has already passed', pvHave: 'possible', pvOf: 'of',
       pvSave: 'Apply', pvJobs: 'ACTIVE JOBS', pvJobWord: 'job', pvRemove: 'Remove', pvUntilShort: 'by', pvRunningNow: 'running now', pvPlannedAt: 'planned', pvWaiting: 'waiting for prices',
@@ -485,10 +487,10 @@
       planOn: 'activé',
       planNote: 'La batterie montre le plan du planificateur (recalculé en continu). Il n’est exécuté que si la commande de la batterie est activée. La wallbox et les consommateurs suivent le surplus actuel : vous voyez ici ce qu’ils ont fait. En mode test, tout n’est que simulation.',
       carCal: 'Modèle hebdomadaire (lun. à dim.)',
-      carCalHint: 'S’applique chaque semaine. Une entrée pour « Aujourd’hui » ou « Demain » ci-dessus remplace le jour. Les modifications sont enregistrées immédiatement.',
+      carCalHint: 'S’applique chaque semaine. Une entrée « Aujourd’hui » ou « Demain » sous « Aperçu » remplace le jour. Les modifications sont enregistrées immédiatement.',
       carCalSaving: 'enregistrement …',
       carCalSaved: 'enregistré',
-      carSetupHint: 'Les objectifs, « Aujourd’hui/Demain » et le modèle hebdomadaire se règlent sous « Aperçu ».',
+      carSetupHint: 'Les jours de la semaine se règlent plus bas sous « Objectifs de recharge », « Aujourd’hui/Demain » sous « Aperçu ».',
       carDays: {
         mon: 'lun.',
         tue: 'mar.',
@@ -507,6 +509,7 @@
       carHolidayUntil: 'jusqu’au (inclus, facultatif, vide = jusqu’à désactivation)',
       carGrid: 'Charger depuis le réseau si le soleil ne suffit pas d’ici le départ',
       carGridHint: 'Activé : l’app charge pendant les quarts d’heure les moins chers avant le départ. Désactivé : solaire uniquement.',
+      carGoals: 'OBJECTIFS DE RECHARGE', carNoGoals: 'aucun objectif', carTo: 'à', carSunOnly: 'solaire uniquement', carGridPlan: 'Charge réseau', carGridNone: 'Pas de charge réseau nécessaire : voiture {soc} %, objectif {target} %', carProvisional: 'provisoire, il manque encore des prix jusqu’au départ',
       carCard: 'Voiture',
       carNext: 'Prochain objectif',
       carNone: 'aucun objectif prévu',
@@ -835,7 +838,7 @@
         weekdays: 'lun. à ven.',
         weekend: 'sam. et dim.',
       },
-      pvRepeatSoc: 'Un niveau de charge cible ne s’applique qu’une seule fois. Identique chaque semaine : modèle hebdomadaire sous « Voiture ».',
+      pvRepeatSoc: 'Un niveau de charge cible ne s’applique qu’une seule fois. Identique chaque semaine : « Objectifs de recharge » dans les réglages.',
       pvRepeatHint: 'Récurrent : planifié dans les 24 heures avant l’échéance.',
       pvR_prices_missing: 'Tous les prix ne sont pas encore connus pour cette échéance',
       pvR_too_expensive: 'Pas assez de quarts d’heure sous le prix maximal',
@@ -1379,10 +1382,10 @@
       planOn: 'attivo',
       planNote: 'La batteria mostra il piano del pianificatore (ricalcolato di continuo). Viene eseguito solo se il comando della batteria è attivo. Wallbox e consumatori seguono l’eccedenza attuale: qui vedi cosa hanno fatto. In modalità test è tutto solo simulazione.',
       carCal: 'Modello settimanale (lun.–dom.)',
-      carCalHint: 'Vale ogni settimana. Una voce per «Oggi» o «Domani» sopra sostituisce il giorno. Le modifiche vengono salvate subito.',
+      carCalHint: 'Vale ogni settimana. Una voce per «Oggi» o «Domani» in «Previsione» sostituisce il giorno. Le modifiche vengono salvate subito.',
       carCalSaving: 'salvataggio …',
       carCalSaved: 'salvato',
-      carSetupHint: 'Gli obiettivi, «Oggi/Domani» e il modello settimanale si impostano sotto «Previsione».',
+      carSetupHint: 'I giorni della settimana si impostano più sotto in «Obiettivi di ricarica», «Oggi/Domani» in «Previsione».',
       carDays: {
         mon: 'lun.',
         tue: 'mar.',
@@ -1401,6 +1404,7 @@
       carHolidayUntil: 'fino al (incluso, facoltativo, vuoto = fino alla disattivazione)',
       carGrid: 'Carica dalla rete se il sole non basta entro la partenza',
       carGridHint: 'Attivo: l’app carica nei quarti d’ora più convenienti prima della partenza. Disattivo: solo solare.',
+      carGoals: 'OBIETTIVI DI RICARICA', carNoGoals: 'nessun obiettivo', carTo: 'al', carSunOnly: 'solo solare', carGridPlan: 'Carica dalla rete', carGridNone: 'Nessuna carica dalla rete necessaria: auto {soc} %, obiettivo {target} %', carProvisional: 'provvisorio, mancano ancora prezzi fino alla partenza',
       carCard: 'Auto',
       carNext: 'Prossimo obiettivo',
       carNone: 'nessun obiettivo previsto',
@@ -1729,7 +1733,7 @@
         weekdays: 'lun.–ven.',
         weekend: 'sab. e dom.',
       },
-      pvRepeatSoc: 'Un livello di carica obiettivo vale una sola volta. Uguale ogni settimana: modello settimanale sotto «Auto».',
+      pvRepeatSoc: 'Un livello di carica obiettivo vale una sola volta. Uguale ogni settimana: «Obiettivi di ricarica» nelle impostazioni.',
       pvRepeatHint: 'Ricorrente: pianificato nelle 24 ore prima della scadenza.',
       pvR_prices_missing: 'Non tutti i prezzi sono ancora noti per questa scadenza',
       pvR_too_expensive: 'Non ci sono abbastanza quarti d’ora sotto il prezzo massimo',
@@ -2578,14 +2582,40 @@
       return '<tr><td><span class="swt"><input class="sw" type="checkbox" data-ems-carcal="' + d + ':on"' + (e.on ? ' checked' : '') + '><i></i></span></td><td>' + esc(S.carDays[d]) + '</td>'
         + '<td><input type="time" data-ems-carcal="' + d + ':time" value="' + esc(e.time) + '"></td><td><input type="number" min="10" max="100" step="5" data-ems-carcal="' + d + ':soc" value="' + esc(e.soc) + '" style="width:64px"></td></tr>';
     }).join('');
-    var dirty = !!state.carCal;
     var st = state.carCalStatus ? ' <span id="ems-carcal-st" class="ems-ok" style="font-size:12px">' + esc(state.carCalStatus) + '</span>' : ' <span id="ems-carcal-st" style="font-size:12px"></span>';
-    return '<details class="ems-adv car-tpl"' + (state.carCalOpen || dirty ? ' open' : '') + '><summary data-ems-carcalopen="1">' + esc(S.carCal) + st + '</summary>'
-      + '<p class="ems-why">' + esc(S.carCalHint) + '</p>'
+    return '<p class="ems-why">' + esc(S.carCalHint) + st + '</p>'
       + '<table class="ems-t car-cal"><thead><tr><th></th><th></th><th>' + esc(S.carTime) + '</th><th>' + esc(S.carSoc) + '</th></tr></thead><tbody>' + rows + '</tbody></table>'
-      + '<label class="ems-c"><span class="swt"><input class="sw" type="checkbox" data-ems-carcal="grid"' + (sc.gridCharge ? ' checked' : '') + '><i></i></span> <span>' + esc(S.carGrid) + '</span></label><p class="ems-why" style="margin-bottom:0">' + esc(S.carGridHint) + '</p></details>'
-      + '<label class="ems-c" style="margin-top:6px"><span class="swt"><input class="sw" type="checkbox" data-ems-carcal="holiday"' + (sc.holiday ? ' checked' : '') + '><i></i></span> <span>' + esc(S.carHoliday) + '</span></label>'
+      + '<label class="ems-c"><span class="swt"><input class="sw" type="checkbox" data-ems-carcal="grid"' + (sc.gridCharge ? ' checked' : '') + '><i></i></span> <span>' + esc(S.carGrid) + '</span></label><p class="ems-why" style="margin-bottom:0">' + esc(S.carGridHint) + '</p>';
+  }
+  function carHolidayHtml() {
+    var sc = carTemplate();
+    var st = ' <span id="ems-carhol-st" class="ems-ok" style="font-size:12px"></span>';
+    return ''
+      + '<label class="ems-c" style="margin-top:6px"><span class="swt"><input class="sw" type="checkbox" data-ems-carcal="holiday"' + (sc.holiday ? ' checked' : '') + '><i></i></span> <span>' + esc(S.carHoliday) + '</span>' + st + '</label>'
       + (sc.holiday ? '<label class="ems-f" style="margin-left:54px"><span>' + esc(S.carHolidayUntil) + '</span><input type="date" data-ems-carcal="holidayUntil" value="' + esc(sc.holidayUntil || '') + '"></label>' : '');
+  }
+
+  /** Kurzfassung der Wochenvorlage: «Mo–Fr 06:00 auf 80 %». */
+  function carGoalsSummary() {
+    var sc = carTemplate();
+    var groups = [];
+    CAR_DAYS.forEach(function (d, i) {
+      var e = sc.days[d];
+      if (!e.on) return;
+      var key = e.time + ' ' + S.carTo + ' ' + e.soc + ' %';
+      var g = groups[groups.length - 1];
+      if (g && g.key === key && g.last === i - 1) { g.last = i; g.to = d; } else groups.push({ key: key, from: d, to: d, last: i });
+    });
+    var parts = groups.map(function (g) { return S.carDays[g.from] + (g.to === g.from ? '' : '–' + S.carDays[g.to]) + ' ' + g.key; });
+    var text = parts.length ? parts.join(', ') : S.carNoGoals;
+    return parts.length && !sc.gridCharge ? text + ' (' + S.carSunOnly + ')' : text;
+  }
+  /** Abschnitt unter «Einrichten»: die Ladeziele je Wochentag (speichert sofort, daher ohne Speichern-Knopf). */
+  function carGoalsSetupHtml() {
+    var c = state.cfg.car || {};
+    if (!c.deviceId && !(c.fallbackKwh > 0)) return '';
+    return '<p class="lbl">' + esc(S.carGoals) + '</p><div class="ems-list">'
+      + listRow('cartpl', 'car', COLORS.charger, S.carCal, '', { text: carGoalsSummary(), cls: 'muted', id: 'ems-cartpl-sum' }, carCalendarHtml(), true) + '</div>';
   }
 
   function srcBody(s) {
@@ -3697,7 +3727,7 @@
     if (sug) tagHtmlStr = (tagHtmlStr || '') + '<span class="ems-tag ems-tag-sug">' + esc(S.suggestedTag) + '</span>';
     return '<div class="ems-item' + (open ? ' open' : '') + (sug ? ' ems-sug' : '') + '"><div class="ems-item-h" data-ems-open="' + esc(key) + '">'
       + '<span class="ems-ic" style="background:' + color + '">' + icon(ic, 17) + '</span>'
-      + '<span class="ems-item-t"><span class="ems-item-n">' + esc(title) + ' ' + (tagHtmlStr || '') + '</span><span class="ems-item-s ems-' + summary.cls + '">' + esc(summary.text) + '</span></span>'
+      + '<span class="ems-item-t"><span class="ems-item-n">' + esc(title) + ' ' + (tagHtmlStr || '') + '</span><span class="ems-item-s ems-' + summary.cls + '"' + (summary.id ? ' id="' + summary.id + '"' : '') + '>' + esc(summary.text) + '</span></span>'
       + '<span class="ems-chev">' + icon('chevron', 16) + '</span></div>'
       + (open ? '<div class="ems-item-b">' + body + (noSave ? '' : '<button class="ems-save ems-save-sec" data-ems-save="1"' + (state.dirty ? ' style="background:var(--st-warn,#d98a1a)"' : '') + '>' + esc(state.dirty ? S.saveDirty : S.saveSec) + '</button>') + '</div>' : '') + '</div>';
   }
@@ -3769,6 +3799,7 @@
       + '<p class="lbl">' + esc(S.sources) + '</p><div class="ems-list">' + src + '</div>'
       + '<p class="lbl">' + esc(S.consumers) + '</p><div class="ems-list">' + rows
       + '<div class="ems-item ems-add" data-ems-add="1"><span class="ems-ic" style="background:var(--st-seg-bg);color:var(--st-text)">' + icon('plus', 17) + '</span><span class="ems-item-n">' + esc(S.addConsumer) + '</span></div></div>'
+      + carGoalsSetupHtml()
       + '<p class="lbl">' + esc(S.sgTitle) + '</p><div class="ems-list">' + listRow('sg', 'boiler', '#e67e22', S.sgRow, refBadge(refsFor(['sgready'])) + cmdRowBadge('sgready.'), sgSummary(), sgBody()) + '</div>'
       + '<p class="lbl">' + esc(S.dhwTitle) + '</p><div class="ems-list">' + listRow('dhw', 'drop', '#2980b9', S.dhwRow, refBadge(refsFor(['dhw'])) + cmdRowBadge('dhw.'), dhwSummary(), dhwBody()) + '</div>'
       + '<p class="lbl">' + esc(S.fuseTitle) + '</p><div class="ems-list">' + listRow('fuse', 'bolt', '#c0392b', S.fuseRow, refBadge(refsFor(['fuse'])) + cmdRowBadge('shed.'), fuseSummary(), fuseBody()) + '</div>'
@@ -3930,14 +3961,52 @@
     if (car && car.departure) parts.push((car.byEnergy ? c.fallbackKwh + ' kWh' : car.departure.soc + ' %') + ' ' + S.pvUntilShort + ' ' + time(car.departure.at));
     if (car) {
       var st = (S.carSt && S.carSt[car.state]) || car.state;
-      if (car.starts && car.starts.length) st += ' ' + hm(car.starts[0]) + '-' + hm(car.starts[car.starts.length - 1] + 900000);
+      if (car.starts && car.starts.length) st += ': ' + carBlocks(car.starts);
       parts.push(st);
     }
     return '<div class="ems-item" id="ems-car-line"><div class="ems-item-h" style="cursor:default"><span class="ems-ic" style="background:' + COLORS.charger + '">' + icon('car', 17) + '</span>'
       + '<span class="ems-item-t"><span class="ems-item-n">' + esc(parts[0]) + ' ' + carBadgeHtml() + '</span><span class="ems-item-s ems-muted" style="white-space:normal">' + esc(parts.slice(1).join(' - ')) + '</span></span></div></div>';
   }
 
-  /** Auto-Karte unter «Ausblick»: Status, «Heute/Morgen» oben, Wochenvorlage einklappbar darunter. */
+  /** Geplante Viertelstunden als zusammenhängende Blöcke je Tag: «Morgen 01:00–02:00, 03:30–05:00». */
+  function carBlocks(starts) {
+    var blocks = [];
+    starts.slice().sort(function (x, y) { return x - y; }).forEach(function (t) {
+      var last = blocks[blocks.length - 1];
+      if (last && t === last.to) last.to = t + 900000; else blocks.push({ from: t, to: t + 900000 });
+    });
+    var days = [];
+    blocks.forEach(function (bl) {
+      var k = dayKey(bl.from);
+      var label = k === dayKey(Date.now()) ? S.carToday : (k === dayKey(Date.now() + 86400000) ? S.carTomorrow : k.slice(0, 6));
+      var day = days[days.length - 1];
+      if (!day || day.key !== k) { day = { key: k, label: label, times: [] }; days.push(day); }
+      day.times.push(hm(bl.from) + '–' + hm(bl.to));
+    });
+    return days.map(function (d) { return d.label + ' ' + d.times.join(', '); }).join(' · ');
+  }
+
+  /** Reichen die bekannten Preise noch nicht bis zur Abfahrt, kann sich der Plan noch verschieben. */
+  function carPlanProvisional(departureAt) {
+    var until = 0;
+    ((state.plan && state.plan.days) || []).forEach(function (d) {
+      (d.slots || []).forEach(function (x) { if (x.price !== null && x.price !== undefined) until = Math.max(until, x.t + 900000); });
+    });
+    return until > 0 && departureAt > until;
+  }
+
+  /** Was als Nächstes passiert: Netzladen mit den einzelnen Zeiten, oder warum keines nötig ist. */
+  function carNextText(car) {
+    var st = (S.carSt && S.carSt[car.state]) || car.state;
+    if (car.state === 'reached' && !car.byEnergy && car.departure && car.soc !== null && car.soc !== undefined) {
+      return S.carGridNone.replace('{soc}', Math.round(car.soc)).replace('{target}', car.departure.soc);
+    }
+    if (!car.starts || !car.starts.length) return st;
+    var text = (car.state === 'short' ? st + '. ' : '') + S.carGridPlan + ': ' + carBlocks(car.starts) + (car.needKwh ? ' (' + car.needKwh + ' kWh)' : '');
+    return car.departure && carPlanProvisional(car.departure.at) ? text + ' – ' + S.carProvisional : text;
+  }
+
+  /** Auto-Karte unter «Ausblick»: Status, was als Nächstes geladen wird, «Heute/Morgen» und Ferien. Die Wochenvorlage steht unter «Einrichten». */
   function carCardHtml() {
     var c = state.cfg.car || {};
     if (!c.deviceId && !(c.fallbackKwh > 0)) return ''; // Auto in Homey oder Energie je Abfahrt
@@ -3949,11 +4018,7 @@
       lines.push(S.carNext + ': ' + (car.byEnergy ? c.fallbackKwh + ' kWh' : car.departure.soc + ' %') + ' ' + S.pvUntilShort + ' ' + time(car.departure.at) + ' (' + (car.departure.source === 'override' ? S.carFromOverride : S.carFromCal) + ')');
     } else lines.push(S.carNext + ': ' + S.carNone);
     if (carHolidayText()) lines.unshift(carHolidayText());
-    if (car) {
-      var st = (S.carSt && S.carSt[car.state]) || car.state;
-      if (car.starts && car.starts.length) st += ': ' + hm(car.starts[0]) + ' - ' + hm(car.starts[car.starts.length - 1] + 900000) + (car.needKwh ? ' (' + car.needKwh + ' kWh)' : '');
-      lines.push(st);
-    }
+    if (car) lines.push(carNextText(car));
     var o = state.carDraft || (sc.override ? { day: 'tomorrow', time: sc.override.time, soc: sc.override.soc, on: sc.override.on } : { day: 'tomorrow', time: '06:00', soc: 80, on: true });
     var form = '<p class="lbl" style="margin-top:12px">' + esc(S.carOverride) + '</p><div class="ems-row">'
       + '<label class="ems-f"><span>&nbsp;</span><select data-ems-carf="day"><option value="today"' + (o.day === 'today' ? ' selected' : '') + '>' + esc(S.carToday) + '</option><option value="tomorrow"' + (o.day !== 'today' ? ' selected' : '') + '>' + esc(S.carTomorrow) + '</option></select></label>'
@@ -3962,7 +4027,7 @@
       + '<label class="ems-c"><span class="swt"><input class="sw" type="checkbox" data-ems-carf="on"' + (o.on ? ' checked' : '') + '><i></i></span> <span>' + esc(S.carCharge) + '</span></label>'
       + '<p style="margin:8px 0 0"><button class="btn primary" data-ems-car="save">' + esc(S.carApply) + '</button>' + (sc.override ? ' <button class="btn" data-ems-car="clear">' + esc(S.carClear) + '</button>' : '') + ' <span class="sub">' + esc(state.carMsg || '') + '</span></p>';
     return '<p class="lbl">' + esc(S.carCard) + '</p><div class="card" id="ems-car"><div class="ems-st"><span class="ems-ic" style="background:' + COLORS.charger + '">' + icon('car', 17) + '</span><b>' + esc((function () { var d = findDevice((state.cfg.car || {}).deviceId); return d && d.name ? d.name : S.carSocLbl; })() + ' ' + socTxt) + '</b>' + carBadgeHtml() + '</div>'
-      + lines.map(function (l) { return '<p class="ems-why" style="margin:4px 0">' + esc(l) + '</p>'; }).join('') + form + carCalendarHtml() + '</div>';
+      + lines.map(function (l) { return '<p class="ems-why" style="margin:4px 0">' + esc(l) + '</p>'; }).join('') + form + carHolidayHtml() + '</div>';
   }
 
   function localDateKey(offsetDays) {
@@ -3970,13 +4035,17 @@
     try { return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }); } catch (e) { return d.toISOString().slice(0, 10); }
   }
 
+  function putCarSchedule(schedule) {
+    return api('PUT', '/ems/config', { car: { schedule: schedule } }).then(function (cfg) {
+      state.cfg.car = Object.assign({}, state.cfg.car, { schedule: cfg && cfg.car && cfg.car.schedule ? JSON.parse(JSON.stringify(cfg.car.schedule)) : schedule });
+    });
+  }
+
   function saveCarOverride(clear) {
     var sc = carSchedule();
     var o = state.carDraft || { day: 'tomorrow', time: '06:00', soc: 80, on: true };
     sc.override = clear ? null : { date: localDateKey(o.day === 'today' ? 0 : 1), on: o.on !== false, time: o.time || '06:00', soc: Number(o.soc) || 80 };
-    var car = Object.assign({}, state.cfg.car, { schedule: sc });
-    return api('PUT', '/ems/config', { car: car }).then(function (cfg) {
-      if (cfg && cfg.car) state.cfg.car = JSON.parse(JSON.stringify(cfg.car)); else state.cfg.car = car;
+    return putCarSchedule(sc).then(function () {
       state.carDraft = null;
       state.carMsg = S.carSaved;
       return refreshStatus();
@@ -3985,8 +4054,10 @@
 
   function carCalStatus(text, ok) {
     state.carCalStatus = text;
-    var el = $('ems-carcal-st');
-    if (el) { el.textContent = text; el.className = ok === false ? 'ems-bad' : 'ems-ok'; }
+    ['ems-carcal-st', 'ems-carhol-st'].forEach(function (id) {
+      var el = $(id);
+      if (el) { el.textContent = text; el.className = ok === false ? 'ems-bad' : 'ems-ok'; }
+    });
   }
   /** Sofort speichern, kurz gebündelt (mehrere Änderungen in einer halben Sekunde = ein Speichern). */
   function scheduleCarSave() {
@@ -3997,11 +4068,11 @@
   function saveCarTemplate() {
     var sc = carTemplate();
     sc.override = carSchedule().override; // ein Eintrag für heute/morgen bleibt
-    var car = Object.assign({}, state.cfg.car, { schedule: sc });
-    return api('PUT', '/ems/config', { car: car }).then(function (cfg) {
-      if (cfg && cfg.car) state.cfg.car = JSON.parse(JSON.stringify(cfg.car)); else state.cfg.car = car;
+    return putCarSchedule(sc).then(function () {
       state.carCal = null;
       carCalStatus(S.carCalSaved + ' ' + hm(Date.now()));
+      var sum = $('ems-cartpl-sum');
+      if (sum) sum.textContent = carGoalsSummary();
       return refreshStatus();
     }).catch(function (e) { carCalStatus(S.error + ': ' + (e && e.message || e), false); });
   }
@@ -5036,7 +5107,6 @@
     if (carBtn === 'savecal') { saveCarTemplate(); return; }
     if (carBtn === 'resetcal') { state.carCal = null; renderMain(); return; }
     if (carBtn) { saveCarOverride(carBtn === 'clear'); return; }
-    if (up(t, 'data-ems-carcalopen')) { state.carCalOpen = !state.carCalOpen; return; }
     var pvh = up(t, 'data-ems-pvhist-clear');
     if (pvh !== null) {
       if (!state.pvClearArmed) {
