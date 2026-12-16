@@ -188,7 +188,7 @@ test('Anzeige: Silent-Schalter speichert; Batterie-Zeile mit Live-Schalter; Prot
   assert.match(main, /data-ems-toggle="battery"/);
   assert.match(main, /zuletzt: Halten/);
   assert.match(main, /Halten <span class="ems-muted">/);
-  assert.match(main, /Testmodus: alle Einträge sind simuliert/, 'im Silent-Modus einmal oben statt in jeder Zeile');
+  assert.match(main, /Testmodus: Schaltungen sind nur simuliert/, 'im Silent-Modus einmal oben statt in jeder Zeile');
   handlers['ems-view-main:change']({ target: { getAttribute: (n) => (n === 'data-ems-silent' ? '1' : null), checked: false, parentNode: null } });
   await new Promise((r) => setTimeout(r, 15));
   const put = calls.find((c) => c[0] === 'PUT' && c[1] === '/ems/config');

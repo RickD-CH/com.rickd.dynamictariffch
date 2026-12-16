@@ -163,6 +163,10 @@ module.exports = {
     });
   },
 
+  async getEmsChargeLog({ homey }) {
+    return localized(homey, async () => ({ sessions: homey.app.ems.getChargeSessions() }));
+  },
+
   async getEmsPlan({ homey }) {
     return localized(homey, async () => {
       return homey.app.ems.getPlan();

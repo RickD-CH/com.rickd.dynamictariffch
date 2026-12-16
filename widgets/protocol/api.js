@@ -18,6 +18,7 @@ module.exports = {
         fuseEvents: r ? r.fuseEvents : [],
         sunEvents: r ? r.sunEvents : [],
         chargerEvents: ems.chargerLog ? ems.chargerLog.events : [],
+        chargeSessions: r && r.chargeLog ? r.chargeLog.sessions.slice(-40) : [],
         tz: homey.clock.getTimezone(),
       });
     });

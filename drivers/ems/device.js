@@ -158,6 +158,15 @@ class EmsDevice extends Homey.Device {
       .catch((err) => this.error('Trigger ems_car_target_reached:', err && err.message));
   }
 
+  /** Ladevorgang beendet (Auto abgesteckt). */
+  fireChargeFinished(s) {
+    this.homey.flow.getDeviceTriggerCard('ems_charge_finished')
+      .trigger(this, {
+        kwh: s.kwh, solar: s.solarPct === null ? 0 : s.solarPct, cost: s.chf, minutes: Math.round((s.end - s.start) / 60000),
+      })
+      .catch((err) => this.error('Trigger ems_charge_finished:', err && err.message));
+  }
+
   /** Die Automatik eines Programm-Geräts ist abgelaufen (Wartezeit vorbei, nicht gestartet). */
   fireProgramExpired(e) {
     this.homey.flow.getDeviceTriggerCard('ems_program_expired')

@@ -184,7 +184,13 @@
     "modeSurplusHint": "Solaire uniquement, l’objectif peut être manqué.",
     "modeSurplusOnlyHint": "Solaire uniquement.",
     "modeNowHint": "Pleine puissance jusqu’au changement ou au débranchement.",
-    "modeAutoNoCarHint": "Aucune voiture configurée : « Auto » ne charge pour l’instant que sur surplus."
+    "modeAutoNoCarHint": "Aucune voiture configurée : « Auto » ne charge pour l’instant que sur surplus.",
+    "chargePower": "Recharge à {kw} kW",
+    "chargeAmps": "{a} A, {p} phase(s)",
+    "chargeRun": "Cette recharge (depuis {time})",
+    "chargeMonth": "Ce mois : {n} recharges",
+    "chargeSolar": "{pct} % solaire",
+    "chargeCost": "réseau CHF {chf}"
   },
   "protocolWidget": {
     "loading": "Chargement…",
@@ -192,7 +198,7 @@
     "noEms": "La gestion de l’énergie n’est pas configurée (réglages de l’app → Setup → EMS).",
     "test": "Mode test",
     "none": "Aucune entrée pour l’instant.",
-    "allSim": "Mode test : toutes les entrées sont simulées.",
+    "allSim": "Mode test : les commutations sont seulement simulées.",
     "sim": "simulé",
     "all": "Tout",
     "car": "Voiture",
@@ -255,7 +261,9 @@
         "solar_ev": "Charge solaire",
         "instant_ev": "Charge à pleine puissance",
         "battery_priority": "Batterie d’abord",
-        "error": "Erreur"
+        "error": "Erreur",
+        "session": "Rechargé : {kwh} kWh, {pct} % solaire, coût réseau CHF {chf}",
+        "session_plain": "Rechargé : {kwh} kWh, coût réseau CHF {chf}"
       }
     }
   },

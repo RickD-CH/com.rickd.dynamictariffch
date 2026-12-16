@@ -1,0 +1,67 @@
+{
+  "title": {
+    "en": "A charging session is finished",
+    "de": "Ein Ladevorgang ist beendet",
+    "fr": "Une recharge est terminée",
+    "it": "Una ricarica è terminata"
+  },
+  "hint": {
+    "en": "Fires when the car is unplugged after charging. Energy, solar share and grid cost (at the quarter-hour price) are available as tags.",
+    "de": "Wird ausgelöst, wenn das Auto nach dem Laden abgesteckt wird. Energie, Solaranteil und Netzkosten (zum Preis der Viertelstunde) stehen als Tags zur Verfügung.",
+    "fr": "Se déclenche quand la voiture est débranchée après la recharge. Énergie, part solaire et coût réseau (au prix du quart d’heure) sont disponibles comme tags.",
+    "it": "Scatta quando l’auto viene scollegata dopo la ricarica. Energia, quota solare e costo di rete (al prezzo del quarto d’ora) sono disponibili come tag."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=ems"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "kwh",
+      "type": "number",
+      "title": {
+        "en": "Energy (kWh)",
+        "de": "Energie (kWh)",
+        "fr": "Énergie (kWh)",
+        "it": "Energia (kWh)"
+      },
+      "example": 12.4
+    },
+    {
+      "name": "solar",
+      "type": "number",
+      "title": {
+        "en": "Solar share (%)",
+        "de": "Solaranteil (%)",
+        "fr": "Part solaire (%)",
+        "it": "Quota solare (%)"
+      },
+      "example": 63
+    },
+    {
+      "name": "cost",
+      "type": "number",
+      "title": {
+        "en": "Grid cost (CHF)",
+        "de": "Netzkosten (CHF)",
+        "fr": "Coût réseau (CHF)",
+        "it": "Costo di rete (CHF)"
+      },
+      "example": 1.9
+    },
+    {
+      "name": "minutes",
+      "type": "number",
+      "title": {
+        "en": "Duration (minutes)",
+        "de": "Dauer (Minuten)",
+        "fr": "Durée (minutes)",
+        "it": "Durata (minuti)"
+      },
+      "example": 210
+    }
+  ]
+}

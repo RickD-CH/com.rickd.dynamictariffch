@@ -184,7 +184,13 @@
     "modeSurplusHint": "Nur Solarstrom, das Ziel kann verfehlt werden.",
     "modeSurplusOnlyHint": "Nur Solarstrom.",
     "modeNowHint": "Volle Leistung, bis du umschaltest oder das Auto absteckst.",
-    "modeAutoNoCarHint": "Noch kein Auto eingerichtet: «Automatik» lädt vorerst nur Überschuss."
+    "modeAutoNoCarHint": "Noch kein Auto eingerichtet: «Automatik» lädt vorerst nur Überschuss.",
+    "chargePower": "Lädt mit {kw} kW",
+    "chargeAmps": "{a} A, {p}-phasig",
+    "chargeRun": "Diese Ladung (seit {time})",
+    "chargeMonth": "Dieser Monat: {n} Ladungen",
+    "chargeSolar": "{pct} % Sonne",
+    "chargeCost": "Netz CHF {chf}"
   },
   "protocolWidget": {
     "loading": "Lädt…",
@@ -192,7 +198,7 @@
     "noEms": "Energiemanagement nicht eingerichtet (App-Einstellungen → Einrichten → EMS).",
     "test": "Testmodus",
     "none": "Noch keine Einträge.",
-    "allSim": "Testmodus: alle Einträge sind simuliert.",
+    "allSim": "Testmodus: Schaltungen sind nur simuliert.",
     "sim": "simuliert",
     "all": "Alle",
     "car": "E-Auto",
@@ -255,7 +261,9 @@
         "solar_ev": "Lädt mit Solarstrom",
         "instant_ev": "Lädt mit voller Leistung",
         "battery_priority": "Batterie hat Vorrang",
-        "error": "Fehler"
+        "error": "Fehler",
+        "session": "Geladen: {kwh} kWh, {pct} % Sonne, Netzkosten CHF {chf}",
+        "session_plain": "Geladen: {kwh} kWh, Netzkosten CHF {chf}"
       }
     }
   },

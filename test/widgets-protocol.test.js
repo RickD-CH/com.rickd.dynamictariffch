@@ -285,7 +285,7 @@ test('Protokoll-Widget: mehr als 12 Einträge mit «Mehr anzeigen»', async () =
 test('Protokoll-Widget: Testmodus mit Hinweis, leeres Protokoll und fehlendes EMS', async () => {
   const silent = await open(data({ cfg: { ...CFG, silent: true } }));
   assert.match(silent.html(), /class="chip test">Testmodus/);
-  assert.match(silent.html(), /alle Einträge sind simuliert/);
+  assert.match(silent.html(), /Schaltungen sind nur simuliert/);
   const empty = await open(protocolWidget({ cfg: { silent: false, consumers: [] }, tz: TZ, nowMs: NOW }));
   assert.match(empty.html(), /Noch keine Einträge/);
   const noEms = await open({ ems: false });

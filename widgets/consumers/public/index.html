@@ -123,6 +123,22 @@
       try { if (HomeyRef) HomeyRef.setHeight(Math.min(1100, document.body.scrollHeight + 2)); } catch (e) { /* älteres Homey */ }
     }
 
+    // Menge, Solaranteil und Netzkosten eines Ladevorgangs oder einer Summe
+    function chargeValues(Homey, x) {
+      var parts = [x.kwh.toFixed(1) + ' kWh'];
+      if (x.solarPct !== null && x.solarPct !== undefined) parts.push(fill(Homey.__('consumersWidget.chargeSolar'), { pct: x.solarPct }));
+      parts.push(fill(Homey.__('consumersWidget.chargeCost'), { chf: (x.partial ? '≥ ' : '') + Number(x.chf || 0).toFixed(2) }));
+      return parts.join(' · ');
+    }
+
+    // Beim Laden: Leistung, Ampere und Phasen
+    function powerText(Homey, car) {
+      var parts = [];
+      if (car.powerKw !== null && car.powerKw !== undefined) parts.push(fill(Homey.__('consumersWidget.chargePower'), { kw: car.powerKw }));
+      if (car.amps && car.phases) parts.push(fill(Homey.__('consumersWidget.chargeAmps'), { a: car.amps, p: car.phases }));
+      return parts.join(' · ');
+    }
+
     function carHtml(Homey, car) {
       if (!car) return '';
       var badge = car.connected ? esc(Homey.__('consumersWidget.connected')) : esc(Homey.__('consumersWidget.notConnected'));
@@ -143,10 +159,13 @@
       return '<div class="car">'
         + '<div class="name" style="margin-bottom:3px"><span class="ic" style="width:18px;height:18px;background:none;color:var(--cw-muted)">' + icon('car') + '</span>' + esc(Homey.__('consumersWidget.car')) + testChip + '</div>'
         + '<div class="top"><span class="soc">' + (car.soc === null ? '–' : car.soc + '%') + '</span><span class="badge">' + badge + '</span></div>'
+        + (powerText(Homey, car) ? '<div class="sub" style="white-space:normal">' + esc(powerText(Homey, car)) + '</div>' : '')
         + seg
         + (hintKey ? '<div class="sub" style="white-space:normal">' + esc(Homey.__('consumersWidget.' + hintKey)) + '</div>' : '')
         + '<div class="sub" style="white-space:normal">' + esc(car.reason || '') + '</div>'
         + (sub.length ? '<div class="sub" style="white-space:normal">' + sub.join(' · ') + '</div>' : '')
+        + (car.run ? '<div class="sub" style="white-space:normal;font-weight:600;color:var(--cw-text)">' + esc(fill(Homey.__('consumersWidget.chargeRun'), { time: car.run.since }) + ': ' + chargeValues(Homey, car.run)) + '</div>' : '')
+        + (car.month ? '<div class="sub" style="white-space:normal">' + esc(fill(Homey.__('consumersWidget.chargeMonth'), { n: car.month.count }) + ' · ' + chargeValues(Homey, car.month)) + '</div>' : '')
         + (car.controls ? '<div style="margin-top:8px">'
           + carSwitch(Homey, 'tomorrow', car.controls.tomorrowOff, 'consumersWidget.carTomorrowOff', 'consumersWidget.carTomorrowOffHint') + '</div>' : '')
         + '</div>';

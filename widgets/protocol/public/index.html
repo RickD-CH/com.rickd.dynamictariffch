@@ -107,7 +107,7 @@
 
     function rowText(Homey, r) {
       var code = r.code || '';
-      var what = fill(label(Homey, 'protocolWidget.ev.' + code, code.split('.').pop()), { name: r.dev, a: r.amps, pct: r.pct });
+      var what = fill(label(Homey, 'protocolWidget.ev.' + code, code.split('.').pop()), { name: r.dev, a: r.amps, pct: r.pct, kwh: r.kwh, chf: r.chf });
       if (r.error) what += ' - ' + Homey.__('protocolWidget.error');
       if (r.sim) what += ' (' + Homey.__('protocolWidget.sim') + ')';
       var why = [];

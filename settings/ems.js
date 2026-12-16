@@ -58,7 +58,8 @@
       secCar: 'E-AUTO', secWallbox: 'WALLBOX', secBat: 'HAUSBATTERIE',
       carWaiting: 'Daten folgen mit dem nächsten Lauf', autoCharge: 'Automatisch laden', autoChargeOff: 'Aus: die Wallbox läuft wie bisher (eigene App oder Flows)', autoChargeNoCar: 'Kein Auto angesteckt',
       cnLimit: 'Grenze', cnNone: 'bis zum Abstecken', cnNoneManual: 'bis ausgeschaltet', cnSoc: 'bis Ladestand (%)', cnKwh: 'bis Energie (kWh)', cnUntil: 'bis', cnNow: 'jetzt', cnLoaded: 'geladen', cnHint: 'Sofort laden lädt mit voller Leistung, egal zu welchem Preis, und geht bei der Grenze von selbst aus.',
-      logCmdOnly: 'nur Schaltungen', logAllSim: 'Testmodus: alle Einträge sind simuliert.', logOnWord: 'ein', logOffWord: 'aus', logStartWord: 'gestartet', logTestTag: 'simuliert',
+      logCmdOnly: 'nur Schaltungen', logAllSim: 'Testmodus: Schaltungen sind nur simuliert.',
+      logSession: 'Geladen: {kwh} kWh, {pct} % Sonne, Netzkosten CHF {chf}', logSessionPlain: 'Geladen: {kwh} kWh, Netzkosten CHF {chf}', chTitle: 'Ladevorgänge', chNone: 'Noch keine. Aufgezeichnet wird ab dem nächsten Anstecken (Energiemanagement aktiv, Wallbox gewählt).', chRunning: 'Läuft seit {time}: {kwh} kWh, {pct} Sonne, Netzkosten CHF {chf}', chMonth: 'Dieser Monat: {n} Ladungen, {kwh} kWh, {pct} Sonne, Netzkosten CHF {chf}', chCols: 'Datum|Zeit|kWh|Sonne|CHF', chHint: 'Netzkosten: Netzbezug zum Preis der Viertelstunde, inkl. MWST. Netzbezug zählt zuerst dem Auto, «≥» heisst, für einen Teil fehlte der Preis.', chCsv: 'CSV kopieren', chCopied: 'Kopiert.', chCopyManual: 'Text markieren und kopieren.', chCsvHead: 'Beginn;Ende;kWh;Netz kWh;Sonne kWh;Batterie kWh;Unbekannt kWh;Solaranteil %;Netzkosten CHF;Entgangene Vergütung CHF', logOnWord: 'ein', logOffWord: 'aus', logStartWord: 'gestartet', logTestTag: 'simuliert',
             maxConsumers: 'Höchstens 8 gesteuerte Verbraucher. Entferne einen oder führe weitere als reine Kostenzähler (ohne Gerät zum Schalten).',
       srcCar: 'E-Auto', whyCar: 'Optional, empfohlen mit Wallbox. Mit dem Ladestand des Autos (aus der App deines Autos) kannst du Aufträge als «Ziel-Ladestand bis Uhrzeit» planen. Ohne läuft alles weiter, dann gibst du die Energie in kWh an.',
       carCap: 'Batteriegrösse des Autos (kWh)', carFallback: 'Ohne Ladestand: Energie je Abfahrt (kWh)', carFallbackH: 'Für Autos, die ihren Ladestand nicht an Homey melden. Die App lädt dann bis zu jeder Abfahrt aus der Wochenvorlage so viel Energie in den günstigsten Viertelstunden. Was seit dem Einstecken schon geladen wurde, wird abgezogen. Der Ziel-Ladestand in % gilt dann nicht. 0 = aus, dann lädt das Auto nur mit Solarstrom oder mit «Sofort laden». Liefert das Auto einen Ladestand, gilt immer der Ladestand.', carSocLbl: 'E-Auto', carNow: 'E-Auto jetzt', pvTargetSoc: 'Ziel-Ladestand (%, statt Energie)', pvNeedCarSoc: 'Der Ladestand des E-Autos ist unbekannt (Setup → E-Auto)', pvNeedCarCap: 'Batteriegrösse des E-Autos fehlt (Setup → E-Auto)',
@@ -272,7 +273,8 @@
       secCar: 'EV', secWallbox: 'EV CHARGER', secBat: 'HOME BATTERY',
       carWaiting: 'Data follows with the next run', autoCharge: 'Charge automatically', autoChargeOff: 'Off: the charger works as before (own app or flows)', autoChargeNoCar: 'No car plugged in',
       cnLimit: 'Limit', cnNone: 'until unplugged', cnNoneManual: 'until switched off', cnSoc: 'up to charge level (%)', cnKwh: 'up to energy (kWh)', cnUntil: 'up to', cnNow: 'now', cnLoaded: 'charged', cnHint: 'Charge now charges at full power regardless of the price and switches itself off at the limit.',
-      logCmdOnly: 'switching only', logAllSim: 'Test mode: all entries are simulated.', logOnWord: 'on', logOffWord: 'off', logStartWord: 'started', logTestTag: 'simulated',
+      logCmdOnly: 'switching only', logAllSim: 'Test mode: switching is only simulated.',
+      logSession: 'Charged: {kwh} kWh, {pct} % solar, grid cost CHF {chf}', logSessionPlain: 'Charged: {kwh} kWh, grid cost CHF {chf}', chTitle: 'Charging sessions', chNone: 'None yet. Recording starts at the next plug-in (energy management on, charger selected).', chRunning: 'Running since {time}: {kwh} kWh, {pct} solar, grid cost CHF {chf}', chMonth: 'This month: {n} sessions, {kwh} kWh, {pct} solar, grid cost CHF {chf}', chCols: 'Date|Time|kWh|Solar|CHF', chHint: 'Grid cost: grid energy at the quarter-hour price, incl. VAT. Grid import is counted for the car first; "≥" means the price was missing for part of it.', chCsv: 'Copy CSV', chCopied: 'Copied.', chCopyManual: 'Select the text and copy it.', chCsvHead: 'Start;End;kWh;Grid kWh;Solar kWh;Battery kWh;Unknown kWh;Solar share %;Grid cost CHF;Forgone feed-in CHF', logOnWord: 'on', logOffWord: 'off', logStartWord: 'started', logTestTag: 'simulated',
             maxConsumers: 'At most 8 controlled consumers. Remove one or keep further ones as cost meters only (without a device to switch).',
       srcCar: 'EV', whyCar: 'Optional, recommended with a charger. With the car\'s state of charge (from your car\'s app) you can plan jobs as "target charge by time". Without it everything keeps working, then you enter the energy in kWh.',
       carCap: 'Car battery size (kWh)', carFallback: 'Without charge level: energy per departure (kWh)', carFallbackH: 'For cars that do not report their charge level to Homey. The app then charges this much energy in the cheapest quarter-hours before every departure from the weekly template. What has already been charged since plugging in is deducted. The target charge level in % does not apply then. 0 = off, then the car only charges with solar power or with "Charge now". If the car reports a charge level, the charge level always applies.', carSocLbl: 'EV', carNow: 'EV now', pvTargetSoc: 'Target charge (%, instead of energy)', pvNeedCarSoc: 'The EV charge level is unknown (Setup → EV)', pvNeedCarCap: 'Car battery size is missing (Setup → EV)',
@@ -649,7 +651,8 @@
       cnLoaded: 'chargé',
       cnHint: 'La charge immédiate charge à pleine puissance quel que soit le prix et s’arrête d’elle-même à la limite.',
       logCmdOnly: 'commutations uniquement',
-      logAllSim: 'Mode test : toutes les entrées sont simulées.',
+      logAllSim: 'Mode test : les commutations sont seulement simulées.',
+      logSession: 'Rechargé : {kwh} kWh, {pct} % solaire, coût réseau CHF {chf}', logSessionPlain: 'Rechargé : {kwh} kWh, coût réseau CHF {chf}', chTitle: 'Recharges', chNone: 'Aucune pour l’instant. L’enregistrement commence au prochain branchement (gestion d’énergie active, borne choisie).', chRunning: 'En cours depuis {time} : {kwh} kWh, {pct} solaire, coût réseau CHF {chf}', chMonth: 'Ce mois : {n} recharges, {kwh} kWh, {pct} solaire, coût réseau CHF {chf}', chCols: 'Date|Heure|kWh|Solaire|CHF', chHint: 'Coût réseau : énergie du réseau au prix du quart d’heure, TVA incluse. Le prélèvement réseau est attribué d’abord à la voiture ; « ≥ » : le prix manquait pour une partie.', chCsv: 'Copier le CSV', chCopied: 'Copié.', chCopyManual: 'Sélectionner le texte et le copier.', chCsvHead: 'Début;Fin;kWh;Réseau kWh;Solaire kWh;Batterie kWh;Inconnu kWh;Part solaire %;Coût réseau CHF;Rétribution manquée CHF',
       logOnWord: 'marche',
       logOffWord: 'arrêt',
       logStartWord: 'démarré',
@@ -1541,7 +1544,8 @@
       cnLoaded: 'caricato',
       cnHint: 'La carica immediata carica a piena potenza indipendentemente dal prezzo e si spegne da sola al limite.',
       logCmdOnly: 'solo commutazioni',
-      logAllSim: 'Modalità test: tutte le voci sono simulate.',
+      logAllSim: 'Modalità test: le commutazioni sono solo simulate.',
+      logSession: 'Ricaricato: {kwh} kWh, {pct} % solare, costo di rete CHF {chf}', logSessionPlain: 'Ricaricato: {kwh} kWh, costo di rete CHF {chf}', chTitle: 'Ricariche', chNone: 'Ancora nessuna. La registrazione inizia al prossimo collegamento (gestione energia attiva, wallbox scelta).', chRunning: 'In corso dalle {time}: {kwh} kWh, {pct} solare, costo di rete CHF {chf}', chMonth: 'Questo mese: {n} ricariche, {kwh} kWh, {pct} solare, costo di rete CHF {chf}', chCols: 'Data|Ora|kWh|Solare|CHF', chHint: 'Costo di rete: energia dalla rete al prezzo del quarto d’ora, IVA inclusa. Il prelievo dalla rete è attribuito prima all’auto; «≥» indica che per una parte mancava il prezzo.', chCsv: 'Copia CSV', chCopied: 'Copiato.', chCopyManual: 'Selezionare il testo e copiarlo.', chCsvHead: 'Inizio;Fine;kWh;Rete kWh;Solare kWh;Batteria kWh;Sconosciuto kWh;Quota solare %;Costo di rete CHF;Rimunerazione mancata CHF',
       logOnWord: 'acceso',
       logOffWord: 'spento',
       logStartWord: 'avviato',
@@ -4013,6 +4017,57 @@
     return k.slice(0, 6);
   }
 
+  /** Netzkosten eines Ladevorgangs; «≥», wenn für einen Teil der Netzenergie der Preis fehlte. */
+  function chargeChf(s) { return (s.noPrice >= 0.05 ? '≥ ' : '') + Number(s.chf || 0).toFixed(2); }
+
+  /** Ladevorgänge beim E-Auto: laufender Vorgang, Monatssumme, die letzten 20 und der Export. */
+  function chargeLogHtml() {
+    var cl = state.shadow && state.shadow.chargeLog;
+    if (!cl || !(state.cfg && state.cfg.charger && state.cfg.charger.id)) return '';
+    var pct = function (v) { return v === null || v === undefined ? '–' : v + ' %'; };
+    var list = cl.sessions || [];
+    var body = '';
+    var cur = cl.current;
+    if (cur && cur.kwh >= 0.1) body += '<p class="ems-why">' + esc(fill(S.chRunning, { time: hm(cur.start), kwh: cur.kwh.toFixed(1), pct: pct(cur.solarPct), chf: chargeChf(cur) })) + '</p>';
+    if (cl.month && cl.month.count) body += '<p class="ems-why">' + esc(fill(S.chMonth, { n: cl.month.count, kwh: cl.month.kwh.toFixed(1), pct: pct(cl.month.solarPct), chf: chargeChf(cl.month) })) + '</p>';
+    if (!list.length) body += '<p class="ems-why">' + esc(S.chNone) + '</p>';
+    else {
+      body += '<table class="ems-t"><thead><tr>' + S.chCols.split('|').map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>'
+        + list.map(function (s) {
+          return '<tr><td>' + esc(dayKey(s.end).slice(0, 6)) + '</td><td>' + esc(hm(s.start) + '–' + hm(s.end)) + '</td><td>' + esc(s.kwh.toFixed(1)) + '</td><td>' + esc(pct(s.solarPct)) + '</td><td>' + esc(chargeChf(s)) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+      body += '<p class="ems-why">' + esc(S.chHint) + '</p><p style="margin:6px 0"><button class="btn" data-ems-csv="1">' + esc(S.chCsv) + '</button> <span class="ems-muted" id="ems-csv-msg">' + esc(state.csvMsg || '') + '</span></p>';
+      if (state.csv) body += '<textarea id="ems-csv" readonly rows="5" style="width:100%;box-sizing:border-box;font-size:11px">' + esc(state.csv) + '</textarea>';
+    }
+    return '<details class="ems-adv" id="ems-chargelog"' + (state.open['car-log'] ? ' open' : '') + '><summary data-ems-adv="car-log">' + esc(S.chTitle) + '</summary>' + body + '</details>';
+  }
+
+  /** Alle gespeicherten Vorgänge als CSV (Semikolon, Dezimalpunkt). */
+  function chargeCsv(sessions) {
+    var stamp = function (ms) { return dayKey(ms) + ' ' + hm(ms); };
+    var n = function (v) { return v === null || v === undefined ? '' : String(v); };
+    return [S.chCsvHead].concat((sessions || []).map(function (s) {
+      return [stamp(s.start), stamp(s.end), n(s.kwh), n(s.grid), n(s.pv), n(s.bat), n(s.unk), n(s.solarPct), n(s.chf), n(s.feedChf)].join(';');
+    })).join('\n');
+  }
+
+  function exportChargeCsv() {
+    api('GET', '/ems/charge-log').then(function (r) {
+      state.csv = chargeCsv(r && r.sessions);
+      state.csvMsg = S.chCopyManual;
+      renderMain();
+      var say = function () { state.csvMsg = S.chCopied; var m = $('ems-csv-msg'); if (m) m.textContent = S.chCopied; };
+      var manual = function () {
+        var ta = $('ems-csv');
+        try { if (ta && ta.select) { ta.select(); if (document.execCommand && document.execCommand('copy')) say(); } } catch (e) { /* der Text steht zum Kopieren da */ }
+      };
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(state.csv).then(say, manual);
+      else manual();
+    }).catch(function (e) {
+      var m = $('ems-csv-msg'); if (m) m.textContent = (e && e.message) || S.error;
+    });
+  }
+
   /** Protokoll: Filter nach Bereich, nach Tagen gruppiert, 12 Einträge oder mehr. */
   function protocolHtml() {
     var rows = [];
@@ -4051,6 +4106,11 @@
     });
     (state.sunEvents || []).forEach(function (e) {
       rows.push({ kind: 'pv', icon: 'sun', cmd: false, ts: e.ts, text: S.logPvNow.replace('{pct}', Math.round(e.ratio * 100)), reason: S.logPvRest.replace('{from}', e.restBase).replace('{to}', e.restNow) });
+    });
+    // Beendete Ladevorgänge (Messwerte, darum ohne «Test»)
+    ((state.shadow && state.shadow.chargeLog && state.shadow.chargeLog.sessions) || []).forEach(function (s) {
+      var known = s.solarPct !== null && s.solarPct !== undefined;
+      rows.push({ kind: 'car', icon: hasCar ? 'car' : 'charger', cmd: false, ts: s.end, text: fill(known ? S.logSession : S.logSessionPlain, { kwh: s.kwh.toFixed(1), pct: s.solarPct, chf: chargeChf(s) }), reason: hm(s.start) + '–' + hm(s.end) });
     });
     var chargerLive = state.cfg && state.cfg.charger && state.cfg.charger.live === true && state.cfg.silent === false;
     var ce = (state.shadow && state.shadow.charger && state.shadow.charger.events) || [];
@@ -4180,7 +4240,7 @@
     }
     var silentTags = function (h) { return silentOn ? h.replace(/ - (gesteuert|nicht gesteuert|controlled|not controlled)<\/span>/g, ' - ' + esc(S.silentTag) + '</span>') : h; };
     var sections = '';
-    if (carItem || chargerItem || wb) sections += '<p class="lbl">' + esc(carItem ? S.secCar : S.secWallbox) + '</p><div class="ems-list">' + carItem + silentTags(chargerItem) + wb + '</div>';
+    if (carItem || chargerItem || wb) sections += '<p class="lbl">' + esc(carItem ? S.secCar : S.secWallbox) + '</p><div class="ems-list">' + carItem + silentTags(chargerItem) + wb + '</div>' + chargeLogHtml();
     if (batItem || backupItem) sections += '<p class="lbl">' + esc(S.secBat) + '</p><div class="ems-list">' + batItem + backupItem + '</div>';
     if (items) sections += '<p class="lbl">' + esc(S.consumers) + '</p><div class="ems-list">' + silentTags(items) + '</div>';
     if (!sections) sections = '<p class="lbl">' + esc(S.consumers) + '</p><p class="sub">' + esc(S.noConsumers) + '</p>';
@@ -5049,6 +5109,7 @@
     var logDev = up(t, 'data-ems-logdev');
     if (logDev) { state.logDev = logDev === '*' ? '' : logDev; renderMain(); return; }
     if (up(t, 'data-ems-logmore')) { state.logMore = !state.logMore; renderMain(); return; }
+    if (up(t, 'data-ems-csv')) { exportChargeCsv(); return; }
     var refClear = up(t, 'data-ems-refclear');
     if (refClear) {
       api('POST', '/ems/ref-clear', { key: refClear }).then(function (r) {

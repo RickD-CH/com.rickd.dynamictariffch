@@ -184,7 +184,13 @@
     "modeSurplusHint": "Solar power only, the target can be missed.",
     "modeSurplusOnlyHint": "Solar power only.",
     "modeNowHint": "Full power until you change it or unplug the car.",
-    "modeAutoNoCarHint": "No car set up yet: “Automatic” charges from surplus only for now."
+    "modeAutoNoCarHint": "No car set up yet: “Automatic” charges from surplus only for now.",
+    "chargePower": "Charging at {kw} kW",
+    "chargeAmps": "{a} A, {p}-phase",
+    "chargeRun": "This session (since {time})",
+    "chargeMonth": "This month: {n} sessions",
+    "chargeSolar": "{pct} % solar",
+    "chargeCost": "grid CHF {chf}"
   },
   "protocolWidget": {
     "loading": "Loading…",
@@ -192,7 +198,7 @@
     "noEms": "Energy management is not set up (app settings → Set up → EMS).",
     "test": "Test mode",
     "none": "No entries yet.",
-    "allSim": "Test mode: all entries are simulated.",
+    "allSim": "Test mode: switching is only simulated.",
     "sim": "simulated",
     "all": "All",
     "car": "EV",
@@ -255,7 +261,9 @@
         "solar_ev": "Charging from solar",
         "instant_ev": "Charging at full power",
         "battery_priority": "Battery first",
-        "error": "Error"
+        "error": "Error",
+        "session": "Charged: {kwh} kWh, {pct} % solar, grid cost CHF {chf}",
+        "session_plain": "Charged: {kwh} kWh, grid cost CHF {chf}"
       }
     }
   },

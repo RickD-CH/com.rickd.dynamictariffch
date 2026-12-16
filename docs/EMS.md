@@ -1048,3 +1048,18 @@ Gelesen wurden Geräte und Einstellungen, Widgets, Tests, Datensicherung, schrei
 Offen (bewusst nicht umgesetzt): Widget «Verbraucher» ohne «EMS aus»-Hinweis, Hinweis bei «Sofort laden» (Ende-Bedingungen), Sicherung kennt neuere
 Formatversionen nicht, unbekannte Felder in der Sicherung, Schreibhäufigkeit (`planLog` alle 2 Minuten, Kosten bei jeder Zählermeldung: zuerst messen),
 Freigabe beim Beenden der App, doppelte Batterie-Timer bei `putConfig` während eines Laufs (nicht nachgestellt).
+
+## Ladeprotokoll (16.12.2026)
+
+`lib/ems/ChargeLog.js`: ein Vorgang läuft vom Anstecken bis zum Abstecken, auch wenn das EMS die Wallbox nicht steuert (nötig: EMS aktiv,
+Wallbox gewählt). Je Lauf (angesteckt höchstens alle 30 s, ausser bei festem Rhythmus) wird die Energie aufgeteilt: Netzbezug zuerst dem
+Auto, dann Batterie-Entladung, der Rest ist Sonne; ohne Netzmessung «unbekannt». Netzkosten zum Preis der Viertelstunde (inkl. MWST),
+entgangene Einspeisevergütung des Solaranteils separat. Gespeichert werden die letzten 200 Vorgänge (`chargeSessions`); ein Neustart
+unterbricht nicht, eine Lücke wird höchstens 6 Minuten hochgerechnet. Nur angesteckt (unter 0.1 kWh) gibt keinen Eintrag. Am Ende feuert
+der Geräte-Auslöser «Ein Ladevorgang ist beendet» (kWh, Solaranteil, Netzkosten, Dauer). `/ems/shadow` liefert `chargeLog`.
+
+Anzeige: Zeile je beendetem Vorgang im Protokoll (Widget und Einstellungen). Im Widget «Verbraucher» stehen beim Auto Leistung, Ampere und Phasen,
+der laufende Vorgang und die Monatssumme. In den Einstellungen beim Auto «Ladevorgänge» (Monatssumme, die letzten 20, «CSV kopieren» über
+`GET /ems/charge-log` mit allen gespeicherten). Ein eigenes Auto-Widget gibt es bewusst nicht (zu viel Überschneidung).
+
+Noch offen: Aufnahme in die Datensicherung.

@@ -195,6 +195,10 @@
       "method": "get",
       "path": "/ems/shadow"
     },
+    "getEmsChargeLog": {
+      "method": "get",
+      "path": "/ems/charge-log"
+    },
     "getDiagnostics": {
       "method": "get",
       "path": "/diagnostics"
