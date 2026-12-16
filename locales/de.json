@@ -168,6 +168,7 @@
     "doorOpen": "Tür offen",
     "dhwSetpointWarn": "Soll nicht zurück: {actual} °C statt {expected} °C",
     "confirmStart": "Wirklich starten?",
+    "confirmMode": "Bestätigen?",
     "moduleOff": "Aus",
     "pauseOn": "Läuft automatisch. Ausschalten pausiert und beendet einen laufenden Lauf.",
     "pauseOff": "Pausiert: startet nicht. Einschalten gibt wieder frei.",

@@ -168,6 +168,7 @@
     "doorOpen": "Sportello aperto",
     "dhwSetpointWarn": "Setpoint non ripristinato: {actual} °C invece di {expected} °C",
     "confirmStart": "Avviare davvero?",
+    "confirmMode": "Confermi?",
     "moduleOff": "Spento",
     "pauseOn": "Funziona automaticamente. Disattivando si mette in pausa e si termina un ciclo in corso.",
     "pauseOff": "In pausa: non parte. Attivando si sblocca di nuovo.",

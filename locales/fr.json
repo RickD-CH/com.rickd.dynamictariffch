@@ -168,6 +168,7 @@
     "doorOpen": "Porte ouverte",
     "dhwSetpointWarn": "Consigne non rétablie : {actual} °C au lieu de {expected} °C",
     "confirmStart": "Vraiment démarrer ?",
+    "confirmMode": "Confirmer ?",
     "moduleOff": "Désactivé",
     "pauseOn": "Fonctionne automatiquement. Désactiver met en pause et termine un cycle en cours.",
     "pauseOff": "En pause : ne démarre pas. L’activer le libère à nouveau.",

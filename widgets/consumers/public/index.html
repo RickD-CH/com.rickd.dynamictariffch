@@ -296,15 +296,19 @@
       if (!d.consumers.length) html += '<div class="msg">' + esc(Homey.__('consumersWidget.none')) + '</div>';
       else html += '<div class="list">' + d.consumers.map(function (c) { return consumerHtml(Homey, c); }).join('') + '</div>';
       root.innerHTML = html;
-      // Zwei-Stufen-Bestätigung (Widgets dürfen keinen Dialog öffnen): erster Druck fragt nach, der zweite startet; nach 6 s zurück
-      function confirmed(b) {
-        if (b.getAttribute('data-armed') === '1') return true;
+      // Zwei-Stufen-Bestätigung (Widgets dürfen keinen Dialog öffnen): erster Druck fragt nach, der zweite führt aus; nach 6 s zurück
+      function confirmed(b, key) {
+        if (b.getAttribute('data-armed') === '1') {
+          holdUntil = 0; // danach wieder sofort neu zeichnen
+          return true;
+        }
         var orig = b.textContent;
         b.setAttribute('data-armed', '1');
         holdUntil = Date.now() + 6000;
-        b.textContent = Homey.__('consumersWidget.confirmStart');
+        b.textContent = Homey.__(key || 'consumersWidget.confirmStart');
         b.style.outline = '2px solid #d98a1a';
-        setTimeout(function () { b.removeAttribute('data-armed'); b.textContent = orig; b.style.outline = ''; }, 6000);
+        b.disarm = function () { b.removeAttribute('data-armed'); b.textContent = orig; b.style.outline = ''; };
+        b.disarmTimer = setTimeout(b.disarm, 6000);
         return false;
       }
       root.querySelectorAll('button[data-id]').forEach(function (b) {
@@ -324,6 +328,11 @@
       root.querySelectorAll('button[data-mode]').forEach(function (b) {
         b.addEventListener('click', function () {
           if (b.className === 'on') return;
+          // nur ein Lademodus fragt gleichzeitig nach
+          root.querySelectorAll('button[data-mode]').forEach(function (x) {
+            if (x !== b && x.getAttribute('data-armed') === '1') { clearTimeout(x.disarmTimer); x.disarm(); }
+          });
+          if (!confirmed(b, 'consumersWidget.confirmMode')) return;
           root.querySelectorAll('button[data-mode]').forEach(function (x) { x.disabled = true; });
           Homey.api('POST', '/car-mode', { mode: b.getAttribute('data-mode') }).then(function () { load(Homey); }).catch(function () { load(Homey); });
         });

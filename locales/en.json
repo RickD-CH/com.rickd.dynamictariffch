@@ -168,6 +168,7 @@
     "doorOpen": "Door open",
     "dhwSetpointWarn": "Setpoint not restored: {actual} °C instead of {expected} °C",
     "confirmStart": "Really start?",
+    "confirmMode": "Confirm?",
     "moduleOff": "Off",
     "pauseOn": "Runs automatically. Switching off pauses and ends a running cycle.",
     "pauseOff": "Paused: will not start. Switching on releases it again.",

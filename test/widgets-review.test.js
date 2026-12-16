@@ -22,7 +22,7 @@ async function runWidget(file, apiPath, dataFn, { buttons = [] } = {}) {
   const code = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).filter((s) => s.includes('function onHomeyReady')).join(';');
   const rootEl = {
     id: 'root', innerHTML: '', textContent: '', style: {}, addEventListener() {}, querySelector: () => null,
-    querySelectorAll: (sel) => (sel === 'button[data-id]' ? buttons : []),
+    querySelectorAll: (sel) => (sel === 'button[data-id]' || sel === 'button[data-mode]' ? buttons.filter((x) => x.getAttribute(sel.slice(7, -1)) !== null) : []),
   };
   const els = { root: rootEl };
   const el = (id) => els[id] || (els[id] = { id, innerHTML: '', textContent: '', style: {}, addEventListener() {}, querySelectorAll: () => [], querySelector: () => null });
@@ -129,4 +129,35 @@ test('Verbraucher-Widget: nach dem ersten Druck auf «Jetzt starten» wird die B
   data = { ...data, consumers: [consumer('B')] }; // der Abruf bringt etwas Neues
   await page.timers[0](); await page.tick();
   assert.equal(page.root.innerHTML, htmlBefore, 'während der Bestätigung nicht neu gezeichnet');
+});
+
+test('Verbraucher-Widget: ein Lademodus wird erst nach Bestätigung gesetzt, und nur einer fragt nach', async () => {
+  const car = {
+    soc: 50, connected: true, targetSoc: null, departureDate: null, departureTime: null, sharePct: null, state: null, reason: '', needKwh: null, window: null, chargeMode: 'auto', carReady: true, live: true, controls: null,
+  };
+  const data = { ems: true, refs: null, car, sgready: null, dhw: null, consumers: [] };
+  const mk = (mode, text) => {
+    const b = {
+      className: mode === 'auto' ? 'on' : '', attrs: {}, textContent: text, style: {}, disabled: false,
+      getAttribute(n) { return this.attrs[n] === undefined ? (n === 'data-mode' ? mode : null) : this.attrs[n]; },
+      setAttribute(n, v) { this.attrs[n] = v; },
+      removeAttribute(n) { delete this.attrs[n]; },
+      addEventListener(t, f) { this.click = f; },
+    };
+    return b;
+  };
+  const buttons = [mk('auto', 'Automatik'), mk('surplus', 'Nur Überschuss'), mk('now', 'Sofort')];
+  const [auto, surplus, now] = buttons;
+  await runWidget('widgets/consumers/public/index.html', '/consumers', () => data, { buttons });
+  auto.click(); // schon gewählt: nichts
+  assert.equal(auto.getAttribute('data-armed'), null);
+  surplus.click();
+  assert.equal(surplus.getAttribute('data-armed'), '1');
+  assert.notEqual(surplus.textContent, 'Nur Überschuss');
+  now.click(); // anderer Modus: der vorige fragt nicht mehr
+  assert.equal(surplus.getAttribute('data-armed'), null);
+  assert.equal(surplus.textContent, 'Nur Überschuss');
+  assert.equal(now.disabled, false, 'noch nicht gesendet');
+  now.click(); // Bestätigung
+  assert.equal(now.disabled, true, 'gesendet');
 });
