@@ -406,3 +406,33 @@ test('Runner: «Sofort laden bis 80 %» stoppt auch ohne neue Meldung des Autos;
   await b.tickCharger(tue(12, 17));
   assert.ok(b.carSocEst > 74, `nach dem Neustart weitergerechnet, war ${b.carSocEst}`);
 });
+
+test('Runner: bei Ziel 100 % meldet die Mitrechnung nie selbst «voll», das tut nur das Auto', async () => {
+  const { r, i } = runner({ soc: 97 });
+  i.chargerPowerW = 11040;
+  for (let n = 0; n <= 20; n++) await r.tickCharger(tue(12) + n * 60000);
+  assert.equal(r.carSocEst, 99);
+  i.carSoc = 100;
+  await r.tickCharger(tue(12, 21));
+  assert.equal(r.carSocEst, 100);
+});
+
+test('Flow-Karte: Ziel in der Wochenvorlage setzen ändert nur den Ladestand der gewählten Tage', () => {
+  const { EmsController } = require('../lib/ems/EmsController');
+  let cfg = normalizeConfig({ car: { deviceId: 'car', capacityKwh: 60, schedule: { ...weekdays(true, '06:30', 80), override: { date: '2026-11-11', on: true, time: '07:00', soc: 70 } } } });
+  const self = { getConfig: () => cfg, putConfig: (p) => { cfg = normalizeConfig({ ...cfg, ...p }); return cfg; } };
+  const set = (days, soc) => EmsController.prototype.setCarWeeklySoc.call(self, { days, soc });
+  set(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], 90);
+  for (const d of ['mon', 'fri', 'sat', 'sun']) assert.equal(cfg.car.schedule.days[d].soc, 90, d);
+  assert.equal(cfg.car.schedule.days.mon.time, '06:30');
+  assert.equal(cfg.car.schedule.days.sat.on, false);
+  assert.equal(cfg.car.schedule.override.soc, 70, '«Heute/Morgen» bleibt');
+  set(['fri'], 100);
+  assert.equal(cfg.car.schedule.days.fri.soc, 100);
+  assert.equal(cfg.car.schedule.days.thu.soc, 90);
+  set([{ id: 'sat' }, { id: 'sun' }], 60); // auch als Objekte mit id
+  assert.deepEqual([cfg.car.schedule.days.sat.soc, cfg.car.schedule.days.sun.soc, cfg.car.schedule.days.fri.soc], [60, 60, 100]);
+  assert.throws(() => set(['mon'], 5));
+  assert.throws(() => set(['x'], 80));
+  assert.throws(() => set([], 80));
+});

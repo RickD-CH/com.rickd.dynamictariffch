@@ -1,0 +1,116 @@
+{
+  "title": {
+    "en": "Set the EV target in the weekly template",
+    "de": "Ziel des E-Autos in der Wochenvorlage setzen",
+    "fr": "Définir l’objectif de la voiture dans le modèle hebdomadaire",
+    "it": "Imposta l’obiettivo dell’auto nel modello settimanale"
+  },
+  "titleFormatted": {
+    "en": "EV weekly template: [[days]] to [[soc]] %",
+    "de": "E-Auto Wochenvorlage: [[days]] auf [[soc]] %",
+    "fr": "Voiture, modèle hebdomadaire : [[days]] à [[soc]] %",
+    "it": "Auto, modello settimanale: [[days]] al [[soc]] %"
+  },
+  "hint": {
+    "en": "Changes only the target charge level. Departure times, on/off and \"today/tomorrow\" stay as they are.",
+    "de": "Ändert nur den Ziel-Ladestand. Abfahrtszeiten, Ein/Aus und «Heute/Morgen» bleiben.",
+    "fr": "Modifie seulement le niveau visé. Les heures de départ, l’activation et « aujourd’hui/demain » restent.",
+    "it": "Modifica solo il livello obiettivo. Orari di partenza, attivazione e «oggi/domani» restano."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=ems"
+    },
+    {
+      "type": "multiselect",
+      "name": "days",
+      "title": {
+        "en": "Days",
+        "de": "Tage",
+        "fr": "Jours",
+        "it": "Giorni"
+      },
+      "values": [
+        {
+          "id": "mon",
+          "title": {
+            "en": "Monday",
+            "de": "Montag",
+            "fr": "lundi",
+            "it": "lunedì"
+          }
+        },
+        {
+          "id": "tue",
+          "title": {
+            "en": "Tuesday",
+            "de": "Dienstag",
+            "fr": "mardi",
+            "it": "martedì"
+          }
+        },
+        {
+          "id": "wed",
+          "title": {
+            "en": "Wednesday",
+            "de": "Mittwoch",
+            "fr": "mercredi",
+            "it": "mercoledì"
+          }
+        },
+        {
+          "id": "thu",
+          "title": {
+            "en": "Thursday",
+            "de": "Donnerstag",
+            "fr": "jeudi",
+            "it": "giovedì"
+          }
+        },
+        {
+          "id": "fri",
+          "title": {
+            "en": "Friday",
+            "de": "Freitag",
+            "fr": "vendredi",
+            "it": "venerdì"
+          }
+        },
+        {
+          "id": "sat",
+          "title": {
+            "en": "Saturday",
+            "de": "Samstag",
+            "fr": "samedi",
+            "it": "sabato"
+          }
+        },
+        {
+          "id": "sun",
+          "title": {
+            "en": "Sunday",
+            "de": "Sonntag",
+            "fr": "dimanche",
+            "it": "domenica"
+          }
+        }
+      ],
+      "conjunction": "and"
+    },
+    {
+      "type": "number",
+      "name": "soc",
+      "title": {
+        "en": "Target (%)",
+        "de": "Ziel (%)",
+        "fr": "Objectif (%)",
+        "it": "Obiettivo (%)"
+      },
+      "min": 10,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

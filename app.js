@@ -160,6 +160,10 @@ class DynamicTariffApp extends Homey.App {
           day: args.day, soc: args.soc, time: args.time, charge: args.charge !== 'no',
         }); return true;
       });
+    this.homey.flow.getActionCard('ems_car_set_weekly_soc')
+      .registerRunListener(async (args) => {
+        this.ems.setCarWeeklySoc({ days: args.days, soc: args.soc }); return true;
+      });
     this.homey.flow.getActionCard('ems_car_clear_target')
       .registerRunListener(async () => {
         this.ems.clearCarTarget(); return true;

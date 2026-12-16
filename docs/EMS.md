@@ -235,7 +235,7 @@ Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
   «erreicht», nicht beim Start der App.
 - Aktionen **«Testmodus setzen»** (`ems_set_silent`), **«Ziel des E-Autos für heute oder morgen setzen»**
   (`ems_car_set_target`, übersteuert die Vorlage an diesem Tag), **«E-Auto: Wochenvorlage gilt wieder»**
-  (`ems_car_clear_target`), **«Sofort laden ein- oder ausschalten»** (`ems_charge_now_set`, wie der Lademodus «Sofort laden» am Gerät; der frühere Schalter `ems_charge_now` am Gerät ist seit 0.9.2 weg);
+  (`ems_car_clear_target`), **«Ziel des E-Autos in der Wochenvorlage setzen»** (`ems_car_set_weekly_soc`, nur der Ziel-Ladestand für die angekreuzten Wochentage; z. B. Winter/Sommer per Flow), **«Sofort laden ein- oder ausschalten»** (`ems_charge_now_set`, wie der Lademodus «Sofort laden» am Gerät; der frühere Schalter `ems_charge_now` am Gerät ist seit 0.9.2 weg);
   Bedingungen **«Testmodus ist an»** (`ems_silent_is_on`), **«Sofort laden ist ein»** (`ems_charge_now_is_on`). Die
   eigene Capability `ems_charge_now` bekommt von Homey keine automatischen Flow-Karten (nur Standard-Capabilities wie
   `onoff` haben das), darum diese zwei eigenen Karten (13.11.2026).
