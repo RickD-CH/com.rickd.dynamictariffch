@@ -361,3 +361,48 @@ test('Config: Mindeststrom nie über dem Maximalstrom, alte Karten-Felder fallen
   assert.equal(c.car.fallbackKwh, 200);
   assert.equal(normalizeConfig({}).car.fallbackKwh, 0);
 });
+
+test('Runner: meldet das Auto den Ladestand nicht nach, rechnet die App die geladene Energie dazu und hört beim Ziel auf', async () => {
+  const { r, i } = runner({ soc: 71 }); // 60 kWh: bis 80 % fehlen 5,4 kWh in der Batterie, rund 6 kWh an der Wallbox
+  const plan = carPlan({ schedule: weekdays(true), nowMs: tue(18), tz: TZ, soc: 71, capacityKwh: 60, powerKw: 11.04, slots: slots() });
+  i.chargerPowerW = 11040;
+  let t = plan.starts[0];
+  let kwh = 0;
+  for (; t < wed(6); t += 60000) {
+    await r.tickCharger(t);
+    if (r.carCurrent.state === 'reached') break;
+    kwh = r._carCharged.kwh;
+  }
+  assert.equal(r.carCurrent.state, 'reached', 'vor der Abfahrt fertig');
+  assert.ok(t < plan.starts[0] + 45 * 60000, 'nach gut einer halben Stunde, nicht bis 06:00');
+  assert.ok(kwh > 5.5 && kwh < 6.5, `an der Wallbox rund 6 kWh, war ${kwh}`);
+  assert.equal(r.carCurrent.soc, 71, 'angezeigt bleibt der gemeldete Wert');
+  assert.equal(r.carCurrent.socEst, 80);
+  // Neue Meldung des Autos gilt wieder
+  i.carSoc = 76;
+  await r.tickCharger(t + 60000);
+  assert.equal(r.carCurrent.state, 'planned');
+  assert.equal(r.carCurrent.socEst, null);
+  // Abstecken setzt die Mitrechnung zurück
+  i.chargerConnected = false;
+  await r.tickCharger(t + 120000);
+  assert.equal(r._carCharged, null);
+});
+
+test('Runner: «Sofort laden bis 80 %» stoppt auch ohne neue Meldung des Autos; nach einem Neustart bleibt die Mitrechnung', async () => {
+  const stored = new Map();
+  const store = { get: (k) => stored.get(k), set: (k, v) => stored.set(k, v) };
+  const make = () => {
+    const x = runner({ soc: 71 });
+    x.r.store = store;
+    x.r._savedJson.clear();
+    return x;
+  };
+  const a = make();
+  a.i.chargerPowerW = 11040;
+  for (let n = 0; n <= 15; n++) await a.r.tickCharger(tue(12) + n * 60000);
+  assert.ok(stored.get('carCharged').kwh >= 2.5, 'gespeichert');
+  const b = new EmsRunner({ getConfig: a.r.getConfig, prices: a.r.prices, pv: a.r.pv, inputs: a.r.inputs, actuators: a.r.actuators, shadowLog: a.r.shadowLog, store, tz: TZ });
+  await b.tickCharger(tue(12, 17));
+  assert.ok(b.carSocEst > 74, `nach dem Neustart weitergerechnet, war ${b.carSocEst}`);
+});

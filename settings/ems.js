@@ -3999,7 +3999,8 @@
   function carNextText(car) {
     var st = (S.carSt && S.carSt[car.state]) || car.state;
     if (car.state === 'reached' && !car.byEnergy && car.departure && car.soc !== null && car.soc !== undefined) {
-      return S.carGridNone.replace('{soc}', Math.round(car.soc)).replace('{target}', car.departure.soc);
+      // «≈»: seit der letzten Meldung des Autos an der Wallbox gemessen und dazugerechnet
+      return S.carGridNone.replace('{soc}', car.socEst ? '≈' + car.socEst : Math.round(car.soc)).replace('{target}', car.departure.soc);
     }
     if (!car.starts || !car.starts.length) return st;
     var text = (car.state === 'short' ? st + '. ' : '') + S.carGridPlan + ': ' + carBlocks(car.starts) + (car.needKwh ? ' (' + car.needKwh + ' kWh)' : '');
