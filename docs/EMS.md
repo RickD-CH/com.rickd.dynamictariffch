@@ -184,7 +184,12 @@ Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
   - Laden: «Laden mit {Ladeleistung} W bis {Ziel-SoC} % starten»
   - Halten: Zwangsladen stoppen, maximale Entladeleistung 0 W
   - Normal: Zwangsladen stoppen, Betriebsmodus «Eigenverbrauch maximieren», maximale Entladeleistung {normal, Standard 7000 W}.
-    Die Freigabe der Entladung wird ausgelassen, solange das Auto lädt (> 500 W), und danach nachgeholt.
+    Lädt das Auto (> 500 W), geht «Normal» mit 0 W Entladeleistung raus (**Entladesperre**).
+  - **Sofort beim Ladebeginn (16.12.2026):** Steht die Batterie schon auf «Normal», sendet der Wallbox-Lauf die Sperre
+    selbst, ohne auf den Batterie-Lauf (alle 5 min) zu warten. Freigegeben wird erst, wenn das Auto 2 Minuten nicht mehr
+    lädt (kurze Pausen, Phasenwechsel). Bis die Sperre wirkt, fliesst beim Start kurz Strom aus der Batterie.
+    Vorher wurde die Sperre nur angehängt, wenn ohnehin «Normal» gesendet wurde: am echten Auto entlud die Batterie
+    ins Auto. Tests: `test/ems-battery-car-lock.test.js`.
 - Gesendet wird bei jedem Moduswechsel, Laden und Halten zusätzlich alle `repeatMin` (Standard 10) Minuten. Erster Lauf nach dem Start oder Umschalten:
   nur beobachten. Ein fehlgeschlagener Befehl gilt als nicht gesendet und wird beim nächsten Lauf wiederholt.
 - **Freigabe:** Wird das EMS ausgeschaltet und hat die App zuletzt Laden oder Halten gesendet, sendet sie Normal.

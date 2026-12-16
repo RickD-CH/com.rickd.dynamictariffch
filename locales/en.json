@@ -228,6 +228,7 @@
         "charge": "Charge",
         "hold": "Hold",
         "normal": "Normal",
+        "locked": "Discharge locked",
         "follow": "Not following",
         "follow_ok": "Following again"
       },
