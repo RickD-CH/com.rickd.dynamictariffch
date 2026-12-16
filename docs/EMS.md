@@ -959,9 +959,15 @@ Ersetzt die Wartezeit (1 bis 12 h), «Preis-Start frühestens ab» und die laufe
 ## Fahrplan: keine einzelne Viertelstunde Pause beim Netzladen (14.12.2026)
 
 Laden, eine Viertelstunde halten, wieder laden spart ein paar Zehntel Rappen und kostet zwei Umschaltungen (Nächte 12.12. und
-15.12.2026). Der Fahrplan schliesst eine solche Lücke, wenn die Viertelstunde höchstens 1 Rp./kWh mehr kostet (`gapCloseRp`,
-keine Einstellung in der App): die Ladung der ersten Viertelstunde davor oder der letzten danach rückt in die Lücke. Läuft die
+15.12.2026). Der Fahrplan schliesst eine solche Lücke, wenn die Viertelstunde höchstens 1 Rp./kWh mehr kostet (`gapCloseRp`): die Ladung der ersten Viertelstunde davor oder der letzten danach rückt in die Lücke. Läuft die
 Lücke schon, zählt die eben geladene Viertelstunde als «davor». Lücken, in denen die Batterie entlädt, bleiben unverändert.
+
+Zwei Viertelstunden Pause lassen sich so nicht füllen (Nacht 15./16.12.: 02:45 laden zu 13.65 Rp., ab 03:30 weiter). Steht vor der
+Pause nur eine einzelne Lade-Viertelstunde, rückt sie darum direkt vor den folgenden Block (hier 03:15 zu 13.78 Rp.), mit derselben
+Schwelle `gapCloseRp`. Eine schon laufende Ladung wird nicht verschoben.
+
+Die Schwelle ist seit dem 16.12. einstellbar (Hausbatterie, zugeklappt: «Feineinstellung: Pausen beim Netzladen», 0 bis 5 Rp./kWh,
+Standard 1, 0 = aus).
 
 ## Fahrplan: an der Reserve kein Hin und Her (14.12.2026)
 

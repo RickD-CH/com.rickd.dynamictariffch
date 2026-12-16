@@ -35,6 +35,9 @@
       schText: 'Fahrplan: lädt {kwh} kWh um {from} bis {to} (Schnitt {cp} Rp.), gibt {dkwh} kWh in die teuersten Viertelstunden ab (Schnitt {dp} Rp.). Nutzen ca. {chf} CHF.', schNoCharge: 'Fahrplan: kein Netzladen nötig, die Ladung ({dkwh} kWh) geht in die teuersten Viertelstunden (Schnitt {dp} Rp.).', schNothing: 'Fahrplan: zurzeit nichts zu tun.',
       ldMode: { normal: 'entladen', hold: 'halten', charge: 'laden' }, ldBand: { low: 'unter 20 Rp.', mid: '20 bis 30 Rp.', high: 'ab 30 Rp.' },             bpTitle: 'Planung', bpReserve: 'Spitzenstunden mit der Batterie abdecken (h)', 
       bpSolar: 'Kein Netzladen ab Sonne (kWh)', 
+      gapTitle: 'Feineinstellung: Pausen beim Netzladen',
+      gapLabel: 'Höchster Aufpreis zum Zusammenlegen (Rp./kWh)',
+      gapHint: 'Würde das Laden nur kurz unterbrochen (laden, eine oder zwei Viertelstunden Pause, weiterladen), legt das EMS die Ladung zusammen, wenn das höchstens so viel mehr kostet. So wird weniger zwischen Laden und Halten umgeschaltet. Finanziell macht das wenig aus: bei 1 Rp. und 5 kW Ladeleistung rund 1 Rappen je verschobene Viertelstunde. 0 = aus, dann zählt nur der Preis.',
       spreadLabel: 'Mindest-Gewinn je kWh (Rp.)',
       spreadHint: 'Die Batterie lädt nur aus dem Netz, wenn jede geladene und später genutzte kWh mindestens so viel einspart. Darin steckt der Verschleiss der Batterie: Preis der Batterie ÷ (Kapazität × Zyklen), zum Beispiel 7000 CHF ÷ (13.8 kWh × 6000) = 8.5 Rp. Der Wirkungsgrad wird zusätzlich eingerechnet. Höher = lädt seltener, nur bei grossem Preisunterschied. 0 = Verschleiss wird nicht gerechnet.',
       bufLabel: 'Puffer', bufAutoNow: 'Automatik (aktuell {pct} %)', bufFixed: 'fester Wert (%)', bufFixedNow: 'fester Wert', bufHint: 'Der Fahrplan hält so viel Ladung zusätzlich in Reserve, falls das Haus mehr braucht als erwartet. Mehr Puffer = sicherer, aber etwas mehr Netzladen.', bufInfoAuto: 'Aktuell {pct} % ({kwh} kWh): so viel mehr als erwartet brauchte das Haus {where} an 3 von 4 Tagen ({days} Tage gemessen).', bufInfoWait: 'Noch keine Messung ({days} von {needed} Tagen): bis dahin {pct} % ({kwh} kWh).', bufInfoFixed: 'Fest {pct} % ({kwh} kWh).', bufEvening: 'abends', bufMorning: 'morgens',
@@ -246,6 +249,9 @@
       schText: 'Schedule: charges {kwh} kWh at {from} to {to} (avg {cp} Rp.), delivers {dkwh} kWh in the most expensive quarter-hours (avg {dp} Rp.). Benefit approx. {chf} CHF.', schNoCharge: 'Schedule: no grid charging needed, the charge ({dkwh} kWh) goes into the most expensive quarter-hours (avg {dp} Rp.).', schNothing: 'Schedule: nothing to do at the moment.',
       ldMode: { normal: 'discharge', hold: 'hold', charge: 'charge' }, ldBand: { low: 'below 20 Rp.', mid: '20 to 30 Rp.', high: 'from 30 Rp.' },             bpTitle: 'Planning', bpReserve: 'Cover peak hours with the battery (h)', 
       bpSolar: 'No grid charging from solar (kWh)', 
+      gapTitle: 'Fine tuning: pauses during grid charging',
+      gapLabel: 'Maximum surcharge for joining (Rp./kWh)',
+      gapHint: 'If charging would only be interrupted briefly (charge, pause of one or two quarter hours, charge again), the energy manager joins the charging when this costs at most this much more. This means fewer switches between charging and holding. It makes little difference financially: at 1 Rp. and 5 kW charging power about 1 Rp. per moved quarter hour. 0 = off, only the price counts.',
       spreadLabel: 'Minimum gain per kWh (Rp.)',
       spreadHint: 'The battery only charges from the grid when each kWh charged and used later saves at least this much. This is where the battery wear goes: battery price ÷ (capacity × cycles), for example CHF 7000 ÷ (13.8 kWh × 6000) = 8.5 Rp. Efficiency is counted on top. Higher = charges less often, only with a large price difference. 0 = wear is not counted.',
       bufLabel: 'Buffer', bufAutoNow: 'Automatic (now {pct} %)', bufFixed: 'fixed value (%)', bufFixedNow: 'fixed value', bufHint: 'The schedule keeps this much charge in reserve in case the house uses more than expected. More buffer = safer, but slightly more grid charging.', bufInfoAuto: 'Now {pct} % ({kwh} kWh): this much more than expected is what the house used {where} on 3 out of 4 days ({days} days measured).', bufInfoWait: 'No measurement yet ({days} of {needed} days): until then {pct} % ({kwh} kWh).', bufInfoFixed: 'Fixed {pct} % ({kwh} kWh).', bufEvening: 'in the evening', bufMorning: 'in the morning',
@@ -551,6 +557,9 @@
       
       bpSolar: 'Pas de charge depuis le réseau avec le solaire (kWh)',
       
+      gapTitle: 'Réglage fin : pauses lors de la charge sur le réseau',
+      gapLabel: 'Surcoût maximal pour regrouper (Rp./kWh)',
+      gapHint: 'Si la charge n’était interrompue que brièvement (charger, pause d’un ou deux quarts d’heure, recharger), le gestionnaire regroupe la charge lorsque cela coûte au maximum ce montant de plus. Il y a ainsi moins de commutations entre charge et maintien. L’effet financier est faible : avec 1 Rp. et 5 kW de puissance de charge, environ 1 centime par quart d’heure déplacé. 0 = désactivé, seul le prix compte.',
       spreadLabel: 'Gain minimal par kWh (Rp.)',
       spreadHint: 'La batterie ne charge depuis le réseau que si chaque kWh chargé puis utilisé plus tard fait économiser au moins ce montant. L’usure de la batterie y est comprise : prix de la batterie ÷ (capacité × cycles), par exemple 7000 CHF ÷ (13,8 kWh × 6000) = 8,5 Rp. Le rendement est compté en plus. Plus élevé = charge moins souvent, seulement en cas de grand écart de prix. 0 = l’usure n’est pas comptée.',
       bufLabel: 'Marge',
@@ -1440,6 +1449,9 @@
       
       bpSolar: 'Nessuna carica dalla rete con il solare (kWh)',
       
+      gapTitle: 'Regolazione fine: pause nella carica dalla rete',
+      gapLabel: 'Sovrapprezzo massimo per unire (Rp./kWh)',
+      gapHint: 'Se la carica venisse interrotta solo brevemente (caricare, pausa di uno o due quarti d’ora, caricare di nuovo), il gestore unisce la carica quando costa al massimo questo importo in più. Così si commuta meno tra carica e mantenimento. L’effetto finanziario è piccolo: con 1 Rp. e 5 kW di potenza di carica circa 1 centesimo per quarto d’ora spostato. 0 = disattivato, conta solo il prezzo.',
       spreadLabel: 'Guadagno minimo per kWh (Rp.)',
       spreadHint: 'La batteria carica dalla rete solo se ogni kWh caricato e usato più tardi fa risparmiare almeno questo importo. Qui rientra l’usura della batteria: prezzo della batteria ÷ (capacità × cicli), ad esempio 7000 CHF ÷ (13,8 kWh × 6000) = 8,5 Rp. Il rendimento viene calcolato in aggiunta. Più alto = carica meno spesso, solo con grande differenza di prezzo. 0 = l’usura non viene calcolata.',
       bufLabel: 'Margine',
@@ -2519,9 +2531,16 @@
           + field(S.bpFloor, 'ems-bp-floor', b.floorSoc !== undefined ? b.floorSoc : 10, 'number', ' step="5" min="0" max="50"') + '</div>'
           + (info ? '<p class="ems-why">' + esc(info) + '</p>' : '')
           + (fixedMode ? '' : '<div class="ems-row">' + field(S.spreadLabel, 'ems-bp-spread', b.minSpreadRp !== undefined ? b.minSpreadRp : 5, 'number', ' step="0.5" min="0" max="20"') + '</div><p class="ems-why">' + esc(S.spreadHint) + '</p>')
+          + (fixedMode ? '' : gapCloseHtml(b))
           + (fixedMode ? '' : bufferHtml(b))
           + (preview ? '<p class="ems-why" style="color:var(--st-text)"><b>' + esc(preview) + '</b></p>' : '');
       }()) + '</div>' + backupReserveHtml(b);
+  }
+  /** Feineinstellung (zugeklappt): kurze Pausen im Netzladen zusammenlegen. */
+  function gapCloseHtml(b) {
+    return '<details class="ems-adv"' + (state.open['bp-gap'] ? ' open' : '') + '><summary data-ems-adv="bp-gap">' + esc(S.gapTitle) + '</summary>'
+      + '<div class="ems-row">' + field(S.gapLabel, 'ems-bp-gap', b.gapCloseRp !== undefined ? b.gapCloseRp : 1, 'number', ' step="0.5" min="0" max="5"') + '</div>'
+      + '<p class="ems-why">' + esc(S.gapHint) + '</p></details>';
   }
   /** Notstrom-Reserve: nur die Reserve (%) ist hier einstellbar - ein/aus geht nur über «Heute» oder einen Flow. */
   function backupReserveHtml(b) {
@@ -4623,6 +4642,7 @@
         if (bb.bridgeLoadMode === 'fixed' && $('ems-bp-load')) bb.bridgeLoadKw = num('ems-bp-load', bb.bridgeLoadKw);
         bb.floorSoc = num('ems-bp-floor', bb.floorSoc);
         if ($('ems-bp-spread')) bb.minSpreadRp = num('ems-bp-spread', bb.minSpreadRp);
+        if ($('ems-bp-gap')) bb.gapCloseRp = num('ems-bp-gap', bb.gapCloseRp);
         if ($('ems-bp-bufmode')) bb.bufferMode = String($('ems-bp-bufmode').value || 'auto') === 'fixed' ? 'fixed' : 'auto';
         if (bb.bufferMode === 'fixed' && $('ems-bp-buffer')) bb.bufferPct = num('ems-bp-buffer', bb.bufferPct);
         if ($('ems-bp-backupsoc')) bb.backupReserve = Object.assign({ active: false, soc: 50 }, bb.backupReserve, { soc: num('ems-bp-backupsoc', (bb.backupReserve || {}).soc) });
@@ -4739,7 +4759,7 @@
     var ems = {
       devices: { meter: c.devices.meter, house: c.devices.house, inverter: c.devices.inverter },
       battery: {
-        deviceId: c.battery.deviceId, socCapability: c.battery.socCapability, targetSoc: c.battery.targetSoc, reserveHours: c.battery.reserveHours, solarLimitKwh: c.battery.solarLimitKwh, chargePowerKw: c.battery.chargePowerKw, bridge: c.battery.bridge !== false, bridgeLoadKw: c.battery.bridgeLoadKw, bridgeLoadMode: c.battery.bridgeLoadMode || 'auto', reserveMode: c.battery.reserveMode === 'fixed' ? 'fixed' : 'auto', floorSoc: c.battery.floorSoc, bufferMode: c.battery.bufferMode === 'fixed' ? 'fixed' : 'auto', bufferPct: c.battery.bufferPct !== undefined ? c.battery.bufferPct : 3, minSpreadRp: c.battery.minSpreadRp !== undefined ? c.battery.minSpreadRp : 5,
+        deviceId: c.battery.deviceId, socCapability: c.battery.socCapability, targetSoc: c.battery.targetSoc, reserveHours: c.battery.reserveHours, solarLimitKwh: c.battery.solarLimitKwh, chargePowerKw: c.battery.chargePowerKw, bridge: c.battery.bridge !== false, bridgeLoadKw: c.battery.bridgeLoadKw, bridgeLoadMode: c.battery.bridgeLoadMode || 'auto', reserveMode: c.battery.reserveMode === 'fixed' ? 'fixed' : 'auto', floorSoc: c.battery.floorSoc, bufferMode: c.battery.bufferMode === 'fixed' ? 'fixed' : 'auto', bufferPct: c.battery.bufferPct !== undefined ? c.battery.bufferPct : 3, minSpreadRp: c.battery.minSpreadRp !== undefined ? c.battery.minSpreadRp : 5, gapCloseRp: c.battery.gapCloseRp !== undefined ? c.battery.gapCloseRp : 1,
         power: c.battery.power || undefined,
         backupReserve: { soc: c.battery.backupReserve ? c.battery.backupReserve.soc : 50 }, // active geht nur über «Heute» oder einen Flow, nie über diesen Speichern-Knopf
         control: { enabled: !!(c.battery.control && c.battery.control.enabled), normalDischargeW: c.battery.control ? c.battery.control.normalDischargeW : 7000, repeatMin: c.battery.control ? c.battery.control.repeatMin : 10 },

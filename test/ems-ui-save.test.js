@@ -179,3 +179,16 @@ test('Speichern: scheitert das Speichern der Kosten-Zähler, steht das da und es
   await wait(40);
   assert.equal(ok.els.get('ems-msg').textContent, 'Gespeichert');
 });
+
+test('Feineinstellung Ladepausen: wird angezeigt, gespeichert und auf 0 bis 5 begrenzt', async () => {
+  const env = await start(scenario({ cfg: { ...fullCfg, battery: { deviceId: 'bat', gapCloseRp: 2.5 } } }));
+  assert.equal(env.ctx.window.EmsUi._collect().ems.battery.gapCloseRp, 2.5);
+  click(env, 'ems-view-devices', { 'data-ems-open': 'src-bat' });
+  assert.ok(env.el('ems-view-devices').innerHTML.includes('data-ems-adv="bp-gap"'), 'zugeklappter Abschnitt ist da');
+  env.el('ems-bp-gap').value = '0';
+  env.ctx.window.EmsUi._sync();
+  assert.equal(normalizeConfig(env.ctx.window.EmsUi._collect().ems).battery.gapCloseRp, 0, '0 = aus bleibt 0');
+  assert.equal(normalizeConfig({ battery: {} }).battery.gapCloseRp, 1, 'Standard');
+  assert.equal(normalizeConfig({ battery: { gapCloseRp: 99 } }).battery.gapCloseRp, 5);
+  assert.equal(normalizeConfig({ battery: { gapCloseRp: -3 } }).battery.gapCloseRp, 0);
+});

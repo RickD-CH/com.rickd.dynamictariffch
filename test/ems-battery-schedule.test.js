@@ -332,6 +332,44 @@ test('Fahrplan: nach einer Lade-Viertelstunde wird eine einzelne Pause auch in d
   assert.ok(run(at(13, 2, 15)).charge[0] > 1, 'eben geladen: ohne Pause weiterladen');
 });
 
+// Befund Nacht 15./16.12.2026: 02:45 laden (13.65 Rp.), zwei Viertelstunden Pause, ab 03:30 wieder laden
+test('Fahrplan: eine allein stehende Lade-Viertelstunde rückt an den Hauptblock, statt mit zwei Viertelstunden Pause zu laden', () => {
+  const nightly = [16.94, 15.32, 14.46, 13.65, 15.05, 13.78, 13.05, 12.47, 12.86, 12.59, 12.79, 13.58, 14.61, 17.24]; // ab 02:00
+  const night = (prices, gapCloseRp) => {
+    const sl = [];
+    for (let q = 0; q < 80; q++) {
+      const price = q < prices.length ? prices[q] : (q < 20 ? 28 : 36);
+      sl.push({ start: at(13, 2) + q * Q, end: at(13, 2) + (q + 1) * Q, price });
+    }
+    const cfg = {
+      enabled: true, reserveMode: 'auto', targetSoc: 90, floorSoc: 10, bufferPct: 3, chargePowerKw: 5, capacityKwh: 13.8, efficiency: 0.9, minSpreadRp: 8, topUpGapPct: 2, gapCloseRp,
+    };
+    // wie im Betrieb: alle 5 Minuten neu entscheiden, die Batterie folgt dem Entscheid
+    let soc = 32;
+    let prev = null;
+    const phases = [];
+    for (let t = at(13, 2, 45); t < at(13, 6, 30); t += 300000) {
+      const r = decideBattery({
+        cfg, soc, slots: sl, prev, nowMs: t + 1000, loadKwAt: () => 1,
+      });
+      if (r.mode === 'charge') {
+        if (!prev || prev.mode !== 'charge') phases.push(t);
+        soc = Math.min(r.targetEff || 90, soc + (5 * 0.9 / 12 / cfg.capacityKwh) * 100);
+      }
+      prev = { mode: r.mode, slotStart: sl.find((x) => x.start <= t && t < x.end).start, target: r.targetEff };
+    }
+    return { phases, soc };
+  };
+  const moved = night(nightly, 1);
+  assert.equal(moved.phases.length, 1, 'ein Ladeblock statt zwei');
+  assert.equal(moved.phases[0], at(13, 3, 15), 'Beginn um 03:15 (13.78 Rp., 0.13 Rp. mehr als 02:45)');
+  assert.ok(moved.soc > 89, 'gleich viel geladen');
+  assert.equal(night(nightly, 0).phases.length, 2, 'ohne Schliessen: wie in der Nacht beobachtet');
+  const expensive = nightly.slice();
+  expensive[5] = 15; // 03:15 wäre 1.35 Rp. teurer als 02:45
+  assert.equal(night(expensive, 1).phases.length, 2, 'über 1 Rp. Aufpreis bleibt es wie geplant');
+});
+
 // Befund Nacht 30.11./1.12.2026: nach dem Laden auf 90 % fiel der Ladestand beim Halten auf 89 %, darauf folgten
 // 5-Minuten-Ladestösse «bis 90 %» (4 von 8 Wechseln). Nachgespielt mit ganzen Prozent und dem gemessenen Absinken
 // beim Halten (etwa 1 % pro Stunde), von 23:05 bis 08:15.
