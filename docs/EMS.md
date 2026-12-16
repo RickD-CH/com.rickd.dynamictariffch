@@ -30,8 +30,9 @@ lib/ems/
 settings/ems.js  Reiter "Energiemanagement"
 ```
 
-Wallbox-Befehle sind die Flow-Karten der Wallbox:
-`evcharger_charging_start` und `target_power_set` (Watt = A × Phasen × 230, Stopp = 0 W).
+Wallbox-Befehle gehen über den Auslöser `ems_command` (`charger.start`, `charger.set` mit Watt = A × Phasen × 230,
+`charger.stop`). Der Flow des Nutzers verbindet sie mit den Karten der Wallbox; zum Stoppen die **Stopp-Karte**, nicht
+«Leistung 0».
 
 ## Regeln
 
@@ -770,19 +771,28 @@ Profil passiert nichts. Die Verschiebung wird im Shadow (`shareShift`) und in de
 
 ### Anschluss der Wallbox einstellbar
 
-Unter Einstellungen → Wallbox → «Anschluss der Wallbox» (erscheint, sobald ein Wallbox-Gerät gewählt ist) lässt sich festlegen, wie die Wallbox angesprochen wird. Standardwerte:
+Unter Einstellungen → Wallbox → «Anschluss der Wallbox» (erscheint, sobald ein Wallbox-Gerät gewählt ist) lässt sich festlegen, was von der Wallbox gelesen wird:
 
 | Einstellung | Standard |
 |---|---|
 | Ladezustand lesen | `evcharger_charging_state` |
 | Ladeleistung lesen | `measure_power` |
 | Phasen lesen (optional, nur für die Umschaltung) | leer (1 = eine, 2 = drei Phasen) |
-| Karte «Laden starten» (optional, leer = keine) | `evcharger_charging_start` |
-| Karte «Ladeleistung setzen» | `target_power_set` |
-| Argument der Leistung (W) | `target_power` |
 
-Die Karten stammen aus den Aktionskarten des gewählten Geräts (`GET /ems/device-cards?id=`), die Capabilities aus seiner Liste. Die Leistung wird aus Ampere × Phasen × 230 V berechnet, Stopp = 0 W.
-Konfiguration: `charger.stateCapability`, `powerCapability`, `phaseCapability`, `startCard`, `powerCard`, `powerArg`; Befehle: `Actuators.charger(id, cmd, { live, cards })`.
+Geschaltet wird nur über die Befehle (Auslöser `ems_command`), siehe oben.
+
+### Wallbox befolgt das Laden nicht (16.12.2026)
+
+Eigene Lademodi der Wallbox (Überschussladen, Preissteuerung, Zeitplan, Ladegrenzen) können unsere Befehle aushebeln:
+Die Wallbox muss im normalen Lademodus stehen (Hinweis in den Einstellungen beim Gerät).
+
+- Bei **verlangtem Laden** («Sofort laden», günstige Viertelstunden) wird der Befehl ohne Ladeleistung nach 90 s, nach
+  5 min und dann alle 30 min wiederholt. Ab 5 min: Warnung «Wallbox lädt nicht» (Einstellungen, Widget «Verbraucher»,
+  Fehler-Auslöser, Timeline), je Vorfall einmal.
+- Still bleibt es, wenn das Auto mindestens 99 % meldet oder wenn die Ladung mindestens 2 min lief und von selbst endete
+  (Auto voll, Ladeziel im Auto, am Gerät gestoppt), bis zum Abstecken.
+- Beim Solarladen gibt es wie bisher Wiederholung und Pause, aber keine Warnung (ein volles Auto würde sonst bei jedem
+  Überschuss warnen).
 
 ### Einklappteile öffnen sich bei Bedarf
 

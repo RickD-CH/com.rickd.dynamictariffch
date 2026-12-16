@@ -73,7 +73,7 @@
       cmdIntro: 'Die App schaltet fremde Geräte nicht selbst: Homey erlaubt Apps nicht, Karten anderer Geräte auszuführen. Stattdessen gibt sie Befehle aus. Lege je Befehl einen Flow an: WENN «Das Energiemanagement gibt den Befehl …», DANN die Karte deines Geräts (egal welche Marke). Die Werte stehen als Tags zur Verfügung. Befehle gibt es nur live, im Testmodus werden sie nur protokolliert.',
       cmdWhere: 'Neuer Flow, WENN, App «Energiemanagement», Karte «Das Energiemanagement gibt einen Befehl», Befehl wählen.',
       cmdFires: 'Die App gibt aus:', cmdNone: 'Keine Befehle (noch nichts eingerichtet).', cmdOn: 'einschalten', cmdOff: 'ausschalten', cmdShed: 'Schutz',       cmdHint_battery: 'Laden: Karte deiner Batterie «Laden aus dem Netz» mit [power] und [target_soc]. Halten: Laden stoppen und die maximale Entladeleistung auf 0. Normal: Laden stoppen, Betriebsart Eigenverbrauch, maximale Entladeleistung auf [discharge].',
-      cmdHint_charger: 'Ladeleistung setzen: Karte deiner Wallbox mit [power] (Watt). Laden starten und Laden stoppen: die Karten der Wallbox dazu.',
+      cmdHint_charger: 'Ladeleistung setzen: Karte deiner Wallbox mit [power] (Watt). Laden starten und Laden stoppen: die Start- und Stopp-Karte der Wallbox (zum Stoppen nicht die Leistung auf 0 setzen).',
       cmdHint_consumer: 'Schalte das Gerät mit seiner Karte ein oder aus, oder starte einen deiner Flows (Aktion «Flow starten»).',
       cmdHint_sgready: 'Setze die Betriebsart deiner Wärmepumpe (SG-Ready) mit der passenden Karte oder schalte die Relais.',
       cmdHint_dhw: 'Programm ein: Warmwasser-Soll erhöhen. Zurück auf Normal: Soll zurücksetzen. Verzögern: Soll absenken. Der Wert «Warmwasser-Soll» ist nur beim Auslöser «Der Warmwasser-Soll soll gesetzt werden» ein Tag.',
@@ -218,6 +218,7 @@
       save: 'EMS-Einstellungen speichern', saved: 'Gespeichert', saveDirty: 'Änderungen speichern ●', saveSec: 'Speichern', unsavedTag: '● ungespeichert', unsaved: 'Noch nicht gespeichert: bitte «Speichern» drücken.', error: 'Fehler', toggleFailed: 'Schalter konnte nicht gesetzt werden',
       modeNames: { disabled: 'Aus', idle: 'Bereit', holding: 'Wartet auf Überschuss', solar_ev: 'Lädt mit Solarstrom', instant_ev: 'Lädt mit voller Leistung', battery_priority: 'Batterie hat Vorrang', error: 'Fehler' },
       otherEms: 'Steuert schon ein anderes Energiemanagement diese Wallbox, dort zuerst ausschalten. Sonst steuern zwei Systeme dieselbe Wallbox.',
+      wbMode: 'Die Wallbox muss im normalen Lademodus stehen: eigenes Überschussladen, Preissteuerung, Ladetimer und Ladegrenzen in der Wallbox oder ihrer App ausschalten. Sonst entscheidet die Wallbox selbst und folgt den Befehlen nicht.',
       
       time: 'Zeit', price: 'Preis', 
       day: 'Tag', 
@@ -288,7 +289,7 @@
       cmdIntro: 'The app does not switch other devices itself: Homey does not allow apps to run the cards of other devices. It gives commands instead. Add one flow per command: WHEN "The energy management gives the command ...", THEN the card of your device (any brand). The values are available as tags. Commands only go out live; in test mode they are only logged.',
       cmdWhere: 'New flow, WHEN, app "Energy management", card "The energy management gives a command", choose the command.',
       cmdFires: 'The app gives:', cmdNone: 'No commands (nothing set up yet).', cmdOn: 'switch on', cmdOff: 'switch off', cmdShed: 'Protection',       cmdHint_battery: 'Charge: card of your battery "charge from the grid" with [power] and [target_soc]. Hold: stop charging and set the maximum discharge power to 0. Normal: stop charging, working mode self-consumption, maximum discharge power to [discharge].',
-      cmdHint_charger: 'Set charging power: card of your wallbox with [power] (watts). Start charging and stop charging: the matching wallbox cards.',
+      cmdHint_charger: 'Set charging power: card of your wallbox with [power] (watts). Start charging and stop charging: the start and stop cards of the wallbox (do not stop by setting the power to 0).',
       cmdHint_consumer: 'Switch the device on or off with its card, or start one of your flows (action "Start flow").',
       cmdHint_sgready: 'Set the mode of your heat pump (SG Ready) with the matching card or switch the relays.',
       cmdHint_dhw: 'Program on: raise the hot-water setpoint. Back to normal: reset the setpoint. Delay: lower the setpoint. The value "hot-water setpoint" is only a tag of the trigger "The hot-water setpoint should be set".',
@@ -433,6 +434,7 @@
       save: 'Save energy management settings', saved: 'Saved', saveDirty: 'Save changes ●', saveSec: 'Save', unsavedTag: '● unsaved', unsaved: 'Not saved yet: please press "Save".', error: 'Error', toggleFailed: 'Could not set the switch',
       modeNames: { disabled: 'Off', idle: 'Idle', holding: 'Waiting for surplus', solar_ev: 'Charging from solar', instant_ev: 'Charging at full power', battery_priority: 'Battery first', error: 'Error' },
       otherEms: 'If another energy management already controls this charger, switch it off there first. Otherwise two systems control the same charger.',
+      wbMode: 'The wallbox must be in its normal charging mode: switch off its own surplus charging, price control, timer and charging limits in the wallbox or its app. Otherwise the wallbox decides itself and does not follow the commands.',
       
       time: 'Time', price: 'Price', 
       day: 'Day', 
@@ -762,7 +764,7 @@
       cmdOff: 'désactiver',
       cmdShed: 'Protection',
       cmdHint_battery: 'Charge : carte de votre batterie « charger depuis le réseau » avec [power] et [target_soc]. Maintien : arrêter la charge et régler la puissance de décharge maximale à 0. Normal : arrêter la charge, mode de fonctionnement autoconsommation, puissance de décharge maximale à [discharge].',
-      cmdHint_charger: 'Régler la puissance de charge : carte de votre wallbox avec [power] (watts). Démarrer la charge et arrêter la charge : les cartes correspondantes de la wallbox.',
+      cmdHint_charger: 'Régler la puissance de charge : carte de votre wallbox avec [power] (watts). Démarrer la charge et arrêter la charge : les cartes de démarrage et d’arrêt de la wallbox (ne pas arrêter en mettant la puissance à 0).',
       cmdHint_consumer: 'Activez ou désactivez l’appareil avec sa carte, ou lancez l’un de vos Flows (action « Démarrer un Flow »).',
       cmdHint_sgready: 'Réglez le mode de votre pompe à chaleur (SG Ready) avec la carte correspondante ou commutez les relais.',
       cmdHint_dhw: 'Programme activé : augmenter la consigne d’eau chaude. Retour à la normale : rétablir la consigne. Retarder : abaisser la consigne. La valeur « consigne d’eau chaude » n’est qu’un tag du déclencheur « La consigne d’eau chaude doit être réglée ».',
@@ -1324,6 +1326,7 @@
         error: 'Erreur',
       },
       otherEms: 'Si une autre gestion de l’énergie pilote déjà cette wallbox, désactivez-la d’abord là-bas. Sinon deux systèmes pilotent la même wallbox.',
+      wbMode: 'La wallbox doit être en mode de charge normal : désactivez dans la wallbox ou son application sa propre charge sur surplus, la commande par prix, la minuterie et les limites de charge. Sinon la wallbox décide elle-même et ne suit pas les commandes.',
       time: 'Heure',
       price: 'Prix',
       day: 'Jour',
@@ -1655,7 +1658,7 @@
       cmdOff: 'spegnere',
       cmdShed: 'Protezione',
       cmdHint_battery: 'Carica: card della tua batteria «carica dalla rete» con [power] e [target_soc]. Mantenimento: ferma la carica e imposta a 0 la potenza di scarica massima. Normale: ferma la carica, modalità di funzionamento autoconsumo, potenza di scarica massima a [discharge].',
-      cmdHint_charger: 'Imposta la potenza di carica: card della tua wallbox con [power] (watt). Avvia la carica e ferma la carica: le card corrispondenti della wallbox.',
+      cmdHint_charger: 'Imposta la potenza di carica: card della tua wallbox con [power] (watt). Avvia la carica e ferma la carica: le card di avvio e di arresto della wallbox (non fermare impostando la potenza a 0).',
       cmdHint_consumer: 'Accendi o spegni il dispositivo con la sua card, oppure avvia uno dei tuoi Flow (azione «Avvia Flow»).',
       cmdHint_sgready: 'Imposta la modalità della tua pompa di calore (SG Ready) con la card corrispondente o commuta i relè.',
       cmdHint_dhw: 'Programma attivo: alza il setpoint dell’acqua calda. Ritorno alla normalità: ripristina il setpoint. Ritardare: abbassa il setpoint. Il valore «setpoint dell’acqua calda» è solo un tag del trigger «Il setpoint dell’acqua calda deve essere impostato».',
@@ -2217,6 +2220,7 @@
         error: 'Errore',
       },
       otherEms: 'Se un’altra gestione dell’energia controlla già questa wallbox, disattivala prima lì. Altrimenti due sistemi controllano la stessa wallbox.',
+      wbMode: 'La wallbox deve essere nella modalità di carica normale: disattiva nella wallbox o nella sua app la carica da eccedenza propria, il controllo per prezzo, il timer e i limiti di carica. Altrimenti la wallbox decide da sola e non segue i comandi.',
       time: 'Ora',
       price: 'Prezzo',
       day: 'Giorno',
@@ -3097,6 +3101,7 @@
     var lastTxt = last ? '<p class="ems-why ' + (last.error ? 'ems-bad' : 'ems-ok') + '">' + esc(last.error ? S.error + ': ' + last.error : S.costLast + ' ' + Number(last.kwh).toFixed(2) + ' kWh') + '</p>' : '';
     if (r.kind === 'charger') {
       return '<p class="ems-why">' + esc(S.otherEms) + '</p>'
+        + '<p class="ems-why">' + esc(S.wbMode) + '</p>'
         + '<div class="ems-row"><label class="ems-f ems-wide"><span>' + esc(S.device) + '</span><select id="' + p + 'dev">' + deviceOptions(r.deviceId, hasCap(/^(evcharger_charging|target_power)/), S.pick) + '</select></label>'
         + field(S.name, p + 'name', r.name, 'text', ' style="max-width:115px"') + '</div>'
         + meterRow + lastTxt

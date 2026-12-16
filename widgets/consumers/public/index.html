@@ -163,6 +163,7 @@
         + seg
         + (hintKey ? '<div class="sub" style="white-space:normal">' + esc(Homey.__('consumersWidget.' + hintKey)) + '</div>' : '')
         + '<div class="sub" style="white-space:normal">' + esc(car.reason || '') + '</div>'
+        + (car.warning ? '<div class="sub" style="white-space:normal;font-weight:600;color:var(--cw-warn)">' + esc(car.warning) + '</div>' : '')
         + (sub.length ? '<div class="sub" style="white-space:normal">' + sub.join(' · ') + '</div>' : '')
         + (car.run ? '<div class="sub" style="white-space:normal;font-weight:600;color:var(--cw-text)">' + esc(fill(Homey.__('consumersWidget.chargeRun'), { time: car.run.since }) + ': ' + chargeValues(Homey, car.run)) + '</div>' : '')
         + (car.month ? '<div class="sub" style="white-space:normal">' + esc(fill(Homey.__('consumersWidget.chargeMonth'), { n: car.month.count }) + ' · ' + chargeValues(Homey, car.month)) + '</div>' : '')
