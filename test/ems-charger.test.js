@@ -189,10 +189,71 @@ test('Ende des Netzladens ohne Überschuss: von 3 Phasen direkt stoppen, nicht e
   assert.notEqual(r.mode, 'solar_ev');
 });
 
-test('3 Phasen, Budget zu klein, aber noch Export: auf 6 A einphasig statt stoppen', () => {
+test('3 Phasen, Budget zu klein, aber noch Export: nach 60 s auf 6 A einphasig statt stoppen', () => {
   const st = makeChargerState();
   st.currentAmps = 10; st.currentPhases = 3;
   const e = env({ gridW: -800, pvW: 900, houseW: 100, battery: { soc: 90, powerW: 0 } });
-  const r = run(st, { ...baseCharger, powerW: 0, rawPowerW: 6900 }, e, t0);
-  assert.deepEqual(r.commands, [{ type: 'set', amps: 6, phases: 1 }]);
+  const ch = { ...baseCharger, powerW: 0, rawPowerW: 6900 };
+  assert.deepEqual(run(st, ch, e, t0).commands, []);
+  assert.deepEqual(run(st, ch, e, t0 + 60_000).commands, [{ type: 'set', amps: 6, phases: 1 }]);
+});
+
+// ---- Phasenumschaltung: erst wenn die Lage anhält ----
+const SW = { ...baseCharger, stepHoldMs: 30_000, stepDownHoldMs: 30_000 };
+/** Spielt den Regler alle 15 s durch; surplus(t) = verfügbare Watt, der Lader zieht, was verlangt ist. */
+function play(st, surplus, seconds, extra = {}) {
+  const log = [];
+  for (let t = 0; t <= seconds; t += 15) {
+    const p = st.currentAmps ? st.currentAmps * st.currentPhases * 230 : 0;
+    const s = surplus(t);
+    const r = run(st, { ...SW, powerW: p, rawPowerW: p }, env({ gridW: p - s, pvW: s, houseW: 0, ...extra }), t0 + t * 1000);
+    for (const c of r.commands) if (c.type !== 'start') log.push({ t, ...c });
+  }
+  return log;
+}
+const running = (amps, phases) => ({ ...makeChargerState(), currentAmps: amps, currentPhases: phases });
+
+test('kurze Wolke: bleibt dreiphasig, keine Umschaltung', () => {
+  const st = running(10, 3);
+  const log = play(st, (t) => (t >= 30 && t < 45 ? 2000 : 7000), 300);
+  assert.equal(log.filter((c) => c.phases === 1).length, 0);
+  assert.equal(st.currentPhases, 3);
+});
+
+test('längere Wolke: erst kleinste Stufe, nach 60 s einphasig mit höchstens 15 A', () => {
+  const st = running(10, 3);
+  const log = play(st, (t) => (t >= 15 ? 3900 : 7000), 120);
+  const one = log.find((c) => c.phases === 1);
+  assert.ok(one && one.t >= 45 && one.t <= 90, JSON.stringify(log));
+  assert.ok(one.amps <= 15);
+  assert.ok(!log.some((c) => c.type === 'stop'), JSON.stringify(log));
+});
+
+test('kurze Sonnenspitze: bleibt einphasig; hält sie an: dreiphasig', () => {
+  const short = running(12, 1);
+  assert.equal(play(short, (t) => (t >= 30 && t < 45 ? 6500 : 2900), 300).filter((c) => c.phases === 3).length, 0);
+  const long = running(12, 1);
+  const up = play(long, (t) => (t >= 30 ? 6500 : 2900), 300).find((c) => c.phases === 3);
+  assert.ok(up && up.t === 90, JSON.stringify(up));
+});
+
+test('Start aus dem Stillstand: drei Phasen erst ab 4830 W, einphasig zuerst höchstens 15 A', () => {
+  const low = play(makeChargerState(), () => 4500, 60);
+  assert.deepEqual(low.map((c) => [c.amps, c.phases]), [[15, 1]]);
+  const high = play(makeChargerState(), () => 5000, 60);
+  assert.deepEqual(high.map((c) => [c.amps, c.phases]), [[7, 3]]);
+});
+
+test('anhaltender Netzbezug beim dreiphasigen Laden: einphasig weiter statt stoppen', () => {
+  const st = running(10, 3);
+  st.importSince = t0 - 60_000;
+  const r = run(st, { ...SW, powerW: 6900, rawPowerW: 6900 }, env({ gridW: 3400, pvW: 3500, houseW: 0 }), t0);
+  assert.deepEqual(r.commands, [{ type: 'set', amps: 15, phases: 1 }]);
+});
+
+test('nach Sofortladen wird ohne Warten auf den Überschuss umgestellt', () => {
+  const st = makeChargerState();
+  run(st, SW, env({ chargeNow: true }), t0);
+  const r = run(st, { ...SW, powerW: 11040, rawPowerW: 11040 }, env({ gridW: 8040, pvW: 3000, houseW: 0 }), t0 + 15_000);
+  assert.deepEqual(r.commands, [{ type: 'set', amps: 13, phases: 1 }]);
 });

@@ -211,6 +211,21 @@ Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
   Vorfall (`ems.notify.batteryFollowCharge` / `batteryFollowLock`, nach einem Neustart nicht nochmals). Gedacht für Ursachen wie abgeschaltete Fernsteuerung,
   Leistungsgrenze oder unterbrochene Verbindung, ohne dass die App Hersteller-Register kennt. Tests: `test/ems-battery-follow.test.js`, `test/ems-battery-control.test.js`, `test/ems-timeline.test.js`.
 
+## Phasenumschaltung der Wallbox (17.12.2026)
+
+Nur mit `charger.phaseSwitch`. Drei Phasen brauchen mindestens 4,1 kW (3 x 6 A).
+
+- **Start aus dem Stillstand:** dreiphasig erst ab 4,8 kW (bei voller Batterie ab 4,1 kW), sonst einphasig.
+- **Laufend** wird erst gewechselt, wenn die Lage 60 s anhält. Beim Warten nach unten lädt die Wallbox dreiphasig weiter, nach der
+  Halte-Zeit auf 6 A. Nach oben gilt zusätzlich 10 min Sperre seit dem letzten Wechsel.
+- **Sofort** gewechselt wird nach verlangtem Laden (Sofortladen, günstige Viertelstunden) und bei anhaltendem Netzbezug (nur nach unten,
+  statt zu stoppen).
+- Reicht es auch einphasig nicht und geht nichts ins Netz: direkt stoppen.
+- Der erste einphasige Befehl nach Start oder Wechsel ist höchstens 15 A: manche Wallbox-Apps, die aus Watt selbst die Phasenzahl
+  wählen, bleiben bei 3,7 kW sonst dreiphasig.
+
+Tests: `test/ems-charger.test.js`.
+
 ## E-Auto: Wochenkalender und «Nächste Abfahrt» (11.11.2026)
 
 `car.schedule` (`lib/ems/planner/carSchedule.js`): Wochenkalender Mo bis So (an/aus, Abfahrt, Ziel-SoC), Ferienmodus (pausiert den Kalender),
