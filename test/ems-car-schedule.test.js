@@ -436,3 +436,37 @@ test('Flow-Karte: Ziel in der Wochenvorlage setzen ändert nur den Ladestand der
   assert.throws(() => set(['x'], 80));
   assert.throws(() => set([], 80));
 });
+
+test('Anzeige: «Heute/Morgen» schlägt die Werte der Wochenvorlage vor; eine abgelaufene Ausnahme verschwindet', async () => {
+  const keys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  const dayKey = (off) => new Date(Date.now() + off * 86400000).toLocaleDateString('sv-SE', { timeZone: TZ });
+  const wd = (off) => keys[new Date(`${dayKey(off)}T12:00:00Z`).getUTCDay()];
+  const days = Object.fromEntries(keys.map((d, i) => [d, { on: true, time: `0${i}:15`, soc: 50 + i * 5 }]));
+  const form = (u) => {
+    const h = u.els.get('ems-view-plan').innerHTML;
+    return {
+      time: /data-ems-carf="time" value="([^"]*)"/.exec(h)[1], soc: Number(/data-ems-carf="soc" value="([^"]*)"/.exec(h)[1]), clear: /data-ems-car="clear"/.test(h),
+    };
+  };
+  const change = (u, f, value) => u.handlers['ems-view-plan:change']({ target: { getAttribute: (n) => (n === 'data-ems-carf' ? f : null), value, parentNode: null } });
+  const save = async (u) => {
+    u.handlers['ems-view-plan:click']({ target: { getAttribute: (n) => (n === 'data-ems-car' ? 'save' : null), parentNode: null } });
+    await new Promise((r) => setTimeout(r, 20));
+    return u.calls.filter((c) => c[0] === 'PUT').pop()[2].car.schedule.override;
+  };
+
+  const old = await ui({ deviceId: 'car', schedule: { days, override: { date: '2020-01-01', on: true, time: '03:00', soc: 20 } } }, null);
+  assert.deepEqual(form(old), { time: days[wd(1)].time, soc: days[wd(1)].soc, clear: false }, 'abgelaufen: Vorlage von morgen');
+  change(old, 'day', 'today');
+  assert.deepEqual([form(old).time, form(old).soc], [days[wd(0)].time, days[wd(0)].soc], 'Tag gewechselt: Vorlage von heute');
+  change(old, 'soc', '100');
+  change(old, 'day', 'tomorrow');
+  assert.deepEqual([form(old).time, form(old).soc], [days[wd(1)].time, 100], 'selbst Eingegebenes bleibt');
+
+  const plain = await ui({ deviceId: 'car', schedule: { days } }, null);
+  const o = await save(plain);
+  assert.deepEqual([o.date, o.time, o.soc], [dayKey(1), days[wd(1)].time, days[wd(1)].soc], '«Übernehmen» speichert, was angezeigt wird');
+
+  const set = await ui({ deviceId: 'car', schedule: { days, override: { date: dayKey(1), on: true, time: '05:30', soc: 70 } } }, null);
+  assert.deepEqual(form(set), { time: '05:30', soc: 70, clear: true }, 'gültige Ausnahme wird angezeigt');
+});

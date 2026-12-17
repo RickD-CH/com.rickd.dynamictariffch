@@ -2573,6 +2573,21 @@
     CAR_DAYS.forEach(function (d) { var e = (sc.days && sc.days[d]) || {}; days[d] = { on: e.on === true, time: e.time || '06:00', soc: e.soc || 80 }; });
     return { days: days, holiday: sc.holiday === true, holidayUntil: sc.holidayUntil || '', gridCharge: sc.gridCharge !== false, override: sc.override || null };
   }
+  /** «Heute/Morgen»: die gespeicherte Ausnahme, solange sie noch gilt, sonst null (eine abgelaufene wirkt nicht mehr). */
+  function carOverrideNow() {
+    var o = carSchedule().override;
+    if (!o) return null;
+    var day = o.date === localDateKey(1) ? 'tomorrow' : (o.date === localDateKey(0) ? 'today' : null);
+    if (!day || (day === 'today' && o.on !== false && String(o.time) <= localClock())) return null;
+    return { day: day, time: o.time, soc: o.soc, on: o.on !== false };
+  }
+  /** Vorschlag im Formular: Abfahrt und Ziel aus der Wochenvorlage des gewählten Tags. */
+  function carOverridePreset(day) {
+    var wd = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][new Date(localDateKey(day === 'today' ? 0 : 1) + 'T12:00:00Z').getUTCDay()];
+    var e = carSchedule().days[wd];
+    return { day: day, time: e.time, soc: e.soc, on: true };
+  }
+  function carForm() { return state.carDraft || carOverrideNow() || carOverridePreset('tomorrow'); }
   /** Wochenvorlage mit Entwurf: Änderungen bleiben erhalten, bis gespeichert oder verworfen wird (auch beim Neuzeichnen). */
   function carTemplate() { return state.carCal || carSchedule(); }
   function carCalendarHtml() {
@@ -4020,13 +4035,13 @@
     } else lines.push(S.carNext + ': ' + S.carNone);
     if (carHolidayText()) lines.unshift(carHolidayText());
     if (car) lines.push(carNextText(car));
-    var o = state.carDraft || (sc.override ? { day: 'tomorrow', time: sc.override.time, soc: sc.override.soc, on: sc.override.on } : { day: 'tomorrow', time: '06:00', soc: 80, on: true });
+    var o = carForm();
     var form = '<p class="lbl" style="margin-top:12px">' + esc(S.carOverride) + '</p><div class="ems-row">'
       + '<label class="ems-f"><span>&nbsp;</span><select data-ems-carf="day"><option value="today"' + (o.day === 'today' ? ' selected' : '') + '>' + esc(S.carToday) + '</option><option value="tomorrow"' + (o.day !== 'today' ? ' selected' : '') + '>' + esc(S.carTomorrow) + '</option></select></label>'
       + '<label class="ems-f"><span>' + esc(S.carTime) + '</span><input type="time" data-ems-carf="time" value="' + esc(o.time) + '"></label>'
       + '<label class="ems-f"><span>' + esc(S.carSoc) + '</span><input type="number" min="10" max="100" step="5" data-ems-carf="soc" value="' + esc(o.soc) + '" style="width:70px"></label></div>'
       + '<label class="ems-c"><span class="swt"><input class="sw" type="checkbox" data-ems-carf="on"' + (o.on ? ' checked' : '') + '><i></i></span> <span>' + esc(S.carCharge) + '</span></label>'
-      + '<p style="margin:8px 0 0"><button class="btn primary" data-ems-car="save">' + esc(S.carApply) + '</button>' + (sc.override ? ' <button class="btn" data-ems-car="clear">' + esc(S.carClear) + '</button>' : '') + ' <span class="sub">' + esc(state.carMsg || '') + '</span></p>';
+      + '<p style="margin:8px 0 0"><button class="btn primary" data-ems-car="save">' + esc(S.carApply) + '</button>' + (carOverrideNow() ? ' <button class="btn" data-ems-car="clear">' + esc(S.carClear) + '</button>' : '') + ' <span class="sub">' + esc(state.carMsg || '') + '</span></p>';
     return '<p class="lbl">' + esc(S.carCard) + '</p><div class="card" id="ems-car"><div class="ems-st"><span class="ems-ic" style="background:' + COLORS.charger + '">' + icon('car', 17) + '</span><b>' + esc((function () { var d = findDevice((state.cfg.car || {}).deviceId); return d && d.name ? d.name : S.carSocLbl; })() + ' ' + socTxt) + '</b>' + carBadgeHtml() + '</div>'
       + lines.map(function (l) { return '<p class="ems-why" style="margin:4px 0">' + esc(l) + '</p>'; }).join('') + form + carHolidayHtml() + '</div>';
   }
@@ -4034,6 +4049,10 @@
   function localDateKey(offsetDays) {
     var d = new Date(Date.now() + offsetDays * 86400000);
     try { return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }); } catch (e) { return d.toISOString().slice(0, 10); }
+  }
+
+  function localClock() {
+    try { return new Date().toLocaleTimeString('sv-SE', { timeZone: 'Europe/Zurich' }).slice(0, 5); } catch (e) { return new Date().toTimeString().slice(0, 5); }
   }
 
   function putCarSchedule(schedule) {
@@ -4044,7 +4063,7 @@
 
   function saveCarOverride(clear) {
     var sc = carSchedule();
-    var o = state.carDraft || { day: 'tomorrow', time: '06:00', soc: 80, on: true };
+    var o = carForm();
     sc.override = clear ? null : { date: localDateKey(o.day === 'today' ? 0 : 1), on: o.on !== false, time: o.time || '06:00', soc: Number(o.soc) || 80 };
     return putCarSchedule(sc).then(function () {
       state.carDraft = null;
@@ -5280,9 +5299,21 @@
     }
     var carf = g('data-ems-carf');
     if (carf !== null) {
-      var sc1 = carSchedule();
-      state.carDraft = state.carDraft || (sc1.override ? { day: 'tomorrow', time: sc1.override.time, soc: sc1.override.soc, on: sc1.override.on } : { day: 'tomorrow', time: '06:00', soc: 80, on: true });
+      var prev = carForm();
+      var edited = prev.edited || {};
+      if (carf === 'day') { // neuer Tag: dessen Werte vorschlagen, selbst Eingegebenes behalten
+        var saved = carOverrideNow();
+        var next = saved && saved.day === t.value ? saved : carOverridePreset(t.value);
+        Object.keys(edited).forEach(function (k) { next[k] = prev[k]; });
+        next.edited = edited;
+        state.carDraft = next;
+        renderMain();
+        return;
+      }
+      state.carDraft = prev;
       state.carDraft[carf] = carf === 'on' ? !!t.checked : t.value;
+      edited[carf] = true;
+      state.carDraft.edited = edited;
       return;
     }
     var pvk = g('data-ems-pv');
