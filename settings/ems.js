@@ -27,7 +27,7 @@
       carCard: 'E-AUTO', carNext: 'Nächstes Ziel', carNone: 'kein Ziel geplant', carFromCal: 'Vorlage', carFromOverride: 'übersteuert',
       carSt: { none: 'Kein Ziel', no_soc: 'Ladestand unbekannt', no_capacity: 'Batteriegrösse fehlt (Einrichten → E-Auto)', reached: 'Ziel erreicht', solar_only: 'Nur Solarstrom', planned: 'Geplant', short: 'Reicht nicht ganz bis zur Abfahrt' },
       carNotConnected: 'nicht angesteckt', carBadgeCharging: 'lädt', carBadgePlugged: 'angesteckt', carBadgeReached: 'Ziel erreicht', carOverride: 'Heute oder morgen anders (übersteuert die Vorlage)', carToday: 'Heute', carTomorrow: 'Morgen', carCharge: 'laden',
-      carApply: 'Übernehmen', carClear: 'Vorlage gilt wieder', carSaved: 'Gespeichert',
+      carApply: 'Übernehmen', carClear: 'Vorlage gilt wieder', carSaved: 'Gespeichert', carPast: 'Diese Zeit ist heute schon vorbei. «Morgen» oder eine spätere Zeit wählen.',
       silent: 'Testmodus: nur simulieren', silentHint: 'Ein (Standard): es wird nichts geschaltet. Ausblick und Protokoll zeigen, was passieren würde. Erst ausschalten, wenn alles eingerichtet ist und der Plan passt; dann werden die Geräte mit eingeschaltetem Schalter wirklich gesteuert.', testNote: 'Testmodus: es wird nichts geschaltet', testChange: 'Ändern',
       stError: 'Fehler: bitte prüfen', stSilent: 'Energiemanagement ein: es wird nur simuliert', silentTag: 'Testmodus',
       batCtl: 'Batterie steuern', batCtlOn: 'Batterie über das Energiemanagement steuern',                         batCtlWarn: 'Nur ein System darf die Batterie steuern. Schalte die Batteriesteuerung im anderen Energiemanagement und eigene Batterie-Flows aus, bevor du live schaltest.',
@@ -244,7 +244,7 @@
       carCard: 'EV', carNext: 'Next target', carNone: 'no target planned', carFromCal: 'template', carFromOverride: 'override',
       carSt: { none: 'No target', no_soc: 'Charge level unknown', no_capacity: 'Battery size missing (Set up → EV)', reached: 'Target reached', solar_only: 'Solar only', planned: 'Planned', short: 'Not quite enough before departure' },
       carNotConnected: 'not plugged in', carBadgeCharging: 'charging', carBadgePlugged: 'plugged in', carBadgeReached: 'target reached', carOverride: 'Different today or tomorrow (overrides the template)', carToday: 'Today', carTomorrow: 'Tomorrow', carCharge: 'charge',
-      carApply: 'Apply', carClear: 'Use the template again', carSaved: 'Saved',
+      carApply: 'Apply', carClear: 'Use the template again', carSaved: 'Saved', carPast: 'This time has already passed today. Choose “Tomorrow” or a later time.',
       silent: 'Test mode: simulate only', silentHint: 'On (default): nothing is switched. Outlook and log show what would happen. Switch off only once everything is set up and the plan looks right; then devices with their switch on are really controlled.', testNote: 'Test mode: nothing is switched', testChange: 'Change',
       stError: 'Error: please check', stSilent: 'Energy management on: only simulating', silentTag: 'test mode',
       batCtl: 'Control the battery', batCtlOn: 'Control the battery through energy management',                         batCtlWarn: 'Only one system may control the battery. Switch off battery control in the other energy management and your own battery flows before going live.',
@@ -535,6 +535,7 @@
       carApply: 'Appliquer',
       carClear: 'Réutiliser le modèle',
       carSaved: 'Enregistré',
+      carPast: 'Cette heure est déjà passée aujourd’hui. Choisissez « Demain » ou une heure plus tardive.',
       silent: 'Mode test : simuler uniquement',
       silentHint: 'Activé (par défaut) : rien n’est commuté. Les prévisions et le journal montrent ce qui se passerait. Ne désactiver qu’une fois tout configuré et le plan correct ; les appareils dont l’interrupteur est activé sont alors réellement pilotés.', testNote: 'Mode test : rien n’est commuté', testChange: 'Modifier',
       stError: 'Erreur : à vérifier', stSilent: 'Gestion de l’énergie active : simulation uniquement',
@@ -1430,6 +1431,7 @@
       carApply: 'Applica',
       carClear: 'Usa di nuovo il modello',
       carSaved: 'Salvato',
+      carPast: 'Questo orario è già passato oggi. Scegli «Domani» o un orario più tardi.',
       silent: 'Modalità test: solo simulazione',
       silentHint: 'Attiva (predefinito): nulla viene commutato. Le previsioni e il registro mostrano cosa accadrebbe. Disattivare solo quando tutto è configurato e il piano va bene; allora i dispositivi con l’interruttore attivo vengono controllati davvero.', testNote: 'Modalità test: nulla viene commutato', testChange: 'Modifica',
       stError: 'Errore: da controllare', stSilent: 'Gestione dell’energia attiva: solo simulazione',
@@ -2630,7 +2632,7 @@
     var c = state.cfg.car || {};
     if (!c.deviceId && !(c.fallbackKwh > 0)) return '';
     return '<p class="lbl">' + esc(S.carGoals) + '</p><div class="ems-list">'
-      + listRow('cartpl', 'car', COLORS.charger, S.carCal, '', { text: carGoalsSummary(), cls: 'muted', id: 'ems-cartpl-sum' }, carCalendarHtml(), true) + '</div>';
+      + listRow('cartpl', 'car', COLORS.charger, S.carCal, '', { text: carGoalsSummary(), cls: 'muted', id: 'ems-cartpl-sum' }, '<div id="ems-cartpl-body">' + carCalendarHtml() + '</div>', true) + '</div>';
   }
 
   function srcBody(s) {
@@ -4064,6 +4066,11 @@
   function saveCarOverride(clear) {
     var sc = carSchedule();
     var o = carForm();
+    if (!clear && o.day === 'today' && o.on !== false && String(o.time || '06:00') <= localClock()) { // würde nichts laden und «Morgen» ersetzen
+      state.carMsg = S.carPast;
+      renderMain();
+      return Promise.resolve();
+    }
     sc.override = clear ? null : { date: localDateKey(o.day === 'today' ? 0 : 1), on: o.on !== false, time: o.time || '06:00', soc: Number(o.soc) || 80 };
     return putCarSchedule(sc).then(function () {
       state.carDraft = null;
@@ -4081,6 +4088,7 @@
   }
   /** Sofort speichern, kurz gebündelt (mehrere Änderungen in einer halben Sekunde = ein Speichern). */
   function scheduleCarSave() {
+    state.carRev = (state.carRev || 0) + 1;
     carCalStatus(S.carCalSaving);
     if (state.carSaveTimer) clearTimeout(state.carSaveTimer);
     state.carSaveTimer = setTimeout(function () { state.carSaveTimer = null; saveCarTemplate(); }, 500);
@@ -4088,8 +4096,9 @@
   function saveCarTemplate() {
     var sc = carTemplate();
     sc.override = carSchedule().override; // ein Eintrag für heute/morgen bleibt
+    var rev = state.carRev;
     return putCarSchedule(sc).then(function () {
-      state.carCal = null;
+      if (state.carRev === rev) state.carCal = null; // inzwischen wieder geändert: der Entwurf bleibt für das nächste Speichern
       carCalStatus(S.carCalSaved + ' ' + hm(Date.now()));
       var sum = $('ems-cartpl-sum');
       if (sum) sum.textContent = carGoalsSummary();
@@ -4124,7 +4133,7 @@
     var list = cl.sessions || [];
     var body = '';
     var cur = cl.current;
-    if (cur && cur.kwh >= 0.1) body += '<p class="ems-why">' + esc(fill(S.chRunning, { time: hm(cur.start), kwh: cur.kwh.toFixed(1), pct: pct(cur.solarPct), chf: chargeChf(cur) })) + '</p>';
+    if (cur && cur.kwh >= 0.1) body += '<p class="ems-why">' + esc(fill(S.chRunning, { time: dayKey(cur.start) === dayKey(Date.now()) ? hm(cur.start) : dayLabel(cur.start) + ' ' + hm(cur.start), kwh: cur.kwh.toFixed(1), pct: pct(cur.solarPct), chf: chargeChf(cur) })) + '</p>';
     if (cl.month && cl.month.count) body += '<p class="ems-why">' + esc(fill(S.chMonth, { n: cl.month.count, kwh: cl.month.kwh.toFixed(1), pct: pct(cl.month.solarPct), chf: chargeChf(cl.month) })) + '</p>';
     if (!list.length) body += '<p class="ems-why">' + esc(S.chNone) + '</p>';
     else {
@@ -5019,12 +5028,21 @@
   function refreshStatus() {
     // Wer gerade in der Vorschau tippt, wird nicht unterbrochen (das Neuzeichnen würde die Eingabe löschen).
     var ae = typeof document !== 'undefined' ? document.activeElement : null;
-    if (ae && ae.getAttribute && (ae.getAttribute('data-ems-draft') !== null || ae.getAttribute('data-ems-carf') !== null || ae.getAttribute('data-ems-carcal') !== null || ae.getAttribute('data-ems-cnlim') !== null)) return Promise.resolve();
+    if (ae && ae.getAttribute && (ae.getAttribute('data-ems-draft') !== null || ae.getAttribute('data-ems-carf') !== null || ae.getAttribute('data-ems-carcal') !== null || ae.getAttribute('data-ems-cnlim') !== null || ae.id === 'ems-csv')) return Promise.resolve();
     return load().then(function () {
-      if (noDevice() !== state.renderedNoDevice) { render(); } else { renderMain(); }
+      if (noDevice() !== state.renderedNoDevice) { render(); } else { renderMain(); refreshCarTemplate(); }
       updateShareLive();
       if (state.preview) runPreview();
     }).catch(function () {});
+  }
+
+  /** Ladeziele unter «Einrichten» nach Änderungen durch Gerät, Widget oder Flow neu zeichnen (nicht über einen offenen Entwurf). */
+  function refreshCarTemplate() {
+    if (state.carCal || !state.cfg) return;
+    var body = $('ems-cartpl-body');
+    if (body && body.innerHTML) body.innerHTML = carCalendarHtml();
+    var sum = $('ems-cartpl-sum');
+    if (sum) sum.textContent = carGoalsSummary();
   }
 
   function setMsg(text) {

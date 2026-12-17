@@ -92,13 +92,15 @@ test('Controller: Silent an gibt frei; Silent an, wenn schon Silent, nicht; «Be
     _liveAreas: (c) => EmsController.prototype._liveAreas.call(f, c),
   };
   const run = (b, a) => EmsController.prototype._releaseTransitions.call(f, normalizeConfig(b), normalizeConfig(a));
-  const live = { enabled: true, silent: false, battery: { control: { enabled: true, live: true } }, sgready: { enabled: true, live: true }, dhw: { enabled: true, live: true } };
+  const live = { enabled: true, silent: false, battery: { deviceId: 'bat', control: { enabled: true, live: true } }, sgready: { enabled: true, live: true }, dhw: { enabled: true, live: true } };
   run(live, { ...live, silent: true });
   assert.deepEqual(calls.pop().sort(), ['battery', 'dhw', 'sgready']);
   run({ ...live, silent: true }, { ...live, silent: true });
   assert.equal(calls.length, 0, 'war schon Silent');
-  run(live, { ...live, battery: { control: { enabled: true, live: false } } });
+  run(live, { ...live, battery: { deviceId: 'bat', control: { enabled: true, live: false } } });
   assert.deepEqual(calls.pop(), ['battery']);
+  run(live, { ...live, battery: { deviceId: null, control: { enabled: true, live: true } } });
+  assert.deepEqual(calls.pop(), ['battery'], 'Batterie abgewählt: eine Entladesperre wird aufgehoben');
   run(live, { ...live, enabled: false });
   assert.deepEqual(calls.pop().sort(), ['battery', 'dhw', 'sgready']);
   run({ ...live, dhw: { enabled: true, live: false } }, { ...live, dhw: { enabled: true, live: false }, silent: true });

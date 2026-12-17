@@ -112,3 +112,12 @@ test('Ignorierte Wallbox: Fehler-Auslöser je Vorfall einmal und Warnzeile im Wi
   });
   assert.equal(widget.car.warning, warning);
 });
+
+test('Warnung «Wallbox lädt nicht» je Einstecken nur einmal, auch über mehrere Ladeblöcke', () => {
+  const st = makeChargerState();
+  assert.match(drive(st, 0, 10).last.warning, /lädt nicht/);
+  drive(st, 10.5, 20, 0, { env: { chargeNow: false } });
+  assert.equal(drive(st, 21, 40).last.warning, undefined, 'zweiter Block: keine neue Warnung');
+  drive(st, 41, 42, 0, { charger: { connected: false }, env: { chargeNow: false } });
+  assert.match(drive(st, 43, 55).last.warning, /lädt nicht/, 'nach neuem Einstecken wieder');
+});

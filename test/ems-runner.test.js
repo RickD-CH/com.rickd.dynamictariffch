@@ -168,6 +168,9 @@ test('Wartezeit: 15 s mit Auto, 30 s mit Verbrauchern, sonst 5 min', async () =>
   assert.equal(await b.runner.tickCharger(at(12)), 30_000);
   const c = setup({ inputs: { chargerConnected: false } });
   assert.equal(await c.runner.tickCharger(at(12)), 5 * 60_000);
+  // Wallbox live: ein eingestecktes Auto darf nicht 5 Minuten unbemerkt laden
+  const d = setup({ inputs: { chargerConnected: false }, cfg: { charger: { live: true } } });
+  assert.equal(await d.runner.tickCharger(at(12)), 30_000);
 });
 
 test('Schalter Trockenlauf -> live setzt den simulierten Zustand zurück (keine Pause durch Scheinwechsel)', async () => {

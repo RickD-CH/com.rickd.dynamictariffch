@@ -1098,3 +1098,12 @@ der laufende Vorgang und die Monatssumme. In den Einstellungen beim Auto «Ladev
 `GET /ems/charge-log` mit allen gespeicherten). Ein eigenes Auto-Widget gibt es bewusst nicht (zu viel Überschneidung).
 
 Noch offen: Aufnahme in die Datensicherung.
+
+## Korrekturen aus dem Review vor 0.9.2 (17.12.2026)
+
+- Die Preise werden auch ohne Hausbatterie geladen (Ladeprotokoll, Programm-Geräte, SG-Ready).
+- Steuert die App Wallbox oder Batterie live, läuft die Wallbox-Rechnung mindestens alle 30 s (fester Rhythmus aus den Einstellungen geht vor).
+- Ist die Wallbox nicht lesbar, bleibt die Entladesperre bestehen (höchstens 30 Minuten). Batterie abwählen hebt sie auf.
+- Beim Mitrechnen der Ladeenergie zählen Lücken bis 6 Minuten voll.
+- Ein Ziel für «Heute» mit vergangener Zeit wird abgelehnt.
+- «Ziel erreicht» löst nach einem kurz nicht lesbaren Ladestand nicht erneut aus. Die Warnung «Wallbox lädt nicht» kommt je Einstecken nur einmal.

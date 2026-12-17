@@ -112,7 +112,7 @@ test('Einstellungen: Ladevorgänge beim Auto, Zeile im Protokoll und CSV mit all
   const main = () => el('ems-view-main').innerHTML;
   assert.ok(main().includes('data-ems-adv="car-log"'));
   assert.ok(main().includes('Dieser Monat: 2 Ladungen, 24.8 kWh'), 'Monatssumme');
-  assert.ok(main().includes('Läuft seit 17:00: 5.3 kWh, 43 % Sonne'), 'laufender Vorgang');
+  assert.ok(/Läuft seit [^:]*17:00: 5\.3 kWh, 43 % Sonne/.test(main()), 'laufender Vorgang (an einem anderen Tag mit Datum)');
   assert.ok(main().includes('Geladen: 12.4 kWh, 63 % Sonne, Netzkosten CHF 1.90'), 'Protokollzeile');
   handlers['ems-view-main:click']({ target: { getAttribute: (n) => (n === 'data-ems-csv' ? '1' : null), parentNode: null } });
   await new Promise((r) => setTimeout(r, 10));

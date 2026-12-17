@@ -64,7 +64,7 @@ test('«Morgen nicht laden»: setzt den Eintrag für morgen mit Laden aus, lösc
   EmsController.prototype.setCarTomorrowOff.call(f, false);
   assert.equal(f.getConfig().car.schedule.override, null);
   // Eintrag «heute 90 %» (anderer Tag): «morgen nicht laden» ausschalten löscht ihn nicht
-  f.setCarTarget({ day: 'today', soc: 90, time: '08:00', charge: true });
+  f.setCarTarget({ day: 'today', soc: 90, time: '23:59', charge: true });
   EmsController.prototype.setCarTomorrowOff.call(f, false);
   assert.equal(f.getConfig().car.schedule.override.soc, 90);
 });

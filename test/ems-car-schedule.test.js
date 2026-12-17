@@ -160,10 +160,11 @@ async function ui(car, carState) {
     'GET /ems/shadow': { enabled: true, deviceExists: true, shadow: true, config, pv: {}, current: null, charger: { current: null }, car: carState },
     'GET /ems/consumers': { current: [], events: [] }, 'GET /ems/flows': { flows: [] }, 'GET /meters': null,
     'GET /ems/devices': { devices: [{ id: 'car', name: 'Auto', cls: 'car', caps: ['measure_battery'] }] },
-    'PUT /ems/config': (b) => normalizeConfig({ ...config, ...b, car: { ...config.car, ...(b && b.car) } }),
+    // wie der echte Server: Gespeichertes kommt beim nächsten Lesen wieder
+    'PUT /ems/config': (b) => { res['GET /ems/shadow'].config = normalizeConfig({ ...config, ...b, car: { ...config.car, ...(b && b.car) } }); return res['GET /ems/shadow'].config; },
   };
   await ctx.window.EmsUi.init((m, p, b) => { calls.push([m, p, b]); const x = res[`${m} ${p}`]; return Promise.resolve(typeof x === 'function' ? x(b) : x); }, 'de');
-  return { ctx, els, el, handlers, calls };
+  return { ctx, els, el, handlers, calls, res };
 }
 
 test('Anzeige: «Heute» zeigt eine kurze Auto-Zeile; «Ausblick» die Auto-Karte mit Status und «Heute/Morgen», das ein Übersteuern speichert', async () => {
@@ -342,7 +343,7 @@ test('Runner: geladene Energie seit dem Einstecken - zählt mit, Abstecken und e
   const dep = wed(6);
   assert.equal(count(on(11000), tue(22), dep), 0, 'erster Lauf: Start');
   assert.ok(Math.abs(count(on(11000), tue(22) + 60000, dep) - 11000 / 60 / 1000) < 1e-9, '1 Minute mit 11 kW');
-  assert.ok(Math.abs(count(on(11000), tue(22) + 60000 + 600000, dep) - (11000 / 60 / 1000) * 3) < 1e-9, 'Lücke höchstens 2 Minuten gezählt');
+  assert.ok(Math.abs(count(on(11000), tue(22) + 60000 + 600000, dep) - (11000 / 60 / 1000) * 7) < 1e-9, 'Lücke höchstens 6 Minuten gezählt (fester Rhythmus von 5 Minuten zählt voll)');
   assert.ok(count({ chargerRead: false }, tue(23), dep) > 0, 'Wallbox nicht lesbar: Stand bleibt');
   assert.equal(count(on(0), wed(6) + 1, wed(6) + 24 * 3600000), 0, 'nach der Abfahrt beginnt die Zählung neu');
   count(on(11000), wed(7), wed(6) + 24 * 3600000);
@@ -469,4 +470,31 @@ test('Anzeige: «Heute/Morgen» schlägt die Werte der Wochenvorlage vor; eine a
 
   const set = await ui({ deviceId: 'car', schedule: { days, override: { date: dayKey(1), on: true, time: '05:30', soc: 70 } } }, null);
   assert.deepEqual(form(set), { time: '05:30', soc: 70, clear: true }, 'gültige Ausnahme wird angezeigt');
+});
+
+test('Anzeige: «Heute» mit vergangener Zeit wird nicht gespeichert, die Karte sagt warum', async () => {
+  const u = await ui({ deviceId: 'car', capacityKwh: 60, schedule: weekdays(true) }, { state: 'planned', soc: 40, connected: false });
+  const change = (f, value) => u.handlers['ems-view-plan:change']({ target: { getAttribute: (n) => (n === 'data-ems-carf' ? f : null), value, parentNode: null } });
+  change('day', 'today');
+  change('time', '00:00');
+  u.handlers['ems-view-plan:click']({ target: { getAttribute: (n) => (n === 'data-ems-car' ? 'save' : null), parentNode: null } });
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal(u.calls.filter((c) => c[0] === 'PUT').length, 0);
+  assert.match(u.els.get('ems-view-plan').innerHTML, /heute schon vorbei/);
+});
+
+test('Anzeige: eine zweite Änderung an den Ladezielen während des Speicherns geht nicht verloren', async () => {
+  const u = await ui({ deviceId: 'car', capacityKwh: 60, schedule: weekdays(true) }, null);
+  const normal = u.res['PUT /ems/config'];
+  u.res['PUT /ems/config'] = (b) => new Promise((r) => setTimeout(() => r(normal(b)), 300)); // langsamer Server
+  u.handlers['ems-view-devices:click']({ target: { getAttribute: (n) => (n === 'data-ems-open' ? 'cartpl' : null), parentNode: null } });
+  const change = (cc, value) => u.handlers['ems-view-devices:change']({ target: { getAttribute: (n) => (n === 'data-ems-carcal' ? cc : null), value, parentNode: null } });
+  change('mon:soc', '60');
+  await new Promise((r) => setTimeout(r, 600)); // erstes Speichern läuft
+  change('tue:soc', '70');
+  await new Promise((r) => setTimeout(r, 1200));
+  const puts = u.calls.filter((c) => c[0] === 'PUT' && c[1] === '/ems/config');
+  assert.equal(puts.length, 2);
+  const days = puts[1][2].car.schedule.days;
+  assert.deepEqual([days.mon.soc, days.tue.soc], [60, 70]);
 });
