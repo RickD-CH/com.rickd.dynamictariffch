@@ -179,3 +179,20 @@ test('Config: Anschluss der Wallbox (Capabilities) mit Standardwerten; die früh
   assert.equal(c.stateCapability, 'x_state');
   assert.equal(c.phaseCapability, '', 'Phasen-Capability darf leer sein');
 });
+
+test('Ende des Netzladens ohne Überschuss: von 3 Phasen direkt stoppen, nicht erst auf 6 A einphasig', () => {
+  const st = makeChargerState();
+  st.currentAmps = 16; st.currentPhases = 3;
+  const night = env({ gridW: 15000, pvW: 0, houseW: 2800, battery: { soc: 82, powerW: 5146 } });
+  const r = run(st, { ...baseCharger, powerW: 10000, rawPowerW: 10000 }, night, t0);
+  assert.deepEqual(r.commands, [{ type: 'stop' }]);
+  assert.notEqual(r.mode, 'solar_ev');
+});
+
+test('3 Phasen, Budget zu klein, aber noch Export: auf 6 A einphasig statt stoppen', () => {
+  const st = makeChargerState();
+  st.currentAmps = 10; st.currentPhases = 3;
+  const e = env({ gridW: -800, pvW: 900, houseW: 100, battery: { soc: 90, powerW: 0 } });
+  const r = run(st, { ...baseCharger, powerW: 0, rawPowerW: 6900 }, e, t0);
+  assert.deepEqual(r.commands, [{ type: 'set', amps: 6, phases: 1 }]);
+});
