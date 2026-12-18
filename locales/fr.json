@@ -16,7 +16,7 @@
     "unavailableReauth": "La connexion avec le gestionnaire de réseau a expiré. Veuillez reconnecter l'appareil via « Réparer ».",
     "unavailableNotLinked": "La liaison avec le point de mesure n'existe plus. Veuillez relier à nouveau l'appareil via « Réparer ».",
     "reauthNotification": "InnoStrom : la connexion avec le gestionnaire de réseau a expiré. Veuillez reconnecter l'appareil via « Réparer », sinon plus aucun prix ne sera chargé.",
-    "setupNotification": "InnoStrom : les prix sont là. Pour les coûts et les économies : réglages de l’app → « Setup »."
+    "setupNotification": "InnoStrom : les prix sont là. Pour les coûts et les économies : réglages de l’app → « Configurer »."
   },
   "repair": {
     "meteringCodeMismatch": "Ce numéro de point de mesure ne correspond pas à l'appareil existant. Couplez plutôt un nouvel appareil pour passer à un autre point de mesure."
@@ -60,7 +60,7 @@
     "setupRef": "Saisissez votre tarif de référence",
     "setupMeters": "Transmettez des relevés de compteurs depuis un Flow",
     "setupWait": "Les valeurs apparaissent après le deuxième relevé",
-    "setupWhere": "Réglages de l’app → onglet « Setup » → « Prix »",
+    "setupWhere": "Réglages de l’app → onglet « Configurer » → « Prix »",
     "legendDyn": "Dynamique",
     "legendRef": "Référence",
     "curveTitle": "Coût net aujourd’hui"
@@ -82,7 +82,7 @@
   "planWidget": {
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger le plan.",
-    "noEms": "La gestion de l’énergie n’est pas configurée. Ajoutez l’appareil « Gestion de l’énergie » et configurez-le dans les réglages de l’app sous Setup → EMS.",
+    "noEms": "La gestion de l’énergie n’est pas configurée. Ajoutez l’appareil « Gestion de l’énergie » et configurez-le dans les réglages de l’app sous Configurer → EMS.",
     "noPrices": "Pas encore de prix pour les prochaines heures.",
     "now": "maintenant",
     "test": "Mode test",
@@ -110,10 +110,10 @@
     "stale": "Valeurs obsolètes",
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger le raccordement.",
-    "noEms": "La gestion de l’énergie n’est pas configurée (réglages de l’app → Setup → EMS).",
-    "off": "La protection du raccordement est désactivée. Activez-la dans les réglages de l’app sous Setup → EMS → Protection du raccordement.",
+    "noEms": "La gestion de l’énergie n’est pas configurée (réglages de l’app → Configurer → EMS).",
+    "off": "La protection du raccordement est désactivée. Activez-la dans les réglages de l’app sous Configurer → EMS → Protection du raccordement.",
     "wait": "En attente des premières mesures…",
-    "noPhases": "Courants de phase illisibles. Vérifiez le compteur sous Setup → EMS → Protection du raccordement.",
+    "noPhases": "Courants de phase illisibles. Vérifiez le compteur sous Configurer → EMS → Protection du raccordement.",
     "of": "sur",
     "peak": "Pic aujourd’hui {a} A à {time}",
     "over": "Surcharge",
@@ -130,7 +130,7 @@
   "consumersWidget": {
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger les consommateurs.",
-    "noEms": "La gestion de l’énergie n’est pas configurée (réglages de l’app → Setup → EMS).",
+    "noEms": "La gestion de l’énergie n’est pas configurée (réglages de l’app → Configurer → EMS).",
     "none": "Aucun consommateur configuré.",
     "test": "Mode test",
     "car": "Voiture",
@@ -195,7 +195,7 @@
   "protocolWidget": {
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger le journal.",
-    "noEms": "La gestion de l’énergie n’est pas configurée (réglages de l’app → Setup → EMS).",
+    "noEms": "La gestion de l’énergie n’est pas configurée (réglages de l’app → Configurer → EMS).",
     "test": "Mode test",
     "none": "Aucune entrée pour l’instant.",
     "allSim": "Mode test : les commutations sont seulement simulées.",
@@ -272,7 +272,7 @@
     "title": "Vérifier les références",
     "warnShort": "Supprimé",
     "more": "+{n} autres",
-    "hint": "Un appareil ou un flow a été supprimé dans Homey. Ouvrez Réglages → Setup, la référence y est signalée.",
+    "hint": "Un appareil ou un flow a été supprimé dans Homey. Ouvrez Réglages → Configurer, la référence y est signalée.",
     "area": {
       "grid": "Compteur réseau",
       "pv": "Onduleur PV",
@@ -321,7 +321,7 @@
       "dhwSetpoint": "Eau chaude : la consigne est à __actual__ °C au lieu de __expected__ °C et n’a pas pu être rétablie. Veuillez vérifier la pompe à chaleur.",
       "batteryFollowCharge": "Batterie : la commande de charge reste sans effet (l’état de charge et la puissance ne changent pas). Causes possibles : pilotage à distance chez le fabricant, limite de puissance de l’appareil ou connexion interrompue. Veuillez vérifier la batterie et le Flow.",
       "batteryFollowLock": "Batterie : la batterie se décharge malgré le blocage de décharge envoyé. Causes possibles : pilotage à distance chez le fabricant, limite de puissance de l’appareil ou connexion interrompue. Veuillez vérifier la batterie et le Flow.",
-      "refs": "Gestion de l’énergie : __n__ référence(s) à des appareils ou Flows supprimés. Veuillez vérifier les réglages de l’app sous Setup → EMS."
+      "refs": "Gestion de l’énergie : __n__ référence(s) à des appareils ou Flows supprimés. Veuillez vérifier les réglages de l’app sous Configurer → EMS."
     }
   },
   "pair": {

@@ -16,7 +16,7 @@
     "unavailableReauth": "L'accesso con il gestore di rete è scaduto. Collega di nuovo il dispositivo tramite «Ripara».",
     "unavailableNotLinked": "Il collegamento con il punto di misura non esiste più. Ricollega il dispositivo tramite «Ripara».",
     "reauthNotification": "InnoStrom: l'accesso con il gestore di rete è scaduto. Collega di nuovo il dispositivo tramite «Ripara», altrimenti non verranno più caricati i prezzi.",
-    "setupNotification": "InnoStrom: i prezzi sono attivi. Per costi e risparmio: impostazioni dell’app → «Setup»."
+    "setupNotification": "InnoStrom: i prezzi sono attivi. Per costi e risparmio: impostazioni dell’app → «Configura»."
   },
   "repair": {
     "meteringCodeMismatch": "Questo numero del punto di misura non corrisponde al dispositivo esistente. Associa invece un nuovo dispositivo per passare a un altro punto di misura."
@@ -60,7 +60,7 @@
     "setupRef": "Inserisci la tua tariffa di riferimento",
     "setupMeters": "Comunica le letture dei contatori da un Flow",
     "setupWait": "I valori compaiono dopo la seconda lettura",
-    "setupWhere": "Impostazioni dell’app → scheda «Setup» → «Prezzi»",
+    "setupWhere": "Impostazioni dell’app → scheda «Configura» → «Prezzi»",
     "legendDyn": "Dinamica",
     "legendRef": "Riferimento",
     "curveTitle": "Costo netto oggi"
@@ -82,7 +82,7 @@
   "planWidget": {
     "loading": "Caricamento…",
     "loadFailed": "Impossibile caricare il piano.",
-    "noEms": "La gestione dell’energia non è configurata. Aggiungi il dispositivo «Gestione dell’energia» e configuralo nelle impostazioni dell’app sotto Setup → EMS.",
+    "noEms": "La gestione dell’energia non è configurata. Aggiungi il dispositivo «Gestione dell’energia» e configuralo nelle impostazioni dell’app sotto Configura → EMS.",
     "noPrices": "Ancora nessun prezzo per le prossime ore.",
     "now": "adesso",
     "test": "Modalità test",
@@ -110,10 +110,10 @@
     "stale": "Valori non aggiornati",
     "loading": "Caricamento…",
     "loadFailed": "Impossibile caricare l’allacciamento.",
-    "noEms": "La gestione dell’energia non è configurata (impostazioni dell’app → Setup → EMS).",
-    "off": "La protezione dell’allacciamento è disattivata. Attivala nelle impostazioni dell’app sotto Setup → EMS → Protezione dell’allacciamento.",
+    "noEms": "La gestione dell’energia non è configurata (impostazioni dell’app → Configura → EMS).",
+    "off": "La protezione dell’allacciamento è disattivata. Attivala nelle impostazioni dell’app sotto Configura → EMS → Protezione dell’allacciamento.",
     "wait": "In attesa delle prime misure…",
-    "noPhases": "Correnti di fase non leggibili. Controlla il contatore sotto Setup → EMS → Protezione dell’allacciamento.",
+    "noPhases": "Correnti di fase non leggibili. Controlla il contatore sotto Configura → EMS → Protezione dell’allacciamento.",
     "of": "di",
     "peak": "Picco oggi {a} A alle {time}",
     "over": "Sovraccarico",
@@ -130,7 +130,7 @@
   "consumersWidget": {
     "loading": "Caricamento…",
     "loadFailed": "Impossibile caricare i consumatori.",
-    "noEms": "La gestione dell’energia non è configurata (impostazioni dell’app → Setup → EMS).",
+    "noEms": "La gestione dell’energia non è configurata (impostazioni dell’app → Configura → EMS).",
     "none": "Nessun consumatore configurato.",
     "test": "Modalità test",
     "car": "Auto",
@@ -195,7 +195,7 @@
   "protocolWidget": {
     "loading": "Caricamento…",
     "loadFailed": "Impossibile caricare il registro.",
-    "noEms": "La gestione dell’energia non è configurata (impostazioni dell’app → Setup → EMS).",
+    "noEms": "La gestione dell’energia non è configurata (impostazioni dell’app → Configura → EMS).",
     "test": "Modalità test",
     "none": "Ancora nessuna voce.",
     "allSim": "Modalità test: le commutazioni sono solo simulate.",
@@ -272,7 +272,7 @@
     "title": "Controlla i riferimenti",
     "warnShort": "Eliminato",
     "more": "+{n} altri",
-    "hint": "Un dispositivo o un flow è stato eliminato in Homey. Apri Impostazioni → Setup, il riferimento è contrassegnato lì.",
+    "hint": "Un dispositivo o un flow è stato eliminato in Homey. Apri Impostazioni → Configura, il riferimento è contrassegnato lì.",
     "area": {
       "grid": "Contatore di rete",
       "pv": "Inverter FV",
@@ -321,7 +321,7 @@
       "dhwSetpoint": "Acqua calda: il setpoint è a __actual__ °C invece di __expected__ °C e non è stato possibile ripristinarlo. Controlla la pompa di calore.",
       "batteryFollowCharge": "Batteria: il comando di carica non ha effetto (stato di carica e potenza non cambiano). Cause possibili: controllo remoto presso il produttore, limite di potenza del dispositivo o connessione interrotta. Controlla la batteria e il Flow.",
       "batteryFollowLock": "Batteria: la batteria si scarica nonostante il blocco di scarica inviato. Cause possibili: controllo remoto presso il produttore, limite di potenza del dispositivo o connessione interrotta. Controlla la batteria e il Flow.",
-      "refs": "Gestione dell’energia: __n__ riferimento/i a dispositivi o Flow eliminati. Controlla le impostazioni dell’app in Setup → EMS."
+      "refs": "Gestione dell’energia: __n__ riferimento/i a dispositivi o Flow eliminati. Controlla le impostazioni dell’app in Configura → EMS."
     }
   },
   "pair": {
