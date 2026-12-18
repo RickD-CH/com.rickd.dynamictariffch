@@ -962,6 +962,13 @@ Befehle aus, ein Flow des Nutzers führt die Karte seines Geräts aus (jede Mark
   (Auswahl der Befehle im Auslöser per Autocomplete). Capabilities (eBike-Steckdose, SG-Ready-Relais, Programmstart) werden weiter direkt geschrieben.
 - Einstellungen: Abschnitt «Flow-Rezepte» listet alle Befehle mit Hinweisen und einem Knopf «Testen»
   (`POST /ems/command-test`: gibt den Befehl einmal von Hand aus, auch im Testmodus, mit vorsichtigen Werten).
+- **Flow fehlt (ab 18.12.2026):** Die App merkt zur Laufzeit nicht, ob ein Flow zuhört: `Actuators.command()` feuert den Auslöser
+  und meldet Erfolg, auch ohne Flow. Darum prüft die Oberfläche statisch (`GET /ems/command-flows`, `lib/ems/commandFlows.js`):
+  Zeilen im Klartext («Kein Flow für 3 von 3 Befehlen», ebenso «ausgeschaltet», «defekt», «ohne Aktion»), Zusammenfassung
+  «0 von 6 Befehlen mit Flow», dazu unter **Heute** je freigegebenem Ziel (Batterie, Wallbox, Verbraucher mit Schalter «live»)
+  eine Warnung, wenn mindestens ein Befehl keinen funktionierenden Flow hat (fehlt, aus, defekt oder ohne Aktion). Beim Einschalten
+  von «live» wird einmal frisch geprüft und die Warnung steht neben dem Schalter. Ohne Prüfergebnis (Flows nicht lesbar) und bei
+  ausgeschaltetem Energiemanagement gibt es keine Warnung. Flow-Vorlagen zum Importieren gibt es nicht (Thema fürs Forum).
 - Entfallen: Vorlagen-/Karten-Zuordnung der Batterie, Karten der Wallbox, Flow-Auswahl bei Verbrauchern, SG-Ready, Warmwasser und
   Hausanschluss. Die Warmwasser-Ausgabe «Aktionskarte» läuft als «Auslöser mit Wert».
 - Flows für die eigene Anlage (Ordner «Energy > Dynamischer Stromtarif > EMS»): «EMS Befehle: Batterie»,

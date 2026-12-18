@@ -70,7 +70,9 @@
       cmdLabel: 'Flow-Rezepte', cmdRow: 'Befehle der App an deine Geräte', cmdTagsLbl: 'Tags',
       cmdFlowOk: 'Flow vorhanden', cmdFlowMissing: 'Kein Flow', cmdFlowOff: 'Flow ist ausgeschaltet', cmdFlowBroken: 'Flow ist defekt', cmdFlowEmpty: 'Flow ohne Aktion',
       ctrlMissing: 'Steuerung fehlt', devMissing: 'Gerät fehlt', refTitle: 'Gelöschte Geräte oder Flows', refWhy: 'Diese Geräte oder Flows gibt es in Homey nicht mehr. Die App steuert dann ohne sie weiter. Wähle ein neues Gerät oder entferne den Verweis.', refRemove: 'Verweis entfernen', refRemoveConsumer: 'Verbraucher entfernen', refRecheck: 'Neu prüfen', refChecking: 'Prüfe …', refBadgeDev: 'Gerät gelöscht', refBadgeFlow: 'Flow gelöscht', refBadgeCap: 'Capability fehlt', refBadgeMix: 'Verweis fehlt', refArea: { grid: 'Netz-Zähler', pv: 'PV-Inverter', house: 'Hausverbrauch', battery: 'Batterie', charger: 'Wallbox', car: 'E-Auto', forecast: 'PV-Prognose', consumer: 'Verbraucher', fuse: 'Hausanschluss-Schutz', sgready: 'SG-Ready', dhw: 'Warmwasser' }, refField: { sensor: 'Fühler', mode: 'Betriebsart', feedback: 'Rückmeldung', relay: 'Relais', forceRelay: 'Zwangs-Relais', heating: 'Statusfeld', target: 'Soll', output: 'Ausgabe', meter: 'Zähler', shed: 'Abschaltgerät', shedFlow: 'Abschalt-Flow', accu: 'Akku-Fühler', humidity: 'Feuchte-Fühler', flowOn: 'Flow ein', flowOff: 'Flow aus', flowNormal: 'Flow Normal', flowBoost: 'Flow Empfehlung', flowForced: 'Flow Zwang', flowDelay: 'Flow Verzögern' }, refProblem: { device: 'Gerät gelöscht', flow: 'Flow gelöscht', capability: 'Capability fehlt' }, cmdSending: 'sendet …', cmdSent: 'Befehl ausgegeben', cmdChecked: 'Flows geprüft',
-      cmdCheck: 'Flows neu prüfen', cmdChecking: 'Prüfe Flows …', cmdCheckFail: 'Flows konnten nicht geprüft werden', cmdSummary: 'mit Flow', cmdWhyCheck: 'Der Punkt zeigt, ob ein eingeschalteter Flow auf den Befehl wartet (Auslöser «Das Energiemanagement gibt einen Befehl»).',
+      cmdCheck: 'Flows neu prüfen', cmdChecking: 'Prüfe Flows …', cmdCheckFail: 'Flows konnten nicht geprüft werden', cmdSummary: '{ok} von {n} Befehlen mit Flow',
+      cmdRowMissing: 'Kein Flow für {bad} von {n} Befehlen', cmdRowOff: 'Flow ausgeschaltet bei {bad} von {n} Befehlen', cmdRowBroken: 'Flow defekt bei {bad} von {n} Befehlen', cmdRowEmpty: 'Flow ohne Aktion bei {bad} von {n} Befehlen',
+      flowGapWarn: '{name} ist freigegeben, aber für {bad} von {n} Befehlen wartet kein funktionierender Flow. Am Gerät passiert nichts. So geht es: Einrichten › EMS › Flow-Rezepte.', cmdWhyCheck: 'Der Punkt zeigt, ob ein eingeschalteter Flow auf den Befehl wartet (Auslöser «Das Energiemanagement gibt einen Befehl»).',
       cmdIntro: 'Die App schaltet fremde Geräte nicht selbst: Homey erlaubt Apps nicht, Karten anderer Geräte auszuführen. Stattdessen gibt sie Befehle aus. Lege je Befehl einen Flow an: WENN «Das Energiemanagement gibt den Befehl …», DANN die Karte deines Geräts (egal welche Marke). Die Werte stehen als Tags zur Verfügung. Befehle gibt es nur live, im Testmodus werden sie nur protokolliert.',
       cmdWhere: 'Neuer Flow, WENN, App «Energiemanagement», Karte «Das Energiemanagement gibt einen Befehl», Befehl wählen.',
       cmdFires: 'Die App gibt aus:', cmdNone: 'Keine Befehle (noch nichts eingerichtet).', cmdOn: 'einschalten', cmdOff: 'ausschalten', cmdShed: 'Schutz',       cmdHint_battery: 'Laden: Karte deiner Batterie «Laden aus dem Netz» mit [power] und [target_soc]. Halten: Laden stoppen und die maximale Entladeleistung auf 0. Normal: Laden stoppen, Betriebsart Eigenverbrauch, maximale Entladeleistung auf [discharge].',
@@ -287,7 +289,9 @@
       cmdLabel: 'Flow recipes', cmdRow: 'Commands of the app to your devices', cmdTagsLbl: 'Tags',
       cmdFlowOk: 'Flow found', cmdFlowMissing: 'No flow', cmdFlowOff: 'Flow is switched off', cmdFlowBroken: 'Flow is broken', cmdFlowEmpty: 'Flow without action',
       ctrlMissing: 'Control missing', devMissing: 'Device missing', refTitle: 'Deleted devices or flows', refWhy: 'These devices or flows no longer exist in Homey. The app keeps running without them. Choose a new device or remove the reference.', refRemove: 'Remove reference', refRemoveConsumer: 'Remove consumer', refRecheck: 'Check again', refChecking: 'Checking …', refBadgeDev: 'Device deleted', refBadgeFlow: 'Flow deleted', refBadgeCap: 'Capability missing', refBadgeMix: 'Reference missing', refArea: { grid: 'Grid meter', pv: 'PV inverter', house: 'House load', battery: 'Battery', charger: 'Charger', car: 'EV', forecast: 'PV forecast', consumer: 'Consumer', fuse: 'Main fuse protection', sgready: 'SG Ready', dhw: 'Hot water' }, refField: { sensor: 'Sensor', mode: 'Mode', feedback: 'Feedback', relay: 'Relay', forceRelay: 'Force relay', heating: 'Status field', target: 'Target', output: 'Output', meter: 'Meter', shed: 'Shed device', shedFlow: 'Shed flow', accu: 'Battery sensor', humidity: 'Humidity sensor', flowOn: 'Flow on', flowOff: 'Flow off', flowNormal: 'Flow normal', flowBoost: 'Flow boost', flowForced: 'Flow forced', flowDelay: 'Flow delay' }, refProblem: { device: 'Device deleted', flow: 'Flow deleted', capability: 'Capability missing' }, cmdSending: 'sending …', cmdSent: 'Command sent', cmdChecked: 'Flows checked',
-      cmdCheck: 'Check flows again', cmdChecking: 'Checking flows …', cmdCheckFail: 'Flows could not be checked', cmdSummary: 'with a flow', cmdWhyCheck: 'The dot shows whether an enabled flow waits for the command (trigger "The energy management gives a command").',
+      cmdCheck: 'Check flows again', cmdChecking: 'Checking flows …', cmdCheckFail: 'Flows could not be checked', cmdSummary: '{ok} of {n} commands with a flow',
+      cmdRowMissing: 'No flow for {bad} of {n} commands', cmdRowOff: 'Flow switched off for {bad} of {n} commands', cmdRowBroken: 'Flow broken for {bad} of {n} commands', cmdRowEmpty: 'Flow without action for {bad} of {n} commands',
+      flowGapWarn: '{name} is released, but for {bad} of {n} commands no working flow is waiting. Nothing happens at the device. How to: Set up › EMS › Flow recipes.', cmdWhyCheck: 'The dot shows whether an enabled flow waits for the command (trigger "The energy management gives a command").',
       cmdIntro: 'The app does not switch other devices itself: Homey does not allow apps to run the cards of other devices. It gives commands instead. Add one flow per command: WHEN "The energy management gives the command ...", THEN the card of your device (any brand). The values are available as tags. Commands only go out live; in test mode they are only logged.',
       cmdWhere: 'New flow, WHEN, app "Energy management", card "The energy management gives a command", choose the command.',
       cmdFires: 'The app gives:', cmdNone: 'No commands (nothing set up yet).', cmdOn: 'switch on', cmdOff: 'switch off', cmdShed: 'Protection',       cmdHint_battery: 'Charge: card of your battery "charge from the grid" with [power] and [target_soc]. Hold: stop charging and set the maximum discharge power to 0. Normal: stop charging, working mode self-consumption, maximum discharge power to [discharge].',
@@ -758,7 +762,12 @@
       cmdCheck: 'Vérifier à nouveau les Flows',
       cmdChecking: 'Vérification des Flows …',
       cmdCheckFail: 'Impossible de vérifier les Flows',
-      cmdSummary: 'avec un Flow',
+      cmdSummary: '{ok} commandes sur {n} avec un Flow',
+      cmdRowMissing: 'Aucun Flow pour {bad} commandes sur {n}',
+      cmdRowOff: 'Flow désactivé pour {bad} commandes sur {n}',
+      cmdRowBroken: 'Flow défectueux pour {bad} commandes sur {n}',
+      cmdRowEmpty: 'Flow sans action pour {bad} commandes sur {n}',
+      flowGapWarn: '{name} est autorisé, mais pour {bad} commandes sur {n} aucun Flow fonctionnel n’attend. Rien ne se passe sur l’appareil. Marche à suivre : Setup › EMS › Recettes de Flow.',
       cmdWhyCheck: 'Le point indique si un Flow activé attend la commande (déclencheur « La gestion de l’énergie donne une commande »).',
       cmdIntro: 'L’app ne commute pas elle-même d’autres appareils : Homey n’autorise pas les apps à exécuter les cartes d’autres appareils. Elle donne des commandes à la place. Créez un Flow par commande : QUAND « La gestion de l’énergie donne la commande … », ALORS la carte de votre appareil (toute marque). Les valeurs sont disponibles comme tags. Les commandes ne sont émises qu’en mode réel ; en mode test, elles sont seulement journalisées.',
       cmdWhere: 'Nouveau Flow, QUAND, app « Gestion de l’énergie », carte « La gestion de l’énergie donne une commande », choisissez la commande.',
@@ -1654,7 +1663,12 @@
       cmdCheck: 'Controlla di nuovo i Flow',
       cmdChecking: 'Controllo dei Flow …',
       cmdCheckFail: 'Impossibile controllare i Flow',
-      cmdSummary: 'con un Flow',
+      cmdSummary: '{ok} comandi su {n} con un Flow',
+      cmdRowMissing: 'Nessun Flow per {bad} comandi su {n}',
+      cmdRowOff: 'Flow disattivato per {bad} comandi su {n}',
+      cmdRowBroken: 'Flow difettoso per {bad} comandi su {n}',
+      cmdRowEmpty: 'Flow senza azione per {bad} comandi su {n}',
+      flowGapWarn: '{name} è abilitato, ma per {bad} comandi su {n} non c’è nessun Flow funzionante in attesa. Sul dispositivo non succede nulla. Come fare: Setup › EMS › Ricette di Flow.',
       cmdWhyCheck: 'Il punto indica se un Flow attivo attende il comando (trigger «La gestione dell’energia dà un comando»).',
       cmdIntro: 'L’app non commuta da sola altri dispositivi: Homey non permette alle app di eseguire le card di altri dispositivi. Dà invece dei comandi. Crea un Flow per comando: QUANDO «La gestione dell’energia dà il comando …», ALLORA la card del tuo dispositivo (di qualsiasi marca). I valori sono disponibili come tag. I comandi vengono emessi solo in modalità reale; in modalità test vengono solo registrati.',
       cmdWhere: 'Nuovo Flow, QUANDO, app «Gestione dell’energia», card «La gestione dell’energia dà un comando», scegli il comando.',
@@ -2785,23 +2799,63 @@
       + '<ul style="margin:2px 0 4px 18px;padding:0">' + ids.map(function (x) { return '<li><b>' + esc(cmdName(x[0], x[1])) + '</b>' + cmdBadge(x[0]) + '</li>'; }).join('') + '</ul>'
       + '<p class="ems-why">' + esc(S.cmdWhere) + '</p>';
   }
-  /** Kleines Abzeichen an einer Zeile (Batterie, Wallbox, Verbraucher …): alle Befehle mit diesem Anfang haben einen Flow? Sonst der schlechteste Zustand. */
-  function cmdRowBadge(prefix) {
-    if (!state.cmdFlows) return '';
+  /**
+   * Stand der Flows für alle Befehle mit diesem Anfang: n Befehle, bad ohne funktionierenden Flow, worst der schlechteste
+   * Zustand und worstN wie viele Befehle in genau diesem Zustand sind. null, solange nicht geprüft oder ohne Befehle.
+   */
+  function cmdStatus(prefix) {
+    if (!state.cmdFlows) return null;
     var ids = Object.keys(state.cmdFlows).filter(function (id) { return id.indexOf(prefix) === 0; });
-    if (!ids.length) return '';
+    if (!ids.length) return null;
     var rank = { ok: 0, empty: 1, off: 2, broken: 3, missing: 4 };
     var worst = 'ok';
     var bad = 0;
+    var count = { ok: 0, empty: 0, off: 0, broken: 0, missing: 0 };
     ids.forEach(function (id) {
       var st = (state.cmdFlows[id] && state.cmdFlows[id].state) || 'missing';
+      if (rank[st] === undefined) st = 'missing';
+      count[st] += 1;
       if (st !== 'ok') bad += 1;
       if (rank[st] > rank[worst]) worst = st;
     });
+    return { n: ids.length, bad: bad, worst: worst, worstN: count[worst] };
+  }
+  /** Warnung, wenn ein freigegebenes Ziel (prefix = Anfang der Befehls-IDs) für Befehle keinen funktionierenden Flow hat; sonst ''. */
+  function flowGapText(name, prefix) {
+    var s = cmdStatus(prefix);
+    if (!s || !s.bad) return '';
+    return S.flowGapWarn.replace('{name}', name).replace('{bad}', s.bad).replace('{n}', s.n);
+  }
+  /** Freigegebene Ziele ohne Flow: Batterie, Wallbox und Verbraucher, die live sind (nur bei eingeschaltetem Energiemanagement). */
+  function flowGaps() {
+    var out = [];
+    var cfg = state.cfg;
+    if (!cfg || !cfg.enabled || !state.cmdFlows) return out;
+    var bc = batteryControlled() ? cfg.battery.control : null;
+    if (bc && bc.live) out.push(flowGapText(S.batRow, 'battery.'));
+    liveRows().forEach(function (x) {
+      if (!x.r.live) return;
+      out.push(x.r.kind === 'charger' ? flowGapText(S.wallbox, 'charger.') : flowGapText(x.r.name, 'consumer.' + x.r.deviceId + '.'));
+    });
+    return out.filter(function (t) { return !!t; });
+  }
+  /** Warnung für genau ein Ziel des Schalters (battery, charger oder die Geräte-ID eines Verbrauchers); sonst ''. */
+  function flowGapForToggle(target) {
+    if (target === 'battery') return flowGapText(S.batRow, 'battery.');
+    if (target === 'charger') return flowGapText(S.wallbox, 'charger.');
+    var row = state.rows.filter(function (r) { return r.kind !== 'charger' && r.deviceId === target; })[0];
+    return row ? flowGapText(row.name, 'consumer.' + row.deviceId + '.') : '';
+  }
+  /** Kleines Abzeichen an einer Zeile (Batterie, Wallbox, Verbraucher …): alle Befehle mit diesem Anfang haben einen Flow? Sonst der schlechteste Zustand mit Zahlen. */
+  function cmdRowBadge(prefix) {
+    var s = cmdStatus(prefix);
+    if (!s) return '';
+    var worst = s.worst;
     var m = { ok: ['ok', S.cmdFlowOk], empty: ['warn', S.cmdFlowEmpty], broken: ['alarm', S.cmdFlowBroken], off: ['warn', S.cmdFlowOff], missing: ['alarm', S.cmdFlowMissing] }[worst];
-    // in der Zeile kurz halten (sonst bricht sie um): bei «in Ordnung» nur «Flow», sonst der Zustand
-    var txt = worst === 'ok' ? 'Flow' : m[1] + (bad && ids.length > 1 ? ' (' + bad + '/' + ids.length + ')' : '');
-    return '<span class="ems-tag" style="background:var(--st-chip-bg);color:var(--st-text);white-space:nowrap" title="' + esc(S.cmdWhyCheck) + '"><span class="st-dot ' + m[0] + '" style="display:inline-block;width:7px;height:7px;margin-right:4px"></span>' + esc(txt) + '</span>';
+    var rowTxt = { empty: S.cmdRowEmpty, broken: S.cmdRowBroken, off: S.cmdRowOff, missing: S.cmdRowMissing }[worst];
+    // bei «in Ordnung» nur «Flow», sonst ein ganzer Satz mit Zahlen (die Zeile darf umbrechen)
+    var txt = worst === 'ok' ? 'Flow' : rowTxt.replace('{bad}', s.worstN).replace('{n}', s.n);
+    return '<span class="ems-tag" style="background:var(--st-chip-bg);color:var(--st-text)" title="' + esc(S.cmdWhyCheck) + '"><span class="st-dot ' + m[0] + '" style="display:inline-block;width:7px;height:7px;margin-right:4px"></span>' + esc(txt) + '</span>';
   }
   /** Orangenes Abzeichen, wenn bei einer Zeile die Steuerung noch nicht gewählt ist (neuer Verbraucher ohne Gerät/Flow, Wallbox ohne Gerät). Reine Kostenzähler (control false) bleiben ohne Warnung. */
   function rowMissingBadge(r) {
@@ -2816,7 +2870,7 @@
     var list = (state.shadow && state.shadow.commands) || [];
     if (!state.cmdFlows) return { text: list.length + '', cls: 'muted' };
     var ok = list.filter(function (c) { return state.cmdFlows[c.id] && state.cmdFlows[c.id].state === 'ok'; }).length;
-    return { text: ok + '/' + list.length + ' ' + S.cmdSummary, cls: ok === list.length ? 'ok' : 'warn' };
+    return { text: S.cmdSummary.replace('{ok}', ok).replace('{n}', list.length), cls: ok === list.length ? 'ok' : 'warn' };
   }
   /** Rückmeldung direkt neben dem Knopf (id = Befehl oder '_check'), verschwindet nach ms wieder. */
   function cmdNote(id, text, cls, ms) {
@@ -4311,7 +4365,7 @@
       + '<span class="swt"><input class="sw" id="ems-enabled" type="checkbox" data-ems-enable="1"' + (cfg.enabled ? ' checked' : '') + '><i></i></span></div>'
       + (cfg.enabled && ch ? '<div class="ems-st" style="margin-top:8px"><span class="ems-chip' + (modeErr ? ' bad' : '') + '">' + esc(modeLabel(ch.mine.mode)) + '</span><span class="sub" style="margin:0">' + esc(ch.mine.reason) + '</span></div>' : '')
       + (vals.length ? '<div class="ems-vals">' + vals.map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('') + '</div>' : '')
-      + (priceMissing() ? '<p class="warn">' + esc(S.noPriceDevice) + '</p>' : '') + (warn ? '<p class="warn">' + esc(warn) + '</p>' : '') + (errs ? '<p class="warn">' + esc(errs) + '</p>' : '') + '</div>';
+      + (priceMissing() ? '<p class="warn">' + esc(S.noPriceDevice) + '</p>' : '') + flowGaps().map(function (t) { return '<p class="warn">' + esc(t) + '</p>'; }).join('') + (warn ? '<p class="warn">' + esc(warn) + '</p>' : '') + (errs ? '<p class="warn">' + esc(errs) + '</p>' : '') + '</div>';
     var rowHtml = function (x) {
       var r = x.r;
       var name = r.kind === 'charger' ? S.autoCharge : r.name;
@@ -5128,7 +5182,17 @@
     var on = !!t.checked;
     var errEl = $('ems-toggle-err');
     if (errEl) errEl.hidden = true;
-    api('PUT', '/ems/toggle', { target: target, live: on }).then(function () { return refreshStatus(); }).catch(function (e) {
+    api('PUT', '/ems/toggle', { target: target, live: on }).then(function () { return refreshStatus(); }).then(function () {
+      if (!on) return null;
+      // Beim Freigeben die Flows frisch prüfen: ohne Flow passiert am Gerät nichts, und das soll man sofort sehen
+      return loadCmdFlows().then(function (okc) {
+        if (!okc) return;
+        renderMain();
+        var gap = flowGapForToggle(target);
+        var el = $('ems-toggle-err');
+        if (gap && el) { el.textContent = gap; el.hidden = false; }
+      }).catch(function () { /* der Hinweis ist nur eine Zugabe: das Umschalten selbst hat geklappt */ });
+    }).catch(function (e) {
       t.checked = !on;
       if (errEl) { errEl.textContent = S.toggleFailed + ': ' + (e && e.message || e); errEl.hidden = false; }
     });

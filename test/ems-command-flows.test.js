@@ -93,9 +93,9 @@ test('Anzeige: Badge je Befehl und je Zeile (Batterie, Verbraucher), Zusammenfas
   assert.match(html, /Batterie-Flow/, 'Name des Flows beim guten Befehl');
   assert.match(html, /Kein Flow/, 'fehlender Befehl');
   assert.match(html, /Flow ist ausgeschaltet/, 'ausgeschalteter Flow');
-  assert.match(html, /Kein Flow \(2\/3\)/, 'Zeile Batterie: schlechtester Zustand mit Zahl');
+  assert.match(html, /Kein Flow für 1 von 3 Befehlen/, 'Zeile Batterie: schlechtester Zustand mit Zahl im Klartext');
   assert.match(html, /margin-right:4px"><\/span>Flow<\/span>/, 'Zeile Entfeuchter: alles in Ordnung, kurz');
-  assert.match(html, /3\/5 mit Flow/, 'Zusammenfassung');
+  assert.match(html, /3 von 5 Befehlen mit Flow/, 'Zusammenfassung');
 });
 
 test('Auslöser ohne Befehl (Warmwasser-Soll): Flow vorhanden, ausgeschaltet oder fehlt', () => {
