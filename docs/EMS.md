@@ -220,6 +220,14 @@ Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
 - **Lademodus am Gerät (ab 18.12.2026, `ems_charge_mode`):** Die Auswahl-Seite in der Homey-App zeigt den Titel der Capability nicht, nur die Einträge. Darum nennen die
   Einträge den Zusammenhang selbst: «Auto: Automatik», «Auto: Überschuss», «Auto: Sofort» (Homey-Vorgabe: höchstens 3 Wörter, eine Zeile). Die IDs (`auto`, `surplus`, `now`)
   sind unverändert, Flows laufen weiter; die Flow-Karte «Lademodus setzen» behält ihre eigenen, ausführlicheren Texte.
+- **Fehlermeldungen mit nächstem Schritt (ab 18.12.2026):** Das Preis-Banner auf «Heute» (`renderStatus` in `settings/index.html`) hängt an jede Meldung einen Satz:
+  «Kein Preis für jetzt» (die App fragt jede Viertelstunde und beim Öffnen der Einstellungen nach; `ensureFresh`, höchstens alle 5 Minuten; nicht bei frisch gekoppelt, dort
+  erklärt es der bestehende Hinweis), «Abruf schlägt fehl» nach Fehlerart (NETWORK/TIMEOUT: keine Antwort, später wieder; SERVER: Serverfehler, später wieder; sonst Messpunktnummer
+  unter «Reparieren» prüfen oder Diagnose kopieren; die Ursache von BAD_REQUEST ist nicht belegt, darum allgemein), «Preise veraltet» (Ursache steht unter «Letzter Fehler»),
+  «Preise für morgen fehlen» (Netzbetreiber hat sie noch nicht geliefert). «Anmeldung abgelehnt» hat die Handlung schon. Die sechs festen deutschen Fehlersätze des EMS
+  («Batterie nicht lesbar», «Batterie noch nicht gewählt», «Netzzähler nicht lesbar», «Wallbox nicht lesbar», «Phasenströme nicht lesbar», «Geräte noch nicht gewählt
+  (Einstellungen)») werden auf «Heute» in der Sprache der Seite mit nächstem Schritt gezeigt (`errText` in `settings/ems.js`, Zuordnung über den genauen Satz); unbekannte
+  Meldungen bleiben unverändert. Das Protokoll (Ereignisliste) zeigt die Sätze weiterhin so, wie der Server sie liefert.
 - **Batterieleistung lesen (0.9.0, `lib/ems/planner/batteryPower.js`, Einrichten → Hausbatterie → «Batterieleistung lesen»):** Das EMS rechnet überall mit
   einer Messung: `powerW` (+ lädt, - entlädt) und `direction` (lädt / entlädt / ruht). Quelle laut Einstellung `battery.power`:
   - **Automatisch** (Standard): `measure_power` (die Homey-Regel für Batterien: + lädt, - entlädt), sonst `battery_charging_state`

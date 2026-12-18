@@ -91,6 +91,12 @@
       live4No: 'Testmodus ist an: es wird noch nichts geschaltet',
       liveGoTest: 'Zum Testmodus',
       liveHint: 'Ob der Plan passt, siehst du unter «Ausblick».',
+      errBatRead: 'Batterie nicht lesbar: Gerät in Homey prüfen (offline?) und unter Einrichten › EMS › Hausbatterie Gerät und Feld kontrollieren.',
+      errBatNone: 'Batterie noch nicht gewählt: unter Einrichten › EMS › Hausbatterie ein Gerät wählen.',
+      errGridRead: 'Netzzähler nicht lesbar: Gerät in Homey prüfen (offline?) oder unter Einrichten › EMS › Netzzähler ein anderes Gerät wählen.',
+      errChgRead: 'Wallbox nicht lesbar: Gerät in Homey prüfen (offline?) und unter Einrichten › EMS › Wallbox Gerät und Felder kontrollieren.',
+      errPhase: 'Phasenströme nicht lesbar: unter Einrichten › EMS › Hausanschluss Messgerät und die drei Stromfelder kontrollieren.',
+      errNotChosen: 'Geräte noch nicht gewählt: unter Einrichten › EMS Netzzähler und Wallbox wählen.',
       flowGapWarn: '{name} ist freigegeben, aber für {bad} von {n} Befehlen wartet kein funktionierender Flow. Am Gerät passiert nichts. So geht es: Einrichten › EMS › Flow-Rezepte.', cmdWhyCheck: 'Der Punkt zeigt, ob ein eingeschalteter Flow auf den Befehl wartet (Auslöser «Das Energiemanagement gibt einen Befehl»).',
       cmdIntro: 'Die App schaltet fremde Geräte nicht selbst: Homey erlaubt Apps nicht, Karten anderer Geräte auszuführen. Stattdessen gibt sie Befehle aus. Lege je Befehl einen Flow an: WENN «Das Energiemanagement gibt den Befehl …», DANN die Karte deines Geräts (egal welche Marke). Die Werte stehen als Tags zur Verfügung. Befehle gibt es nur live, im Testmodus werden sie nur protokolliert.',
       cmdWhere: 'Neuer Flow, WENN, App «Energiemanagement», Karte «Das Energiemanagement gibt einen Befehl», Befehl wählen.',
@@ -329,6 +335,12 @@
       live4No: 'Test mode is on: nothing is switched yet',
       liveGoTest: 'Go to test mode',
       liveHint: 'Whether the plan fits, you see under “Outlook”.',
+      errBatRead: 'Battery not readable: check the device in Homey (offline?) and check device and field under Set up › EMS › Home battery.',
+      errBatNone: 'Battery not chosen yet: choose a device under Set up › EMS › Home battery.',
+      errGridRead: 'Grid meter not readable: check the device in Homey (offline?) or choose another device under Set up › EMS › Grid meter.',
+      errChgRead: 'EV charger not readable: check the device in Homey (offline?) and check device and fields under Set up › EMS › EV charger.',
+      errPhase: 'Phase currents not readable: check the meter and the three current fields under Set up › EMS › House connection.',
+      errNotChosen: 'Devices not chosen yet: choose the grid meter and the EV charger under Set up › EMS.',
       flowGapWarn: '{name} is released, but for {bad} of {n} commands no working flow is waiting. Nothing happens at the device. How to: Set up › EMS › Flow recipes.', cmdWhyCheck: 'The dot shows whether an enabled flow waits for the command (trigger "The energy management gives a command").',
       cmdIntro: 'The app does not switch other devices itself: Homey does not allow apps to run the cards of other devices. It gives commands instead. Add one flow per command: WHEN "The energy management gives the command ...", THEN the card of your device (any brand). The values are available as tags. Commands only go out live; in test mode they are only logged.',
       cmdWhere: 'New flow, WHEN, app "Energy management", card "The energy management gives a command", choose the command.',
@@ -824,6 +836,12 @@
       live4No: 'Le mode test est activé : rien n’est encore commuté',
       liveGoTest: 'Vers le mode test',
       liveHint: 'Pour savoir si le plan convient, voir « Aperçu ».',
+      errBatRead: 'Batterie illisible : vérifiez l’appareil dans Homey (hors ligne ?) et contrôlez l’appareil et le champ sous Setup › EMS › Batterie domestique.',
+      errBatNone: 'Batterie pas encore choisie : choisissez un appareil sous Setup › EMS › Batterie domestique.',
+      errGridRead: 'Compteur réseau illisible : vérifiez l’appareil dans Homey (hors ligne ?) ou choisissez un autre appareil sous Setup › EMS › Compteur réseau.',
+      errChgRead: 'Wallbox illisible : vérifiez l’appareil dans Homey (hors ligne ?) et contrôlez l’appareil et les champs sous Setup › EMS › Wallbox.',
+      errPhase: 'Courants de phase illisibles : contrôlez le compteur et les trois champs de courant sous Setup › EMS › Raccordement.',
+      errNotChosen: 'Appareils pas encore choisis : choisissez le compteur réseau et la wallbox sous Setup › EMS.',
       flowGapWarn: '{name} est autorisé, mais pour {bad} commandes sur {n} aucun Flow fonctionnel n’attend. Rien ne se passe sur l’appareil. Marche à suivre : Setup › EMS › Recettes de Flow.',
       cmdWhyCheck: 'Le point indique si un Flow activé attend la commande (déclencheur « La gestion de l’énergie donne une commande »).',
       cmdIntro: 'L’app ne commute pas elle-même d’autres appareils : Homey n’autorise pas les apps à exécuter les cartes d’autres appareils. Elle donne des commandes à la place. Créez un Flow par commande : QUAND « La gestion de l’énergie donne la commande … », ALORS la carte de votre appareil (toute marque). Les valeurs sont disponibles comme tags. Les commandes ne sont émises qu’en mode réel ; en mode test, elles sont seulement journalisées.',
@@ -1744,6 +1762,12 @@
       live4No: 'La modalità test è attiva: per ora non viene commutato nulla',
       liveGoTest: 'Vai alla modalità test',
       liveHint: 'Se il piano è adatto lo vedi in «Previsione».',
+      errBatRead: 'Batteria non leggibile: controlla il dispositivo in Homey (offline?) e verifica dispositivo e campo in Setup › EMS › Batteria domestica.',
+      errBatNone: 'Batteria non ancora scelta: scegli un dispositivo in Setup › EMS › Batteria domestica.',
+      errGridRead: 'Contatore di rete non leggibile: controlla il dispositivo in Homey (offline?) oppure scegli un altro dispositivo in Setup › EMS › Contatore di rete.',
+      errChgRead: 'Wallbox non leggibile: controlla il dispositivo in Homey (offline?) e verifica dispositivo e campi in Setup › EMS › Wallbox.',
+      errPhase: 'Correnti di fase non leggibili: verifica il contatore e i tre campi di corrente in Setup › EMS › Allacciamento.',
+      errNotChosen: 'Dispositivi non ancora scelti: scegli contatore di rete e wallbox in Setup › EMS.',
       flowGapWarn: '{name} è abilitato, ma per {bad} comandi su {n} non c’è nessun Flow funzionante in attesa. Sul dispositivo non succede nulla. Come fare: Setup › EMS › Ricette di Flow.',
       cmdWhyCheck: 'Il punto indica se un Flow attivo attende il comando (trigger «La gestione dell’energia dà un comando»).',
       cmdIntro: 'L’app non commuta da sola altri dispositivi: Homey non permette alle app di eseguire le card di altri dispositivi. Dà invece dei comandi. Crea un Flow per comando: QUANDO «La gestione dell’energia dà il comando …», ALLORA la card del tuo dispositivo (di qualsiasi marca). I valori sono disponibili come tag. I comandi vengono emessi solo in modalità reale; in modalità test vengono solo registrati.',
@@ -2949,6 +2973,13 @@
     var tab = $('t-settings');
     if (tab && tab.click) tab.click();
     if (window.SetupNav) window.SetupNav.go('ems');
+  }
+  /** Die festen deutschen Fehlersätze des Servers in der Sprache der Seite, mit dem nächsten Schritt. Alles andere bleibt unverändert. */
+  function errText(msg) {
+    var map = { 'Batterie nicht lesbar': 'errBatRead', 'Batterie noch nicht gewählt': 'errBatNone', 'Netzzähler nicht lesbar': 'errGridRead',
+      'Wallbox nicht lesbar': 'errChgRead', 'Phasenströme nicht lesbar': 'errPhase', 'Geräte noch nicht gewählt (Einstellungen)': 'errNotChosen' };
+    var key = map[String(msg)];
+    return key && S[key] ? S[key] : msg;
   }
   /** Meldet der Wechselrichter deutlich negative Werte, ist das Vorzeichen verkehrt (Erzeugung kann nicht negativ sein). */
   function pvSignWarn() {
@@ -4476,7 +4507,7 @@
     var modeErr = meterSet && !!(ch && ch.mine && ch.mine.mode === 'error');
     var errs = [].concat(cur && cur.errors ? cur.errors : [],
       sh.batteryControl && sh.batteryControl.error ? [sh.batteryControl.error] : [],
-      sh.fuse && sh.fuse.error && sh.fuse.blindMin >= 5 ? [sh.fuse.error] : []).join(' | ');
+      sh.fuse && sh.fuse.error && sh.fuse.blindMin >= 5 ? [sh.fuse.error] : []).map(errText).join(' | ');
     var title; var dot;
     var silentOn = cfg.silent !== false;
     var bc = batteryControlled() ? cfg.battery.control : null;
@@ -4498,7 +4529,7 @@
     }
     var head = '<h2 class="ems-title">' + esc(S.emsHead) + '</h2><div class="card"><div class="ems-st"><span class="ems-dot" style="background:' + dot + '"></span><b>' + esc(title) + '</b>'
       + '<span class="swt"><input class="sw" id="ems-enabled" type="checkbox" data-ems-enable="1"' + (cfg.enabled ? ' checked' : '') + '><i></i></span></div>'
-      + (cfg.enabled && ch ? '<div class="ems-st" style="margin-top:8px"><span class="ems-chip' + (modeErr ? ' bad' : '') + '">' + esc(modeLabel(ch.mine.mode)) + '</span><span class="sub" style="margin:0">' + esc(ch.mine.reason) + '</span></div>' : '')
+      + (cfg.enabled && ch ? '<div class="ems-st" style="margin-top:8px"><span class="ems-chip' + (modeErr ? ' bad' : '') + '">' + esc(modeLabel(ch.mine.mode)) + '</span><span class="sub" style="margin:0">' + esc(errText(ch.mine.reason)) + '</span></div>' : '')
       + (vals.length ? '<div class="ems-vals">' + vals.map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('') + '</div>' : '')
       + (priceMissing() ? '<p class="warn">' + esc(S.noPriceDevice) + '</p>' : '') + flowGaps().map(function (t) { return '<p class="warn">' + esc(t) + '</p>'; }).join('') + pvSignWarn() + (warn ? '<p class="warn">' + esc(warn) + '</p>' : '') + (errs ? '<p class="warn">' + esc(errs) + '</p>' : '') + '</div>';
     var rowHtml = function (x) {
