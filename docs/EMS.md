@@ -149,6 +149,14 @@ einmal beim Speichern und über den Knopf «Jetzt lesen und aktualisieren» (`PO
 | **Kosten** | Verlauf der Kosten und Ersparnis, Verbraucher, Batterie-Rechnung (mit Batterie: Gewinn, ohne: Rechenbeispiel) | Rückblick |
 | **Einrichten** | Allgemein (Darstellung, Daten, Hilfe), Preis-App (Referenztarif, Zählerstände, ...), EMS (Datenquellen, Verbraucher, Berechnung), | einmalig |
 
+**Frische Installation (kein Preis-Gerät gekoppelt):** Heute, Ausblick, Kosten, Einrichten → Preise und Einrichten → EMS
+zeigen dieselbe Hinweiskarte «Schritt 1: Preis-Gerät koppeln» (`SetupGuide.noDeviceHtml` in `settings/setup.js`, de/en/fr/it):
+Weg «Geräte → + → App → InnoStrom dynamischer Tarif» und Stromrechnung (Messpunktnummer) bereithalten. Sie ersetzt
+«Noch kein Gerät gekoppelt.», die leere Schrittliste «Einrichtung in 3 Schritten» und die Plan-Karte «keine Preise».
+Die Batterie-Karte unter Kosten ist ohne Gerät versteckt. Die drei Widgets nennen den Gerätenamen. Das
+EMS-Gerät lässt sich ohne Preis-Gerät nicht koppeln (Meldung im Pairing). Test: `test/no-device-hint.test.js`.
+Nicht geprüft: was Homey selbst nach der Store-Installation anzeigt, und die Widgets gerendert auf einem Homey.
+
 ## Robustheit (10.11.2026)
 
 - **Protokolle:** `ShadowLog` speichert sofort bei einem Wechsel, sonst höchstens alle 5 Minuten (vorher bei jedem Lauf, bis 240-mal pro Stunde).

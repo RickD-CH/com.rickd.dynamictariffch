@@ -465,6 +465,7 @@
 
     <div id="setup-view-price">
       <p class="sub" id="p-sub"></p>
+      <div class="card" id="nodevice-setup" hidden></div>
       <details class="card sec setup-card" id="setup-card" open>
         <summary><h2 id="h2-setup"></h2></summary>
         <p class="sub" id="p-setup-intro" style="margin-bottom:8px"></p>
@@ -1221,7 +1222,7 @@
       var root = $('live-root');
 
       if (!data.paired) {
-        root.innerHTML = '<div class="no-device">' + escapeHtml(T.noDevice) + '</div>';
+        root.innerHTML = window.SetupGuide.noDeviceHtml(LANG);
         return;
       }
 
@@ -1482,10 +1483,12 @@
     function renderShadow(data) {
       var root = $('shadow-root');
       var teaser = !!data.paired && data.hasBattery === false;
+      // Ohne Gerät gibt es nichts zu rechnen: die Hinweiskarte steht schon oben unter «Kosten und Ersparnis».
+      $('card-shadow').hidden = !data.paired;
       $('teaser-form').hidden = !teaser;
       $('h2-shadow').textContent = teaser ? T.teaserHeading : T.benHeading;
       $('p-shadow-intro').textContent = teaser ? T.teaserIntro : T.benIntro;
-      if (!data.paired) { root.innerHTML = '<div class="no-device">' + escapeHtml(T.noDevice) + '</div>'; return; }
+      if (!data.paired) { root.innerHTML = ''; return; }
       if (data.params && typeof data.params.roundTrip === 'number') shadowRoundTrip = data.params.roundTrip;
       if (!batFilled && data.params) {
         batFilled = true;
@@ -1551,7 +1554,7 @@
       renderToday(data);
       var root = $('cost-root');
       if (!data.paired) {
-        root.innerHTML = '<div class="no-device">' + escapeHtml(T.noDevice) + '</div>';
+        root.innerHTML = window.SetupGuide.noDeviceHtml(LANG);
         return;
       }
 
@@ -1701,6 +1704,10 @@
     }
 
     function renderRef(data) {
+      // Ohne Gerät steht hier statt der (leeren) Kostenschritte der Hinweis zum Koppeln
+      $('setup-card').hidden = !data.paired;
+      $('nodevice-setup').hidden = !!data.paired;
+      $('nodevice-setup').innerHTML = data.paired ? '' : window.SetupGuide.noDeviceHtml(LANG);
       if (!data.paired) return;
       if (!refFormFilled) {
         refFormFilled = true;

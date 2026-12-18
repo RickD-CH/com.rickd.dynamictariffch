@@ -123,11 +123,12 @@ test('Kosten mit Batterie: nur Ohne Batterie / Real / Gewinn, Summe und Erkläru
   assert.doesNotMatch(r.out, /Nur PV|Mit Netz|Fahrplan|Effizienz|Wert Netzl|Potenzial/);
 });
 
-test('Kosten: ohne volle Tage der Hinweis, ohne Gerät der Gerätehinweis, fremde Batteriegrösse bleibt unangetastet', () => {
+test('Kosten: ohne volle Tage der Hinweis, ohne Gerät ist die Karte versteckt, fremde Batteriegrösse bleibt unangetastet', () => {
   const none = draw('de', { paired: true, hasBattery: true, params: {}, days: [], total });
   assert.match(none.out, /Noch kein voller Tag/);
   const unpaired = draw('de', { paired: false });
-  assert.match(unpaired.out, /no-device/);
+  assert.equal(unpaired.els['card-shadow'].hidden, true, 'ohne Gerät ist die ganze Karte versteckt (der Hinweis steht oben)');
+  assert.equal(unpaired.out, '');
   const kept = draw('de', { paired: true, hasBattery: false, params: { capacityKwh: 3, powerKw: 2, roundTrip: 0.9 }, days, total }, true);
   assert.equal(kept.els['bat-cap'], undefined, 'bereits gefüllte Felder werden nicht überschrieben');
 });

@@ -24,7 +24,7 @@
   "widget": {
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger les prix.",
-    "noDevice": "Aucun appareil couplé.",
+    "noDevice": "Aucun appareil couplé. Dans Homey, ajoutez l’appareil « Tarif dynamique InnoStrom ».",
     "next": "Prochain quart d’heure",
     "rank": "Rang aujourd’hui",
     "min": "Le plus bas",
@@ -48,7 +48,7 @@
   "costWidget": {
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger les coûts.",
-    "noDevice": "Aucun appareil couplé.",
+    "noDevice": "Aucun appareil couplé. Dans Homey, ajoutez l’appareil « Tarif dynamique InnoStrom ».",
     "savedToday": "Économisé aujourd’hui par rapport au tarif de référence",
     "moreExpensiveToday": "Plus cher aujourd’hui que le tarif de référence",
     "costToday": "Coût net aujourd’hui (tarif dynamique)",
@@ -68,7 +68,7 @@
   "priceList": {
     "loading": "Chargement…",
     "loadFailed": "Impossible de charger les prix.",
-    "noDevice": "Aucun appareil couplé.",
+    "noDevice": "Aucun appareil couplé. Dans Homey, ajoutez l’appareil « Tarif dynamique InnoStrom ».",
     "today": "Aujourd’hui",
     "tomorrow": "Demain",
     "tomorrowPending": "Les prix de demain ne sont pas encore publiés.",

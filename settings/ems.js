@@ -3796,7 +3796,7 @@
     var intro = $('p-setup-ems');
     if (intro) intro.hidden = noDevice(); // ohne Gerät genügt der Hinweis unten
     if (noDevice()) {
-      host.innerHTML = '<p class="sub">' + esc(S.noDevice) + '</p>';
+      host.innerHTML = (priceMissing() ? pairHintHtml() : '') + '<p class="sub">' + esc(S.noDevice) + '</p>';
       if (head) head.innerHTML = '<span class="st-open"></span>' + esc(S.devicesSec);
       return;
     }
@@ -4540,7 +4540,13 @@
       + '<p class="ems-why"><span class="pl-chip pl-chip-plan">' + esc(S.planTag) + '</span> ' + esc(S.planTableHint) + '</p>';
   }
 
+  /** Hinweis «Preis-Gerät koppeln» (gemeinsame Karte aus setup.js); ohne sie der kurze EMS-Text. */
+  function pairHintHtml() {
+    return window.SetupGuide && window.SetupGuide.noDeviceHtml ? window.SetupGuide.noDeviceHtml(LANG) : '<p class="warn">' + esc(S.noPriceDevice) + '</p>';
+  }
+
   function planHtml() {
+    if (priceMissing()) return pairHintHtml();
     var p = state.preview && state.preview.days ? state.preview : state.plan;
     if (!p || !p.days || !p.days.length) return '';
     var priceOnly = noDevice();

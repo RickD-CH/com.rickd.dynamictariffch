@@ -24,7 +24,7 @@
   "widget": {
     "loading": "Loading…",
     "loadFailed": "Could not load prices.",
-    "noDevice": "No device paired.",
+    "noDevice": "No device paired. In Homey, add the device \"InnoStrom dynamic tariff\".",
     "next": "Next quarter-hour",
     "rank": "Rank today",
     "min": "Lowest",
@@ -48,7 +48,7 @@
   "costWidget": {
     "loading": "Loading…",
     "loadFailed": "Could not load costs.",
-    "noDevice": "No device paired.",
+    "noDevice": "No device paired. In Homey, add the device \"InnoStrom dynamic tariff\".",
     "savedToday": "Saved today vs. reference tariff",
     "moreExpensiveToday": "More expensive today vs. reference tariff",
     "costToday": "Net cost today (dynamic tariff)",
@@ -68,7 +68,7 @@
   "priceList": {
     "loading": "Loading…",
     "loadFailed": "Could not load prices.",
-    "noDevice": "No device paired.",
+    "noDevice": "No device paired. In Homey, add the device \"InnoStrom dynamic tariff\".",
     "today": "Today",
     "tomorrow": "Tomorrow",
     "tomorrowPending": "Tomorrow's prices are not published yet.",
