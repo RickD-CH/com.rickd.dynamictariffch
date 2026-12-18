@@ -4688,28 +4688,28 @@
         {
           "id": "auto",
           "title": {
-            "en": "Automatic",
-            "de": "Automatik",
-            "fr": "Automatique",
-            "it": "Automatico"
+            "en": "Car: Automatic",
+            "de": "Auto: Automatik",
+            "fr": "Voiture : Automatique",
+            "it": "Auto: Automatico"
           }
         },
         {
           "id": "surplus",
           "title": {
-            "en": "Surplus only",
-            "de": "Nur Überschuss",
-            "fr": "Surplus seulement",
-            "it": "Solo surplus"
+            "en": "Car: Surplus only",
+            "de": "Auto: Überschuss",
+            "fr": "Voiture : Surplus",
+            "it": "Auto: Solo surplus"
           }
         },
         {
           "id": "now",
           "title": {
-            "en": "Charge now",
-            "de": "Sofort laden",
-            "fr": "Charger maintenant",
-            "it": "Ricarica subito"
+            "en": "Car: Charge now",
+            "de": "Auto: Sofort",
+            "fr": "Voiture : Immédiat",
+            "it": "Auto: Subito"
           }
         }
       ]

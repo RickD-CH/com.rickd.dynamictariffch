@@ -78,6 +78,19 @@
       invertHouseH: 'Die App erwartet den Verbrauch als positiven Wert. Meldet dein Gerät ihn negativ, schalte das ein.',
       readsGrid: 'Die App liest: {dir} {w} W', dirImport: 'Bezug', dirExport: 'Einspeisung', readsPv: 'Die App liest: Erzeugung {w} W', readsHouse: 'Die App liest: Verbrauch {w} W',
       pvNegWarn: 'Der Solar-Wechselrichter meldet {w} W (negativ). Die App erwartet die Erzeugung als positiven Wert. Prüfe unter Einrichten › EMS › Solar-Wechselrichter «Vorzeichen umkehren».',
+      liveTitle: 'So gehst du live',
+      live1Ok: 'Pflichtquellen eingerichtet',
+      live1No: 'Noch offen: {list}',
+      liveGoSetup: 'Einrichten',
+      live2Ok: 'Freigegeben: {list}',
+      live2No: 'Noch kein Ziel freigegeben (Schalter weiter unten)',
+      live3Ok: 'Jedes freigegebene Ziel hat einen Flow',
+      live3Wait: 'Wird geprüft, sobald ein Ziel freigegeben ist',
+      live3No: 'Freigegebene Ziele ohne Flow: {n} (Warnung oben)',
+      live4Ok: 'Testmodus ist aus: Befehle werden gesendet',
+      live4No: 'Testmodus ist an: es wird noch nichts geschaltet',
+      liveGoTest: 'Zum Testmodus',
+      liveHint: 'Ob der Plan passt, siehst du unter «Ausblick».',
       flowGapWarn: '{name} ist freigegeben, aber für {bad} von {n} Befehlen wartet kein funktionierender Flow. Am Gerät passiert nichts. So geht es: Einrichten › EMS › Flow-Rezepte.', cmdWhyCheck: 'Der Punkt zeigt, ob ein eingeschalteter Flow auf den Befehl wartet (Auslöser «Das Energiemanagement gibt einen Befehl»).',
       cmdIntro: 'Die App schaltet fremde Geräte nicht selbst: Homey erlaubt Apps nicht, Karten anderer Geräte auszuführen. Stattdessen gibt sie Befehle aus. Lege je Befehl einen Flow an: WENN «Das Energiemanagement gibt den Befehl …», DANN die Karte deines Geräts (egal welche Marke). Die Werte stehen als Tags zur Verfügung. Befehle gibt es nur live, im Testmodus werden sie nur protokolliert.',
       cmdWhere: 'Neuer Flow, WENN, App «Energiemanagement», Karte «Das Energiemanagement gibt einen Befehl», Befehl wählen.',
@@ -303,6 +316,19 @@
       invertHouseH: 'The app expects consumption as a positive value. If your device reports it as negative, switch this on.',
       readsGrid: 'The app reads: {dir} {w} W', dirImport: 'import', dirExport: 'export', readsPv: 'The app reads: generation {w} W', readsHouse: 'The app reads: consumption {w} W',
       pvNegWarn: 'The solar inverter reports {w} W (negative). The app expects generation as a positive value. Check "Reverse sign" under Set up › EMS › Solar inverter.',
+      liveTitle: 'How to go live',
+      live1Ok: 'Required sources set up',
+      live1No: 'Still open: {list}',
+      liveGoSetup: 'Set up',
+      live2Ok: 'Released: {list}',
+      live2No: 'No target released yet (switches further down)',
+      live3Ok: 'Every released target has a flow',
+      live3Wait: 'Checked as soon as a target is released',
+      live3No: 'Released targets without a flow: {n} (warning above)',
+      live4Ok: 'Test mode is off: commands are sent',
+      live4No: 'Test mode is on: nothing is switched yet',
+      liveGoTest: 'Go to test mode',
+      liveHint: 'Whether the plan fits, you see under “Outlook”.',
       flowGapWarn: '{name} is released, but for {bad} of {n} commands no working flow is waiting. Nothing happens at the device. How to: Set up › EMS › Flow recipes.', cmdWhyCheck: 'The dot shows whether an enabled flow waits for the command (trigger "The energy management gives a command").',
       cmdIntro: 'The app does not switch other devices itself: Homey does not allow apps to run the cards of other devices. It gives commands instead. Add one flow per command: WHEN "The energy management gives the command ...", THEN the card of your device (any brand). The values are available as tags. Commands only go out live; in test mode they are only logged.',
       cmdWhere: 'New flow, WHEN, app "Energy management", card "The energy management gives a command", choose the command.',
@@ -785,6 +811,19 @@
       invertHouseH: 'L’app attend la consommation comme valeur positive. Si votre appareil l’indique en négatif, activez ceci.',
       readsGrid: 'L’app lit : {dir} {w} W', dirImport: 'soutirage', dirExport: 'injection', readsPv: 'L’app lit : production {w} W', readsHouse: 'L’app lit : consommation {w} W',
       pvNegWarn: 'L’onduleur solaire indique {w} W (négatif). L’app attend la production comme valeur positive. Vérifiez « Inverser le signe » sous Setup › EMS › Onduleur solaire.',
+      liveTitle: 'Passer en réel',
+      live1Ok: 'Sources obligatoires configurées',
+      live1No: 'Encore à faire : {list}',
+      liveGoSetup: 'Configurer',
+      live2Ok: 'Autorisé : {list}',
+      live2No: 'Aucune cible autorisée pour l’instant (interrupteurs plus bas)',
+      live3Ok: 'Chaque cible autorisée a un Flow',
+      live3Wait: 'Vérifié dès qu’une cible est autorisée',
+      live3No: 'Cibles autorisées sans Flow : {n} (avertissement ci-dessus)',
+      live4Ok: 'Le mode test est désactivé : les commandes sont envoyées',
+      live4No: 'Le mode test est activé : rien n’est encore commuté',
+      liveGoTest: 'Vers le mode test',
+      liveHint: 'Pour savoir si le plan convient, voir « Aperçu ».',
       flowGapWarn: '{name} est autorisé, mais pour {bad} commandes sur {n} aucun Flow fonctionnel n’attend. Rien ne se passe sur l’appareil. Marche à suivre : Setup › EMS › Recettes de Flow.',
       cmdWhyCheck: 'Le point indique si un Flow activé attend la commande (déclencheur « La gestion de l’énergie donne une commande »).',
       cmdIntro: 'L’app ne commute pas elle-même d’autres appareils : Homey n’autorise pas les apps à exécuter les cartes d’autres appareils. Elle donne des commandes à la place. Créez un Flow par commande : QUAND « La gestion de l’énergie donne la commande … », ALORS la carte de votre appareil (toute marque). Les valeurs sont disponibles comme tags. Les commandes ne sont émises qu’en mode réel ; en mode test, elles sont seulement journalisées.',
@@ -1692,6 +1731,19 @@
       invertHouseH: 'L’app si aspetta il consumo come valore positivo. Se il tuo dispositivo lo indica negativo, attivalo.',
       readsGrid: 'L’app legge: {dir} {w} W', dirImport: 'prelievo', dirExport: 'immissione', readsPv: 'L’app legge: produzione {w} W', readsHouse: 'L’app legge: consumo {w} W',
       pvNegWarn: 'L’inverter solare indica {w} W (negativo). L’app si aspetta la produzione come valore positivo. Controlla «Inverti il segno» sotto Setup › EMS › Inverter solare.',
+      liveTitle: 'Come passare al reale',
+      live1Ok: 'Fonti obbligatorie configurate',
+      live1No: 'Ancora da fare: {list}',
+      liveGoSetup: 'Configura',
+      live2Ok: 'Abilitato: {list}',
+      live2No: 'Nessun obiettivo ancora abilitato (interruttori più in basso)',
+      live3Ok: 'Ogni obiettivo abilitato ha un Flow',
+      live3Wait: 'Verificato appena un obiettivo è abilitato',
+      live3No: 'Obiettivi abilitati senza Flow: {n} (avviso sopra)',
+      live4Ok: 'La modalità test è disattivata: i comandi vengono inviati',
+      live4No: 'La modalità test è attiva: per ora non viene commutato nulla',
+      liveGoTest: 'Vai alla modalità test',
+      liveHint: 'Se il piano è adatto lo vedi in «Previsione».',
       flowGapWarn: '{name} è abilitato, ma per {bad} comandi su {n} non c’è nessun Flow funzionante in attesa. Sul dispositivo non succede nulla. Come fare: Setup › EMS › Ricette di Flow.',
       cmdWhyCheck: 'Il punto indica se un Flow attivo attende il comando (trigger «La gestione dell’energia dà un comando»).',
       cmdIntro: 'L’app non commuta da sola altri dispositivi: Homey non permette alle app di eseguire le card di altri dispositivi. Dà invece dei comandi. Crea un Flow per comando: QUANDO «La gestione dell’energia dà il comando …», ALLORA la card del tuo dispositivo (di qualsiasi marca). I valori sono disponibili come tag. I comandi vengono emessi solo in modalità reale; in modalità test vengono solo registrati.',
@@ -2868,6 +2920,35 @@
     var s = cmdStatus(prefix);
     if (!s || !s.bad) return '';
     return S.flowGapWarn.replace('{name}', name).replace('{bad}', s.bad).replace('{n}', s.n);
+  }
+  /** Karte «So gehst du live» auf «Heute»: vier messbare Punkte bis die App wirklich schaltet. Weg, sobald alle erfüllt sind (oder das Energiemanagement aus ist). */
+  function liveCardHtml(live) {
+    var cfg = state.cfg;
+    if (!cfg || !cfg.enabled) return '';
+    var miss = missingRequired();
+    var names = (live || []).map(function (x) { return x.r.kind === 'charger' ? S.wallbox : (x.r.kind === 'battery' ? S.batRow : x.r.name); });
+    var gaps = flowGaps().length;
+    var silentOn = cfg.silent !== false;
+    var s3;
+    if (!names.length) s3 = { ok: false, text: S.live3Wait };
+    else if (!state.cmdFlows) s3 = { ok: false, text: S.cmdCheckFail };
+    else s3 = gaps ? { ok: false, text: S.live3No.replace('{n}', String(gaps)) } : { ok: true, text: S.live3Ok };
+    var steps = [
+      { ok: !miss.length, text: miss.length ? S.live1No.replace('{list}', miss.join(', ')) : S.live1Ok, btn: miss.length ? ['gosetup', S.liveGoSetup] : null },
+      { ok: names.length > 0, text: names.length ? S.live2Ok.replace('{list}', names.join(', ')) : S.live2No },
+      s3,
+      { ok: !silentOn, text: silentOn ? S.live4No : S.live4Ok, btn: silentOn ? ['gotest', S.liveGoTest] : null },
+    ];
+    if (steps.every(function (s) { return s.ok; })) return '';
+    return '<div class="card" id="ems-livecard"><b>' + esc(S.liveTitle) + '</b>' + steps.map(function (s) {
+      return '<div class="ems-st" style="margin-top:6px;gap:8px"><span class="' + (s.ok ? 'ems-ok' : 'ems-warn') + '" style="width:16px;flex:none;font-weight:700">' + (s.ok ? '✓' : '○') + '</span><span style="flex:1;font-size:13px">' + esc(s.text) + '</span>'
+        + (s.btn ? '<button class="btn" data-ems-' + s.btn[0] + '="1">' + esc(s.btn[1]) + '</button>' : '') + '</div>';
+    }).join('') + '<p class="ems-why" style="margin:8px 0 0">' + esc(S.liveHint) + '</p></div>';
+  }
+  function goSetup() {
+    var tab = $('t-settings');
+    if (tab && tab.click) tab.click();
+    if (window.SetupNav) window.SetupNav.go('ems');
   }
   /** Meldet der Wechselrichter deutlich negative Werte, ist das Vorzeichen verkehrt (Erzeugung kann nicht negativ sein). */
   function pvSignWarn() {
@@ -4458,7 +4539,7 @@
     if (batItem || backupItem) sections += '<p class="lbl">' + esc(S.secBat) + '</p><div class="ems-list">' + batItem + backupItem + '</div>';
     if (items) sections += '<p class="lbl">' + esc(S.consumers) + '</p><div class="ems-list">' + silentTags(items) + '</div>';
     if (!sections) sections = '<p class="lbl">' + esc(S.consumers) + '</p><p class="sub">' + esc(S.noConsumers) + '</p>';
-    return styleHtml() + head + fuseLineHtml() + sections + '<p class="ems-why">' + esc(S.switchHint) + '</p><p class="warn" id="ems-toggle-err" hidden></p>' + protocolHtml();
+    return styleHtml() + head + liveCardHtml(live) + fuseLineHtml() + sections + '<p class="ems-why">' + esc(S.switchHint) + '</p><p class="warn" id="ems-toggle-err" hidden></p>' + protocolHtml();
   }
 
   // ---------------------------------------------------------------- Plan-Sicht (unten im Betrieb)
@@ -5257,6 +5338,7 @@
     var t = ev.target;
     if (!t || !t.getAttribute) return;
     if (up(t, 'data-ems-gotest') !== null) { goTestMode(); return; }
+    if (up(t, 'data-ems-gosetup') !== null) { goSetup(); return; }
     var tipId = up(t, 'data-ems-tip');
     if (tipId) {
       if (ev.preventDefault) ev.preventDefault();

@@ -206,12 +206,20 @@ Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
 - Offen: Vorlagen für andere Batterien (oder freie Karten-Auswahl je Modus).
 - **Vorzeichen umkehren bei Netz, Solar und Haus (ab 18.12.2026, `devices.meter|inverter|house.invert`, Standard aus):** Die App erwartet Netz mit + = Bezug
   und - = Einspeisung, Solar und Hausverbrauch als positive Werte. Homey legt für Netzzähler keine Vorzeichenregel fest (nur für Solarpanels: Erzeugung positiv),
-  Community-Berichte kennen beide Richtungen; auf der Test-Homey des Entwicklers (Huawei EMMA) passt die Annahme, geprüft ist nur dieses Gerät. Der Haken sitzt in
+  Community-Berichte kennen beide Richtungen; auf der Test-Homey des Entwicklers passt die Annahme beim eigenen Netzzähler, geprüft ist nur dieses eine Gerät. Der Haken sitzt in
   Einrichten → EMS beim jeweiligen Gerät. Angewendet wird er an genau einer Stelle (`Inputs.chargerInputs`), alles andere rechnet mit dem umgekehrten Wert. 0 bleibt 0,
   ein fehlender Wert bleibt fehlend, ein ausgefallener Zähler bleibt «nicht lesbar». Unter dem aktuellen Wert steht in Klartext, was die App daraus liest («Bezug 800 W»,
   «Einspeisung 800 W», «Erzeugung 3 200 W»); das lässt sich in 10 Sekunden gegen die Wirklichkeit prüfen (bei Sonne und wenig Verbrauch muss «Einspeisung» stehen).
   Auf «Heute» warnt die App, wenn der Wechselrichter weniger als −100 W meldet (Erzeugung kann nicht negativ sein). Für den Netzzähler gibt es bewusst keine
   automatische Erkennung (zu viele falsche Alarme möglich).
+- **Karte «So gehst du live» (ab 18.12.2026, «Heute», `liveCardHtml` in `settings/ems.js`):** Solange das Energiemanagement eingeschaltet ist und nicht alles erfüllt ist,
+  zeigt «Heute» unter dem Status vier messbare Punkte mit ✓ oder ○: (1) Pflichtquellen eingerichtet (sonst mit Namen und Knopf «Einrichten»), (2) mindestens ein Ziel
+  freigegeben, (3) jedes freigegebene Ziel hat einen Flow (nutzt die Flow-Prüfung; nicht prüfbar zählt als nicht erfüllt, ohne freigegebenes Ziel «wird geprüft, sobald …»),
+  (4) Testmodus aus (sonst mit Knopf «Zum Testmodus», der zum bestehenden Schalter springt; es gibt bewusst keinen zweiten Schalter dafür). Sind alle vier erfüllt oder ist das
+  Energiemanagement aus, ist die Karte weg. Ob der Plan sinnvoll ist, prüft die App nicht (Verweis auf «Ausblick»).
+- **Lademodus am Gerät (ab 18.12.2026, `ems_charge_mode`):** Die Auswahl-Seite in der Homey-App zeigt den Titel der Capability nicht, nur die Einträge. Darum nennen die
+  Einträge den Zusammenhang selbst: «Auto: Automatik», «Auto: Überschuss», «Auto: Sofort» (Homey-Vorgabe: höchstens 3 Wörter, eine Zeile). Die IDs (`auto`, `surplus`, `now`)
+  sind unverändert, Flows laufen weiter; die Flow-Karte «Lademodus setzen» behält ihre eigenen, ausführlicheren Texte.
 - **Batterieleistung lesen (0.9.0, `lib/ems/planner/batteryPower.js`, Einrichten → Hausbatterie → «Batterieleistung lesen»):** Das EMS rechnet überall mit
   einer Messung: `powerW` (+ lädt, - entlädt) und `direction` (lädt / entlädt / ruht). Quelle laut Einstellung `battery.power`:
   - **Automatisch** (Standard): `measure_power` (die Homey-Regel für Batterien: + lädt, - entlädt), sonst `battery_charging_state`
