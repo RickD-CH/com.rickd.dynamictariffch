@@ -422,7 +422,8 @@ test('decideBattery automatisch: auf der Planungs-Untergrenze (mit Puffer) heiss
   const d = (soc, at, prev = null) => decideBattery({
     cfg: { ...NIGHT_1201.cfg, enabled: true, bufferPct: 9 }, soc, slots: sl, prev, nowMs: at, pvKwAt: () => 0, loadKwAt: () => 1.4, tz: 'Europe/Zurich', feedInRp: 10.2,
   });
-  const empty = d(19, Date.UTC(2026, 10, 30, 20, 10)); // 21:10 MEZ, nachts davor
+  assert.equal(d(19, Date.UTC(2026, 10, 30, 20, 10)).buffer, true, '21:10 MEZ, 33 Rp. gegen 14 Rp. Nachladen: der Puffer wird genutzt');
+  const empty = d(19, Date.UTC(2026, 10, 30, 22, 30)); // 23:30 MEZ, 22.8 Rp.: lohnt sich nicht mehr
   assert.equal(empty.mode, 'hold');
   assert.match(empty.reason, /^Reserve erreicht \(19 %\), nächstes Laden um 0\d:\d\d$/);
   const near = d(21, Date.UTC(2026, 10, 30, 22, 30)); // 23:30 MEZ: 2 % über der Reserve (Befund 3.12.)

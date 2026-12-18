@@ -584,10 +584,10 @@
           "it": "Una ricarica è terminata"
         },
         "hint": {
-          "en": "Fires when the car is unplugged after charging. Energy, solar share and grid cost (at the quarter-hour price) are available as tags.",
-          "de": "Wird ausgelöst, wenn das Auto nach dem Laden abgesteckt wird. Energie, Solaranteil und Netzkosten (zum Preis der Viertelstunde) stehen als Tags zur Verfügung.",
-          "fr": "Se déclenche quand la voiture est débranchée après la recharge. Énergie, part solaire et coût réseau (au prix du quart d’heure) sont disponibles comme tags.",
-          "it": "Scatta quando l’auto viene scollegata dopo la ricarica. Energia, quota solare e costo di rete (al prezzo del quarto d’ora) sono disponibili come tag."
+          "en": "Fires when charging is over: the target is reached and the car has not charged for 5 minutes, or it has not charged for 30 minutes, or the car is unplugged after charging. A later charge counts as a new session. Energy, solar share and grid cost (at the quarter-hour price) are available as tags.",
+          "de": "Wird ausgelöst, wenn das Laden zu Ende ist: Ziel erreicht und 5 Minuten ohne Ladeleistung, oder 30 Minuten ohne Ladeleistung, oder das Auto wird nach dem Laden abgesteckt. Ein späteres Laden ist ein neuer Vorgang. Energie, Solaranteil und Netzkosten (zum Preis der Viertelstunde) stehen als Tags zur Verfügung.",
+          "fr": "Se déclenche quand la recharge est terminée : objectif atteint et 5 minutes sans charge, ou 30 minutes sans charge, ou voiture débranchée après la recharge. Une recharge ultérieure est une nouvelle session. Énergie, part solaire et coût réseau (au prix du quart d’heure) sont disponibles comme tags.",
+          "it": "Scatta quando la ricarica è finita: obiettivo raggiunto e 5 minuti senza carica, oppure 30 minuti senza carica, oppure auto scollegata dopo la ricarica. Una ricarica successiva è una nuova sessione. Energia, quota solare e costo di rete (al prezzo del quarto d’ora) sono disponibili come tag."
         },
         "args": [
           {

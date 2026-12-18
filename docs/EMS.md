@@ -910,6 +910,10 @@ etwa 30 bis 40 Rp./kWh, überschätzt man ihn, nur etwa 6 Rp./kWh (die Ladung wi
 - Anzeige: Einrichten > Hausbatterie > Fahrplan, «Puffer». Bei Automatik steht der aktuelle Wert in der Auswahl («Automatik (aktuell 4 %)») und
   darunter, woraus er sich ergibt. Der Zustand kommt als `buffer` im Shadow-Zustand (`EmsRunner.bufferInfo`).
 - Gilt nur im Modus «automatisch (Fahrplan)». Der Puffer fängt nur zu hohen Verbrauch ab, nicht zu wenig Sonne.
+- **Nutzung (17.12.2026):** Steht die Batterie am Planungs-Boden und das Haus braucht Strom, wird der Puffer bis zur echten Untergrenze
+  entladen, wenn der Preis jetzt um mindestens die Mindestspanne über den Kosten des nächsten Nachladens liegt (Ladepreis / Wirkungsgrad).
+  Reicht der Rest nicht für alles, gilt die Reihenfolge des Plans ohne Puffer (teuerste Viertelstunden zuerst). Ohne geplantes Nachladen
+  entscheidet der Plan ohne Puffer. Beim nächsten günstigen Laden wird der Puffer wieder aufgefüllt. Vorher blieb er immer liegen.
 
 ## Befehle statt Aktionskarten (23.11.2026)
 
@@ -1086,7 +1090,7 @@ Freigabe beim Beenden der App, doppelte Batterie-Timer bei `putConfig` während 
 
 ## Ladeprotokoll (16.12.2026)
 
-`lib/ems/ChargeLog.js`: ein Vorgang läuft vom Anstecken bis zum Abstecken, auch wenn das EMS die Wallbox nicht steuert (nötig: EMS aktiv,
+`lib/ems/ChargeLog.js`: ein Vorgang läuft vom Anstecken bis zum Abstecken oder bis das Laden zu Ende ist (Ladeziel erreicht und 5 Minuten unter 500 W, sonst 30 Minuten unter 500 W; der Bericht kommt dann sofort mit dem Ende der Ladung als Endzeit, ein späteres Laden ist ein neuer Vorgang; 18.12.2026), auch wenn das EMS die Wallbox nicht steuert (nötig: EMS aktiv,
 Wallbox gewählt). Je Lauf (angesteckt höchstens alle 30 s, ausser bei festem Rhythmus) wird die Energie aufgeteilt: Netzbezug zuerst dem
 Auto, dann Batterie-Entladung, der Rest ist Sonne; ohne Netzmessung «unbekannt». Netzkosten zum Preis der Viertelstunde (inkl. MWST),
 entgangene Einspeisevergütung des Solaranteils separat. Gespeichert werden die letzten 200 Vorgänge (`chargeSessions`); ein Neustart

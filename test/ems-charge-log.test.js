@@ -116,3 +116,38 @@ test('Regler: das Protokoll läuft auch ohne EMS-Steuerung der Wallbox und prüf
   assert.equal(done[0].solarPct, 0, 'alles aus dem Netz');
   assert.ok(done[0].kwh > 0.2);
 });
+
+test('Ladebericht kommt bei erreichtem Ziel, ein späteres Laden ist ein neuer Vorgang, Abstecken danach meldet nichts mehr', () => {
+  const done = [];
+  const log = new ChargeLog({ onFinished: (s) => done.push(s) });
+  run(log, 0, 60); // 1 h mit 6 kW = 6 kWh
+  run(log, 61, 3, { powerW: 0, targetReached: true });
+  assert.equal(done.length, 0, 'erst nach 5 Minuten ohne Leistung');
+  run(log, 65, 1, { powerW: 0, targetReached: true });
+  assert.equal(done.length, 1);
+  assert.ok(done[0].kwh >= 6 && done[0].kwh < 6.1, 'die Minute des Auslaufens zählt noch mit');
+  assert.equal(done[0].end, T0 + 60 * MIN, 'Ende = letzte Ladeleistung');
+  run(log, 67, 30, { powerW: 0, targetReached: true });
+  log.record({ nowMs: T0 + 98 * MIN, connected: false, powerW: 0, gridW: 0, batteryW: 0 });
+  assert.equal(done.length, 1, 'kein leerer zweiter Bericht beim Abstecken');
+  run(log, 200, 30); // am Mittag mit Überschuss nochmals 3 kWh
+  log.record({ nowMs: T0 + 231 * MIN, connected: false, powerW: 0, gridW: 0, batteryW: 0 });
+  assert.equal(done.length, 2);
+  assert.ok(done[1].kwh >= 2.9 && done[1].kwh <= 3.1);
+});
+
+test('Ladebericht ohne Ziel: nach 30 Minuten ohne Ladeleistung; kurze Pausen (Wolken) beenden nichts', () => {
+  const done = [];
+  const log = new ChargeLog({ onFinished: (s) => done.push(s) });
+  run(log, 0, 30);
+  run(log, 31, 20, { powerW: 0 });
+  run(log, 52, 10);
+  assert.equal(done.length, 0, '20 Minuten Pause: noch derselbe Vorgang');
+  run(log, 63, 31, { powerW: 0 });
+  assert.equal(done.length, 1);
+  assert.equal(done[0].end, T0 + 62 * MIN);
+  const keep = new ChargeLog({ onFinished: (s) => done.push(s) });
+  run(keep, 0, 3, { powerW: 600 }); // 0.03 kWh
+  run(keep, 4, 60, { powerW: 0 });
+  assert.equal(done.length, 1, 'unter 0.1 kWh gibt es nie einen Bericht');
+});
