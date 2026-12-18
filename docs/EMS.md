@@ -204,6 +204,14 @@ Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
 - **Live** nur mit Testmodus aus **und** Schalter «Batterie» auf live (`/ems/toggle` mit `target: 'battery'`).
 - **Nur ein System pro Batterie:** vor live die Batterie-Steuerung im anderen Energiemanagement und eigene Batterie-Flows ausschalten.
 - Offen: Vorlagen für andere Batterien (oder freie Karten-Auswahl je Modus).
+- **Vorzeichen umkehren bei Netz, Solar und Haus (ab 18.12.2026, `devices.meter|inverter|house.invert`, Standard aus):** Die App erwartet Netz mit + = Bezug
+  und - = Einspeisung, Solar und Hausverbrauch als positive Werte. Homey legt für Netzzähler keine Vorzeichenregel fest (nur für Solarpanels: Erzeugung positiv),
+  Community-Berichte kennen beide Richtungen; auf der Test-Homey des Entwicklers (Huawei EMMA) passt die Annahme, geprüft ist nur dieses Gerät. Der Haken sitzt in
+  Einrichten → EMS beim jeweiligen Gerät. Angewendet wird er an genau einer Stelle (`Inputs.chargerInputs`), alles andere rechnet mit dem umgekehrten Wert. 0 bleibt 0,
+  ein fehlender Wert bleibt fehlend, ein ausgefallener Zähler bleibt «nicht lesbar». Unter dem aktuellen Wert steht in Klartext, was die App daraus liest («Bezug 800 W»,
+  «Einspeisung 800 W», «Erzeugung 3 200 W»); das lässt sich in 10 Sekunden gegen die Wirklichkeit prüfen (bei Sonne und wenig Verbrauch muss «Einspeisung» stehen).
+  Auf «Heute» warnt die App, wenn der Wechselrichter weniger als −100 W meldet (Erzeugung kann nicht negativ sein). Für den Netzzähler gibt es bewusst keine
+  automatische Erkennung (zu viele falsche Alarme möglich).
 - **Batterieleistung lesen (0.9.0, `lib/ems/planner/batteryPower.js`, Einrichten → Hausbatterie → «Batterieleistung lesen»):** Das EMS rechnet überall mit
   einer Messung: `powerW` (+ lädt, - entlädt) und `direction` (lädt / entlädt / ruht). Quelle laut Einstellung `battery.power`:
   - **Automatisch** (Standard): `measure_power` (die Homey-Regel für Batterien: + lädt, - entlädt), sonst `battery_charging_state`

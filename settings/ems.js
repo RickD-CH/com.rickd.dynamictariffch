@@ -72,6 +72,12 @@
       ctrlMissing: 'Steuerung fehlt', devMissing: 'Gerät fehlt', refTitle: 'Gelöschte Geräte oder Flows', refWhy: 'Diese Geräte oder Flows gibt es in Homey nicht mehr. Die App steuert dann ohne sie weiter. Wähle ein neues Gerät oder entferne den Verweis.', refRemove: 'Verweis entfernen', refRemoveConsumer: 'Verbraucher entfernen', refRecheck: 'Neu prüfen', refChecking: 'Prüfe …', refBadgeDev: 'Gerät gelöscht', refBadgeFlow: 'Flow gelöscht', refBadgeCap: 'Capability fehlt', refBadgeMix: 'Verweis fehlt', refArea: { grid: 'Netz-Zähler', pv: 'PV-Inverter', house: 'Hausverbrauch', battery: 'Batterie', charger: 'Wallbox', car: 'E-Auto', forecast: 'PV-Prognose', consumer: 'Verbraucher', fuse: 'Hausanschluss-Schutz', sgready: 'SG-Ready', dhw: 'Warmwasser' }, refField: { sensor: 'Fühler', mode: 'Betriebsart', feedback: 'Rückmeldung', relay: 'Relais', forceRelay: 'Zwangs-Relais', heating: 'Statusfeld', target: 'Soll', output: 'Ausgabe', meter: 'Zähler', shed: 'Abschaltgerät', shedFlow: 'Abschalt-Flow', accu: 'Akku-Fühler', humidity: 'Feuchte-Fühler', flowOn: 'Flow ein', flowOff: 'Flow aus', flowNormal: 'Flow Normal', flowBoost: 'Flow Empfehlung', flowForced: 'Flow Zwang', flowDelay: 'Flow Verzögern' }, refProblem: { device: 'Gerät gelöscht', flow: 'Flow gelöscht', capability: 'Capability fehlt' }, cmdSending: 'sendet …', cmdSent: 'Befehl ausgegeben', cmdChecked: 'Flows geprüft',
       cmdCheck: 'Flows neu prüfen', cmdChecking: 'Prüfe Flows …', cmdCheckFail: 'Flows konnten nicht geprüft werden', cmdSummary: '{ok} von {n} Befehlen mit Flow',
       cmdRowMissing: 'Kein Flow für {bad} von {n} Befehlen', cmdRowOff: 'Flow ausgeschaltet bei {bad} von {n} Befehlen', cmdRowBroken: 'Flow defekt bei {bad} von {n} Befehlen', cmdRowEmpty: 'Flow ohne Aktion bei {bad} von {n} Befehlen',
+      invert: 'Vorzeichen umkehren',
+      invertGridH: 'Die App erwartet: Bezug positiv, Einspeisung negativ. Meldet dein Zähler es umgekehrt (bei Sonne und wenig Verbrauch «Bezug», nachts «Einspeisung»), schalte das ein.',
+      invertPvH: 'Die App erwartet die Erzeugung als positiven Wert. Meldet dein Gerät sie negativ, schalte das ein.',
+      invertHouseH: 'Die App erwartet den Verbrauch als positiven Wert. Meldet dein Gerät ihn negativ, schalte das ein.',
+      readsGrid: 'Die App liest: {dir} {w} W', dirImport: 'Bezug', dirExport: 'Einspeisung', readsPv: 'Die App liest: Erzeugung {w} W', readsHouse: 'Die App liest: Verbrauch {w} W',
+      pvNegWarn: 'Der Solar-Wechselrichter meldet {w} W (negativ). Die App erwartet die Erzeugung als positiven Wert. Prüfe unter Einrichten › EMS › Solar-Wechselrichter «Vorzeichen umkehren».',
       flowGapWarn: '{name} ist freigegeben, aber für {bad} von {n} Befehlen wartet kein funktionierender Flow. Am Gerät passiert nichts. So geht es: Einrichten › EMS › Flow-Rezepte.', cmdWhyCheck: 'Der Punkt zeigt, ob ein eingeschalteter Flow auf den Befehl wartet (Auslöser «Das Energiemanagement gibt einen Befehl»).',
       cmdIntro: 'Die App schaltet fremde Geräte nicht selbst: Homey erlaubt Apps nicht, Karten anderer Geräte auszuführen. Stattdessen gibt sie Befehle aus. Lege je Befehl einen Flow an: WENN «Das Energiemanagement gibt den Befehl …», DANN die Karte deines Geräts (egal welche Marke). Die Werte stehen als Tags zur Verfügung. Befehle gibt es nur live, im Testmodus werden sie nur protokolliert.',
       cmdWhere: 'Neuer Flow, WENN, App «Energiemanagement», Karte «Das Energiemanagement gibt einen Befehl», Befehl wählen.',
@@ -291,6 +297,12 @@
       ctrlMissing: 'Control missing', devMissing: 'Device missing', refTitle: 'Deleted devices or flows', refWhy: 'These devices or flows no longer exist in Homey. The app keeps running without them. Choose a new device or remove the reference.', refRemove: 'Remove reference', refRemoveConsumer: 'Remove consumer', refRecheck: 'Check again', refChecking: 'Checking …', refBadgeDev: 'Device deleted', refBadgeFlow: 'Flow deleted', refBadgeCap: 'Capability missing', refBadgeMix: 'Reference missing', refArea: { grid: 'Grid meter', pv: 'PV inverter', house: 'House load', battery: 'Battery', charger: 'Charger', car: 'EV', forecast: 'PV forecast', consumer: 'Consumer', fuse: 'Main fuse protection', sgready: 'SG Ready', dhw: 'Hot water' }, refField: { sensor: 'Sensor', mode: 'Mode', feedback: 'Feedback', relay: 'Relay', forceRelay: 'Force relay', heating: 'Status field', target: 'Target', output: 'Output', meter: 'Meter', shed: 'Shed device', shedFlow: 'Shed flow', accu: 'Battery sensor', humidity: 'Humidity sensor', flowOn: 'Flow on', flowOff: 'Flow off', flowNormal: 'Flow normal', flowBoost: 'Flow boost', flowForced: 'Flow forced', flowDelay: 'Flow delay' }, refProblem: { device: 'Device deleted', flow: 'Flow deleted', capability: 'Capability missing' }, cmdSending: 'sending …', cmdSent: 'Command sent', cmdChecked: 'Flows checked',
       cmdCheck: 'Check flows again', cmdChecking: 'Checking flows …', cmdCheckFail: 'Flows could not be checked', cmdSummary: '{ok} of {n} commands with a flow',
       cmdRowMissing: 'No flow for {bad} of {n} commands', cmdRowOff: 'Flow switched off for {bad} of {n} commands', cmdRowBroken: 'Flow broken for {bad} of {n} commands', cmdRowEmpty: 'Flow without action for {bad} of {n} commands',
+      invert: 'Reverse sign',
+      invertGridH: 'The app expects: import positive, export negative. If your meter reports it the other way round ("import" in the sun with little consumption, "export" at night), switch this on.',
+      invertPvH: 'The app expects generation as a positive value. If your device reports it as negative, switch this on.',
+      invertHouseH: 'The app expects consumption as a positive value. If your device reports it as negative, switch this on.',
+      readsGrid: 'The app reads: {dir} {w} W', dirImport: 'import', dirExport: 'export', readsPv: 'The app reads: generation {w} W', readsHouse: 'The app reads: consumption {w} W',
+      pvNegWarn: 'The solar inverter reports {w} W (negative). The app expects generation as a positive value. Check "Reverse sign" under Set up › EMS › Solar inverter.',
       flowGapWarn: '{name} is released, but for {bad} of {n} commands no working flow is waiting. Nothing happens at the device. How to: Set up › EMS › Flow recipes.', cmdWhyCheck: 'The dot shows whether an enabled flow waits for the command (trigger "The energy management gives a command").',
       cmdIntro: 'The app does not switch other devices itself: Homey does not allow apps to run the cards of other devices. It gives commands instead. Add one flow per command: WHEN "The energy management gives the command ...", THEN the card of your device (any brand). The values are available as tags. Commands only go out live; in test mode they are only logged.',
       cmdWhere: 'New flow, WHEN, app "Energy management", card "The energy management gives a command", choose the command.',
@@ -767,6 +779,12 @@
       cmdRowOff: 'Flow désactivé pour {bad} commandes sur {n}',
       cmdRowBroken: 'Flow défectueux pour {bad} commandes sur {n}',
       cmdRowEmpty: 'Flow sans action pour {bad} commandes sur {n}',
+      invert: 'Inverser le signe',
+      invertGridH: 'L’app attend : soutirage positif, injection négatif. Si votre compteur indique l’inverse (« soutirage » en plein soleil avec peu de consommation, « injection » la nuit), activez ceci.',
+      invertPvH: 'L’app attend la production comme valeur positive. Si votre appareil l’indique en négatif, activez ceci.',
+      invertHouseH: 'L’app attend la consommation comme valeur positive. Si votre appareil l’indique en négatif, activez ceci.',
+      readsGrid: 'L’app lit : {dir} {w} W', dirImport: 'soutirage', dirExport: 'injection', readsPv: 'L’app lit : production {w} W', readsHouse: 'L’app lit : consommation {w} W',
+      pvNegWarn: 'L’onduleur solaire indique {w} W (négatif). L’app attend la production comme valeur positive. Vérifiez « Inverser le signe » sous Setup › EMS › Onduleur solaire.',
       flowGapWarn: '{name} est autorisé, mais pour {bad} commandes sur {n} aucun Flow fonctionnel n’attend. Rien ne se passe sur l’appareil. Marche à suivre : Setup › EMS › Recettes de Flow.',
       cmdWhyCheck: 'Le point indique si un Flow activé attend la commande (déclencheur « La gestion de l’énergie donne une commande »).',
       cmdIntro: 'L’app ne commute pas elle-même d’autres appareils : Homey n’autorise pas les apps à exécuter les cartes d’autres appareils. Elle donne des commandes à la place. Créez un Flow par commande : QUAND « La gestion de l’énergie donne la commande … », ALORS la carte de votre appareil (toute marque). Les valeurs sont disponibles comme tags. Les commandes ne sont émises qu’en mode réel ; en mode test, elles sont seulement journalisées.',
@@ -1668,6 +1686,12 @@
       cmdRowOff: 'Flow disattivato per {bad} comandi su {n}',
       cmdRowBroken: 'Flow difettoso per {bad} comandi su {n}',
       cmdRowEmpty: 'Flow senza azione per {bad} comandi su {n}',
+      invert: 'Inverti il segno',
+      invertGridH: 'L’app si aspetta: prelievo positivo, immissione negativa. Se il tuo contatore la indica al contrario («prelievo» con il sole e poco consumo, «immissione» di notte), attivalo.',
+      invertPvH: 'L’app si aspetta la produzione come valore positivo. Se il tuo dispositivo la indica negativa, attivalo.',
+      invertHouseH: 'L’app si aspetta il consumo come valore positivo. Se il tuo dispositivo lo indica negativo, attivalo.',
+      readsGrid: 'L’app legge: {dir} {w} W', dirImport: 'prelievo', dirExport: 'immissione', readsPv: 'L’app legge: produzione {w} W', readsHouse: 'L’app legge: consumo {w} W',
+      pvNegWarn: 'L’inverter solare indica {w} W (negativo). L’app si aspetta la produzione come valore positivo. Controlla «Inverti il segno» sotto Setup › EMS › Inverter solare.',
       flowGapWarn: '{name} è abilitato, ma per {bad} comandi su {n} non c’è nessun Flow funzionante in attesa. Sul dispositivo non succede nulla. Come fare: Setup › EMS › Ricette di Flow.',
       cmdWhyCheck: 'Il punto indica se un Flow attivo attende il comando (trigger «La gestione dell’energia dà un comando»).',
       cmdIntro: 'L’app non commuta da sola altri dispositivi: Homey non permette alle app di eseguire le card di altri dispositivi. Dà invece dei comandi. Crea un Flow per comando: QUANDO «La gestione dell’energia dà il comando …», ALLORA la card del tuo dispositivo (di qualsiasi marca). I valori sono disponibili come tag. I comandi vengono emessi solo in modalità reale; in modalità test vengono solo registrati.',
@@ -2650,6 +2674,24 @@
       + listRow('cartpl', 'car', COLORS.charger, S.carCal, '', { text: carGoalsSummary(), cls: 'muted', id: 'ems-cartpl-sum' }, '<div id="ems-cartpl-body">' + carCalendarHtml() + '</div>', true) + '</div>';
   }
 
+  // ---- Vorzeichen umkehren (Netz, Solar, Haus)
+  function signSrc(key) { return key === 'grid' || key === 'pv' || key === 'house'; }
+  function signDev(key) { var dv = state.cfg.devices; return key === 'grid' ? dv.meter : (key === 'pv' ? dv.inverter : dv.house); }
+  /** Was die App aus dem Gerätewert macht (nach dem Umkehren), als Klartext. Leer, solange es keinen Wert gibt. */
+  function readsText(key, devId, cap) {
+    var d = findDevice(devId);
+    var v = d && d.values ? d.values[cap] : null;
+    if (typeof v !== 'number') return '';
+    if (signDev(key).invert === true) v = -v;
+    var w = Math.round(Math.abs(v)).toLocaleString(LOCALE());
+    if (key === 'grid') return S.readsGrid.replace('{dir}', v < 0 ? S.dirExport : S.dirImport).replace('{w}', w);
+    return (key === 'pv' ? S.readsPv : S.readsHouse).replace('{w}', (v < 0 ? '−' : '') + w);
+  }
+  function signHtml(key, d) {
+    var hint = key === 'grid' ? S.invertGridH : (key === 'pv' ? S.invertPvH : S.invertHouseH);
+    return '<div class="ems-row">' + check(S.invert, 'ems-inv-' + key, signDev(key).invert === true, '') + '</div><p class="ems-why">' + esc(hint) + '</p>'
+      + '<p class="ems-why"><b data-ems-reads="' + key + '|' + esc(d.id) + '|' + esc(d.cap) + '">' + esc(readsText(key, d.id, d.cap) || '–') + '</b></p>';
+  }
   function srcBody(s) {
     var why = '<p class="ems-why">' + esc(S[s.why]) + '</p>';
     if (s.key === 'price') return why;
@@ -2671,6 +2713,7 @@
         + '<p class="ems-why">' + esc(S.fcCurveHint) + '</p><p class="ems-why ems-' + info.cls + '">' + esc(info.text) + '</p>';
     }
     var d = srcDevice(s.key);
+    var invExtra = signSrc(s.key) && d.id ? signHtml(s.key, d) : '';
     var batExtra = s.key === 'bat' && d.id ? batteryPlanHtml() + batteryPowerHtml() + batteryControlHtml() : '';
     var carExtra = s.key === 'car'
       ? (d.id ? '<div class="ems-row">' + field(S.carCap, 'ems-car-cap', state.cfg.car ? state.cfg.car.capacityKwh : 0, 'number', ' step="1" min="0" max="300"') + '</div>' : '')
@@ -2678,7 +2721,7 @@
         + '<p class="ems-why">' + esc(S.carSetupHint) + '</p>'
       : '';
     return why + '<div class="ems-row"><label class="ems-f ems-wide"><span>' + esc(S.device) + '</span><select id="src-' + s.key + '-dev" data-ems-src="' + s.key + '">' + deviceOptions(d.id, s.filter, s.tag === 'required' ? S.pick : S.none) + '</select></label>'
-      + '<label class="ems-f ems-wide"><span>' + esc(S.value) + '</span><select id="src-' + s.key + '-cap">' + capOptions(d.id, s.re, d.cap) + '</select></label>' + (d.id && d.cap ? curHtml(d.id, d.cap) : '') + '</div>' + carExtra + batExtra;
+      + '<label class="ems-f ems-wide"><span>' + esc(S.value) + '</span><select id="src-' + s.key + '-cap">' + capOptions(d.id, s.re, d.cap) + '</select></label>' + (d.id && d.cap ? curHtml(d.id, d.cap) : '') + '</div>' + invExtra + carExtra + batExtra;
   }
 
   // ---------------------------------------------------------------- Zeilen (Verbraucher)
@@ -2825,6 +2868,12 @@
     var s = cmdStatus(prefix);
     if (!s || !s.bad) return '';
     return S.flowGapWarn.replace('{name}', name).replace('{bad}', s.bad).replace('{n}', s.n);
+  }
+  /** Meldet der Wechselrichter deutlich negative Werte, ist das Vorzeichen verkehrt (Erzeugung kann nicht negativ sein). */
+  function pvSignWarn() {
+    var ch = state.shadow && state.shadow.charger && state.shadow.charger.current;
+    if (!state.cfg || !state.cfg.devices || !state.cfg.devices.inverter.id || !ch || typeof ch.pvW !== 'number' || ch.pvW > -100) return '';
+    return '<p class="warn">' + esc(S.pvNegWarn.replace('{w}', String(Math.round(ch.pvW)))) + '</p>';
   }
   /** Freigegebene Ziele ohne Flow: Batterie, Wallbox und Verbraucher, die live sind (nur bei eingeschaltetem Energiemanagement). */
   function flowGaps() {
@@ -3553,6 +3602,11 @@
       var k = String(els[i].getAttribute('data-ems-cur') || '').split('|');
       var t = curText(k[0], k[1]);
       els[i].textContent = t || '–';
+    }
+    var rs = document.querySelectorAll('[data-ems-reads]');
+    for (var j = 0; j < rs.length; j++) {
+      var q = String(rs[j].getAttribute('data-ems-reads') || '').split('|');
+      rs[j].textContent = readsText(q[0], q[1], q[2]) || '–';
     }
   }
   /** Geräteliste (mit aktuellen Werten) neu holen, höchstens alle 30 s und nur beim Aufklappen eines Bereichs. */
@@ -4365,7 +4419,7 @@
       + '<span class="swt"><input class="sw" id="ems-enabled" type="checkbox" data-ems-enable="1"' + (cfg.enabled ? ' checked' : '') + '><i></i></span></div>'
       + (cfg.enabled && ch ? '<div class="ems-st" style="margin-top:8px"><span class="ems-chip' + (modeErr ? ' bad' : '') + '">' + esc(modeLabel(ch.mine.mode)) + '</span><span class="sub" style="margin:0">' + esc(ch.mine.reason) + '</span></div>' : '')
       + (vals.length ? '<div class="ems-vals">' + vals.map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('') + '</div>' : '')
-      + (priceMissing() ? '<p class="warn">' + esc(S.noPriceDevice) + '</p>' : '') + flowGaps().map(function (t) { return '<p class="warn">' + esc(t) + '</p>'; }).join('') + (warn ? '<p class="warn">' + esc(warn) + '</p>' : '') + (errs ? '<p class="warn">' + esc(errs) + '</p>' : '') + '</div>';
+      + (priceMissing() ? '<p class="warn">' + esc(S.noPriceDevice) + '</p>' : '') + flowGaps().map(function (t) { return '<p class="warn">' + esc(t) + '</p>'; }).join('') + pvSignWarn() + (warn ? '<p class="warn">' + esc(warn) + '</p>' : '') + (errs ? '<p class="warn">' + esc(errs) + '</p>' : '') + '</div>';
     var rowHtml = function (x) {
       var r = x.r;
       var name = r.kind === 'charger' ? S.autoCharge : r.name;
@@ -4893,6 +4947,7 @@
       if (s.key === 'car' && state.open['src-car'] && $('ems-car-fb')) state.cfg.car = Object.assign({ deviceId: '', socCapability: 'measure_battery' }, state.cfg.car, { fallbackKwh: Math.min(200, Math.max(0, num('ems-car-fb', state.cfg.car ? state.cfg.car.fallbackKwh || 0 : 0))) });
       var d = srcDevice(s.key);
       if (!state.open['src-' + s.key]) return;
+      if (signSrc(s.key) && $('ems-inv-' + s.key)) signDev(s.key).invert = chk('ems-inv-' + s.key);
       var id = val('src-' + s.key + '-dev', d.id);
       var cap = val('src-' + s.key + '-cap', d.cap);
       setSrc(s.key, id, id === d.id ? cap : d.cap);
@@ -5462,6 +5517,7 @@
       renderSetup();
       return;
     }
+    if (/^ems-inv-(grid|pv|house)$/.test(t.id || '')) { sync(); updateCur(); return; }
     if (t.id === 'ems-bc-on') { sync(); renderSetup(); return; }
     if (t.id === 'ems-fuse-on' || g('data-ems-fusedev') !== null) { sync(); renderSetup(); return; }
     if (t.id === 'ems-sg-on' || t.id === 'ems-sg-forced' || t.id === 'ems-dhw-on' || t.id === 'ems-dhw-skippv' || g('data-ems-sgdev') !== null) { sync(); renderSetup(); return; }
