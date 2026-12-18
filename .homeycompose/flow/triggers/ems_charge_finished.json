@@ -62,6 +62,50 @@
         "it": "Durata (minuti)"
       },
       "example": 210
+    },
+    {
+      "name": "charge_minutes",
+      "type": "number",
+      "title": {
+        "en": "Charging time (minutes)",
+        "de": "Ladedauer (Minuten)",
+        "fr": "Durée de charge (minutes)",
+        "it": "Durata di carica (minuti)"
+      },
+      "example": 58
+    },
+    {
+      "name": "avg_price",
+      "type": "number",
+      "title": {
+        "en": "Average grid price (Rp./kWh, 0 = unknown)",
+        "de": "Durchschnittspreis Netz (Rp./kWh, 0 = unbekannt)",
+        "fr": "Prix moyen réseau (ct./kWh, 0 = inconnu)",
+        "it": "Prezzo medio di rete (ct./kWh, 0 = sconosciuto)"
+      },
+      "example": 13.6
+    },
+    {
+      "name": "soc_from",
+      "type": "number",
+      "title": {
+        "en": "Car charge level at start (%, 0 = unknown)",
+        "de": "Ladestand des Autos am Anfang (%, 0 = unbekannt)",
+        "fr": "Niveau de charge au début (%, 0 = inconnu)",
+        "it": "Livello di carica all’inizio (%, 0 = sconosciuto)"
+      },
+      "example": 62
+    },
+    {
+      "name": "soc_to",
+      "type": "number",
+      "title": {
+        "en": "Car charge level at end (%, 0 = unknown)",
+        "de": "Ladestand des Autos am Ende (%, 0 = unbekannt)",
+        "fr": "Niveau de charge à la fin (%, 0 = inconnu)",
+        "it": "Livello di carica alla fine (%, 0 = sconosciuto)"
+      },
+      "example": 90
     }
   ]
 }

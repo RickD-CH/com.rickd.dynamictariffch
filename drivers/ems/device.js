@@ -162,7 +162,14 @@ class EmsDevice extends Homey.Device {
   fireChargeFinished(s) {
     this.homey.flow.getDeviceTriggerCard('ems_charge_finished')
       .trigger(this, {
-        kwh: s.kwh, solar: s.solarPct === null ? 0 : s.solarPct, cost: s.chf, minutes: Math.round((s.end - s.start) / 60000),
+        kwh: s.kwh,
+        solar: s.solarPct === null ? 0 : s.solarPct,
+        cost: s.chf,
+        minutes: Math.round((s.end - s.start) / 60000),
+        charge_minutes: Number.isFinite(s.chargeMin) ? s.chargeMin : Math.round((s.end - s.start) / 60000),
+        avg_price: Number.isFinite(s.avgRp) ? s.avgRp : 0,
+        soc_from: Number.isFinite(s.socFrom) ? s.socFrom : 0,
+        soc_to: Number.isFinite(s.socTo) ? s.socTo : 0,
       })
       .catch((err) => this.error('Trigger ems_charge_finished:', err && err.message));
   }

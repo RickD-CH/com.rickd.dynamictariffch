@@ -1095,7 +1095,7 @@ Wallbox gewählt). Je Lauf (angesteckt höchstens alle 30 s, ausser bei festem R
 Auto, dann Batterie-Entladung, der Rest ist Sonne; ohne Netzmessung «unbekannt». Netzkosten zum Preis der Viertelstunde (inkl. MWST),
 entgangene Einspeisevergütung des Solaranteils separat. Gespeichert werden die letzten 200 Vorgänge (`chargeSessions`); ein Neustart
 unterbricht nicht, eine Lücke wird höchstens 6 Minuten hochgerechnet. Nur angesteckt (unter 0.1 kWh) gibt keinen Eintrag. Am Ende feuert
-der Geräte-Auslöser «Ein Ladevorgang ist beendet» (kWh, Solaranteil, Netzkosten, Dauer). `/ems/shadow` liefert `chargeLog`.
+der Geräte-Auslöser «Ein Ladevorgang ist beendet» (kWh, Solaranteil, Netzkosten, Dauer, Ladedauer `charge_minutes` ab 500 W, Durchschnittspreis `avg_price` in Rp./kWh, Ladestand `soc_from`/`soc_to`; 0 = unbekannt). Der Solaranteil ist nie grösser als die gemessene Solarleistung der Anlage (Eintrag «Solarleistung» im Wechselrichter-Gerät, nicht die Wirkleistung am Ausgang, die bei Hybrid-Wechselrichtern die Batterie enthält): was Netz-, Batterie- und Zählerwerte nicht erklären (Messunschärfe beim Anstecken), zählt zum Netz (18.12.2026). `/ems/shadow` liefert `chargeLog`.
 
 Anzeige: Zeile je beendetem Vorgang im Protokoll (Widget und Einstellungen). Im Widget «Verbraucher» stehen beim Auto Leistung, Ampere und Phasen,
 der laufende Vorgang und die Monatssumme. In den Einstellungen beim Auto «Ladevorgänge» (Monatssumme, die letzten 20, «CSV kopieren» über

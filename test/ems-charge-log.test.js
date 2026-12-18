@@ -151,3 +151,39 @@ test('Ladebericht ohne Ziel: nach 30 Minuten ohne Ladeleistung; kurze Pausen (Wo
   run(keep, 4, 60, { powerW: 0 });
   assert.equal(done.length, 1, 'unter 0.1 kWh gibt es nie einen Bericht');
 });
+
+test('Sonne nie mehr als die Anlage liefert: nachts ohne PV ist der Rest Netz (Messunschärfe beim Anstecken)', () => {
+  assert.deepEqual(splitPower(3700, 0, -544, 0), { p: 3700, grid: 3156, bat: 544, pv: 0, unk: 0 }, 'PV 0 W: nichts davon ist Sonne');
+  assert.deepEqual(splitPower(6000, 2000, 0, 5000), { p: 6000, grid: 2000, bat: 0, pv: 4000, unk: 0 }, 'Mittag: PV reicht, keine Änderung');
+  assert.deepEqual(splitPower(6000, 0, 0, 1000), { p: 6000, grid: 5000, bat: 0, pv: 1000, unk: 0 }, 'schwache PV: höchstens 1 kW Sonne');
+  assert.equal(splitPower(6000, 0, 0, null).pv, 6000, 'PV nicht lesbar: wie bisher');
+  assert.equal(splitPower(6000, null, 0, 0).unk, 6000, 'ohne Netzmessung bleibt es unbekannt');
+  const done = [];
+  const log = new ChargeLog({ onFinished: (s) => done.push(s) });
+  run(log, 0, 60, { gridW: 0, pvW: 0 }); // Zählerwert hinkt, PV steht bei 0
+  log.record({ nowMs: T0 + 61 * MIN, connected: false, powerW: 0, gridW: 0, batteryW: 0 });
+  assert.equal(done[0].solarPct, 0);
+  assert.equal(done[0].pv, 0);
+  assert.ok(done[0].grid >= 6 && done[0].grid < 6.2);
+});
+
+test('Bericht: Ladedauer, Durchschnittspreis und Ladestand von/bis', () => {
+  const done = [];
+  const log = new ChargeLog({ onFinished: (s) => done.push(s) });
+  run(log, 0, 10, { powerW: 0, socPct: 62 }); // 10 Minuten nur angesteckt
+  run(log, 11, 30, { gridW: 6000, socPct: 70 }); // 30 Minuten laden mit 6 kW zu 20 Rp.
+  run(log, 42, 20, { powerW: 0, socPct: 80 }); // danach Pause
+  log.record({ nowMs: T0 + 63 * MIN, connected: false, powerW: 0, gridW: 0, batteryW: 0 });
+  const s = done[0];
+  assert.ok(s.chargeMin >= 30 && s.chargeMin <= 32, 'nur die Zeit mit Leistung: ' + s.chargeMin);
+  assert.ok(s.end - s.start >= 60 * MIN, 'Steckdauer bleibt länger');
+  assert.equal(s.avgRp, 20);
+  assert.equal(s.socFrom, 62);
+  assert.equal(s.socTo, 80);
+  const none = new ChargeLog({ onFinished: (x) => done.push(x) });
+  run(none, 0, 30);
+  none.record({ nowMs: T0 + 31 * MIN, connected: false, powerW: 0, gridW: 0, batteryW: 0 });
+  const t = done[done.length - 1];
+  assert.equal(t.socFrom, null, 'ohne Ladestand');
+  assert.equal(t.avgRp, null, 'ohne Netzenergie kein Durchschnittspreis');
+});
