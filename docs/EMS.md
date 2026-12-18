@@ -146,7 +146,7 @@ einmal beim Speichern und über den Knopf «Jetzt lesen und aktualisieren» (`PO
 |---|---|---|
 | **Heute** | Aktuelle Werte (Preis jetzt), «Heute in Zahlen» (Ist = dynamischer Tarif, Soll = Referenztarif, Ersparnis), Betrieb des EMS (Status, Schalter je Gerät), Status | Alltag: Ist und Soll |
 | **Ausblick** | Plan (Preis, Solar, Batterie, Wallbox, Verbraucher, Aufträge), Tabelle «Ab jetzt», aktive Aufträge, Auftrag planen | Look ahead |
-| **Kosten** | Verlauf der Kosten und Ersparnis, Verbraucher, Batterie-Potenzial | Rückblick |
+| **Kosten** | Verlauf der Kosten und Ersparnis, Verbraucher, Batterie-Rechnung (mit Batterie: Gewinn, ohne: Rechenbeispiel) | Rückblick |
 | **Einrichten** | Allgemein (Darstellung, Daten, Hilfe), Preis-App (Referenztarif, Zählerstände, ...), EMS (Datenquellen, Verbraucher, Berechnung), | einmalig |
 
 ## Robustheit (10.11.2026)
@@ -367,9 +367,24 @@ Das Formular schlägt Abfahrt und Ziel aus der Wochenvorlage des gewählten Tags
 - **Franken-Auswertung** (`lib/ems/DecisionLedger.js`): zwei virtuelle Batterien (dieses EMS, anderes EMS) und ein Haus
   ohne Batterie, mit echtem Hausverbrauch, Solarstrom, Preisen und Einspeisepreis; jeder Tag startet beim echten
   Ladestand, übrige Ladung zählt zum Tagesdurchschnitt. Anzeige in der Vergleichsansicht («Kosten der Entscheide»).
-- **Kosten → Batterie-Potenzial** hat mit Energiemanagement die Spalte **«Fahrplan»** (`lib/ShadowPlan.js`): Kosten des
-  Fahrplans je Tag aus der Franken-Auswertung und wie viel des möglichen Nutzens er erreicht hätte. So bleibt die
-  Auswertung erhalten, wenn die Vergleichsansicht vor der Veröffentlichung entfernt wird. Ohne EMS-Gerät keine Spalte.
+- **Kosten → untere Karte** (`renderShadow` in `settings/index.html`, Daten `GET /cost/shadow`) hat zwei Ansichten, je
+  nachdem ob eine Batterie gemeldet ist (`hasBattery`, Zähler oder EMS-Batterie):
+  - **Mit Batterie: «Was die Batterie gebracht hat».** Tabelle Tag / Ohne Batterie / Real / Gewinn und Summenzeile
+    («Gewinn in N Tagen: CHF X, pro Tag CHF Y»). Ohne Batterie = gemessener Haushaltsrest zu den Preisen des Tages,
+    Gewinn = Ohne Batterie minus Real. Das ist der ganze Gewinn gegenüber einem Haus ohne Batterie, nicht der
+    Teilbetrag «Batterie-Nutzen durch den Tarif» (der rechnet gegen den Referenztarif). Gegenprobe mit Richards
+    Daten (13 Tage, 5.–17.12.2026): Gewinn CHF 36.30, die Zählerrechnung der Batterie (Entladung minus Netz- und
+    PV-Ladung zu Tagespreisen) ergibt CHF 36.65, also rund 1 % Abweichung. Optimum, «Fahrplan»,
+    Effizienz und «Wert Netzl.» werden nicht mehr angezeigt. Berechnet und gespeichert werden sie weiter (Gerät:
+    `battery_efficiency`, `grid_charge_value`, Tagesbericht-Token), sie sind eine Schnittstelle für eigene Flows.
+  - **Ohne Batterie: «Was eine Batterie dir gebracht hätte (Rechenbeispiel)».** Eingabe «Gerechnet mit einer Batterie
+    von [10] kWh und [5] kW» mit «Neu rechnen» (speichert `battery_params`; Wirkungsgrad und Ladebereich bleiben,
+    Standard 90 % und 5–90 %). Tabelle Tag / Real (ohne Batterie) / Mit Batterie nur PV / Mit Batterie auch Netz /
+    Potenzial (Real minus «auch Netz»), Summenzeile und Hinweis, dass es eine Schätzung mit perfekter Preisvoraussicht
+    ist. Kein Batteriepreis, keine Amortisation. Die Grösse ändert die Zahl stark (Richards 13 Tage: 3 kWh / 3 kW
+    CHF 10.93, 10 kWh / 5 kW CHF 25.51, 30 kWh / 10 kW CHF 40.71), darum ist sie einstellbar. Ob die Zahl für einen
+    Haushalt ohne Batterie stimmt, ist nur mit Testdaten geprüft, nicht an einem echten Haushalt.
+  - Die frühere Karte «Batterie (für die Schattenrechnung)» unter Einrichten ist entfernt.
 - **Einrichten → App → Daten verwalten → «EMS-Protokolle und Auswertungen löschen»** (`POST /ems/reset-data`):
   löscht Vergleich (Batterie und Wallbox), Franken-Auswertung, Protokoll (Verbraucher, Batterie, Hausanschluss) und
   Plan-Verlauf, z. B. beim Go-live. Gelernter Hausverbrauch, Einstellungen und Aufträge bleiben. Kostendaten werden

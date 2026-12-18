@@ -180,8 +180,8 @@ test('Setup: drei Ansichten Preise / EMS / App, Hilfe und Funktionsliste nur ein
   assert.match(indexHtml, /id="setup-view-ems" hidden/);
   assert.doesNotMatch(indexHtml, /id="setup-view-price" hidden/);
   const inRange = (id, from, to) => { const x = at('id="' + id + '"'); return x > from && x < to; };
-  for (const id of ['h2-setup', 'h2-general', 'h2-ref', 'h2-meters', 'h2-hourly', 'h2-battery', 'h2-monitor', 'h2-flowtest']) assert.ok(inRange(id, price, ems), id + ' bei den Preisen');
-  const sections = ['h2-setup', 'h2-meters', 'h2-ref', 'h2-general', 'h3-advanced', 'h2-battery', 'h2-monitor', 'h2-hourly', 'h2-flowtest'].map((s) => at('id="' + s + '"'));
+  for (const id of ['h2-setup', 'h2-general', 'h2-ref', 'h2-meters', 'h2-hourly', 'h2-monitor', 'h2-flowtest']) assert.ok(inRange(id, price, ems), id + ' bei den Preisen');
+  const sections = ['h2-setup', 'h2-meters', 'h2-ref', 'h2-general', 'h3-advanced', 'h2-monitor', 'h2-hourly', 'h2-flowtest'].map((s) => at('id="' + s + '"'));
   assert.ok(sections.every((v, i, arr) => v > 0 && (i === 0 || v > arr[i - 1])), 'Reihenfolge bei den Preisen ' + sections.join(','));
   assert.ok(inRange('ems-view-devices', ems, general), 'Datenquellen in EMS');
   const order = ['h2-appearance', 'h2-manage', 'h2-helpsec'].map((s) => at('id="' + s + '"'));
