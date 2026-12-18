@@ -536,7 +536,7 @@ test('Setup: Hausanschluss-Zeile zeigt das Urteil des Ausblicks, der Ausblick se
   assert.doesNotMatch(setup(env), /AUSBLICK 24 STUNDEN|Spitze 19\.1 kW/, 'kein zweiter Ausblick unter Einrichten');
 });
 
-async function planTab(outlook) {
+async function planTab(outlook, opts = {}) {
   const { buildPlan } = require('../lib/ems/PlanView');
   const { startOfLocalDay } = require('../lib/time');
   const NOW = Date.UTC(2026, 10, 18, 19, 0);
@@ -546,9 +546,10 @@ async function planTab(outlook) {
   const plan = buildPlan({
     nowMs: NOW, tz: 'Europe/Zurich', priceSlots, pvSlots: null, batteryPlan: null, reserveHours: 0, log: [], chargerEnabled: true, consumers: [{ id: 'dry', name: 'Entfeuchter' }], hasBattery: false, jobs: [],
   });
-  const sc = scenario({ cfg: fullCfg, meters: fullMeters, shadow: { outlook } });
+  // Die Karte erscheint nur bei eingerichtetem Hausanschluss-Schutz (sonst gäbe es keine Grenze des Nutzers)
+  const sc = scenario({ cfg: { ...fullCfg, fuse: { enabled: !opts.noFuse } }, meters: fullMeters, shadow: { outlook } });
   sc['GET /ems/plan'] = { ...plan, active: true };
-  const env = await start(sc);
+  const env = await start(sc, opts.lang || 'de');
   return env.els.get('ems-view-plan').innerHTML;
 }
 
@@ -674,4 +675,59 @@ test('Verbraucherliste: ein Programm-Verbraucher zeigt den übersetzten Namen de
 test('Setup: jedes Zeilensymbol ist gezeichnet (kein leeres Farbfeld)', async () => {
   const env = await start(scenario({ cfg: fullCfg, meters: fullMeters }));
   assert.doesNotMatch(setup(env) + main(env), /d="undefined"/);
+});
+
+// ---------------------------------------------------------------- Umfang von «Heute» und «Ausblick»
+
+test('Ausblick: ohne eingerichteten Hausanschluss-Schutz keine Karte mit Standardgrenze (40 A × 90 %)', async () => {
+  const html = await planTab(outlookShadow, { noFuse: true });
+  assert.doesNotMatch(html, /HAUSANSCHLUSS: AUSBLICK 24 STUNDEN/);
+  assert.doesNotMatch(html, /24\.8 kW/, 'die nie eingegebene Grenze taucht nirgends auf');
+  assert.match(html, /VORSCHAU: AUFTRAG PLANEN/, 'der Rest des Reiters bleibt');
+  assert.match(await planTab(outlookShadow), /HAUSANSCHLUSS: AUSBLICK 24 STUNDEN/, 'mit Schutz wie bisher');
+});
+
+test('Ausblick: ist der Hausverbrauch noch nicht gelernt, steht die Annahme als Annahme da', async () => {
+  const assumed = await planTab({ ...outlookShadow, baseLearned: false });
+  assert.match(assumed, /Hausverbrauch noch nicht gelernt: vorerst gilt die Annahme von 1\.1 kW\./);
+  assert.doesNotMatch(await planTab({ ...outlookShadow, baseLearned: true }), /noch nicht gelernt/);
+  assert.doesNotMatch(await planTab(outlookShadow), /noch nicht gelernt/, 'ältere Antworten ohne das Feld: kein falscher Hinweis');
+});
+
+test('Annahme-Hinweis in allen vier Sprachen', async () => {
+  const exp = { en: /House consumption not learned yet: for now an assumed 1\.1 kW/, fr: /Consommation de la maison pas encore apprise/, it: /Consumo della casa non ancora appreso/ };
+  for (const [lang, re] of Object.entries(exp)) assert.match(await planTab({ ...outlookShadow, baseLearned: false }, { lang }), re, lang);
+});
+
+test('Heute bei ausgeschaltetem Energiemanagement: keine Testmodus-Zeile, keine leeren Blöcke, kein Satz zu Schaltern, die es nicht gibt', async () => {
+  const off = await start(scenario({ cfg: { enabled: false }, meters: fullMeters, shadow: {} }));
+  const root = main(off);
+  assert.doesNotMatch(root, /Noch kein Verbraucher eingetragen/);
+  assert.doesNotMatch(root, /Schalter ein: das Energiemanagement steuert/);
+  assert.doesNotMatch(root, /PROTOKOLL/);
+  assert.match(root, /Energiemanagement ausgeschaltet/, 'der Status bleibt');
+  assert.equal(off.els.get('ems-testnote-overview').innerHTML, '', 'kein orange Balken');
+  assert.equal(off.els.get('ems-testnote-plan').innerHTML, '');
+  const on = await start(scenario({ cfg: { enabled: true, silent: true }, meters: fullMeters, shadow: {} }));
+  assert.match(on.els.get('ems-testnote-overview').innerHTML, /Testmodus: es wird nichts geschaltet/, 'eingeschaltet erscheint die Zeile wieder');
+  assert.match(main(on), /PROTOKOLL/);
+});
+
+test('Heute bei ausgeschaltetem Energiemanagement: eingetragene Geräte bleiben samt Schaltern sichtbar', async () => {
+  const off = await start(scenario({ cfg: { ...fullCfg, enabled: false }, meters: fullMeters, shadow: {} }));
+  const root = main(off);
+  assert.match(root, /data-ems-toggle=/, 'Schalter da');
+  assert.match(root, /Schalter ein: das Energiemanagement steuert/, 'dann auch der Satz dazu');
+});
+
+test('Heute: beim Einschalten des Energiemanagements erscheinen Testmodus-Zeile und Protokoll von selbst', async () => {
+  const sc = scenario({ cfg: { enabled: false, silent: true }, meters: fullMeters, shadow: {} });
+  const sh = sc['GET /ems/shadow'];
+  sc['PUT /ems/config'] = () => { sh.config.enabled = true; sh.enabled = true; return sh.config; };
+  const env = await start(sc);
+  assert.equal(env.els.get('ems-testnote-overview').innerHTML, '');
+  change(env, 'ems-view-main', { 'data-ems-enable': '1', checked: true });
+  await wait(60);
+  assert.match(env.els.get('ems-testnote-overview').innerHTML, /Testmodus: es wird nichts geschaltet/);
+  assert.match(main(env), /PROTOKOLL/);
 });

@@ -228,6 +228,11 @@ Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
   («Batterie nicht lesbar», «Batterie noch nicht gewählt», «Netzzähler nicht lesbar», «Wallbox nicht lesbar», «Phasenströme nicht lesbar», «Geräte noch nicht gewählt
   (Einstellungen)») werden auf «Heute» in der Sprache der Seite mit nächstem Schritt gezeigt (`errText` in `settings/ems.js`, Zuordnung über den genauen Satz); unbekannte
   Meldungen bleiben unverändert. Das Protokoll (Ereignisliste) zeigt die Sätze weiterhin so, wie der Server sie liefert.
+- **Umfang von «Heute» und «Ausblick» (ab 18.12.2026):** Die Karte «Hausanschluss: Ausblick 24 Stunden» erscheint nur, wenn der Hausanschluss-Schutz eingeschaltet ist
+  (`fuse.enabled`); ohne ihn gäbe es keine Grenze des Nutzers und die Karte würde mit dem Standard 40 A × 90 % rechnen und das als Ergebnis zeigen. Ist der Hausverbrauch noch nicht
+  gelernt (`loadProfile.dayCount() = 0`), rechnet der Ausblick mit der Annahme `bridgeLoadKw`; der Server liefert dazu `baseLearned` und die Karte sagt «noch nicht gelernt, vorerst
+  gilt die Annahme von … kW». Bei ausgeschaltetem Energiemanagement zeigt «Heute» keine orange Testmodus-Zeile, keine leere Verbraucher-Liste, keinen Satz zu den Schaltern und kein
+  leeres Protokoll; eingetragene Geräte samt Schaltern bleiben sichtbar. Beim Einschalten erscheint alles wieder.
 - **Batterieleistung lesen (0.9.0, `lib/ems/planner/batteryPower.js`, Einrichten → Hausbatterie → «Batterieleistung lesen»):** Das EMS rechnet überall mit
   einer Messung: `powerW` (+ lädt, - entlädt) und `direction` (lädt / entlädt / ruht). Quelle laut Einstellung `battery.power`:
   - **Automatisch** (Standard): `measure_power` (die Homey-Regel für Batterien: + lädt, - entlädt), sonst `battery_charging_state`
