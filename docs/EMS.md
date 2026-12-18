@@ -199,8 +199,10 @@ Wallbox-Wechsel). Scharf schalten = Testmodus aus und das Gerät auf live.
 - **Batterieleistung lesen (0.9.0, `lib/ems/planner/batteryPower.js`, Einrichten → Hausbatterie → «Batterieleistung lesen»):** Das EMS rechnet überall mit
   einer Messung: `powerW` (+ lädt, - entlädt) und `direction` (lädt / entlädt / ruht). Quelle laut Einstellung `battery.power`:
   - **Automatisch** (Standard): `measure_power` (die Homey-Regel für Batterien: + lädt, - entlädt), sonst `battery_charging_state`
-    (charging / discharging / idle, ohne Vorzeichen). Mit «Vorzeichen umkehren» für Apps, die gegen die Regel liegen.
-  - **Zwei Werte**: je ein Feld für Laden und Entladen (Beträge), Leistung = Laden minus Entladen. Für Apps mit getrennten Feldern (`measure_power.*`).
+    (charging / discharging / idle, ohne Vorzeichen). Mit «Vorzeichen umkehren» für Apps, die gegen die Regel liegen. Mit «Leistungsfeld»
+    (`powerCapability`, leer = `measure_power`; 18.12.2026) lässt sich ein anderes Feld wählen, etwa `measure_battery_power` bei kombinierten Wechselrichter-Geräten, bei denen
+    `measure_power` die Solarleistung ist (Gerätebeschreibungen der GoodWe- und Solax-Apps im Store). Fehlt das gewählte Feld, gibt es keinen Wert und keinen Ersatz durch `measure_power`.
+  - **Zwei Werte**: je ein Feld für Laden und Entladen (Beträge), Leistung = Laden minus Entladen. Für Apps mit getrennten Feldern (alle Felder `measure_*power*`).
   - Die Einstellungen zeigen die letzte Messung («-2400 W, entlädt»), damit man sofort sieht, ob die Wahl stimmt. Ohne lesbaren Wert bleibt die
     Wirkungsprüfung bei «unbekannt». Tests: `test/ems-battery-power.test.js`.
 - **Wirkungsprüfung (0.9.0, `lib/ems/planner/batteryFollow.js`):** Folgt die Batterie dem Befehl? Nur bei live gesendeten Befehlen, herstellerneutral
@@ -1111,3 +1113,5 @@ Noch offen: Aufnahme in die Datensicherung.
 - Beim Mitrechnen der Ladeenergie zählen Lücken bis 6 Minuten voll.
 - Ein Ziel für «Heute» mit vergangener Zeit wird abgelehnt.
 - «Ziel erreicht» löst nach einem kurz nicht lesbaren Ladestand nicht erneut aus. Die Warnung «Wallbox lädt nicht» kommt je Einstecken nur einmal.
+
+- **Netzzähler nicht verfügbar (18.12.2026):** Homey behält bei einem ausgefallenen Gerät den letzten Wert (auf der echten Anlage geprüft). Ist der Netzzähler (auch als Hausverbrauch oder Phasenströme) nicht verfügbar, zählt er als «nicht lesbar»: Status «Netzzähler nicht lesbar», nach 60 Sekunden Mindeststrom, nach 5 Minuten Stopp. Andere Geräte (PV, Batterie, Wallbox) werden nicht so behandelt.

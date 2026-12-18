@@ -52,7 +52,7 @@
       brTitle: 'Morgen überbrücken', brCharge: 'lädt {kwh} kWh bis {soc} % um {at}. Grund: teuer {from} bis {to}, die Sonne übernimmt ab {sun}. Bedarf {need} kWh ({load} kW {how}), vorhanden {have} kWh.',
       brEnough: 'nicht nötig, die Ladung reicht (Bedarf {need} kWh für {from} bis {to}, vorhanden {have} kWh).', brUnprofitable: 'lohnt sich nicht: Laden wäre mit dem Verlust teurer als die teuren Stunden ({from} bis {to}).',
       brNoGap: 'nicht nötig, vor der Sonne (ab {sun}) gibt es keine teuren Stunden.', brNoSun: 'keine Sonne in Sicht.', brOff: 'zurzeit nicht nötig: die Solar-Grenze greift nicht, es wird normal aus dem Netz geladen.', brHowLearned: 'gelernt', brHowFixed: 'fest',
-      batPow: 'Batterieleistung lesen', batPowMode: 'Quelle', batPowAuto: 'Automatisch (ein Wert: + lädt, − entlädt)', batPowSplit: 'Zwei Werte (Laden und Entladen getrennt)', batPowInvert: 'Vorzeichen umkehren (die App meldet Laden als negativ)', batPowCharge: 'Feld Laden', batPowDischarge: 'Feld Entladen', batPowNow: 'Letzte Messung', batPowCharging: 'lädt', batPowDischarging: 'entlädt', batPowIdle: 'ruht', batPowNone: 'kein Wert lesbar', batPowHint: 'Automatisch passt für Batterien, die der Homey-Regel folgen (Leistung, oder ersatzweise der Zustand lädt/entlädt). Nur ändern, wenn die letzte Messung nicht zum tatsächlichen Laden oder Entladen passt. Die Wirkungsprüfung und die Batterie-Regeln nutzen diesen Wert.',
+      batPow: 'Batterieleistung lesen', batPowMode: 'Quelle', batPowAuto: 'Automatisch (ein Wert: + lädt, − entlädt)', batPowSplit: 'Zwei Werte (Laden und Entladen getrennt)', batPowInvert: 'Vorzeichen umkehren (die App meldet Laden als negativ)', batPowField: 'Leistungsfeld', batPowCharge: 'Feld Laden', batPowDischarge: 'Feld Entladen', batPowNow: 'Letzte Messung', batPowCharging: 'lädt', batPowDischarging: 'entlädt', batPowIdle: 'ruht', batPowNone: 'kein Wert lesbar', batPowHint: 'Automatisch passt für Batterien, die der Homey-Regel folgen (Leistung, oder ersatzweise der Zustand lädt/entlädt). Nur ändern, wenn die letzte Messung nicht zum tatsächlichen Laden oder Entladen passt. Die Wirkungsprüfung und die Batterie-Regeln nutzen diesen Wert.',
       batCtlPower: 'Ladeleistung beim Netzladen (kW)', batCtlTarget: 'Ziel-Ladestand beim Netzladen (%)', batCtlNormal: 'Normale Entladeleistung (W)', batCtlRepeat: 'Befehl wiederholen alle (min)',
       batModeCharge: 'Laden', batModeHold: 'Halten', batModeNormal: 'Normal',       batRow: 'Batterie', batRowNone: 'noch nichts gesendet', batSent: 'zuletzt',
       logTitle: 'PROTOKOLL', logNone: 'Noch keine Einträge.', logAll: 'Alle', logCar: 'E-Auto', logWallbox: 'Wallbox', logBat: 'Batterie', logCons: 'Verbraucher', logFuse: 'Hausanschluss', logHw: 'Warmwasser', logSgOn: 'SG-Ready ein', logSgForced: 'SG-Ready Zwang', logSgOff: 'SG-Ready aus', logDhwOn: 'Warmwasser-Programm ein', logDhwOff: 'Warmwasser-Programm aus', logDelayStart: 'Warmwasser verzögert', logDelayEnd: 'Warmwasser freigegeben', logDelayBack: 'Warmwasser-Soll wieder normal', logDelayRetry: 'Warmwasser-Soll nachgesetzt', logDelayErr: 'Warmwasser verzögern: Fehler', logWw: 'Warmwasser', logTarget: 'Ziel', logMin: 'Min.', logMore: 'Mehr anzeigen', logLess: 'Weniger anzeigen', logToday: 'Heute', logYesterday: 'Gestern',
@@ -269,7 +269,7 @@
       brTitle: 'Bridge the morning', brCharge: 'charges {kwh} kWh up to {soc} % at {at}. Reason: expensive {from} to {to}, solar takes over from {sun}. Need {need} kWh ({load} kW {how}), available {have} kWh.',
       brEnough: 'not needed, the charge is enough (need {need} kWh for {from} to {to}, available {have} kWh).', brUnprofitable: 'not worth it: charging would cost more incl. losses than the expensive hours ({from} to {to}).',
       brNoGap: 'not needed, there are no expensive hours before the sun (from {sun}).', brNoSun: 'no sun in sight.', brOff: 'not needed at the moment: the solar limit does not apply, normal grid charging.', brHowLearned: 'learned', brHowFixed: 'fixed',
-      batPow: 'Read battery power', batPowMode: 'Source', batPowAuto: 'Automatic (one value: + charging, − discharging)', batPowSplit: 'Two values (charging and discharging separate)', batPowInvert: 'Invert sign (the app reports charging as negative)', batPowCharge: 'Charging field', batPowDischarge: 'Discharging field', batPowNow: 'Last reading', batPowCharging: 'charging', batPowDischarging: 'discharging', batPowIdle: 'idle', batPowNone: 'no value readable', batPowHint: 'Automatic suits batteries that follow the Homey rule (power, or the charging/discharging state as a fallback). Only change it if the last reading does not match what the battery actually does. The effect check and the battery rules use this value.',
+      batPow: 'Read battery power', batPowMode: 'Source', batPowAuto: 'Automatic (one value: + charging, − discharging)', batPowSplit: 'Two values (charging and discharging separate)', batPowInvert: 'Invert sign (the app reports charging as negative)', batPowField: 'Power field', batPowCharge: 'Charging field', batPowDischarge: 'Discharging field', batPowNow: 'Last reading', batPowCharging: 'charging', batPowDischarging: 'discharging', batPowIdle: 'idle', batPowNone: 'no value readable', batPowHint: 'Automatic suits batteries that follow the Homey rule (power, or the charging/discharging state as a fallback). Only change it if the last reading does not match what the battery actually does. The effect check and the battery rules use this value.',
       batCtlPower: 'Charge power when charging from the grid (kW)', batCtlTarget: 'Target charge when charging from the grid (%)', batCtlNormal: 'Normal discharge power (W)', batCtlRepeat: 'Repeat command every (min)',
       batModeCharge: 'Charge', batModeHold: 'Hold', batModeNormal: 'Normal',       batRow: 'Battery', batRowNone: 'nothing sent yet', batSent: 'last',
       logTitle: 'LOG', logNone: 'No entries yet.', logAll: 'All', logCar: 'EV', logWallbox: 'EV charger', logBat: 'Battery', logCons: 'Devices', logFuse: 'House connection', logHw: 'Hot water', logSgOn: 'SG-Ready on', logSgForced: 'SG-Ready forced', logSgOff: 'SG-Ready off', logDhwOn: 'Hot water program on', logDhwOff: 'Hot water program off', logDelayStart: 'Hot water delayed', logDelayEnd: 'Hot water released', logDelayBack: 'Hot water setpoint back to normal', logDelayRetry: 'Hot water setpoint re-sent', logDelayErr: 'Hot water delay: error', logWw: 'Hot water', logTarget: 'target', logMin: 'min', logMore: 'Show more', logLess: 'Show less', logToday: 'Today', logYesterday: 'Yesterday',
@@ -608,7 +608,7 @@
       brOff: 'pas nécessaire pour le moment : la limite solaire ne s’applique pas, charge normale depuis le réseau.',
       brHowLearned: 'appris',
       brHowFixed: 'fixe',
-      batPow: 'Lire la puissance de la batterie', batPowMode: 'Source', batPowAuto: 'Automatique (une valeur : + charge, − décharge)', batPowSplit: 'Deux valeurs (charge et décharge séparées)', batPowInvert: 'Inverser le signe (l’app indique la charge comme négative)', batPowCharge: 'Champ charge', batPowDischarge: 'Champ décharge', batPowNow: 'Dernière mesure', batPowCharging: 'charge', batPowDischarging: 'décharge', batPowIdle: 'repos', batPowNone: 'aucune valeur lisible', batPowHint: 'Automatique convient aux batteries qui suivent la règle de Homey (puissance, ou à défaut l’état charge/décharge). Ne modifiez que si la dernière mesure ne correspond pas à ce que fait réellement la batterie. Le contrôle d’effet et les règles de la batterie utilisent cette valeur.',
+      batPow: 'Lire la puissance de la batterie', batPowMode: 'Source', batPowAuto: 'Automatique (une valeur : + charge, − décharge)', batPowSplit: 'Deux valeurs (charge et décharge séparées)', batPowInvert: 'Inverser le signe (l’app indique la charge comme négative)', batPowField: 'Champ de puissance', batPowCharge: 'Champ charge', batPowDischarge: 'Champ décharge', batPowNow: 'Dernière mesure', batPowCharging: 'charge', batPowDischarging: 'décharge', batPowIdle: 'repos', batPowNone: 'aucune valeur lisible', batPowHint: 'Automatique convient aux batteries qui suivent la règle de Homey (puissance, ou à défaut l’état charge/décharge). Ne modifiez que si la dernière mesure ne correspond pas à ce que fait réellement la batterie. Le contrôle d’effet et les règles de la batterie utilisent cette valeur.',
       batCtlPower: 'Puissance de charge depuis le réseau (kW)',
       batCtlTarget: 'Niveau de charge cible depuis le réseau (%)',
       batCtlNormal: 'Puissance de décharge normale (W)',
@@ -1504,7 +1504,7 @@
       brOff: 'al momento non necessario: il limite solare non vale, carica normale dalla rete.',
       brHowLearned: 'appreso',
       brHowFixed: 'fisso',
-      batPow: 'Leggi la potenza della batteria', batPowMode: 'Fonte', batPowAuto: 'Automatico (un valore: + carica, − scarica)', batPowSplit: 'Due valori (carica e scarica separate)', batPowInvert: 'Inverti il segno (l’app indica la carica come negativa)', batPowCharge: 'Campo carica', batPowDischarge: 'Campo scarica', batPowNow: 'Ultima misura', batPowCharging: 'carica', batPowDischarging: 'scarica', batPowIdle: 'a riposo', batPowNone: 'nessun valore leggibile', batPowHint: 'Automatico va bene per le batterie che seguono la regola di Homey (potenza o, in alternativa, lo stato carica/scarica). Modifica solo se l’ultima misura non corrisponde a ciò che la batteria fa davvero. Il controllo dell’effetto e le regole della batteria usano questo valore.',
+      batPow: 'Leggi la potenza della batteria', batPowMode: 'Fonte', batPowAuto: 'Automatico (un valore: + carica, − scarica)', batPowSplit: 'Due valori (carica e scarica separate)', batPowInvert: 'Inverti il segno (l’app indica la carica come negativa)', batPowField: 'Campo di potenza', batPowCharge: 'Campo carica', batPowDischarge: 'Campo scarica', batPowNow: 'Ultima misura', batPowCharging: 'carica', batPowDischarging: 'scarica', batPowIdle: 'a riposo', batPowNone: 'nessun valore leggibile', batPowHint: 'Automatico va bene per le batterie che seguono la regola di Homey (potenza o, in alternativa, lo stato carica/scarica). Modifica solo se l’ultima misura non corrisponde a ciò che la batteria fa davvero. Il controllo dell’effetto e le regole della batteria usano questo valore.',
       batCtlPower: 'Potenza di carica dalla rete (kW)',
       batCtlTarget: 'Livello di carica obiettivo dalla rete (%)',
       batCtlNormal: 'Potenza di scarica normale (W)',
@@ -2446,10 +2446,11 @@
       + '<option value="auto"' + (split ? '' : ' selected') + '>' + esc(S.batPowAuto) + '</option>'
       + '<option value="split"' + (split ? ' selected' : '') + '>' + esc(S.batPowSplit) + '</option></select></label></div>';
     if (split) {
-      html += '<div class="ems-row"><label class="ems-f"><span>' + esc(S.batPowCharge) + '</span><select id="ems-bpw-ch">' + capOptions(b.deviceId, /^measure_power/, p.chargeCapability) + '</select></label>'
-        + '<label class="ems-f"><span>' + esc(S.batPowDischarge) + '</span><select id="ems-bpw-dis">' + capOptions(b.deviceId, /^measure_power/, p.dischargeCapability) + '</select></label></div>';
+      html += '<div class="ems-row"><label class="ems-f"><span>' + esc(S.batPowCharge) + '</span><select id="ems-bpw-ch">' + capOptions(b.deviceId, /^measure_.*power/, p.chargeCapability) + '</select></label>'
+        + '<label class="ems-f"><span>' + esc(S.batPowDischarge) + '</span><select id="ems-bpw-dis">' + capOptions(b.deviceId, /^measure_.*power/, p.dischargeCapability) + '</select></label></div>';
     } else {
-      html += '<div class="ems-row">' + check(S.batPowInvert, 'ems-bpw-invert', p.invert === true, '') + '</div>';
+      html += '<div class="ems-row"><label class="ems-f"><span>' + esc(S.batPowField) + '</span><select id="ems-bpw-cap">' + capOptions(b.deviceId, /^measure_.*power/, p.powerCapability || 'measure_power') + '</select></label></div>'
+        + '<div class="ems-row">' + check(S.batPowInvert, 'ems-bpw-invert', p.invert === true, '') + '</div>';
     }
     return html + '<p class="ems-why"><b>' + esc(S.batPowNow) + ':</b> ' + esc(batteryReadingText()) + '</p><p class="ems-why">' + esc(S.batPowHint) + '</p></div>';
   }
@@ -4821,9 +4822,10 @@
         }
       }
       if (s.key === 'bat' && state.open['src-bat'] && $('ems-bpw-mode')) {
-        var pw = state.cfg.battery.power = Object.assign({ mode: 'auto', invert: false, chargeCapability: '', dischargeCapability: '' }, state.cfg.battery.power);
+        var pw = state.cfg.battery.power = Object.assign({ mode: 'auto', invert: false, powerCapability: '', chargeCapability: '', dischargeCapability: '' }, state.cfg.battery.power);
         pw.mode = String($('ems-bpw-mode').value) === 'split' ? 'split' : 'auto';
         if ($('ems-bpw-invert')) pw.invert = chk('ems-bpw-invert');
+        if ($('ems-bpw-cap')) pw.powerCapability = String($('ems-bpw-cap').value || '') === 'measure_power' ? '' : String($('ems-bpw-cap').value || '');
         if ($('ems-bpw-ch')) pw.chargeCapability = String($('ems-bpw-ch').value || '');
         if ($('ems-bpw-dis')) pw.dischargeCapability = String($('ems-bpw-dis').value || '');
       }
@@ -5384,8 +5386,8 @@
         // Vorschlag aus den Feldern des Geräts: Name mit «charge» (nicht «discharge») und mit «discharge»
         var bd = findDevice(state.cfg.battery.deviceId);
         var bcaps = (bd && bd.caps) || [];
-        bp.chargeCapability = bcaps.filter(function (x) { return /^measure_power/.test(x) && /charge/i.test(x) && !/discharge/i.test(x); })[0] || '';
-        bp.dischargeCapability = bcaps.filter(function (x) { return /^measure_power/.test(x) && /discharge/i.test(x); })[0] || '';
+        bp.chargeCapability = bcaps.filter(function (x) { return /^measure_.*power/.test(x) && /charge/i.test(x) && !/discharge/i.test(x); })[0] || '';
+        bp.dischargeCapability = bcaps.filter(function (x) { return /^measure_.*power/.test(x) && /discharge/i.test(x); })[0] || '';
       }
       renderSetup();
       return;

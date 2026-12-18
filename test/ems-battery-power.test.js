@@ -46,12 +46,12 @@ test('Lesen mit zwei Feldern: Laden minus Entladen, Beträge (auch wenn das Entl
 });
 
 test('Einstellung: ungültige Werte werden zu Standard, Config trägt sie mit', () => {
-  assert.deepEqual(normalizePower(null), { mode: 'auto', invert: false, chargeCapability: '', dischargeCapability: '' });
+  assert.deepEqual(normalizePower(null), { mode: 'auto', invert: false, powerCapability: '', chargeCapability: '', dischargeCapability: '' });
   assert.equal(normalizePower({ mode: 'quatsch' }).mode, 'auto');
   assert.equal(normalizePower({ mode: 'split', chargeCapability: ' a ' }).chargeCapability, 'a');
-  assert.deepEqual(normalizeConfig({}).battery.power, { mode: 'auto', invert: false, chargeCapability: '', dischargeCapability: '' });
+  assert.deepEqual(normalizeConfig({}).battery.power, { mode: 'auto', invert: false, powerCapability: '', chargeCapability: '', dischargeCapability: '' });
   const c = normalizeConfig({ battery: { power: { mode: 'split', chargeCapability: 'x', dischargeCapability: 'y', invert: true } } }).battery.power;
-  assert.deepEqual(JSON.parse(JSON.stringify(c)), { mode: 'split', invert: true, chargeCapability: 'x', dischargeCapability: 'y' });
+  assert.deepEqual(JSON.parse(JSON.stringify(c)), { mode: 'split', invert: true, powerCapability: '', chargeCapability: 'x', dischargeCapability: 'y' });
 });
 
 test('Inputs: Batterie liest nach Einstellung, auch das EMS-Eingangsabbild batteryW', async () => {
@@ -162,7 +162,7 @@ test('Einstellungen: «zwei Werte» zeigt die Feldwahl, Speichern trägt Modus u
   el('ems-bpw-ch').value = 'measure_power.batt_charge';
   el('ems-bpw-dis').value = 'measure_power.batt_discharge';
   const body = ctx.window.EmsUi._collect().ems.battery;
-  assert.deepEqual(JSON.parse(JSON.stringify(body.power)), { mode: 'split', invert: false, chargeCapability: 'measure_power.batt_charge', dischargeCapability: 'measure_power.batt_discharge' });
+  assert.deepEqual(JSON.parse(JSON.stringify(body.power)), { mode: 'split', invert: false, powerCapability: '', chargeCapability: 'measure_power.batt_charge', dischargeCapability: 'measure_power.batt_discharge' });
   el('ems-bpw-mode').value = 'auto';
   el('ems-bpw-invert').checked = true;
   const back = ctx.window.EmsUi._collect().ems.battery.power;
@@ -172,7 +172,57 @@ test('Einstellungen: «zwei Werte» zeigt die Feldwahl, Speichern trägt Modus u
 
 test('Einstellungen: Texte der Box gibt es in allen vier Sprachen', () => {
   const src = fs.readFileSync(path.join(__dirname, '../settings/ems.js'), 'utf8');
-  for (const k of ['batPow', 'batPowMode', 'batPowAuto', 'batPowSplit', 'batPowInvert', 'batPowCharge', 'batPowDischarge', 'batPowNow', 'batPowCharging', 'batPowDischarging', 'batPowIdle', 'batPowNone', 'batPowHint']) {
+  for (const k of ['batPowField', 'batPow', 'batPowMode', 'batPowAuto', 'batPowSplit', 'batPowInvert', 'batPowCharge', 'batPowDischarge', 'batPowNow', 'batPowCharging', 'batPowDischarging', 'batPowIdle', 'batPowNone', 'batPowHint']) {
     assert.equal((src.match(new RegExp(`\\b${k}:`, 'g')) || []).length, 4, k);
   }
+});
+
+test('Batterieleistung: freies Feld im Modus «automatisch» (kombiniertes Gerät, measure_power ist dort die Solarleistung)', async () => {
+  const combined = { measure_power: { value: 4200 }, measure_battery_power: { value: -1500 }, measure_battery: { value: 55 } };
+  assert.equal(readBatteryPower(combined, {}).powerW, 4200, 'ohne Feldwahl wie bisher');
+  assert.deepEqual(readBatteryPower(combined, { powerCapability: 'measure_battery_power' }), { powerW: -1500, direction: 'discharging', source: 'power' });
+  assert.equal(readBatteryPower(combined, { powerCapability: 'measure_battery_power', invert: true }).powerW, 1500, 'Umkehr gilt auch hier');
+  assert.equal(readBatteryPower({ measure_power: { value: 900 } }, { powerCapability: 'gibt_es_nicht' }).source, 'none', 'fehlendes Feld: kein Wert, kein Ersatz durch measure_power');
+  const devices = { bat: { available: true, capabilitiesObj: combined }, em: { available: true, capabilitiesObj: { measure_power: { value: 300 } } } };
+  const inputs = new Inputs({}, () => {});
+  inputs._api = async () => ({ devices: { getDevice: async ({ id }) => devices[id] } });
+  const cfg = normalizeConfig({ devices: { meter: { id: 'em' }, house: { id: 'em' }, inverter: { id: '' } }, charger: { id: '' }, battery: { deviceId: 'bat', power: { powerCapability: 'measure_battery_power' } } });
+  assert.equal((await inputs.chargerInputs(cfg)).batteryW, -1500);
+});
+
+test('Einstellungen: Feld der Batterieleistung wählbar, measure_battery_power steht zur Wahl, Standard speichert leer', async () => {
+  const caps = ['measure_battery', 'measure_power', 'measure_battery_power', 'measure_solar_power'];
+  const { ctx, els, el } = await ui({ power: { powerCapability: 'measure_battery_power' } }, { batteryReading: null }, caps);
+  const html = els.get('ems-view-devices').innerHTML;
+  assert.match(html, /id="ems-bpw-cap"/);
+  assert.match(html, /<option value="measure_battery_power" selected>/);
+  assert.match(html, /<option value="measure_solar_power"/, 'alle Leistungsfelder zur Wahl');
+  const sel = html.slice(html.indexOf('id="ems-bpw-cap"'));
+  assert.doesNotMatch(sel.slice(0, sel.indexOf('</select>')), /value="measure_battery"/, 'der Ladestand ist keine Leistung');
+  el('ems-bpw-mode').value = 'auto';
+  el('ems-bpw-cap').value = 'measure_battery_power';
+  assert.equal(ctx.window.EmsUi._collect().ems.battery.power.powerCapability, 'measure_battery_power');
+  el('ems-bpw-cap').value = 'measure_power';
+  assert.equal(ctx.window.EmsUi._collect().ems.battery.power.powerCapability, '', 'measure_power = Standard = leer');
+});
+
+test('Netzzähler nicht verfügbar: Homey behält den letzten Wert, die App zählt ihn als nicht lesbar', async () => {
+  const devices = {
+    em: { available: false, capabilitiesObj: { measure_power: { value: -2500 }, 'measure_current.l1': { value: 3 } } },
+    wb: { available: true, capabilitiesObj: { evcharger_charging_state: { value: 'plugged_in_charging' }, measure_power: { value: 4000 } } },
+    inv: { available: true, capabilitiesObj: { measure_power: { value: 6000 } } },
+  };
+  const inputs = new Inputs({}, () => {});
+  inputs._api = async () => ({ devices: { getDevice: async ({ id }) => devices[id] } });
+  const cfg = normalizeConfig({ devices: { meter: { id: 'em' }, house: { id: 'em' }, inverter: { id: 'inv' } }, charger: { id: 'wb' }, fuse: { enabled: true, caps: ['measure_current.l1'] } });
+  let i = await inputs.chargerInputs(cfg);
+  assert.equal(i.gridW, null, 'nicht verfügbar = nicht lesbar');
+  assert.equal(i.houseW, null, 'derselbe Zähler liefert auch den Hausverbrauch nicht');
+  assert.ok(Array.isArray(i.phaseA) && i.phaseA.length > 0 && i.phaseA.every((v) => v === null), 'und keine Phasenströme');
+  assert.equal(i.pvW, 6000, 'andere Geräte bleiben unberührt');
+  assert.equal(i.chargerPowerW, 4000);
+  devices.em.available = true;
+  inputs._devCache.clear();
+  i = await inputs.chargerInputs(cfg);
+  assert.equal(i.gridW, -2500, 'wieder verfügbar: Wert gilt');
 });
