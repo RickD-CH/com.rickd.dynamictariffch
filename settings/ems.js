@@ -33,7 +33,8 @@
       batCtl: 'Batterie steuern', batCtlOn: 'Batterie über das Energiemanagement steuern',                         batCtlWarn: 'Nur ein System darf die Batterie steuern. Schalte die Batteriesteuerung im anderen Energiemanagement und eigene Batterie-Flows aus, bevor du live schaltest.',
       bpMode: 'Spitzenstunden', bpModeAuto: 'automatisch (Fahrplan)', bpModeFixed: 'feste Anzahl Stunden',
       bpModeAutoHint: 'Der Fahrplan gibt die Ladung in die teuersten Viertelstunden bis zum nächsten Nachladen (nachts günstig aus dem Netz oder tagsüber von der Sonne) und lädt nur nach, wenn es sich trotz Verlust lohnt. Wie viele Stunden das sind, ergibt sich aus Ladung und Verbrauch.',
-      schText: 'Fahrplan: lädt {kwh} kWh um {from} bis {to} (Schnitt {cp} Rp.), gibt {dkwh} kWh in die teuersten Viertelstunden ab (Schnitt {dp} Rp.). Nutzen ca. {chf} CHF.', schNoCharge: 'Fahrplan: kein Netzladen nötig, die Ladung ({dkwh} kWh) geht in die teuersten Viertelstunden (Schnitt {dp} Rp.).', schNothing: 'Fahrplan: zurzeit nichts zu tun.',
+      schDay: 'heute', schTomorrow: 'morgen', schBlock: 'von {from} bis {to}', schAnd: 'und', planIdle: 'Nichts geschaltet oder geplant: {names}',
+      schText: 'Fahrplan: lädt {kwh} kWh {when} (Schnitt {cp} Rp.), gibt {dkwh} kWh in die teuersten Viertelstunden ab (Schnitt {dp} Rp.). Nutzen ca. {chf} CHF.', schNoCharge: 'Fahrplan: kein Netzladen nötig, die Ladung ({dkwh} kWh) geht in die teuersten Viertelstunden (Schnitt {dp} Rp.).', schNothing: 'Fahrplan: zurzeit nichts zu tun.',
       ldMode: { normal: 'entladen', hold: 'halten', charge: 'laden' }, ldBand: { low: 'unter 20 Rp.', mid: '20 bis 30 Rp.', high: 'ab 30 Rp.' },             bpTitle: 'Planung', bpReserve: 'Spitzenstunden mit der Batterie abdecken (h)', 
       bpSolar: 'Kein Netzladen ab Sonne (kWh)', 
       gapTitle: 'Feineinstellung: Pausen beim Netzladen',
@@ -278,7 +279,8 @@
       batCtl: 'Control the battery', batCtlOn: 'Control the battery through energy management',                         batCtlWarn: 'Only one system may control the battery. Switch off battery control in the other energy management and your own battery flows before going live.',
       bpMode: 'Peak hours', bpModeAuto: 'automatic (schedule)', bpModeFixed: 'fixed number of hours',
       bpModeAutoHint: 'The schedule puts the charge into the most expensive quarter-hours until the next recharge (cheap from the grid at night or from the sun during the day) and only charges from the grid when it pays off despite losses. How many hours that is follows from charge and consumption.',
-      schText: 'Schedule: charges {kwh} kWh at {from} to {to} (avg {cp} Rp.), delivers {dkwh} kWh in the most expensive quarter-hours (avg {dp} Rp.). Benefit approx. {chf} CHF.', schNoCharge: 'Schedule: no grid charging needed, the charge ({dkwh} kWh) goes into the most expensive quarter-hours (avg {dp} Rp.).', schNothing: 'Schedule: nothing to do at the moment.',
+      schDay: 'today', schTomorrow: 'tomorrow', schBlock: 'from {from} to {to}', schAnd: 'and', planIdle: 'Nothing switched or planned: {names}',
+      schText: 'Schedule: charges {kwh} kWh {when} (avg {cp} Rp.), delivers {dkwh} kWh in the most expensive quarter-hours (avg {dp} Rp.). Benefit approx. {chf} CHF.', schNoCharge: 'Schedule: no grid charging needed, the charge ({dkwh} kWh) goes into the most expensive quarter-hours (avg {dp} Rp.).', schNothing: 'Schedule: nothing to do at the moment.',
       ldMode: { normal: 'discharge', hold: 'hold', charge: 'charge' }, ldBand: { low: 'below 20 Rp.', mid: '20 to 30 Rp.', high: 'from 30 Rp.' },             bpTitle: 'Planning', bpReserve: 'Cover peak hours with the battery (h)', 
       bpSolar: 'No grid charging from solar (kWh)', 
       gapTitle: 'Fine tuning: pauses during grid charging',
@@ -604,7 +606,8 @@
       bpModeAuto: 'automatique (planning)',
       bpModeFixed: 'nombre d’heures fixe',
       bpModeAutoHint: 'Le planning place la charge dans les quarts d’heure les plus chers jusqu’à la prochaine recharge (bon marché depuis le réseau la nuit ou depuis le soleil le jour) et ne charge depuis le réseau que si cela vaut la peine malgré les pertes. Le nombre d’heures découle de la charge et de la consommation.',
-      schText: 'Planning : charge {kwh} kWh de {from} à {to} (moy. {cp} Rp.), restitue {dkwh} kWh pendant les quarts d’heure les plus chers (moy. {dp} Rp.). Gain env. {chf} CHF.',
+      schDay: 'aujourd’hui', schTomorrow: 'demain', schBlock: 'de {from} à {to}', schAnd: 'et', planIdle: 'Rien de commandé ni de prévu : {names}',
+      schText: 'Planning : charge {kwh} kWh {when} (moy. {cp} Rp.), restitue {dkwh} kWh pendant les quarts d’heure les plus chers (moy. {dp} Rp.). Gain env. {chf} CHF.',
       schNoCharge: 'Planning : aucune charge depuis le réseau nécessaire, la charge ({dkwh} kWh) va dans les quarts d’heure les plus chers (moy. {dp} Rp.).',
       schNothing: 'Planning : rien à faire pour le moment.',
       ldMode: {
@@ -1536,7 +1539,8 @@
       bpModeAuto: 'automatico (piano)',
       bpModeFixed: 'numero di ore fisso',
       bpModeAutoHint: 'Il piano colloca la carica nei quarti d’ora più cari fino alla prossima ricarica (conveniente dalla rete di notte o dal sole di giorno) e carica dalla rete solo se conviene nonostante le perdite. Quante ore sono dipende da carica e consumo.',
-      schText: 'Piano: carica {kwh} kWh dalle {from} alle {to} (media {cp} Rp.), restituisce {dkwh} kWh nei quarti d’ora più cari (media {dp} Rp.). Vantaggio circa {chf} CHF.',
+      schDay: 'oggi', schTomorrow: 'domani', schBlock: 'dalle {from} alle {to}', schAnd: 'e', planIdle: 'Nessun comando eseguito o previsto: {names}',
+      schText: 'Piano: carica {kwh} kWh {when} (media {cp} Rp.), restituisce {dkwh} kWh nei quarti d’ora più cari (media {dp} Rp.). Vantaggio circa {chf} CHF.',
       schNoCharge: 'Piano: nessuna carica dalla rete necessaria, la carica ({dkwh} kWh) va nei quarti d’ora più cari (media {dp} Rp.).',
       schNothing: 'Piano: al momento nulla da fare.',
       ldMode: {
@@ -2616,13 +2620,37 @@
     return S.brTitle + ': ' + t;
   }
 
+  /** Wann aus dem Netz geladen wird: jeder zusammenhängende Block einzeln, mit «morgen», wenn er nicht heute beginnt. */
+  function chargeWhen(mine, sc) {
+    var blocks = [];
+    (mine.chargeSlots || []).forEach(function (x) {
+      var last = blocks[blocks.length - 1];
+      if (last && last.to === x.start) last.to = x.start + 900000;
+      else blocks.push({ from: x.start, to: x.start + 900000 });
+    });
+    if (!blocks.length) blocks.push({ from: sc.chargeFrom, to: sc.chargeTo });
+    var key = function (ms) { return new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }); };
+    var today = key(Date.now());
+    var tomorrow = key(Date.now() + 86400000);
+    var dayOf = function (b) { var k = key(b.from); return k === today ? S.schDay : (k === tomorrow ? S.schTomorrow : ''); };
+    var allToday = blocks.every(function (b) { return dayOf(b) === S.schDay; });
+    var prev = '';
+    var parts = blocks.map(function (b) {
+      var d = allToday ? '' : dayOf(b);
+      var t = (d && d !== prev ? d + ' ' : '') + fill(S.schBlock, { from: hm(b.from), to: hm(b.to) });
+      prev = d;
+      return t;
+    });
+    return parts.length > 1 ? parts.slice(0, -1).join(', ') + ' ' + S.schAnd + ' ' + parts[parts.length - 1] : parts[0];
+  }
+
   /** Was der Fahrplan vorhat (letzter Batterie-Lauf, reserveMode auto); '' wenn nicht aktiv. */
   function scheduleText() {
     var mine = state.shadow && state.shadow.current && state.shadow.current.mine;
     var sc = mine && mine.schedule;
     if (!sc) return '';
     var o = {
-      kwh: sc.chargeKwh, from: sc.chargeFrom ? hm(sc.chargeFrom) : '-', to: sc.chargeTo ? hm(sc.chargeTo) : '-', cp: sc.chargeAvg, dkwh: sc.dischargeKwh, dp: sc.dischargeAvg, chf: sc.valueChf !== null && sc.valueChf !== undefined ? sc.valueChf.toFixed(2) : '-',
+      kwh: sc.chargeKwh, when: sc.chargeKwh > 0 && sc.chargeFrom ? chargeWhen(mine, sc) : '-', cp: sc.chargeAvg, dkwh: sc.dischargeKwh, dp: sc.dischargeAvg, chf: sc.valueChf !== null && sc.valueChf !== undefined ? sc.valueChf.toFixed(2) : '-',
     };
     if (sc.chargeKwh > 0) return fill(S.schText, o);
     if (sc.dischargeKwh > 0) return fill(S.schNoCharge, o);
@@ -4106,8 +4134,8 @@
       + '.ems-chip{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--st-lv-cheap-bg);color:var(--st-lv-cheap-fg)}'
       + '.ems-vals{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--st-muted);margin-top:8px}'
       + '.ems-t{border-collapse:collapse;width:100%;font-size:12px;margin:6px 0}.ems-t td,.ems-t th{padding:3px 6px;border-bottom:1px solid var(--st-border);vertical-align:top;text-align:left}'
-      + '.pl-w{position:relative}.pl-lbl{font-size:11px;color:var(--st-muted);margin:8px 0 2px}.pl-svg{display:block;width:100%}'
-      + '.pl-now{position:absolute;top:0;bottom:16px;width:2px;margin-left:-1px;background:var(--st-text);opacity:.5;pointer-events:none;z-index:1}'
+      + '.ems-st>.ems-chip{white-space:nowrap}.pl-w,.pl-g{position:relative}.pl-lbl{font-size:11px;color:var(--st-muted);margin:8px 0 2px}.pl-svg{display:block;width:100%}'
+      + '.pl-now{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--st-text);opacity:.5;pointer-events:none;z-index:1}'
       + '.pl-w .pl-axis-top{margin:0 0 2px}.pl-axis{position:relative;height:14px;margin-top:2px;font-size:10px;color:var(--st-muted)}.pl-axis span{position:absolute;transform:translateX(-50%)}'
       + '.pl-c{fill:var(--st-cheap)}.pl-n{fill:var(--st-normal)}.pl-e{fill:var(--st-expensive)}.pl-past{opacity:.45}'
       + '.pl-blk{fill:var(--st-accent);opacity:.2}.pl-pv{fill:var(--st-muted);opacity:.45}.pl-trk{fill:var(--st-seg-bg)}'
@@ -4556,7 +4584,7 @@
     }
     var head = '<h2 class="ems-title">' + esc(S.emsHead) + '</h2><div class="card"><div class="ems-st"><span class="ems-dot" style="background:' + dot + '"></span><b>' + esc(title) + '</b>'
       + '<span class="swt"><input class="sw" id="ems-enabled" type="checkbox" data-ems-enable="1"' + (cfg.enabled ? ' checked' : '') + '><i></i></span></div>'
-      + (cfg.enabled && ch ? '<div class="ems-st" style="margin-top:8px"><span class="ems-chip' + (modeErr ? ' bad' : '') + '">' + esc(modeLabel(ch.mine.mode)) + '</span><span class="sub" style="margin:0">' + esc(errText(ch.mine.reason)) + '</span></div>' : '')
+      + (cfg.enabled && ch ? '<div class="ems-st" style="margin-top:8px;flex-wrap:wrap"><span class="ems-chip' + (modeErr ? ' bad' : '') + '">' + esc(modeLabel(ch.mine.mode)) + '</span><span class="sub" style="margin:0">' + esc(errText(ch.mine.reason)) + '</span></div>' : '')
       + (vals.length ? '<div class="ems-vals">' + vals.map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('') + '</div>' : '')
       + (priceMissing() ? '<p class="warn">' + esc(S.noPriceDevice) + '</p>' : '') + flowGaps().map(function (t) { return '<p class="warn">' + esc(t) + '</p>'; }).join('') + pvSignWarn() + (warn ? '<p class="warn">' + esc(warn) + '</p>' : '') + (errs ? '<p class="warn">' + esc(errs) + '</p>' : '') + '</div>';
     var rowHtml = function (x) {
@@ -4822,19 +4850,23 @@
       body = '<p class="sub">' + esc(S.planNoPrices) + '</p>';
     } else {
       var axisHtml = function (cls) { return '<div class="pl-axis' + cls + '">' + day.ticks.map(function (t) { return '<span style="left:' + (t.i / n * 100).toFixed(2) + '%">' + esc(t.label) + '</span>'; }).join('') + '</div>'; };
-      body += '<div class="pl-w">' + nowLine + axisHtml(' pl-axis-top');
+      // Die Jetzt-Linie liegt nur auf den Grafiken, nicht auf den Texten dazwischen
+      var withNow = function (html) { return '<div class="pl-g">' + html + nowLine + '</div>'; };
+      body += '<div class="pl-w">' + axisHtml(' pl-axis-top');
       var shared = typeof window !== 'undefined' && window.DtcChart && typeof window.DtcChart.html === 'function';
       if (shared) {
         // Gleiche Grafik wie unter «Heute» (Farbverlauf, höchster/tiefster Wert), ohne Referenzpreis und ohne eigene Zeitleiste
         var cs = day.slots.map(function (x) {
           return { price: x.price, time: hm(x.t), isNow: day.key === 'today' && x.t <= p.nowMs && p.nowMs < x.t + 900000, isPast: x.t + 900000 <= p.nowMs };
         });
-        body += '<div class="pl-lbl">' + esc(S.planPrice) + '</div><div class="pl-pricechart">' + window.DtcChart.html(cs, false) + '</div>';
+        body += '<div class="pl-lbl">' + esc(S.planPrice) + '</div>' + withNow('<div class="pl-pricechart">' + window.DtcChart.html(cs, false) + '</div>');
       } else {
-        body += '<div class="pl-lbl">' + esc(S.planPrice) + ' <span class="ems-muted">' + esc(day.stats.min + ' ' + S.planTo + ' ' + day.stats.max) + '</span></div>' + planPriceSvg(day, p.nowMs) + legendFor('price');
+        body += '<div class="pl-lbl">' + esc(S.planPrice) + ' <span class="ems-muted">' + esc(day.stats.min + ' ' + S.planTo + ' ' + day.stats.max) + '</span></div>' + withNow(planPriceSvg(day, p.nowMs)) + legendFor('price');
       }
-      if (day.slots.some(function (s) { return s.pvKw !== null || (s.pvActualKw !== null && s.pvActualKw !== undefined); })) body += '<div class="pl-lbl">' + esc(S.planPv) + '</div>' + planPvSvg(day) + legendFor('pv');
+      if (day.slots.some(function (s) { return s.pvKw !== null || (s.pvActualKw !== null && s.pvActualKw !== undefined); })) body += '<div class="pl-lbl">' + esc(S.planPv) + '</div>' + withNow(planPvSvg(day)) + legendFor('pv');
+      var idle = []; // Verbraucher ohne Eintrag an diesem Tag: nur die Namen statt einer leeren Zeile mit Legende
       day.rows.forEach(function (row) {
+        if (row.kind === 'consumer' && !row.cells.some(function (c) { return planLaneColor(row, c.state); })) { idle.push(row.name); return; }
         var label;
         if (row.kind === 'battery') {
           var bc = state.cfg && state.cfg.battery && state.cfg.battery.control;
@@ -4843,12 +4875,13 @@
         else if (row.kind === 'charger') label = (row.carPlan ? S.planWallboxCar : S.planWallbox) + (test.charger ? ' - ' + S.planTest : '');
         else if (row.kind === 'job') label = (row.name || S.wallbox) + ' - ' + (row.preview ? S.pvPreviewLbl : S.pvJobWord);
         else label = row.name + (test.consumers && test.consumers.indexOf(row.id) >= 0 ? ' - ' + S.planTest : '');
-        body += '<div class="pl-lbl">' + esc(label) + '</div>' + planLaneSvg(row, day) + legendFor(row.kind, row);
+        body += '<div class="pl-lbl">' + esc(label) + '</div>' + withNow(planLaneSvg(row, day)) + legendFor(row.kind, row);
         var batNote = row.kind === 'battery' && day.key === 'today' ? (state.cfg.battery.reserveMode === 'fixed' ? bridgeText(false) : scheduleText()) : '';
         if (batNote) body += '<p class="ems-why" style="margin:4px 0 0">' + esc(batNote) + '</p>';
       });
       body += axisHtml('');
       body += '</div>';
+      if (idle.length) body += '<p class="ems-why">' + esc(fill(S.planIdle, { names: idle.join(', ') })) + '</p>';
     }
     var cards = '';
     if (hasPrices) {

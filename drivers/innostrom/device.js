@@ -301,6 +301,8 @@ class InnostromDevice extends Homey.Device {
     const credentialsChanged = ['token', 'environment'].some((k) => changedKeys.includes(k));
     this._applySettings(newSettings);
     if (this.priceStore) this.priceStore.field = this._priceField;
+    // Andere Preisart: der letzte Preis ist nicht vergleichbar, sonst löst «fällt unter» allein durch das Umstellen aus
+    if (changedKeys.includes('price_field')) this._previousDisplayPrice = null;
 
     if (changedKeys.some((k) => k === 'show_costs' || k === 'show_feedin' || k === 'show_battery')) {
       await this._syncOptionalCapabilities(newSettings);
@@ -813,15 +815,17 @@ class InnostromDevice extends Homey.Device {
     }
     if (!shouldAlarm) this._noTomorrowAlarmDate = null;
 
+    // Auslöser mit derselben Preisart wie die Bedingungen («Preis für Flows»: Gesamt, nur Energie oder nur Netz)
+    const flowPrice = this._toDisplay(this.priceStore.value(cur));
     const rank = this.getCapabilityValue('price_rank_today');
-    if (total !== null && total !== this._previousDisplayPrice) {
-      this._triggerPriceChanged.trigger(this, { price: total, level: level || 'normal', rank: rank ?? 0 }, {})
+    if (flowPrice !== null && flowPrice !== this._previousDisplayPrice) {
+      this._triggerPriceChanged.trigger(this, { price: flowPrice, level: level || 'normal', rank: rank ?? 0 }, {})
         .catch((err) => this.error('Trigger price_changed fehlgeschlagen:', err));
 
-      const state = { price: total, previousPrice: this._previousDisplayPrice };
-      this._triggerPriceBelow.trigger(this, { price: total }, state).catch((err) => this.error('Trigger price_below fehlgeschlagen:', err));
-      this._triggerPriceAbove.trigger(this, { price: total }, state).catch((err) => this.error('Trigger price_above fehlgeschlagen:', err));
-      this._previousDisplayPrice = total;
+      const state = { price: flowPrice, previousPrice: this._previousDisplayPrice };
+      this._triggerPriceBelow.trigger(this, { price: flowPrice }, state).catch((err) => this.error('Trigger price_below fehlgeschlagen:', err));
+      this._triggerPriceAbove.trigger(this, { price: flowPrice }, state).catch((err) => this.error('Trigger price_above fehlgeschlagen:', err));
+      this._previousDisplayPrice = flowPrice;
     }
   }
 

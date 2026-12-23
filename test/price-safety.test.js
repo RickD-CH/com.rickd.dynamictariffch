@@ -238,3 +238,42 @@ test('Backup-Vorschau rechnet die Vergütung wie der Reiter Kosten', () => {
   assert.equal(read({ ref_periods }), t.summary('2026-12-10', '2026-12-10', ref_periods).netCostDyn);
   assert.equal(read({ ref_periods, feed_in_mode: 'api' }), 0);
 });
+
+test('«Preis für Flows»: Auslöser und Bedingung rechnen mit derselben Preisart (Befund 23.12.: Auslöser immer mit dem Gesamtpreis)', async () => {
+  const total = [0.3, 0.18, 0.3, 0.3];
+  const energy = [0.12, 0.12, 0.05, 0.12];
+  for (const [field, expected] of [['integrated', [30, 18, 30]], ['electricity', [12, 5, 12]]]) {
+    const { dev, fired } = makeDevice();
+    const below = [];
+    dev._triggerPriceBelow = { trigger: async (d, tokens, state) => { below.push([tokens.price, state.previousPrice, state.price]); } };
+    fill(dev.priceStore, 12, 13, () => 0.3);
+    dev.priceStore.upsert(total.map((t, i) => ({
+      start: at(12, 10, i * 15), end: at(12, 10, i * 15 + 15), integrated: t, electricity: energy[i], dso: t - energy[i],
+    })));
+    dev.priceStore.field = field;
+    for (let i = 0; i < 4; i++) {
+      await dev._updateCapabilities(at(12, 10, i * 15)); // eslint-disable-line no-await-in-loop
+    }
+    assert.deepEqual(fired.changed.map((t) => t.price), expected, field);
+    assert.deepEqual(below.map((b) => b[2]), expected, field);
+  }
+});
+
+test('«Preis für Flows» umgestellt: kein «fällt unter» allein durch das Umstellen', async () => {
+  const { dev } = makeDevice();
+  const states = [];
+  dev._triggerPriceBelow = { trigger: async (d, tokens, state) => { states.push(state); } };
+  const now = Math.floor(Date.now() / SLOT_MS) * SLOT_MS;
+  dev.priceStore.upsert([-1, 0, 1].map((i) => ({
+    start: new Date(now + i * SLOT_MS), end: new Date(now + (i + 1) * SLOT_MS), integrated: 0.3, electricity: 0.1, dso: 0.2,
+  })));
+  dev._readVat = () => 0;
+  dev.getStoreValue = () => null;
+  dev.getData = () => ({ id: 'CH1' });
+  await dev.onSettings({ newSettings: { token: 'x', price_field: 'integrated' }, changedKeys: [] });
+  await dev.onSettings({ newSettings: { token: 'x', price_field: 'electricity' }, changedKeys: ['price_field'] });
+  assert.deepEqual(states, [{ price: 30, previousPrice: null }, { price: 10, previousPrice: null }]);
+  // Die Bedingung sieht denselben Preis wie der Auslöser
+  assert.equal(dev.conditionPriceBelow({ price: 10.01 }), true);
+  assert.equal(dev.conditionPriceBelow({ price: 10 }), false);
+});

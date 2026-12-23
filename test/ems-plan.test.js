@@ -337,3 +337,25 @@ test('PlanView: geplante Ladezeiten des E-Autos stehen in der Wallbox-Zeile (ges
   assert.equal(planned.length, 2);
   assert.ok(planned.every((c) => c.state === 'instant_ev'));
 });
+
+test('Anzeige: Verbraucher ohne Eintrag an diesem Tag stehen nur als Name da, die Jetzt-Linie liegt nur auf Grafiken', async () => {
+  const p = {
+    ...plan({
+      hasBattery: true, chargerEnabled: true, consumers: [{ id: 'dry', name: 'Entfeuchter' }, { id: 'bike', name: 'eBike' }], reserveHours: 6,
+      log: [{ t: day0 + 10 * 3600000, c: 'idle', k: { dry: 1, bike: 0 } }],
+    }),
+    active: true, dryRun: {},
+  };
+  const env = await startUi(p);
+  const html = env.els.get('ems-view-plan').innerHTML;
+  assert.match(html, /<div class="pl-lbl">Entfeuchter<\/div>/, 'lief heute: eigene Zeile');
+  assert.doesNotMatch(html, /<div class="pl-lbl">eBike<\/div>/);
+  assert.match(html, /Nichts geschaltet oder geplant: eBike</);
+  // Jede Linie steckt in einer Grafik (pl-g), keine liegt über dem ganzen Block
+  const lines = (html.match(/class="pl-now"/g) || []).length;
+  assert.ok(lines > 0);
+  assert.equal(lines, (html.match(/class="pl-g"/g) || []).length);
+  assert.doesNotMatch(html, /class="pl-w"><div class="pl-now"/);
+  env.handlers['ems-view-plan:click']({ target: { getAttribute: (n) => (n === 'data-ems-planday' ? 'tomorrow' : null), parentNode: null } });
+  assert.match(env.els.get('ems-view-plan').innerHTML, /Nichts geschaltet oder geplant: Entfeuchter, eBike</);
+});

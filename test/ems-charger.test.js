@@ -86,6 +86,8 @@ test('Batterie unter Hartstopp ohne Überlauf: Lader wird gestoppt', () => {
   st.currentAmps = 10; st.currentPhases = 3;
   const r = run(st, baseCharger, env({ battery: { soc: 40, powerW: -300 }, gridW: 200, pvW: 500 }), t0);
   assert.equal(r.mode, 'battery_priority');
+  assert.match(r.text, /^Auto lädt mit Sonne ab \d+ % \(jetzt 40 %\)$/);
+  assert.match(require('../lib/ems/reasons').translate(r.text, 'en'), /^car charges from the sun from \d+ % \(now 40 %\)$/); // eslint-disable-line global-require
   assert.ok(r.commands.some((c) => c.type === 'stop'));
 });
 

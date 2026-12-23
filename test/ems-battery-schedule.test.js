@@ -124,7 +124,7 @@ test('Anzeige: Spitzenstunden «automatisch (Fahrplan)» als Standard mit Vorsch
   const html = u.els.get('ems-view-devices').innerHTML;
   assert.match(html, /<option value="auto" selected>automatisch \(Fahrplan\)<\/option>/);
   assert.doesNotMatch(html, /id="ems-bp-reserve"|id="ems-bp-solar"|id="ems-bp-bridge"/, 'feste Felder versteckt');
-  assert.match(html, /Fahrplan: lädt 2\.5 kWh um 04:00 bis 04:45 \(Schnitt 11\.9 Rp\.\), gibt 6\.1 kWh in die teuersten Viertelstunden ab \(Schnitt 38\.2 Rp\.\)\. Nutzen ca\. 2\.03 CHF\./);
+  assert.match(html, /Fahrplan: lädt 2\.5 kWh von 04:00 bis 04:45 \(Schnitt 11\.9 Rp\.\), gibt 6\.1 kWh in die teuersten Viertelstunden ab \(Schnitt 38\.2 Rp\.\)\. Nutzen ca\. 2\.03 CHF\./);
   u.el('ems-bp-mode').value = 'fixed';
   assert.equal(u.ctx.window.EmsUi._collect().ems.battery.reserveMode, 'fixed');
 });
@@ -472,4 +472,24 @@ test('Fahrplan: ein winziger Rest beim Nachladen streicht nicht die ganze Entlad
     });
     assert.ok(r.discharge[r.index] > 0.01, `${new Date(t).toISOString()}: laufende Viertelstunde wird entladen (${r.discharge[r.index].toFixed(3)} kWh)`);
   }
+});
+
+test('Anzeige: Fahrplan nennt jeden Ladeblock einzeln und sagt «morgen» (Befund 23.12.: «um 02:45 bis 12:00» für zwei Blöcke)', async () => {
+  const { addLocalDays, startOfLocalDay, localParts } = require('../lib/time'); // eslint-disable-line global-require
+  const today = startOfLocalDay(new Date(), 'Europe/Zurich');
+  const tomorrow = addLocalDays(today, 1, 'Europe/Zurich').getTime() + 12 * 3600000; // Mittag: keine Zeitumstellung dazwischen
+  const block = (from, n) => Array.from({ length: n }, (_, i) => ({ start: from + i * Q, end: from + (i + 1) * Q, price: 15 }));
+  const text = async (chargeSlots) => {
+    const last = chargeSlots[chargeSlots.length - 1];
+    const schedule = {
+      chargeKwh: 13.8, chargeFrom: chargeSlots[0].start, chargeTo: last.end, chargeAvg: 17.1, dischargeKwh: 11.2, dischargeAvg: 37.7, valueChf: 1.9,
+    };
+    const u = await ui({}, { current: { soc: 10, mine: { mode: 'hold', reason: 'x', schedule, chargeSlots } } });
+    return u.els.get('ems-view-devices').innerHTML;
+  };
+  assert.match(await text([...block(tomorrow, 10), ...block(tomorrow + 5 * 3600000, 2)]), /lädt 13\.8 kWh morgen von 12:00 bis 14:30 und von 17:00 bis 17:30 \(Schnitt/);
+  const noon = today.getTime() + 12 * 3600000;
+  const h = localParts(new Date(noon), 'Europe/Zurich').hour; // am Tag der Zeitumstellung 11 oder 13
+  assert.match(await text(block(noon, 4)), new RegExp(`lädt 13\\.8 kWh von ${h}:00 bis ${h + 1}:00 \\(`), 'nur heute: ohne Tag');
+  assert.match(await text([...block(noon, 4), ...block(tomorrow, 4)]), new RegExp(`kWh heute von ${h}:00 bis ${h + 1}:00 und morgen von 12:00 bis 13:00 \\(`));
 });

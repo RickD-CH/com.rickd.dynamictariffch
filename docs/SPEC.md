@@ -51,7 +51,7 @@ dagegen, mehrere Messpunkte als mehrere Geräte zu führen.
 | `metering_code` | text | – | Messpunktnummer |
 | `token` | password | – | Bearer-Token |
 | `environment` | dropdown | `production` | `production` / `test` |
-| `price_field` | dropdown | `integrated` | Wonach Flows bewerten: Gesamt / nur Energie / nur Netz inkl. Abgaben |
+| `price_field` | dropdown | `integrated` | Wonach Flows bewerten (Auslöser, Bedingungen und Aktionen): Gesamt / nur Energie / nur Netz inkl. Abgaben |
 | `vat_percent` | number | `8.1` | MWST, die auf die angezeigten Preise addiert wird (0 = exkl.) |
 | `fallback_price` | number | leer | Einheitstarif (CHF/kWh), gilt, wenn keine Daten da sind |
 | `level_thresholds` | – | – | optional: Grenzen für günstig/teuer (Default ±10 % / ±25 % vom Tagesmittel) |
