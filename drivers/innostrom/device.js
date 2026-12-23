@@ -343,7 +343,19 @@ class InnostromDevice extends Homey.Device {
     }
     // Nach abgelehnten Zugangsdaten (Tagesabruf gestoppt) und neuen Zugangsdaten bzw. Reparatur: Tagesabruf wieder planen
     if (!this._dailyTimer) this._scheduleDailyFetch();
+    await this._announceTomorrow(); // auch nach einem Neustart am Abend oder «Preise jetzt neu laden»
     await this._updateCapabilities(new Date());
+  }
+
+  /** Auslöser «Preise für morgen sind da», einmal je Tag. @returns {Promise<boolean>} true, wenn der Folgetag vollständig ist */
+  async _announceTomorrow(tomorrow = addLocalDays(new Date(), 1, this.tz)) {
+    if (!this.priceStore.hasFullDay(tomorrow, { ratio: TOMORROW_COVERAGE_RATIO })) return false;
+    const key = localDateKey(tomorrow, this.tz);
+    if (this._tomorrowAnnouncedFor !== key) {
+      this._tomorrowAnnouncedFor = key;
+      await this._fireTomorrowAvailable(tomorrow);
+    }
+    return true;
   }
 
   async _runDailyFetch() {
@@ -367,13 +379,8 @@ class InnostromDevice extends Homey.Device {
       return;
     }
 
-    if (this.priceStore.hasFullDay(tomorrow, { ratio: TOMORROW_COVERAGE_RATIO })) {
+    if (await this._announceTomorrow(tomorrow)) {
       this.log('Tagesabruf: Folgetag vollständig');
-      const tomorrowKey = localDateKey(tomorrow, this.tz);
-      if (this._tomorrowAnnouncedFor !== tomorrowKey) {
-        this._tomorrowAnnouncedFor = tomorrowKey;
-        await this._fireTomorrowAvailable(tomorrow);
-      }
       this._scheduleDailyFetch();
     } else if (shouldRetryTomorrow(new Date(), this.tz)) {
       this.log('Tagesabruf: Folgetag fehlt noch, neuer Versuch in 15 Min.');
@@ -389,7 +396,13 @@ class InnostromDevice extends Homey.Device {
   /** Fetches [from, to), stores the slots and persists. Throws InnostromError on failure. */
   async _fetchRange(from, to) {
     if (!this.client) throw new InnostromError('Anmeldung beim Netzbetreiber nicht verfügbar (env.json fehlt, Homey.env)', 'AUTH');
-    const { slots } = await this.client.getPrices({ from, to, tariffType: 'all' });
+    this._fetching = (this._fetching || 0) + 1;
+    let slots;
+    try {
+      ({ slots } = await this.client.getPrices({ from, to, tariffType: 'all' }));
+    } finally {
+      this._fetching -= 1;
+    }
     this.priceStore.upsert(slots);
     this.priceStore.prune(startOfLocalDay(addLocalDays(new Date(), -1, this.tz), this.tz));
     await this.setStoreValue('slots', this.priceStore.toJSON());
@@ -662,7 +675,10 @@ class InnostromDevice extends Homey.Device {
         lastAttempt: s.lastFetchAttempt || null,
         failures: s.failures || 0,
         lastError: s.lastError || null,
-        nextPlanned: s.nextPlanned && s.nextPlanned > nowMs ? s.nextPlanned : null,
+        // Fehlt der Folgetag am Abend ohne geplante Wiederholung, holt ihn der nächste Viertelstunden-Takt (_ensureTomorrow)
+        nextPlanned: !tomorrowFull && !this._retryTimer && this.getAvailable() && shouldRetryTomorrow(new Date(Math.ceil((nowMs + 1) / SLOT_MS) * SLOT_MS), this.tz)
+          ? Math.ceil((nowMs + 1) / SLOT_MS) * SLOT_MS
+          : (s.nextPlanned && s.nextPlanned > nowMs ? s.nextPlanned : null),
         todaySlots: slotsOf(today, tomorrow),
         todayExpected: expected(today, tomorrow),
         tomorrowSlots: slotsOf(tomorrow, dayAfter),
@@ -681,13 +697,26 @@ class InnostromDevice extends Homey.Device {
   /**
    * Called when the settings page asks for the summary: if there is no price for right now
    * (fresh install, failed fetch), reload in the background. Throttled to every 5 minutes.
+   * @returns {boolean} true, wenn ein Abruf gestartet wurde
    */
   ensureFresh() {
     const now = Date.now();
-    if (this.priceStore.at(new Date(now))) return;
-    if (this._lastAutoFetch && now - this._lastAutoFetch < 5 * 60 * 1000) return;
+    if (this.priceStore.at(new Date(now))) return false;
+    if (this._lastAutoFetch && now - this._lastAutoFetch < 5 * 60 * 1000) return false;
     this._lastAutoFetch = now;
     this._initialFetch().catch((err) => this.error('Automatischer Abruf fehlgeschlagen:', err));
+    return true;
+  }
+
+  /**
+   * Fehlen am Abend die Preise für morgen und ist keine Wiederholung geplant (Störung länger als die Wiederholungen, App-Start nach 17:05),
+   * im Viertelstunden-Takt weiter abrufen. Höchstens ein Abruf je Viertelstunde, nur im Zeitfenster von shouldRetryTomorrow.
+   */
+  _ensureTomorrow(now) {
+    if (this._retryTimer || this._fetching > 0 || !shouldRetryTomorrow(now, this.tz)) return false;
+    if (this.priceStore.hasFullDay(addLocalDays(now, 1, this.tz), { ratio: TOMORROW_COVERAGE_RATIO })) return false;
+    this._runDailyFetch().catch((err) => this.error('Abruf für morgen fehlgeschlagen:', err));
+    return true;
   }
 
   // ---------------------------------------------------------------------
@@ -723,7 +752,8 @@ class InnostromDevice extends Homey.Device {
   async _onTick() {
     const now = new Date();
     // Für jetzt fehlt der Preis (Ausfall, verpasster Abruf): nachladen, ausser es läuft schon eine Wiederholung
-    if (this.getAvailable() && !this._retryTimer) this.ensureFresh();
+    // Sonst fehlen am Abend vielleicht die Preise für morgen: ebenfalls weiter nachladen
+    if (this.getAvailable() && !this._retryTimer && !this.ensureFresh()) this._ensureTomorrow(now);
     await this._syncOptionalCapabilities();
     await this._updateCapabilities(now);
     await this._checkCheapestBlockStarts(now);

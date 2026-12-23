@@ -322,7 +322,14 @@
       "dhwSetpoint": "Warmwasser: Der Soll steht bei __actual__ °C statt __expected__ °C und liess sich nicht zurückstellen. Bitte an der Wärmepumpe prüfen.",
       "batteryFollowCharge": "Batterie: Der Ladebefehl zeigt keine Wirkung (Ladestand und Leistung ändern sich nicht). Mögliche Ursachen: Fernsteuerung beim Hersteller, Leistungsgrenze des Geräts oder unterbrochene Verbindung. Bitte Batterie und Flow prüfen.",
       "batteryFollowLock": "Batterie: Die Batterie entlädt trotz gesendeter Entladesperre. Mögliche Ursachen: Fernsteuerung beim Hersteller, Leistungsgrenze des Geräts oder unterbrochene Verbindung. Bitte Batterie und Flow prüfen.",
-      "refs": "Energiemanagement: __n__ Verweis(e) auf gelöschte Geräte oder Flows. Bitte in den App-Einstellungen unter Einrichten → EMS prüfen."
+      "refs": "Energiemanagement: __n__ Verweis(e) auf gelöschte Geräte oder Flows. Bitte in den App-Einstellungen unter Einrichten → EMS prüfen.",
+      "releaseFailed": "Energiemanagement: Freigabe nicht gelungen für __names__. Der letzte Befehl gilt vielleicht noch. Bitte Gerät und Flow prüfen.",
+      "area": {
+        "battery": "Batterie",
+        "charger": "Wallbox",
+        "dhw": "Warmwasser",
+        "sgready": "SG-Ready"
+      }
     }
   },
   "pair": {

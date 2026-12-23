@@ -1173,7 +1173,7 @@ Noch offen: Aufnahme in die Datensicherung.
 - Ein Ziel für «Heute» mit vergangener Zeit wird abgelehnt.
 - «Ziel erreicht» löst nach einem kurz nicht lesbaren Ladestand nicht erneut aus. Die Warnung «Wallbox lädt nicht» kommt je Einstecken nur einmal.
 
-- **Netzzähler nicht verfügbar (18.12.2026):** Homey behält bei einem ausgefallenen Gerät den letzten Wert (auf der echten Anlage geprüft). Ist der Netzzähler (auch als Hausverbrauch oder Phasenströme) nicht verfügbar, zählt er als «nicht lesbar»: Status «Netzzähler nicht lesbar», nach 60 Sekunden Mindeststrom, nach 5 Minuten Stopp. Andere Geräte (PV, Batterie, Wallbox) werden nicht so behandelt.
+- **Netzzähler nicht verfügbar (18.12.2026):** Homey behält bei einem ausgefallenen Gerät den letzten Wert (auf der echten Anlage geprüft). Ist der Netzzähler (auch als Hausverbrauch oder Phasenströme) nicht verfügbar, zählt er als «nicht lesbar»: Status «Netzzähler nicht lesbar», nach 60 Sekunden Mindeststrom, nach 5 Minuten Stopp. PV, Batterie und Wallbox: siehe «Ausgefallene Geräte» weiter unten (seit 0.9.3).
 
 ## Korrekturen aus der Prüfung nach 0.9.2 (23.12.2026)
 
@@ -1200,3 +1200,14 @@ Tests: `test/ems-review-0-9-3.test.js`.
 - «Kein Auto angesteckt»: mehr Wörter, Gross- und Kleinschreibung, Leerzeichen und Bindestriche egal (`chargerConnected` in `Inputs.js`). Unbekannte Wörter gelten als angesteckt.
 - Einstellungen → Wallbox → Erweitert: «Einphasig angeschlossen an» (Phase 1 bis 3), nur sichtbar, wenn die Wallbox einphasig laden kann.
 - Offen: Zähler, die pro Phase nur Watt statt Ampere liefern, sind im Schutz nicht wählbar.
+
+## Ausgefallene Geräte und gescheiterte Freigabe (0.9.3, 23.12.2026)
+
+Tests: `test/ems-away-release.test.js`.
+
+**Ausgefallene Geräte.** Es zählt nur, was Homey als «nicht verfügbar» meldet (`available === false`). Das Alter eines Werts zählt nicht: viele Geräte melden nur Änderungen und schweigen stundenlang, obwohl sie in Ordnung sind. Die Werte sind dann unbekannt (`Inputs.chargerInputs`, `Inputs.battery`), die Ausnahmen stehen in `EmsRunner._settleAway`:
+- **PV:** Liegt die Prognose für jetzt unter 0.1 kW (ohne Prognose: letzter Wert unter 50 W), schläft der Wechselrichter: 0 W. Sonst ist der Wert unbekannt (`pvMissing`), die Zeit zählt in PV- und Plan-Genauigkeit als Lücke (über 60 Minuten zählt der Tag nicht) und die Franken-Auswertung überspringt sie.
+- **Batterie:** Modus wie bei fehlendem Ladestand (höchstens 30 Minuten der letzte, dann «Normal»). Für Wallbox und Verbraucher gilt der letzte Ladestand 30 Minuten weiter, danach ist er unbekannt. Die Leistung ist sofort unbekannt, aus der Batterie wird nichts beansprucht. Meldung «Batterie nicht lesbar» nach 2 Minuten.
+- **Wallbox:** keine Befehle, auch kein geplantes Laden oder «Sofort laden». Ein laufendes Laden bleibt 30 Minuten unberührt, danach greift der Notfallschutz (`failSafe`: nach 60 s Mindeststrom, nach 5 min Stopp). Der Hausanschluss-Schutz rechnet mit der letzten Leistung weiter und drosselt oder stoppt bei Überlast trotzdem. Fällt auch der Netzzähler aus, gilt der Notfallschutz sofort. Energie, die während des Ausfalls geladen wird, zählt nur bis 6 Minuten mit.
+
+**Gescheiterte Freigabe.** Scheitert ein Befehl beim Freigeben (EMS aus, Testmodus, «Befehle senden» aus), folgen neue Versuche 1, 5 und 15 Minuten nach dem Fehlschlag (`EmsController._retryRelease`), auch bei ausgeschaltetem EMS. Danach kommen einmal eine Timeline-Meldung und der Auslöser «Ein Fehler ist aufgetreten» mit dem Bereich. Offene Freigaben stehen in `ems.releasePending` (mit der Konfiguration vor dem Wechsel); ein Neustart beginnt die Reihe neu. Wird der Bereich wieder gesteuert, entfällt die Freigabe. Als gescheitert gilt nur, was Homey der App meldet (Fehler, Zeitüberschreitung). Ob der Flow das Gerät wirklich umgestellt hat, sieht die App hier nicht.

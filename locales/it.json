@@ -322,7 +322,14 @@
       "dhwSetpoint": "Acqua calda: il setpoint è a __actual__ °C invece di __expected__ °C e non è stato possibile ripristinarlo. Controlla la pompa di calore.",
       "batteryFollowCharge": "Batteria: il comando di carica non ha effetto (stato di carica e potenza non cambiano). Cause possibili: controllo remoto presso il produttore, limite di potenza del dispositivo o connessione interrotta. Controlla la batteria e il Flow.",
       "batteryFollowLock": "Batteria: la batteria si scarica nonostante il blocco di scarica inviato. Cause possibili: controllo remoto presso il produttore, limite di potenza del dispositivo o connessione interrotta. Controlla la batteria e il Flow.",
-      "refs": "Gestione dell’energia: __n__ riferimento/i a dispositivi o Flow eliminati. Controlla le impostazioni dell’app in Configura → EMS."
+      "refs": "Gestione dell’energia: __n__ riferimento/i a dispositivi o Flow eliminati. Controlla le impostazioni dell’app in Configura → EMS.",
+      "releaseFailed": "Gestione dell’energia: rilascio non riuscito per __names__. L’ultimo comando potrebbe essere ancora attivo. Controlla il dispositivo e il Flow.",
+      "area": {
+        "battery": "batteria",
+        "charger": "wallbox",
+        "dhw": "acqua calda",
+        "sgready": "SG-Ready"
+      }
     }
   },
   "pair": {
