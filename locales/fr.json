@@ -248,6 +248,7 @@
       "fuse": {
         "over": "limite dépassée",
         "shed": "{name} coupé",
+        "shed_fail": "{name} ne peut pas être coupé",
         "throttle": "Wallbox bridée à {a} A",
         "throttle_end": "Wallbox plus bridée",
         "release": "libéré"

@@ -248,6 +248,7 @@
       "fuse": {
         "over": "limit exceeded",
         "shed": "{name} switched off",
+        "shed_fail": "{name} cannot be switched off",
         "throttle": "EV charger throttled to {a} A",
         "throttle_end": "EV charger no longer throttled",
         "release": "released"

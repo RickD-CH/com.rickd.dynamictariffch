@@ -327,7 +327,7 @@ Das Formular schlägt Abfahrt und Ziel aus der Wochenvorlage des gewählten Tags
 - Einrichten → EMS → **Hausanschluss**: Sicherung (Standard 40 A), Reserve (90 % = Grenze 36 A pro Phase), Zähler mit
   Phasenströmen (Standard Netzzähler, `measure_current.phase1-3`), Wartezeit (10 s), Freigabe (5 min).
 - **Stufe 1, Drosseln** (`fuse.throttle`, Standard an): bei jedem Lauf bekommt die Wallbox höchstens den freien Strom der
-  knappsten Phase, die sie nutzt (Grenze minus Phasenstrom plus eigener Wallbox-Strom; einphasig Phase 1). Unter dem
+  knappsten Phase, die sie nutzt (Grenze minus Phasenstrom plus eigener Wallbox-Strom; einphasig die eingestellte Phase, `charger.onePhase`, Standard 1). Unter dem
   Mindeststrom Stopp. Gilt für die Wallbox-Steuerung des EMS (`applyFuseCap`, `chargerCapAmps`).
 - **Stufe 2, Abschalten**: liegt eine Phase länger als die Wartezeit über der Grenze, wird der nächste laufende Eintrag
   der Liste ausgeschaltet (Wallbox, Geräte mit onoff oder Thermostat-Modus «off», oder ein Flow), danach jeweils nach
@@ -853,7 +853,7 @@ Unter Einstellungen → Wallbox → «Anschluss der Wallbox» (erscheint, sobald
 |---|---|
 | Ladezustand lesen | `evcharger_charging_state` |
 | Ladeleistung lesen | `measure_power` |
-| Phasen lesen (optional, nur für die Umschaltung) | leer (1 = eine, 2 = drei Phasen) |
+| Phasen lesen (optional, nur für die Umschaltung) | leer (1 = eine, 2 oder 3 = drei Phasen) |
 
 Geschaltet wird nur über die Befehle (Auslöser `ems_command`), siehe oben.
 
@@ -1174,3 +1174,29 @@ Noch offen: Aufnahme in die Datensicherung.
 - «Ziel erreicht» löst nach einem kurz nicht lesbaren Ladestand nicht erneut aus. Die Warnung «Wallbox lädt nicht» kommt je Einstecken nur einmal.
 
 - **Netzzähler nicht verfügbar (18.12.2026):** Homey behält bei einem ausgefallenen Gerät den letzten Wert (auf der echten Anlage geprüft). Ist der Netzzähler (auch als Hausverbrauch oder Phasenströme) nicht verfügbar, zählt er als «nicht lesbar»: Status «Netzzähler nicht lesbar», nach 60 Sekunden Mindeststrom, nach 5 Minuten Stopp. Andere Geräte (PV, Batterie, Wallbox) werden nicht so behandelt.
+
+## Korrekturen aus der Prüfung nach 0.9.2 (23.12.2026)
+
+Tests: `test/ems-review-0-9-3.test.js`.
+
+**Hausanschluss-Schutz**
+- Läuft ein Gerät der Liste nach dem Befehl weiter, wird das Ausschalten alle 30 s wiederholt, solange die Überlast dauert (nur live). Zuerst kommen die Einträge an die Reihe, die noch keinen Befehl bekommen haben. Ein Flow ohne Rückmeldung wird nur nach einem Fehler wiederholt.
+- Scheitert der Befehl oder läuft das Gerät nach drei Befehlen (rund 90 s) noch, gilt es nicht als «aus»: Fehler «… lässt sich nicht ausschalten» (Status, Timeline, Auslöser «Problem»), im Protokoll ein Eintrag statt einer Zeile je Versuch. Steht das Gerät danach, kommt «ausgeschaltet» dazu.
+- Ein eigener Phasenzähler, der nicht verfügbar ist, zählt wie der Netzzähler als «nicht lesbar» und wird nach 5 Minuten gemeldet. Die zuletzt gerechnete Grenze der Wallbox gilt so lange weiter.
+- Ist zu wenig Strom für das Laden frei, geht ein Stopp raus, nicht einer je Lauf. Lädt die Wallbox trotzdem weiter, wird er alle 30 s wiederholt.
+
+**Hausbatterie**
+- Ist der Ladestand nicht lesbar, bleibt der letzte Modus höchstens 30 Minuten bestehen («SoC unbekannt - letzter Modus bleibt»), «Laden» nur in geplanten Viertelstunden. Nach einem Neustart gilt ein zuletzt gesendetes «Halten». Danach wie bisher «Normal», aber ohne dass dieses «Normal» die nächste Planung beeinflusst.
+- Speichern während eines Batterie-Laufs erzeugt keinen zweiten Timer mehr. Nach dem Ausschalten des EMS sendet auch ein noch laufender Durchgang keinen Batteriebefehl.
+
+**E-Auto**
+- Netzladen beginnt erst, wenn mehr als 2 Prozentpunkte zum Ziel fehlen (`TOP_UP_GAP_PCT`, wie `topUpGapPct` der Hausbatterie), Zustand `near` («Fast am Ziel»). Ein laufendes Netzladen geht bis zum Ziel. Ist der Plan auf getrennte Zeiten verteilt, kann das Auto dadurch bis 2 Prozentpunkte unter dem Ziel bleiben; der Auslöser «Das E-Auto hat sein Ziel erreicht» kommt dann nicht. Sofortladen und die Planung mit fester Energie sind nicht betroffen.
+- Ladebericht: Beim Abstecken zählt der mitgerechnete Ladestand, ausser das Auto hat inzwischen einen neuen gemeldet.
+- Ist der Ladestand der Hausbatterie nicht lesbar, steht bei der Wallbox «Batterie nicht lesbar» statt «0% < 70%».
+
+**Andere Geräte**
+- Läuft das Gerät noch? Nach dem Befehl zählt sein Schalter (onoff, sonst Thermostat-Modus), nicht die Leistung: Standby über 50 W ist kein Fehlschlag. Ohne Schalter zählt die Leistung. Mit eigenem Aus-Flow genügt auch, dass keine Leistung mehr fliesst.
+- Ladestand der Hausbatterie: Werte mit dem Bereich 0 bis 1 werden wie beim Auto zu Prozent. Gibt das Gerät keinen Bereich an, wird nichts umgerechnet.
+- «Kein Auto angesteckt»: mehr Wörter, Gross- und Kleinschreibung, Leerzeichen und Bindestriche egal (`chargerConnected` in `Inputs.js`). Unbekannte Wörter gelten als angesteckt.
+- Einstellungen → Wallbox → Erweitert: «Einphasig angeschlossen an» (Phase 1 bis 3), nur sichtbar, wenn die Wallbox einphasig laden kann.
+- Offen: Zähler, die pro Phase nur Watt statt Ampere liefern, sind im Schutz nicht wählbar.

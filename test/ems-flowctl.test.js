@@ -774,6 +774,23 @@ test('Kostenzähler ohne steuerbares Gerät (z. B. Wärmepumpe): die Symbol-Wahl
   assert.match(again.setup(), /ic-pick on" data-ems-icon="1:heatpump"/);
 });
 
+test('Wallbox-Zeile: die Phase beim einphasigen Laden erscheint nur, wenn die Wallbox einphasig laden kann, und wird gespeichert', async () => {
+  const three = await startUi({ charger: { id: 'lamp', enabled: true } });
+  three.click({ 'data-ems-open': 'row0' });
+  assert.doesNotMatch(three.setup(), /row0-onePhase/);
+  assert.equal(three.ctx.window.EmsUi._collect().ems.charger.onePhase, 1);
+  three.set('row0-phases', '1');
+  three.change({ 'data-ems-mode': '0' });
+  assert.match(three.setup(), /row0-onePhase/, 'erscheint sofort nach dem Umstellen');
+  for (const charger of [{ phases: 1, onePhase: 2 }, { phaseSwitch: true, onePhase: 2 }]) {
+    const ui = await startUi({ charger: { id: 'lamp', enabled: true, ...charger } });
+    ui.click({ 'data-ems-open': 'row0' });
+    assert.match(ui.setup(), /Einphasig angeschlossen an[\s\S]*<option value="2" selected>Phase 2<\/option>/);
+    ui.set('row0-onePhase', '3');
+    assert.equal(ui.ctx.window.EmsUi._collect().ems.charger.onePhase, 3);
+  }
+});
+
 test('Wallbox-Zeile: «Anschluss der Wallbox» steht über dem «Hausbatterie-Schutz»', async () => {
   const ui = await startUi({ charger: { id: 'lamp', enabled: true } });
   ui.click({ 'data-ems-open': 'row0' });

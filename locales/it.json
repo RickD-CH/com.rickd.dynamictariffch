@@ -248,6 +248,7 @@
       "fuse": {
         "over": "limite superato",
         "shed": "{name} spento",
+        "shed_fail": "{name} non si può spegnere",
         "throttle": "Wallbox limitata a {a} A",
         "throttle_end": "Wallbox non più limitata",
         "release": "rilasciato"

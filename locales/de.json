@@ -248,6 +248,7 @@
       "fuse": {
         "over": "Grenze überschritten",
         "shed": "{name} ausgeschaltet",
+        "shed_fail": "{name} lässt sich nicht ausschalten",
         "throttle": "Wallbox gedrosselt auf {a} A",
         "throttle_end": "Wallbox nicht mehr gedrosselt",
         "release": "freigegeben"
