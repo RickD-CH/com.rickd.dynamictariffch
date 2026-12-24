@@ -802,7 +802,7 @@ test('Wallbox-Zeile: «Beim Einstecken nicht von selbst laden» nur mit passende
   const ui = await startUi({ charger: { id: 'wb', enabled: true }, devices: box(['evcharger_charging', 'measure_power']) });
   assert.equal(ui.ctx.window.EmsUi._collect().ems.charger.plugLock, true, 'zugeklappt');
   ui.click({ 'data-ems-open': 'row0' });
-  assert.match(ui.setup(), /Beim Einstecken nicht von selbst laden/);
+  assert.match(ui.setup(), /Beim Einstecken nicht von selbst laden[\s\S]*Wirkt nur bei Wallboxen, die ohne Auto melden/);
   assert.equal(ui.ctx.window.EmsUi._collect().ems.charger.plugLock, true, 'Standard ein');
   ui.ctx.document.getElementById('row0-plugLock').checked = false;
   assert.equal(ui.ctx.window.EmsUi._collect().ems.charger.plugLock, false, 'ausgeschaltet bleibt aus');

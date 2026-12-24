@@ -1282,5 +1282,7 @@ Auto (13:31:33) blieb beim Einstecken (13:33:03) bestehen, es floss kein Strom.
 - Laufen Homey oder die App nicht, bleibt die Wallbox gesperrt. Beim Testgerät löst sich die Sperre beim nächsten Abstecken von selbst.
 - **An der echten Wallbox geprüft (24.12.2026):** Abgesteckt, um 14:12:16 gesperrt (vorher mindestens 40 s frei), Sperre hielt. Einstellung aus: um
   14:16:04 frei, die Wallbox steht danach auf «Laden erzwingen» statt «neutral». Wieder ein: 14:19:53 gesperrt, nach dem Einstecken 97 s lang 0 W.
-- Nur an einem Modell geprüft. Homey beschreibt `evcharger_charging` als «Wird aufgeladen»: Meldet eine Wallbox damit nur das laufende Laden, ist der
-  Wert ohne Auto false und die App sendet nichts.
+- Nur an einem Modell geprüft. Homey beschreibt `evcharger_charging` als «Wird aufgeladen». Im Quellcode von vier anderen Wallbox-Apps (gelesen am
+  24.12.2026) bedeutet der Wert «lädt gerade»: Ohne Auto ist er false und die App sendet nichts. Lädt so eine Wallbox beim Einstecken von selbst, stoppt
+  die normale Regelung sie kurz danach, sofern kein Laden vorgesehen ist. Der Hinweistext sagt das. Ein Stopp auf Verdacht wird bewusst nicht gesendet:
+  Was er ohne Auto bewirkt, ist je nach Modell ungeklärt.
