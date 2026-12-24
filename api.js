@@ -164,7 +164,7 @@ module.exports = {
   },
 
   async getEmsChargeLog({ homey }) {
-    return localized(homey, async () => ({ sessions: homey.app.ems.getChargeSessions() }));
+    return localized(homey, async () => ({ sessions: homey.app.ems.getChargeSessions(), carLog: homey.app.ems.getCarSocLog() }));
   },
 
   async getEmsPlan({ homey }) {

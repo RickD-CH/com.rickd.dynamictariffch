@@ -328,59 +328,42 @@ test('Batterie-Takt: Einstellung während eines Laufs gespeichert ergibt keinen 
 const days = Object.fromEntries(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((d) => [d, { on: true, time: '08:00', soc: 90 }]));
 const slots = Array.from({ length: 192 }, (_, k) => ({ start: day0 + k * Q, end: day0 + (k + 1) * Q, price: priceAt((k % 96) / 4) * 100 }));
 
-test('Auto: bis 2 Prozentpunkte unter dem Ziel beginnt kein Netzladen mehr, ein laufendes geht bis zum Ziel', () => {
-  const plan = (soc, over = {}) => carPlan({
-    schedule: { days }, nowMs: at(1), tz: TZ, soc, capacityKwh: 54, powerKw: 11, slots, ...over,
+test('Auto: Netzladen wird geplant, solange das Ziel nicht erreicht ist, auch wenn wenig fehlt', () => {
+  const plan = (soc) => carPlan({
+    schedule: { days }, nowMs: at(1), tz: TZ, soc, capacityKwh: 54, powerKw: 11, slots,
   });
-  assert.equal(plan(87.9).state, 'planned');
-  for (const soc of [88, 89.4]) {
+  for (const soc of [87.9, 88.4, 89.4]) {
     const r = plan(soc);
-    assert.deepEqual([r.state, r.wantOn, r.starts], ['near', false, []]);
-    assert.equal(translate(r.reason, 'en'), 'almost at the target (90 %): no grid charging');
+    assert.equal(r.state, 'planned', `${soc} %`);
+    assert.ok(r.starts.length >= 1);
   }
   assert.equal(plan(90).state, 'reached');
-  const now = plan(87).starts[0] + 60000;
-  assert.equal(plan(89, { nowMs: now, charging: true }).wantOn, true, 'läuft weiter');
-  assert.equal(plan(89, { nowMs: at(20), charging: true }).state, 'near', 'teure Zeit: für den Rest nicht später neu starten');
-  assert.equal(plan(null, { fallbackKwh: 0.5 }).state, 'planned', 'ohne Ladestand gilt die Energie');
-  assert.equal(plan(89, { schedule: { days, gridCharge: false } }).state, 'solar_only');
 });
 
-test('Auto: Fall vom 18.12. - nach erreichtem Ziel startet die Wallbox nicht für 0.2 kWh neu', async () => {
-  const { runner, calls, state } = setup({
-    charger: { id: 'c', live: true, maxAmps: 16, minAmps: 6 }, car: { deviceId: 'car', capacityKwh: 54, schedule: { days } },
-  }, { carSoc: 87, gridW: 300 });
-  const start = carPlan({
-    schedule: { days }, nowMs: at(0, 5), tz: TZ, soc: 87, capacityKwh: 54, powerKw: 11.04, slots,
-  }).starts[0];
-  await runner.tickCharger(start + 1000);
-  await runner.tickCharger(start + 16000);
-  assert.deepEqual(calls, ['start', 'set']);
-  state.i.chargerPowerW = 11040;
-  state.i.carSoc = 89;
-  await runner.tickCharger(start + 60000);
-  assert.equal(runner.carCurrent.wantOn, true, 'laufendes Laden endet nicht bei 88 %');
-  state.i.carSoc = 90;
-  await runner.tickCharger(start + 120000);
-  assert.equal(runner.carCurrent.state, 'reached');
-  state.i.chargerPowerW = 0;
-  calls.length = 0;
-  state.i.carSoc = 89.6; // die nächste Meldung liegt knapp darunter
-  for (let k = 0; k < 6; k++) await runner.tickCharger(start + 150000 + k * 15000);
-  assert.equal(runner.carCurrent.state, 'near');
-  assert.ok(!calls.includes('start') && !calls.includes('set'));
-});
-
-test('Auto: «Ziel erreicht» löst nicht erneut aus, wenn der Ladestand knapp unter dem Ziel pendelt', () => {
+test('Auto: «Ziel erreicht» löst einmal je Abfahrt und Ziel aus, nach dem Abstecken wieder', () => {
   let fired = 0;
   const self = Object.assign(Object.create(EmsController.prototype), {
     app: { error() {} }, homey: { i18n: { getLanguage: () => 'de' } }, emsDevice: { fireError() {}, fireCarTargetReached: () => { fired += 1; } }, _timeline() {}, runner: {},
   });
-  for (const state of ['planned', 'reached', 'near', 'reached']) {
-    self.runner = { carCurrent: { state, soc: 90, departure: { soc: 90 } } };
+  const step = (state, over = {}) => {
+    self.runner = {
+      carCurrent: {
+        state, soc: 90, departure: { at: 1, soc: 90 }, connected: true, ...over,
+      },
+    };
     self._fireEvents(1000);
-  }
-  assert.equal(fired, 1);
+  };
+  for (const state of ['planned', 'reached', 'planned', 'reached']) step(state);
+  assert.equal(fired, 1, 'pendeln knapp unter dem Ziel');
+  step('planned', { departure: { at: 1, soc: 95 } });
+  step('reached', { departure: { at: 1, soc: 95 } });
+  assert.equal(fired, 2, 'neues Ziel');
+  step('planned', { departure: { at: 1, soc: 95 }, connected: false });
+  step('reached', { departure: { at: 1, soc: 95 } });
+  assert.equal(fired, 3, 'unterwegs gewesen');
+  step('planned', { departure: { at: 2, soc: 95 } });
+  step('reached', { departure: { at: 2, soc: 95 } });
+  assert.equal(fired, 4, 'nächste Abfahrt');
 });
 
 test('Ladebericht: mitten im Laden abgesteckt zählt der gerechnete Ladestand; eine neue Meldung des Autos geht vor', async () => {

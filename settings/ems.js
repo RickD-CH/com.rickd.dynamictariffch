@@ -25,7 +25,7 @@
       carHoliday: 'Ferien: keine Ladeziele (Solar lädt weiter)', carHolidayOn: 'Ferien', carHolidayUntilShort: 'bis', carHolidayOpen: 'bis ausgeschaltet', carHolidayUntil: 'bis und mit (optional, leer = bis ausgeschaltet)', carGrid: 'Netz nachladen, wenn die Sonne bis zur Abfahrt nicht reicht', carGridHint: 'Ein: die App lädt in den günstigsten Viertelstunden bis zur Abfahrt. Aus: nur Solarstrom.',
       carGoals: 'E-AUTO LADEZIELE', carNoGoals: 'keine Ziele', carTo: 'auf', carSunOnly: 'nur Solarstrom', carGridPlan: 'Netzladen', carGridNone: 'Kein Netzladen nötig: Auto {soc} %, Ziel {target} %', carProvisional: 'vorläufig, es fehlen noch Preise bis zur Abfahrt',
       carCard: 'E-AUTO', carNext: 'Nächstes Ziel', carNone: 'kein Ziel geplant', carFromCal: 'Vorlage', carFromOverride: 'übersteuert',
-      carSt: { none: 'Kein Ziel', no_soc: 'Ladestand unbekannt', no_capacity: 'Batteriegrösse fehlt (Einrichten → E-Auto)', reached: 'Ziel erreicht', near: 'Fast am Ziel', solar_only: 'Nur Solarstrom', planned: 'Geplant', short: 'Reicht nicht ganz bis zur Abfahrt' },
+      carSt: { none: 'Kein Ziel', no_soc: 'Ladestand unbekannt', no_capacity: 'Batteriegrösse fehlt (Einrichten → E-Auto)', reached: 'Ziel erreicht', solar_only: 'Nur Solarstrom', planned: 'Geplant', short: 'Reicht nicht ganz bis zur Abfahrt' },
       carNotConnected: 'nicht angesteckt', carBadgeCharging: 'lädt', carBadgePlugged: 'angesteckt', carBadgeReached: 'Ziel erreicht', carOverride: 'Heute oder morgen anders (übersteuert die Vorlage)', carToday: 'Heute', carTomorrow: 'Morgen', carCharge: 'laden',
       carApply: 'Übernehmen', carClear: 'Vorlage gilt wieder', carSaved: 'Gespeichert', carPast: 'Diese Zeit ist heute schon vorbei. «Morgen» oder eine spätere Zeit wählen.',
       silent: 'Testmodus: nur simulieren', silentHint: 'Ein (Standard): es wird nichts geschaltet. Ausblick und Protokoll zeigen, was passieren würde. Erst ausschalten, wenn alles eingerichtet ist und der Plan passt; dann werden die Geräte mit eingeschaltetem Schalter wirklich gesteuert.', testNote: 'Testmodus: es wird nichts geschaltet', testChange: 'Ändern',
@@ -271,7 +271,7 @@
       carHoliday: 'Holiday: no charging targets (solar keeps charging)', carHolidayOn: 'Holiday', carHolidayUntilShort: 'until', carHolidayOpen: 'until switched off', carHolidayUntil: 'until and including (optional, empty = until switched off)', carGrid: 'Charge from the grid if the sun is not enough by departure', carGridHint: 'On: the app charges in the cheapest quarter-hours before departure. Off: solar only.',
       carGoals: 'EV CHARGING TARGETS', carNoGoals: 'no targets', carTo: 'to', carSunOnly: 'solar only', carGridPlan: 'Grid charging', carGridNone: 'No grid charging needed: car {soc} %, target {target} %', carProvisional: 'provisional, prices up to departure are still missing',
       carCard: 'EV', carNext: 'Next target', carNone: 'no target planned', carFromCal: 'template', carFromOverride: 'override',
-      carSt: { none: 'No target', no_soc: 'Charge level unknown', no_capacity: 'Battery size missing (Set up → EV)', reached: 'Target reached', near: 'Almost at the target', solar_only: 'Solar only', planned: 'Planned', short: 'Not quite enough before departure' },
+      carSt: { none: 'No target', no_soc: 'Charge level unknown', no_capacity: 'Battery size missing (Set up → EV)', reached: 'Target reached', solar_only: 'Solar only', planned: 'Planned', short: 'Not quite enough before departure' },
       carNotConnected: 'not plugged in', carBadgeCharging: 'charging', carBadgePlugged: 'plugged in', carBadgeReached: 'target reached', carOverride: 'Different today or tomorrow (overrides the template)', carToday: 'Today', carTomorrow: 'Tomorrow', carCharge: 'charge',
       carApply: 'Apply', carClear: 'Use the template again', carSaved: 'Saved', carPast: 'This time has already passed today. Choose “Tomorrow” or a later time.',
       silent: 'Test mode: simulate only', silentHint: 'On (default): nothing is switched. Outlook and log show what would happen. Switch off only once everything is set up and the plan looks right; then devices with their switch on are really controlled.', testNote: 'Test mode: nothing is switched', testChange: 'Change',
@@ -578,7 +578,6 @@
         no_soc: 'Niveau de charge inconnu',
         no_capacity: 'Capacité de la batterie manquante (Configurer → Voiture)',
         reached: 'Objectif atteint',
-        near: 'Presque à l’objectif',
         solar_only: 'Solaire uniquement',
         planned: 'Prévu',
         short: 'Pas tout à fait assez avant le départ',
@@ -1511,7 +1510,6 @@
         no_soc: 'Livello di carica sconosciuto',
         no_capacity: 'Capacità della batteria mancante (Configura → Auto)',
         reached: 'Obiettivo raggiunto',
-        near: 'Quasi all’obiettivo',
         solar_only: 'Solo solare',
         planned: 'Previsto',
         short: 'Non proprio abbastanza prima della partenza',
@@ -4289,7 +4287,7 @@
   /** Was als Nächstes passiert: Netzladen mit den einzelnen Zeiten, oder warum keines nötig ist. */
   function carNextText(car) {
     var st = (S.carSt && S.carSt[car.state]) || car.state;
-    if ((car.state === 'reached' || car.state === 'near') && !car.byEnergy && car.departure && car.soc !== null && car.soc !== undefined) {
+    if (car.state === 'reached' && !car.byEnergy && car.departure && car.soc !== null && car.soc !== undefined) {
       // «≈»: seit der letzten Meldung des Autos an der Wallbox gemessen und dazugerechnet
       return S.carGridNone.replace('{soc}', car.socEst ? '≈' + car.socEst : Math.round(car.soc)).replace('{target}', car.departure.soc);
     }

@@ -1190,7 +1190,7 @@ Tests: `test/ems-review-0-9-3.test.js`.
 - Speichern während eines Batterie-Laufs erzeugt keinen zweiten Timer mehr. Nach dem Ausschalten des EMS sendet auch ein noch laufender Durchgang keinen Batteriebefehl.
 
 **E-Auto**
-- Netzladen beginnt erst, wenn mehr als 2 Prozentpunkte zum Ziel fehlen (`TOP_UP_GAP_PCT`, wie `topUpGapPct` der Hausbatterie), Zustand `near` («Fast am Ziel»). Ein laufendes Netzladen geht bis zum Ziel. Ist der Plan auf getrennte Zeiten verteilt, kann das Auto dadurch bis 2 Prozentpunkte unter dem Ziel bleiben; der Auslöser «Das E-Auto hat sein Ziel erreicht» kommt dann nicht. Sofortladen und die Planung mit fester Energie sind nicht betroffen.
+- Die Regel «höchstens 2 Prozentpunkte: kein Netzladen» galt nur in 0.9.3. Sie war nicht mit Messungen belegt und ist seit 0.9.4 entfernt.
 - Ladebericht: Beim Abstecken zählt der mitgerechnete Ladestand, ausser das Auto hat inzwischen einen neuen gemeldet.
 - Ist der Ladestand der Hausbatterie nicht lesbar, steht bei der Wallbox «Batterie nicht lesbar» statt «0% < 70%».
 
@@ -1225,3 +1225,19 @@ verglichen wird erst beim Auswerten). Prüfung und Titel stehen in `settings/ref
 - Gespeicherte Zeiträume werden erst beim zweiten Klick entfernt.
 - Neueste zuoberst. Abgelaufene Zeiträume sind eingeklappt, die App löscht sie nie selbst: Die alten Tage (366) werden
   jedes Mal mit dem Tarif von damals verglichen. Ohne erfasste Tage steht dort «wird nicht mehr gebraucht».
+
+## Messprotokoll zum Ladestand des Autos (0.9.4, 24.12.2026)
+
+`lib/ems/CarSocLog.js`, Tests `test/ems-car-soc-log.test.js`. Reine Aufzeichnung, kein Entscheid hängt daran.
+
+**Warum:** Zwischen zwei Meldungen des Autos rechnet die App den Ladestand mit einem festen Anteil von 0.9 der Wallbox-Energie
+fort (`CAR_CHARGE_EFFICIENCY`). Dieser Wert ist nie gemessen worden. Drei Nächte zeigen (Auto mit 54 kWh, Ladestand gegen
+Zähler der Wallbox): 17.12. 71.0 → 90.1 % mit 11.9 kWh (87 %), 18.12. 79.8 → 90.0 % mit 7.1 kWh (77 %), 24.12. 86.6 → 89.7 %
+mit 2.5 kWh (68 %). Auch die Regel «höchstens 2 Prozentpunkte: kein Netzladen» (0.9.3)
+entstand ohne Messung und ist entfernt: Solange das Ziel nicht erreicht ist, wird Netzladen geplant. Belegt sind zwei kurze
+Neustarts am 18.12. (0.2 und 0.1 kWh); der Auslöser «Das E-Auto hat sein Ziel erreicht» kommt trotzdem nur einmal je Abfahrt
+und Ziel, nach dem Abstecken wieder.
+
+**Was:** je Meldung des Autos sowie bei Beginn und Ende der Ladeleistung der gemeldete Stand, der gerechnete Stand (bei einer
+Meldung der letzte davor), die gerechnete Energie und der Zählerstand der Wallbox. Abruf: `GET /ems/charge-log`, Feld `carLog`
+(die letzten 300 Einträge). Erst mit diesen Daten wird der Anteil von 0.9 neu entschieden.
