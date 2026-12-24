@@ -366,6 +366,13 @@
     .save-dirty, .btn.primary.save-dirty { background: #d98a1a !important; border-color: #d98a1a !important; color: #fff !important; }
     .unsaved { color: #b9770e; font-size: 12px; font-weight: 600; }
     .period { border: 1px solid var(--st-border); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: var(--st-bg); }
+    .period.new { border-color: #d98a1a; }
+    .period-title { font-weight: 600; margin-bottom: 12px; }
+    .period.past { padding: 10px 14px; }
+    .period.past > summary { cursor: pointer; font-size: 13px; }
+    .period.past[open] > summary { margin-bottom: 12px; }
+    .period.past .period-title { display: inline; margin: 0; }
+    .ref-warn { color: #b9770e; font-size: 13px; font-weight: 600; margin: 0 0 12px; }
     .period .form { grid-template-columns: minmax(0, 1fr) 180px; }
     .period input.money { min-width: 80px; text-align: right; }
     .inline { display: flex; gap: 8px; align-items: center; }
@@ -487,9 +494,10 @@
       <details class="card sec" id="card-ref">
         <summary><h2 id="h2-ref"></h2></summary>
         <p class="legend" id="p-ref-hint" style="margin-bottom:14px"></p>
+        <div class="row" style="margin-bottom:12px"><button class="btn" id="btn-ref-add"></button></div>
         <div id="ref-periods"></div>
+        <p class="ref-warn" id="ref-warn" hidden></p>
         <div class="row">
-          <button class="btn" id="btn-ref-add"></button>
           <button class="btn primary" id="btn-ref-save"></button>
           <span class="unsaved" id="ref-unsaved" hidden></span>
           <span class="ok" id="ref-saved" hidden></span>
@@ -659,6 +667,7 @@
   <script type="text/javascript" src="diag.js"></script>
   <script type="text/javascript" src="setupnav.js"></script>
   <script type="text/javascript" src="setup.js"></script>
+  <script type="text/javascript" src="refs.js"></script>
   <script type="text/javascript">
     var LANG = (function () {
       var m = /[?&]lang=(de|fr|it|en)/.exec(location.search);
@@ -1645,9 +1654,28 @@
     var refFormFilled = false;
     var setupAutoClosed = false;
     var refPeriods = [];
+    var refInfo = { firstDay: null, hadPeriods: false }; // für die Prüfung vor dem Speichern
+    var refWarned = null; // angezeigte Warnung; der zweite Klick auf «Speichern» bestätigt sie
 
     function newPeriod(from) {
       return { from: from || '', price: 0, ntPrice: 0, ntFrom: '', ntTo: '', ntWeekend: false, feedIn: 0, importLines: [], exportLines: [], linesExclVat: true, _calc: null };
+    }
+
+    function todayKey() { return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }); }
+
+    // Titel ohne Neuaufbau nachführen, damit das Datumsfeld beim Tippen den Fokus behält
+    function updateRefTitles() {
+      refPeriods.forEach(function (p, i) {
+        var el = $('ref-title-' + i);
+        if (!el) return;
+        el.textContent = window.RefPeriods.title(LANG, refPeriods, i, todayKey());
+        if (p._past) {
+          var unused = window.RefPeriods.isUnused(refPeriods, p, refInfo.firstDay, todayKey());
+          $('ref-prices-' + i).textContent = ' · ' + money(p.price) + ' / ' + money(p.feedIn) + ' Rp.' + (unused ? ' · ' + window.RefPeriods.unusedText(LANG) : '');
+          return;
+        }
+        el.parentNode.className = 'period' + (window.RefPeriods.isPending(refPeriods, p) ? ' new' : '');
+      });
     }
 
     function vatFactor() {
@@ -1696,7 +1724,11 @@
       }
       root.innerHTML = refPeriods.map(function (p, i) {
         var L = T.refLabels;
-        return '<div class="period"><div class="form">' +
+        // Abgelaufene Zeiträume bleiben (die alten Tage werden damit verglichen), aber eingeklappt
+        var open = p._past
+          ? '<details class="period past"' + (p._open ? ' open' : '') + '><summary data-act="toggle-past" data-i="' + i + '"><span class="period-title" id="ref-title-' + i + '"></span><span id="ref-prices-' + i + '"></span></summary>'
+          : '<div class="period"><div class="period-title" id="ref-title-' + i + '"></div>';
+        return open + '<div class="form">' +
           '<label>' + escapeHtml(L.from) + '</label><input type="date" data-i="' + i + '" data-f="from" value="' + escapeHtml(p.from) + '" />' +
           '<label>' + escapeHtml(L.price) + '</label><div class="inline"><input type="text" class="money" inputmode="decimal" data-i="' + i + '" data-f="price" value="' + money(p.price) + '" />' +
             '<button class="btn small" data-act="toggle-calc" data-i="' + i + '" data-which="import">' + escapeHtml(T.calc) + '</button></div>' +
@@ -1711,8 +1743,9 @@
           '<label>' + escapeHtml(L.ntTo) + '</label><input type="text" placeholder="07:00" data-i="' + i + '" data-f="ntTo" value="' + escapeHtml(p.ntTo) + '" />' +
           '<label>' + escapeHtml(L.ntWeekend) + '</label><input type="checkbox" data-i="' + i + '" data-f="ntWeekend"' + (p.ntWeekend ? ' checked' : '') + ' />' +
           '</div></details>' +
-          '<div class="row"><button class="btn small danger" data-act="remove-period" data-i="' + i + '">' + escapeHtml(T.refRemove) + '</button></div></div>';
+          '<div class="row"><button class="btn small danger" data-act="remove-period" data-i="' + i + '">' + escapeHtml(T.refRemove) + '</button></div>' + (p._past ? '</details>' : '</div>');
       }).join('');
+      updateRefTitles();
     }
 
     function renderRef(data) {
@@ -1724,13 +1757,16 @@
       if (!refFormFilled) {
         refFormFilled = true;
         setRefDirty(false);
+        refInfo = { firstDay: data.firstDay || null, hadPeriods: Boolean((data.refPeriods || []).length) };
         refPeriods = (data.refPeriods || []).map(function (p) {
           var c = JSON.parse(JSON.stringify(p));
           c._calc = null;
+          c._orig = p.from || '';
           c.importLines = c.importLines || [];
           c.exportLines = c.exportLines || [];
           return c;
         });
+        refPeriods = window.RefPeriods.arrange(refPeriods, todayKey());
         renderRefPeriods();
       }
       var names = (data.consumersTotal || []).map(function (c) { return c.name; });
@@ -1762,6 +1798,15 @@
       $('btn-ref-save').className = 'btn primary' + (dirty ? ' save-dirty' : '');
       $('ref-unsaved').textContent = window.SetupGuide.unsavedText(LANG);
       $('ref-unsaved').hidden = !dirty;
+      $('ref-error').hidden = true;
+      showRefWarning(null);
+    }
+
+    function showRefWarning(text) {
+      refWarned = text;
+      $('ref-warn').textContent = text || '';
+      $('ref-warn').hidden = !text;
+      $('btn-ref-save').textContent = text ? window.RefPeriods.anywayText(LANG) : T.save;
     }
 
     function onRefInput(e) {
@@ -1780,6 +1825,7 @@
         p[f] = v;
         if (isMoney && e.type === 'change') t.value = money(v); // nach dem Verlassen mit zwei Stellen
         if (f === 'linesExclVat') renderRefPeriods();
+        if (f === 'from') updateRefTitles();
       } else if (lf) {
         var which = t.getAttribute('data-which');
         var line = (which === 'export' ? p.exportLines : p.importLines)[Number(t.getAttribute('data-line'))];
@@ -1796,8 +1842,21 @@
       var act = t.getAttribute('data-act');
       var i = Number(t.getAttribute('data-i'));
       var p = refPeriods[i];
+      if (act === 'toggle-past') { // klappt der Browser selbst auf; nur für den nächsten Neuaufbau merken
+        if (p) p._open = !p._open;
+        return;
+      }
       var which = t.getAttribute('data-which');
-      if (act === 'remove-period') refPeriods.splice(i, 1);
+      if (act === 'remove-period') {
+        // Gespeicherte Zeiträume erst beim zweiten Klick entfernen
+        if (p && p._orig !== undefined && !t.getAttribute('data-armed')) {
+          t.setAttribute('data-armed', '1');
+          t.textContent = T.confirm;
+          setTimeout(function () { t.removeAttribute('data-armed'); t.textContent = T.refRemove; }, 4000);
+          return;
+        }
+        refPeriods.splice(i, 1);
+      }
       else if (!p) return;
       else if (act === 'toggle-calc') p._calc = p._calc === which ? null : which;
       else if (act === 'add-line') (which === 'export' ? p.exportLines : p.importLines).push({ name: '', value: 0 });
@@ -2257,7 +2316,7 @@
       $('ref-periods').addEventListener('change', onRefInput);
       $('ref-periods').addEventListener('click', onRefClick);
       $('btn-ref-add').addEventListener('click', function () {
-        var last = refPeriods.length ? refPeriods[refPeriods.length - 1] : null;
+        var last = refPeriods.length ? refPeriods[0] : null;
         var p = newPeriod('');
         if (last) {
           p.price = last.price; p.feedIn = last.feedIn;
@@ -2266,7 +2325,7 @@
           p.exportLines = JSON.parse(JSON.stringify(last.exportLines || []));
           p.linesExclVat = last.linesExclVat;
         }
-        refPeriods.push(p);
+        refPeriods.unshift(p); // Neueste zuoberst
         setRefDirty(true);
         renderRefPeriods();
       });
@@ -2285,9 +2344,23 @@
           err.hidden = false;
           return;
         }
+        var found = window.RefPeriods.check(LANG, refPeriods, { today: todayKey(), firstDay: refInfo.firstDay, hadPeriods: refInfo.hadPeriods });
+        if (found && found.error) {
+          showRefWarning(null);
+          err.textContent = found.error;
+          err.hidden = false;
+          return;
+        }
+        if (found && found.warn !== refWarned) {
+          showRefWarning(found.warn);
+          return;
+        }
         var body = { periods: refPeriods.map(function (p) {
           var c = JSON.parse(JSON.stringify(p));
           delete c._calc;
+          delete c._orig;
+          delete c._past;
+          delete c._open;
           return c;
         }) };
         apiCall('PUT', '/cost/config', body).then(function () {

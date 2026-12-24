@@ -1406,6 +1406,7 @@ class InnostromDevice extends Homey.Device {
     const t = this.costTracker;
     return {
       refPeriods: this.homey.settings.get('ref_periods') || [],
+      firstDay: t.firstDay(),
       today: t.summary(today, today, ref),
       week: t.summary(weekStart, today, ref),
       month: t.summary(monthStart, today, ref),

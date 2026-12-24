@@ -1211,3 +1211,17 @@ Tests: `test/ems-away-release.test.js`.
 - **Wallbox:** keine Befehle, auch kein geplantes Laden oder «Sofort laden». Ein laufendes Laden bleibt 30 Minuten unberührt, danach greift der Notfallschutz (`failSafe`: nach 60 s Mindeststrom, nach 5 min Stopp). Der Hausanschluss-Schutz rechnet mit der letzten Leistung weiter und drosselt oder stoppt bei Überlast trotzdem. Fällt auch der Netzzähler aus, gilt der Notfallschutz sofort. Energie, die während des Ausfalls geladen wird, zählt nur bis 6 Minuten mit.
 
 **Gescheiterte Freigabe.** Scheitert ein Befehl beim Freigeben (EMS aus, Testmodus, «Befehle senden» aus), folgen neue Versuche 1, 5 und 15 Minuten nach dem Fehlschlag (`EmsController._retryRelease`), auch bei ausgeschaltetem EMS. Danach kommen einmal eine Timeline-Meldung und der Auslöser «Ein Fehler ist aufgetreten» mit dem Bereich. Offene Freigaben stehen in `ems.releasePending` (mit der Konfiguration vor dem Wechsel); ein Neustart beginnt die Reihe neu. Wird der Bereich wieder gesteuert, entfällt die Freigabe. Als gescheitert gilt nur, was Homey der App meldet (Fehler, Zeitüberschreitung). Ob der Flow das Gerät wirklich umgestellt hat, sieht die App hier nicht.
+
+## Referenztarif: Schutz beim Eintragen (0.9.4, 24.12.2026)
+
+Anlass: Beim Eintragen des Tarifs 2027 wurde das Datum des Zeitraums 2026 überschrieben statt «Zeitraum hinzufügen»
+benutzt. Die App speicherte das ohne Hinweis, der Vergleich war für alle Tage leer (die Zählerwerte bleiben erhalten,
+verglichen wird erst beim Auswerten). Prüfung und Titel stehen in `settings/refs.js` (reine Funktionen):
+
+- Titel je Zeitraum («1.1.2026 bis 31.12.2026 · gilt heute»), neue Zeiträume ohne Datum sind farbig umrandet.
+- Fehler: neuer Zeitraum ohne Datum neben anderen, zwei Zeiträume ohne Datum, doppeltes Datum.
+- Warnung mit zweitem Klick («Trotzdem speichern»): Tage zwischen dem ersten erfassten Tag und heute ohne Tarif, oder
+  ein laufender Zeitraum, dessen Datum nach hinten geschoben wurde (der Tarif davor gälte still weiter).
+- Gespeicherte Zeiträume werden erst beim zweiten Klick entfernt.
+- Neueste zuoberst. Abgelaufene Zeiträume sind eingeklappt, die App löscht sie nie selbst: Die alten Tage (366) werden
+  jedes Mal mit dem Tarif von damals verglichen. Ohne erfasste Tage steht dort «wird nicht mehr gebraucht».
