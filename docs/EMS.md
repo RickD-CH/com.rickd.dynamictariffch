@@ -339,7 +339,7 @@ Das Formular schlägt Abfahrt und Ziel aus der Wochenvorlage des gewählten Tags
 - **Live**: eigener Schalter «Schutz live», der Testmodus hat Vorrang. Ohne live wird nur protokolliert.
   Eine Wallbox, die das EMS nicht steuert, wird live direkt gestoppt (wie im bisherigen Flow).
 - Auslöser **«Der Hausanschluss ist überlastet»** (`ems_fuse_overload`: Strom, Phase, Aktion, live) bei Überschreiten,
-  Drosseln und Abschalten. Heute zeigt eine Zeile (höchste Phase, Grenze, Drosselung, Ausgeschaltetes), das Protokoll
+  Drosseln wegen Überlast und Abschalten (seit 0.9.4 nicht mehr bei vorbeugendem Drosseln unter der Grenze). Heute zeigt eine Zeile (höchste Phase, Grenze, Drosselung, Ausgeschaltetes), das Protokoll
   die Ereignisse.
 - Übergang: solange der Schutz nicht live ist, bleibt der eigene Flow «Hausanschluss 40A ...» der Schutz. Beim
   Live-Schalten die entsprechenden Zweige im Flow ausschalten.
@@ -1241,3 +1241,24 @@ und Ziel, nach dem Abstecken wieder.
 **Was:** je Meldung des Autos sowie bei Beginn und Ende der Ladeleistung der gemeldete Stand, der gerechnete Stand (bei einer
 Meldung der letzte davor), die gerechnete Energie und der Zählerstand der Wallbox. Abruf: `GET /ems/charge-log`, Feld `carLog`
 (die letzten 300 Einträge). Erst mit diesen Daten wird der Anteil von 0.9 neu entschieden.
+
+## Fehlalarm beim Anlaufen der Wallbox (0.9.4, 24.12.2026)
+
+Gemessen am 24.12.: 11:38:35 Phasen 29.7 / 24.5 / 32.5 A (davor 15.1 / 9.9 / 18.0 A), 11:38:41 meldete die Wallbox erst 4506 W. Daraus
+rechnete der Schutz 10 A frei, drosselte und meldete «überlastet», 18 s später galten wieder 16 A. Dasselbe um 11:30:24 (26.2 A, 2591 W,
+13 A). Keine Phase lag über der Grenze von 36 A (Höchstwert 34.1 A).
+
+- `settleCap` in `lib/ems/planner/fuse.js`: Liegt keine Phase über der Grenze, drosselt ein tieferer Wert ein laufendes Laden erst, wenn
+  er 10 s lang besteht (der Lauf kommt beim Laden alle 15 s). Bis dahin bleibt der befohlene Strom, erhöht wird er nicht.
+- Bei gemessener Überlast (eine Phase über der Grenze) und vor dem Start gilt der Wert sofort.
+- Tests: `test/ems-fuse-ramp.test.js`.
+
+## Netzladen des Autos ohne Preise von morgen (0.9.4, 24.12.2026)
+
+Fehlen die Preise bis zur Abfahrt, setzt `withEstimates` in `carSchedule.js` für die unbekannte Zeit die Preise von 24 Stunden davor ein.
+Mit den echten Preisen wird neu geplant. Fehlt einer davon (neu eingerichtet), gilt die alte Regel (höchstens 10 % über der günstigsten bekannten
+Viertelstunde). Reichen die Preise 12 Stunden oder mehr nicht bis zur Abfahrt, wird weiter anteilig geplant.
+
+Nachgerechnet mit echten Preisen (12 Nächte bis 24.12., 20 kWh mit 11 kW, ab 11 Uhr angesteckt): 14.3 → 13.6 Rp./kWh. «Immer warten» ergibt
+dasselbe, wäre aber teurer, sobald der Mittag günstiger ist als die Nacht (erfundene Gegenprobe: 24.4 statt 13.4 Rp./kWh). Daten aus Sommer
+und Frühling fehlen. Tests: `test/ems-car-estimate.test.js` mit `test/fixtures/prices-2026-12-24.json`.
