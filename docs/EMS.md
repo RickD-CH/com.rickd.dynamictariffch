@@ -1265,7 +1265,7 @@ und Frühling fehlen. Tests: `test/ems-car-estimate.test.js` mit `test/fixtures/
 
 ## Wallbox ohne Auto sperren (0.9.4, 24.12.2026)
 
-Einstellung `charger.plugLock` («Beim Einstecken nicht von selbst laden», Standard aus), `lib/ems/planner/plugLock.js`, Tests
+Einstellung `charger.plugLock` («Beim Einstecken nicht von selbst laden», Standard ein, greift nur mit «Befehle senden»), `lib/ems/planner/plugLock.js`, Tests
 `test/ems-plug-lock.test.js`.
 
 **Gemessen an einer Wallbox im Grundmodus:** Nach einem Stopp ist sie gesperrt. 30 s nach dem Abstecken hebt sie die Sperre selbst auf
@@ -1277,4 +1277,10 @@ Auto (13:31:33) blieb beim Einstecken (13:33:03) bestehen, es floss kein Strom.
 - Ohne `evcharger_charging` erscheint die Einstellung nicht.
 - Einstellung aus, EMS aus, Testmodus oder «Befehle senden» aus: Die eigene Sperre (`plugLock` im Speicher) wird mit «Laden starten» aufgehoben,
   solange kein Auto angesteckt ist.
-- Risiko, steht auch im Hinweistext: Laufen Homey oder die App nicht, lädt das Auto gar nicht.
+- **Warum Standard ein:** Einen Selbststart stoppt die App ohnehin (ohne Überschuss sofort), danach ist die Wallbox genauso gesperrt. Die Sperre schafft
+  also kein neues Ausfallrisiko, sie verhindert nur die Sekunden Laden mit voller Leistung.
+- Laufen Homey oder die App nicht, bleibt die Wallbox gesperrt. Beim Testgerät löst sich die Sperre beim nächsten Abstecken von selbst.
+- **An der echten Wallbox geprüft (24.12.2026):** Abgesteckt, um 14:12:16 gesperrt (vorher mindestens 40 s frei), Sperre hielt. Einstellung aus: um
+  14:16:04 frei, die Wallbox steht danach auf «Laden erzwingen» statt «neutral». Wieder ein: 14:19:53 gesperrt, nach dem Einstecken 97 s lang 0 W.
+- Nur an einem Modell geprüft. Homey beschreibt `evcharger_charging` als «Wird aufgeladen»: Meldet eine Wallbox damit nur das laufende Laden, ist der
+  Wert ohne Auto false und die App sendet nichts.

@@ -84,7 +84,7 @@ test('Ablauf wie gemessen: 30 s nach dem Abstecken gibt sich die Wallbox frei, d
   assert.doesNotMatch(x.runner.chargerCurrent.mine.reason, /gesperrt/);
 });
 
-test('Ausgeschaltet (Standard), nicht live oder ohne Meldung der Wallbox: kein Befehl', async () => {
+test('Ausgeschaltet, nicht live oder ohne Meldung der Wallbox: kein Befehl', async () => {
   for (const o of [{ plugLock: false }, { live: false }, {}]) {
     const x = make(o);
     x.box.connected = false;
@@ -92,7 +92,8 @@ test('Ausgeschaltet (Standard), nicht live oder ohne Meldung der Wallbox: kein B
     await x.ticks(0, 300);
     assert.deepEqual(x.calls, []);
   }
-  assert.equal(normalizeConfig({}).charger.plugLock, false);
+  // Standard ein, auch für bestehende Konfigurationen ohne den Wert; ausgeschaltet bleibt aus
+  assert.deepEqual([undefined, true, false].map((v) => normalizeConfig({ charger: { plugLock: v } }).charger.plugLock), [true, true, false]);
 });
 
 test('Ohne Wirkung: höchstens drei Versuche je Abstecken, dann eine Meldung; nach dem nächsten Auto beginnt es neu', async () => {
