@@ -791,6 +791,23 @@ test('Wallbox-Zeile: die Phase beim einphasigen Laden erscheint nur, wenn die Wa
   }
 });
 
+test('Wallbox-Zeile: «Beim Einstecken nicht von selbst laden» nur mit passender Wallbox, wird gespeichert', async () => {
+  const box = (caps) => [{
+    id: 'wb', name: 'Wallbox', cls: 'evcharger', caps,
+  }];
+  const without = await startUi({ charger: { id: 'wb', enabled: true, plugLock: true }, devices: box(['target_power', 'measure_power']) });
+  assert.equal(without.ctx.window.EmsUi._collect().ems.charger.plugLock, true, 'der gespeicherte Wert geht nicht verloren');
+  without.click({ 'data-ems-open': 'row0' });
+  assert.doesNotMatch(without.setup(), /row0-plugLock/);
+  const ui = await startUi({ charger: { id: 'wb', enabled: true }, devices: box(['evcharger_charging', 'measure_power']) });
+  assert.equal(ui.ctx.window.EmsUi._collect().ems.charger.plugLock, false, 'zugeklappt');
+  ui.click({ 'data-ems-open': 'row0' });
+  assert.match(ui.setup(), /Beim Einstecken nicht von selbst laden/);
+  assert.equal(ui.ctx.window.EmsUi._collect().ems.charger.plugLock, false, 'Standard aus');
+  ui.ctx.document.getElementById('row0-plugLock').checked = true;
+  assert.equal(ui.ctx.window.EmsUi._collect().ems.charger.plugLock, true);
+});
+
 test('Wallbox-Zeile: «Anschluss der Wallbox» steht über dem «Hausbatterie-Schutz»', async () => {
   const ui = await startUi({ charger: { id: 'lamp', enabled: true } });
   ui.click({ 'data-ems-open': 'row0' });

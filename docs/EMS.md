@@ -1262,3 +1262,19 @@ Viertelstunde). Reichen die Preise 12 Stunden oder mehr nicht bis zur Abfahrt, w
 Nachgerechnet mit echten Preisen (12 Nächte bis 24.12., 20 kWh mit 11 kW, ab 11 Uhr angesteckt): 14.3 → 13.6 Rp./kWh. «Immer warten» ergibt
 dasselbe, wäre aber teurer, sobald der Mittag günstiger ist als die Nacht (erfundene Gegenprobe: 24.4 statt 13.4 Rp./kWh). Daten aus Sommer
 und Frühling fehlen. Tests: `test/ems-car-estimate.test.js` mit `test/fixtures/prices-2026-12-24.json`.
+
+## Wallbox ohne Auto sperren (0.9.4, 24.12.2026)
+
+Einstellung `charger.plugLock` («Beim Einstecken nicht von selbst laden», Standard aus), `lib/ems/planner/plugLock.js`, Tests
+`test/ems-plug-lock.test.js`.
+
+**Gemessen an einer Wallbox im Grundmodus:** Nach einem Stopp ist sie gesperrt. 30 s nach dem Abstecken hebt sie die Sperre selbst auf
+und lädt das nächste eingesteckte Auto sofort: 24.12. ca. 12:07:45 mit 9.9 kW, bis die App um 12:08:02 stoppte (0.04 kWh). Ein Stopp ohne
+Auto (13:31:33) blieb beim Einstecken (13:33:03) bestehen, es floss kein Strom.
+
+- Kein Auto angesteckt, `evcharger_charging` = true und keine Leistung: Befehl «Laden stoppen». Höchstens drei Versuche je Abstecken im Abstand von
+  60 s, danach Warnung. Nicht bei «Sofort laden» und nicht, wenn die Wallbox ihren Zustand nicht meldet.
+- Ohne `evcharger_charging` erscheint die Einstellung nicht.
+- Einstellung aus, EMS aus, Testmodus oder «Befehle senden» aus: Die eigene Sperre (`plugLock` im Speicher) wird mit «Laden starten» aufgehoben,
+  solange kein Auto angesteckt ist.
+- Risiko, steht auch im Hinweistext: Laufen Homey oder die App nicht, lädt das Auto gar nicht.
