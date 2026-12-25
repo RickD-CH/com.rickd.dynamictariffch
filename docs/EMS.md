@@ -1242,6 +1242,24 @@ und Ziel, nach dem Abstecken wieder.
 Meldung der letzte davor), die gerechnete Energie und der Zählerstand der Wallbox. Abruf: `GET /ems/charge-log`, Feld `carLog`
 (die letzten 300 Einträge). Erst mit diesen Daten wird der Anteil von 0.9 neu entschieden.
 
+## Netzladen des Autos ohne Unterbrüche (0.9.4, 25.12.2026)
+
+`carPlan` (`lib/ems/planner/carSchedule.js`), `EmsRunner._carTarget`, Tests `test/ems-car-quarter.test.js` (echte Preise der Nacht).
+
+**Befund:** In der Nacht auf den 25.12. startete das Laden viermal (03:30, 03:33, 03:45, 04:15) statt einmal. Zwei Gründe:
+- Sobald der Rest in eine Viertelstunde passte, fiel die laufende, etwas teurere aus dem Plan.
+- Die Ladezeit wurde mit der Energie im Auto gerechnet statt mit der an der Wallbox. Um 04:00 fehlte darum noch etwas.
+
+**Regel:**
+- Eine begonnene Viertelstunde läuft zu Ende (`runningQ`), höchstens bis zum Ziel. Der Rest wird ab der nächsten Viertelstunde geplant, abzüglich
+  dessen, was die laufende noch liefert. Ausgesteckt, andere Abfahrt oder anderes Ziel: neu geplant. Der Merker wird nicht gespeichert.
+- Ladezeit = benötigte Energie / 0.9 / Ladeleistung (`CAR_CHARGE_EFFICIENCY`). Die angezeigten kWh bleiben die des Autos. Die feste Energiemenge
+  ohne Ladestand ist an der Wallbox gemessen, dort kommt kein Verlust dazu.
+
+**Nachgespielt** (dieselbe Nacht, Meldung alle 3 bis 10 Minuten): vorher 3 bis 5 Starts, jetzt 1, wenn mindestens 87 % der Energie ankommen, sonst 2.
+Der zweite Start bleibt, wenn mehr verloren geht als angenommen: Die App hält das Ziel für erreicht, die nächste Meldung liegt darunter.
+Meldet das Auto nur alle 27 Minuten, sind es bis zu 3 Starts, bei 68 % Ankunft bis zu 4. Gemessen am 25.12.: 84.3 → 90.0 % mit 3.94 kWh (78 %).
+
 ## Fehlalarm beim Anlaufen der Wallbox (0.9.4, 24.12.2026)
 
 Gemessen am 24.12.: 11:38:35 Phasen 29.7 / 24.5 / 32.5 A (davor 15.1 / 9.9 / 18.0 A), 11:38:41 meldete die Wallbox erst 4506 W. Daraus
