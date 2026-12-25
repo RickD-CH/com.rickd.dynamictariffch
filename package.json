@@ -1,6 +1,6 @@
 {
   "name": "com.rickd.dynamictariffch",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "description": "Homey app: Swiss dynamic electricity tariffs via the Innostrom API (AEW Classic Dynamic and others)",
   "main": "app.js",
   "private": true,

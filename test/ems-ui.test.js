@@ -731,3 +731,106 @@ test('Heute: beim Einschalten des Energiemanagements erscheinen Testmodus-Zeile 
   assert.match(env.els.get('ems-testnote-overview').innerHTML, /Testmodus: es wird nichts geschaltet/);
   assert.match(main(env), /PROTOKOLL/);
 });
+
+test('Aufteilung: hält die Prognose-Sperre das Auto zurück, steht das da statt «bekommt … %», in allen Sprachen', async () => {
+  const share = { socLow: 70, socHigh: 80, pctLow: 20, pctHigh: 80 };
+  const open = async (shareInfo, lang) => {
+    const env = await start(scenario({ cfg: { ...fullCfg, share }, meters: fullMeters, shadow: { shareInfo } }), lang);
+    click(env, 'ems-view-devices', { 'data-ems-open': 'row0' });
+    const m = setup(env).match(/id="ems-share-live"[\s\S]*?id="ems-share-bonusnow"/);
+    return { box: m ? m[0] : '', head: main(env) };
+  };
+  const held = await open({ pct: 68, soc: 78, shift: 0, held: true }, 'de');
+  assert.match(held.box, /Batterie 78 % → das Auto wartet noch.*Ab 80 % bekommt es seinen Anteil trotzdem/);
+  assert.doesNotMatch(held.box, /das Auto bekommt/);
+  assert.match(held.head, /Solaranteil Auto 0 %/);
+  const free = await open({ pct: 80, soc: 85, shift: 0, held: false }, 'de');
+  assert.match(free.box, /das Auto bekommt 80 % des Solarstroms/);
+  assert.match(free.head, /Solaranteil Auto 80 %/);
+  for (const [lang, re] of [['en', /still waiting.*From 80 %/], ['fr', /attend encore.*Dès 80 %/], ['it', /attende ancora.*Dal 80 %/]]) {
+    assert.match((await open({ pct: 68, soc: 78, shift: 0, held: true }, lang)).box, re);
+  }
+});
+
+// ---------------------------------------------------------------- Funde vom 25.12.2026
+
+test('Einstellungen: «keines» und ein gelöschtes Datum werden gespeichert, ein leeres Zahlenfeld behält den Wert', async () => {
+  const more = [{ id: 'wp', name: 'WP', cls: 'heatpump', caps: ['measure_temperature', 'onoff'] }, { id: 'gs', name: 'GS', cls: 'dishwasher', caps: ['onoff', 'remote', 'door'] }];
+  devices.push(...more);
+  try {
+    const env = await start(scenario({
+      cfg: {
+        dhw: { enabled: true, priceFrom: '2027-01-01', sensorId: 'wp', tempCapability: 'measure_temperature' },
+        consumers: [
+          { id: 'dry', name: 'Entfeuchter', mode: 'surplus', minSurplusW: 1000, humidity: { enabled: true, sensorId: 'hs' } },
+          { id: 'gs', name: 'GS', mode: 'program', program: { startCapability: 'onoff', startValue: 'true', remoteCapability: 'remote', remoteOkValue: 'on', doorCapability: 'door', doorOkValue: 'closed' } },
+        ],
+      },
+    }));
+    for (const k of ['row1', 'row2', 'dhw']) click(env, 'ems-view-devices', { 'data-ems-open': k });
+    // Felder wie im Browser füllen: Auswahllisten haben options, ein Datum hat type
+    const html = setup(env);
+    for (const m of html.matchAll(/<(input|select)\b[^>]*\bid="([^"]+)"[^>]*>/g)) {
+      const el = env.el(m[2]);
+      const at = m.index + m[0].length;
+      if (m[1] === 'select') {
+        el.options = [1];
+        el.value = (/<option value="([^"]*)"[^>]*selected/.exec(html.slice(at, html.indexOf('</select>', at))) || [0, ''])[1];
+      } else {
+        for (const a of ['type', 'min', 'max', 'value']) el[a] = (new RegExp(`\\b${a}="([^"]*)"`).exec(m[0]) || [0, ''])[1];
+        el.checked = /\schecked\b/.test(m[0]);
+      }
+    }
+    const now = () => env.ctx.window.EmsUi._collect().ems;
+    assert.equal(now().dhw.priceFrom, '2027-01-01');
+    assert.equal(now().consumers[0].humidity.sensorId, 'hs');
+    for (const id of ['row1-humSensor', 'row2-pgRemoteCap', 'row2-pgDoorCap', 'ems-dhw-pricefrom', 'ems-dhw-sensor-dev', 'row1-minSurplusW']) env.el(id).value = '';
+    const e = now();
+    assert.equal(e.consumers[0].humidity.sensorId, '');
+    assert.equal(e.consumers[1].program.remoteCapability, '');
+    assert.equal(e.consumers[1].program.doorCapability, '');
+    assert.equal(e.dhw.priceFrom, '');
+    assert.equal(e.dhw.sensorId, '');
+    assert.equal(e.consumers[0].minSurplusW, 1000, 'eine leere Zahl ist keine Angabe');
+    // Zahlen ausserhalb der Grenzen
+    env.el('row1-minSurplusW').value = '99999';
+    env.el('ems-dhw-startdelay').value = '15';
+    assert.equal(now().consumers[0].minSurplusW, 20000);
+    assert.equal(now().dhw.startDelayMin, 10);
+  } finally {
+    devices.splice(devices.length - more.length, more.length);
+  }
+});
+
+test('Einstellungen: ein gewähltes Gerät, das gerade fehlt, bleibt gewählt', async () => {
+  const sc = scenario({ cfg: { consumers: [{ id: 'weg', name: 'Alt', mode: 'surplus' }] } });
+  sc['GET /ems/devices'] = { devices: [] };
+  const env = await start(sc);
+  click(env, 'ems-view-devices', { 'data-ems-open': 'row1' });
+  assert.match(setup(env), /id="row1-dev"[^>]*>.*?<option value="weg" selected>/);
+});
+
+test('Aufteilung: Sonnenrest, Pause und vertauschte Grenzen stehen da, ohne offene Platzhalter', async () => {
+  const box = async (shareInfo, share, lang = 'de') => {
+    const env = await start(scenario({ cfg: { ...fullCfg, share: { socLow: 50, socHigh: 80, pctLow: 0, pctHigh: 100 } }, meters: fullMeters, shadow: { shareInfo } }), lang);
+    if (share) Object.assign(env.ctx.window.EmsUi._state.cfg.share, share);
+    click(env, 'ems-view-devices', { 'data-ems-open': 'row0' });
+    return setup(env).match(/id="ems-share-live"[\s\S]*?id="ems-share-bonusnow"/)[0];
+  };
+  assert.match(await box({ soc: 45, pct: 0, shift: 0, rest: true }), /bekommt nur, was die Batterie nicht aufnehmen kann/);
+  assert.match(await box({ soc: 81, pct: 100, shift: 0, held: true, pauseMin: 7 }), /macht noch 7 min Pause/);
+  assert.match(await box({ soc: 81, pct: 100, shift: 0 }, { socLow: 80, socHigh: 40 }), /Gerechnet wird mit 80 und 81 %/);
+  assert.doesNotMatch(await box({ soc: 81, pct: 100, shift: 0 }), /Gerechnet wird/);
+  for (const lang of ['en', 'fr', 'it']) {
+    for (const i of [{ rest: true }, { held: true, pauseMin: 7 }]) assert.doesNotMatch(await box({ soc: 81, pct: 100, shift: 0, ...i }, { socLow: 80, socHigh: 40 }, lang), /\{\w+\}|undefined/);
+  }
+});
+
+test('Notstrom-Reserve: ohne live geschaltete Batteriesteuerung steht da, dass sie nichts bewirkt', async () => {
+  const at = async (control) => main(await start(scenario({ cfg: { ...fullCfg, silent: false, battery: { deviceId: 'bat', backupReserve: { active: true, soc: 50 }, control } } })));
+  assert.match(await at({ enabled: false }), /Ein, aber ohne Wirkung/);
+  assert.match(await at({ enabled: true, live: false }), /Ein, aber ohne Wirkung/);
+  const live = await at({ enabled: true, live: true });
+  assert.doesNotMatch(live, /ohne Wirkung/);
+  assert.match(live, /hält mind\. 50 %/);
+});

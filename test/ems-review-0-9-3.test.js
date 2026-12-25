@@ -172,7 +172,10 @@ test('Schutz: kein freier Strom beim Sofortladen sendet nur einen Stopp, danach 
   assert.deepEqual(calls, ['stop', 'stop', 'stop']);
   calls.length = 0;
   state.i.chargerPowerW = 0; state.i.phaseA = [5, 5, 5];
-  await runner.tickCharger(at(20, 0, 420));
+  for (let s = 420; s <= 700; s += 15) await runner.tickCharger(at(20, 0, s));
+  assert.deepEqual(calls, [], 'erst wenn 5 Minuten lang genug Strom frei ist');
+  assert.match(runner.chargerCurrent.mine.reason, /Hausanschluss: wartet, bis genug Strom frei ist/);
+  for (let s = 715; s <= 745; s += 15) await runner.tickCharger(at(20, 0, s));
   assert.deepEqual(calls, ['start', 'set']);
 });
 

@@ -1,6 +1,6 @@
 {
   "id": "com.rickd.dynamictariffch",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "compatibility": ">=12.5.0",
   "sdk": 3,
   "runtime": "nodejs",

@@ -80,21 +80,25 @@ test('Prognose-Sperre adaptiv: Schwelle ist die Lücke zur vollen Batterie, ohne
   assert.equal(forecastGate({ mode: 'off', remainingKwh: 0, hasBattery: true }).blocked, false);
 });
 
-test('Prognose-Sperre bei der Wallbox: hält einen Start zurück, stoppt aber ein laufendes Laden nicht', () => {
+test('Prognose-Sperre bei der Wallbox: hält einen Start zurück, ohne Aufteilung stoppt sie ein laufendes Laden nicht', () => {
   const share = { socLow: 50, socHigh: 80, pctLow: 0, pctHigh: 100, minSoc: 0 };
   const charger = {
     id: 'c1', connected: true, powerW: 0, rawPowerW: 0, maxAmps: 16, minAmps: 6, phases: 3, phaseSwitch: true, stepHoldMs: 30000, stepDownHoldMs: 30000, batFullTopUp: true, batFullOnPct: 97, batFullOffPct: 93,
   };
   const env = (gate) => ({
-    gridW: -6000, pvW: 8000, houseW: 1500, battery: { soc: 90, powerW: 0 }, hasBattery: true, share, chargeNow: false, forecastGateBlocks: gate, gridImportLimitKw: 0,
+    gridW: -6000, pvW: 8000, houseW: 1500, battery: { soc: 79, powerW: 0 }, hasBattery: true, share, chargeNow: false, forecastGateBlocks: gate, gridImportLimitKw: 0,
   });
   const T0 = 1_800_000_000_000;
   // gesperrt, nichts läuft: es startet nichts
   const idle = makeChargerState();
   const cmds = [];
-  for (let i = 0; i < 6; i += 1) cmds.push(...evaluateCharger({ charger, st: idle, env: env(true), now: T0 + i * 30000, shadow: false }).commands);
+  // die Batterie nimmt fast alles auf: ins Netz geht nur wenig
+  const taken = { ...env(true), gridW: -500, battery: { soc: 79, powerW: 5500 } };
+  for (let i = 0; i < 6; i += 1) cmds.push(...evaluateCharger({ charger, st: idle, env: taken, now: T0 + i * 30000, shadow: false }).commands);
   assert.equal(cmds.filter((c) => c.type === 'start' || c.type === 'set').length, 0, 'kein Start trotz Überschuss');
-  // läuft schon (Wallbox zieht 4.6 kW): die Sperre stoppt nichts
+  // läuft schon (Wallbox zieht 4.6 kW) und es gibt keine Grenze, unter die die Batterie fallen könnte: die Sperre stoppt nichts
+  // (mit Aufteilung stoppt sie es, siehe ems-gate-full-battery.test.js)
+  Object.assign(share, { socLow: 0, socHigh: 0 });
   const st = makeChargerState();
   let drawn = 0;
   const all = [];

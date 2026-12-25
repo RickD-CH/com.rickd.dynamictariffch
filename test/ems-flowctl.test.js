@@ -238,7 +238,10 @@ test('Runner: Flow-Verbraucher mit Leistung - eigener Verbrauch zählt zum Über
   await noPower.runner.tickCharger(at(12));
   noPower.state.i.gridW = -200;
   await noPower.runner.tickCharger(at(12, 1));
-  assert.equal(noPower.calls[noPower.calls.length - 1].on, false, 'ohne Leistungsangabe fällt er wieder aus (Überschuss scheinbar weg)');
+  assert.equal(noPower.calls[noPower.calls.length - 1].on, true, 'ohne Leistungsangabe bleibt er an, solange noch Überschuss übrig ist');
+  noPower.state.i.gridW = 300;
+  for (let m = 2; m < 60; m++) await noPower.runner.tickCharger(at(12, m)); // eslint-disable-line no-await-in-loop
+  assert.equal(noPower.calls[noPower.calls.length - 1].on, false, 'ohne Überschuss geht er aus');
 });
 
 test('Runner: Auftrag funktioniert auch mit Flow-Verbraucher (zeitgesteuert über die günstigen Viertelstunden)', async () => {

@@ -123,7 +123,7 @@ test('Start (Trigger A): nach windowTo kein neuer Start mehr, auch mit PV und vo
   });
   const r = decideSgReady(x);
   assert.equal(r.state, 'off');
-  assert.match(r.reason, /wartet/);
+  assert.equal(r.reason, 'genug Sonne, aber nach 17:00 Uhr startet nichts mehr');
 });
 
 test('Start (Trigger B, Preis): unabhängig von windowTo - startet auch nach 17:00', () => {

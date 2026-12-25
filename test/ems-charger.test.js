@@ -67,18 +67,19 @@ test('Start nur nach der Haltezeit und mit der höchsten passenden Stufe', () =>
   assert.equal(second.mode, 'solar_ev');
 });
 
-test('Prognose-Sperre verhindert einen Start, aber nicht den Weiterbetrieb', () => {
+test('Prognose-Sperre verhindert unter der oberen Grenze einen Start und beendet auch ein laufendes Laden mit Sonne', () => {
   const st = makeChargerState();
-  const blocked = env({ forecastGateBlocks: true });
+  const blocked = env({ forecastGateBlocks: true, battery: { soc: 79, powerW: 0 } });
   const r = run(st, baseCharger, blocked, t0);
   assert.equal(r.mode, 'holding');
   assert.match(r.text, /Prognose-Sperre/);
-  // läuft schon -> Sperre greift nicht
+  // läuft schon -> stoppt ebenfalls (ohne Einspeisung)
   const st2 = makeChargerState();
   st2.currentAmps = 10; st2.currentPhases = 3;
   const running = { ...baseCharger, powerW: 6900, rawPowerW: 6900 };
-  const r2 = run(st2, running, blocked, t0);
-  assert.notEqual(r2.mode, 'holding');
+  const r2 = run(st2, running, { ...blocked, gridW: 0 }, t0);
+  assert.equal(r2.mode, 'holding');
+  assert.ok(r2.commands.some((c) => c.type === 'stop'));
 });
 
 test('Batterie unter Hartstopp ohne Überlauf: Lader wird gestoppt', () => {

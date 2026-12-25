@@ -273,7 +273,8 @@ Das Formular schlägt Abfahrt und Ziel aus der Wochenvorlage des gewählten Tags
 
 - Bei jedem Wallbox-Lauf: nächste Abfahrt bestimmen, mit dem **aktuellen** Ladestand die Energie rechnen ((Ziel - SoC) / 100 x Batteriegrösse) und die
   günstigsten Viertelstunden bis zur Abfahrt wählen (Leistung = Maximalstrom x Phasen). In einer gewählten Viertelstunde lädt die Wallbox mit voller Leistung,
-  nur mit angestecktem Auto. Ausserhalb gilt die Überschuss-Regel (Solarstrom). Ziel erreicht = kein Laden mehr.
+  nur mit angestecktem Auto. Ausserhalb gilt die Überschuss-Regel (Solarstrom). Ziel erreicht = kein Netzladen mehr; mit überschüssigem
+  Solarstrom lädt das Auto auch darüber hinaus (bewusst so, 25.12.2026; der Hinweis steht bei den Ladezielen).
 - «Netz nachladen» aus: kein Plan, nur Solarstrom.
 - Anzeige: kurze Auto-Zeile unter «Heute»; unter «Ausblick» die Auto-Karte (Ladestand, nächstes Ziel, die geplanten Netzlade-Zeiten in einzelnen Blöcken bzw. warum keines nötig ist, «Heute oder morgen anders», Ferien), Zeile «E-Auto» im Plan. Die Wochenvorlage (Mo bis So mit eigenem Ziel je Tag, «Netz nachladen») steht unter «Einrichten» in der eigenen Zeile «E-Auto Ladeziele» und speichert sofort.
 - **Ladestand fortschreiben:** Seit der letzten neuen Meldung des Autos rechnet die App die an der Wallbox gemessene Energie dazu (10 % Ladeverlust, braucht die Batteriegrösse). Ziele und «Sofort laden bis X %» stoppen damit auch bei selten meldenden Autos. Ein neuer gemeldeter Wert gilt wieder, Abstecken setzt zurück.
@@ -333,7 +334,12 @@ Das Formular schlägt Abfahrt und Ziel aus der Wochenvorlage des gewählten Tags
   der Liste ausgeschaltet (Wallbox, Geräte mit onoff oder Thermostat-Modus «off», oder ein Flow), danach jeweils nach
   einer weiteren Wartezeit der nächste. Standard-Liste: Wallbox.
 - **Freigabe**: alle Phasen mindestens 2 A unter der Grenze während der Freigabezeit. Die Wallbox darf wieder laden,
-  ausgeschaltete Geräte bleiben aus; EMS-Verbraucher in der Liste schaltet das EMS bis zur Freigabe nicht ein.
+  ausgeschaltete Geräte bleiben aus. EMS-Verbraucher in der Liste dürfen nach der Freigabe und ihrer Mindest-Pause nach ihrer eigenen Regel wieder starten.
+- **Seit 0.9.5** (Tests `test/ems-review-0-9-5.test.js`): Der freie Strom zählt auf den Phasen, auf denen das Auto laden **wird** (`targetPhases`), nicht auf den
+  bisher genutzten. Nach einem Stopp wegen zu wenig Strom startet die Wallbox erst, wenn während der Freigabezeit 2 A mehr als der Mindeststrom frei waren
+  (`stepChargerHold`; vorher bis 30 Starts pro Stunde). Solange eine Phase überlastet ist, startet das EMS nichts Neues, auch nicht von Hand. Schutz und
+  Stopp wirken auch, wenn der Netz-Zähler nicht lesbar ist. Ein nur simulierter Schutz greift nicht mehr in echte Befehle ein. Ist der Schutz
+  eingeschaltet, kommt die Netzgrenze fürs Sofortladen aus der Sicherung statt fest aus 24 kW.
 - **Echtzeit**: das EMS meldet sich auf die drei Phasenströme an (`Inputs.watch`); ab 1 A unter der Grenze wird sofort
   gerechnet (höchstens alle 3 s), bei Überlast alle 5 s, sonst mit Schutz höchstens alle 30 s.
 - **Live**: eigener Schalter «Schutz live», der Testmodus hat Vorrang. Ohne live wird nur protokolliert.
@@ -1304,3 +1310,50 @@ Auto (13:31:33) blieb beim Einstecken (13:33:03) bestehen, es floss kein Strom.
   24.12.2026) bedeutet der Wert «lädt gerade»: Ohne Auto ist er false und die App sendet nichts. Lädt so eine Wallbox beim Einstecken von selbst, stoppt
   die normale Regelung sie kurz danach, sofern kein Laden vorgesehen ist. Der Hinweistext sagt das. Ein Stopp auf Verdacht wird bewusst nicht gesendet:
   Was er ohne Auto bewirkt, ist je nach Modell ungeklärt.
+
+## Prognose-Sperre bei voller Batterie (0.9.5, 25.12.2026)
+
+`lib/ems/planner/forecastGate.js`, Tests `test/ems-gate-full-battery.test.js`.
+
+- Die Sperre soll die Hausbatterie für den Abend füllen. War sie einmal zu, öffnete sie erst mit 1 kWh Reserve über dem Bedarf. Bei voller Batterie
+  ist der Bedarf 0: Mit weniger als 1 kWh Rest-Prognose blieb sie also zu, und der Überschuss wäre ins Netz gegangen (im Code gefunden, nicht live gesehen).
+- Neu ist sie ab 97 % Batterie offen, in beiden Modi, für Wallbox und Geräte. Sinkt der Ladestand darunter, gilt wieder die
+  normale Regel. Eine Hysterese (97/93 %) sparte in der Simulation höchstens einen halben Start in drei Stunden und wurde weggelassen.
+- **Auto ab der oberen Grenze der Aufteilung** (`share.socHigh`, samt Prognose-Bonus): die Sperre gilt nicht mehr (`gateHoldsCar` in `planner/charger.js`).
+  Anlass: Am 25.12. standen 85 % Batterie und 80 % Anteil an, das Auto bekam trotzdem nichts, und die Anzeige behauptete das Gegenteil. Eine sichtbare
+  Einstellung geht jetzt der eingebauten Sperre vor. Folge: An trüben Tagen wird die Batterie öfter nicht ganz voll, wer das nicht will, stellt die obere
+  Grenze höher. Zwischen unterer und oberer Grenze schützt die Sperre weiter. Geräte behalten ihren eigenen Schalter «Prognose-Sperre beachten».
+- **Fällt die Batterie unter die obere Grenze**, gilt der Anteil an einem schwachen Tag nicht mehr: Ein laufendes Laden mit Sonne stoppt.
+  Danach gilt eine Pause von 15 Minuten (`GATE_PAUSE_MS`), sonst startete es an der Grenze immer wieder neu. Gemessen in der Simulation, Starts ohne und
+  mit Pause bei wechselnden Wolken: 1/4 kW im 10-Minuten-Wechsel 12 → 5, 1/6 kW 12 → 7, 1/6 kW im 5-Minuten-Wechsel 24 → 9. Flösse der Strom sonst ins
+  Netz, gilt der Sonnenrest (siehe unten). Sofortladen und das Laden bis zum Ziel sind nicht betroffen. Bis 0.9.4 lief ein begonnenes Laden immer weiter.
+- `shareInfo.held` meldet, dass die Sperre das Auto gerade zurückhält: Die Einstellungen erklären es bei der Aufteilung, Statuszeile und Widget zeigen 0 %.
+
+## Vorrang und Grenzen der Einstellungen (0.9.5, 25.12.2026)
+
+Prüfung aller Sonderregeln mit nachgestellten Fällen. Tests: `test/ems-review-0-9-5.test.js` (28, davon scheitern 27 am Stand 0.9.4), dazu `test/ems-ui.test.js`.
+
+**Entschieden**
+- **Sonnenrest geht ins Auto:** Was die Batterie nicht aufnehmen kann und sonst ins Netz ginge, bekommt das Auto, auch unter der unteren Grenze der Aufteilung
+  und während der Prognose-Sperre. Die Batterie lädt so schnell wie zuvor. Start ab 2070 W Rest, mit Phasenumschaltung nur einphasig (`shareInfo.rest`).
+- **Ziel und Sonne:** Das Ladeziel gilt nur für Strom aus dem Netz.
+- **Geräte mit eigener Batterie-Grenze:** Der Schalter «Prognose-Sperre beachten» entscheidet allein. Nur «Aufteilung wie bei der Wallbox» folgt der Regel des Autos.
+- **Feuchte-Notlauf:** Bleibt es über der kritischen Schwelle, beginnt nach der Mindest-Pause ein neuer, auch mit Netzstrom.
+
+**Behoben**
+- **Aufteilung:** Obere Grenze nicht über der unteren hat den Vorrang der Batterie ganz ausgeschaltet. Jetzt gilt untere Grenze + 1, die Seite sagt es.
+- **Wallbox:** Mit Mindeststrom über 6 A und Phasenumschaltung blieb zwischen ein- und dreiphasig eine Lücke ohne Laden. Ein laufendes einphasiges Laden galt beim
+  Übernehmen als dreiphasig. «Sofort laden bis x kWh» zählte nach einem Neustart der App von vorne.
+- **Auto-Plan:** Sonnige Viertelstunden zählten als ganz gratis, auch wenn die Sonne nur einen Teil der Ladeleistung deckt. Jetzt zählt der Mischpreis (`solarAdjusted`).
+- **Batterie:** Am unteren Ladestand (`floorSoc`) nie «Normal», auch ohne Preise. Die Notstrom-Reserve hält die Batterie weiterhin bewusst; ohne live geschaltete
+  Batteriesteuerung steht jetzt «ohne Wirkung».
+- **SG-Ready:** Grundlage «Einspeisung» schaltete sich durch den eigenen Verbrauch aus. Ohne lesbaren Batteriestand kein neuer Start. Der Grund nennt die
+  wirkliche Ursache (warm genug, zu spät, Batterie zu leer). «Zwangsladung erlauben» aus beendet eine laufende.
+- **Warmwasser:** Das Verzögern hielt das Programm in der günstigen Stunde auf und gab ohne weitere günstige Stunde erst um 16:00 frei. Der Soll der Wärmepumpe wird nicht
+  mehr gesenkt, wenn er höher ist als eingestellt, und danach gilt wieder der Wert von vorher. Einschaltverzögerung höchstens 10 Minuten, sonst startet in
+  einer einzelnen günstigen Viertelstunde nie etwas.
+- **SG-Ready und Warmwasser:** Eine Simulation hält das andere, echte Programm nicht mehr zurück.
+- **Geräte:** Ohne Leistungsmessung läuft ein Gerät, solange überhaupt noch Überschuss da ist. Der Einschalt-Ladestand liegt immer mindestens um die Hysterese über dem Schutz-SoC.
+  Geräte mit Programm-Automatik stehen nicht mehr unter «Auftrag planen» (der Auftrag lief dort ins Leere).
+- **Einstellungen:** «keines» und ein gelöschtes Datum wurden nicht gespeichert. Zahlen werden sichtbar auf die Grenzen gebracht, mit denen die App rechnet.
+  Hinweise bei Werten, die sich widersprechen. Ein gewähltes Gerät, das gerade fehlt, bleibt gewählt.
