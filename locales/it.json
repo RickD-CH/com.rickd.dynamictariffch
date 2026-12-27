@@ -163,7 +163,7 @@
     "dhwDelayed": "Ritardato fino alle {time} (prima FV)",
     "dhwStart": "Scalda l’acqua calda ora",
     "carTomorrowOff": "Nessuna carica domani",
-    "carTomorrowOffHint": "Attivo: domani l’auto non viene caricata (disattiva per annullare).",
+    "carTomorrowOffHint": "Attivo: domani l’auto non carica dalla rete, solo con il solare (disattiva per annullare).",
     "remoteOff": "Telecomando disattivato",
     "doorOpen": "Sportello aperto",
     "dhwSetpointWarn": "Setpoint non ripristinato: {actual} °C invece di {expected} °C",

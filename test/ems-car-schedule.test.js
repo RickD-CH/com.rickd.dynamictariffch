@@ -210,6 +210,7 @@ test('Anzeige: Ladeziele als eigene Zeile unter «Einrichten», je Tag eigenes Z
   click('data-ems-open', 'cartpl');
   setup = u.els.get('ems-view-devices').innerHTML;
   assert.doesNotMatch(setup, /Vorlage speichern|Verwerfen/, 'kein Speichern-Knopf für die Vorlage');
+  assert.match(setup, /Ist ein Tag aus, lädt die App von 00:00 bis 24:00 nicht aus dem Netz/);
   for (const d of ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']) assert.match(setup, new RegExp('<td>' + d + '</td>'));
   assert.match(setup, /data-ems-carcal="grid" checked/, 'Netz nachladen standardmässig an');
   assert.doesNotMatch(setup, /data-ems-carcal="holiday"/, 'Ferien bleiben im Ausblick');
@@ -257,18 +258,31 @@ test('Anzeige: Netzladen mit Pausen erscheint in einzelnen Blöcken; ohne Bedarf
   assert.match(gaps.els.get('ems-view-plan').innerHTML, /Netzladen: 11\.11\. 01:00–01:30, 03:30–03:45 \(24 kWh\)/);
   const full = await ui(car, { state: 'reached', soc: 96.5, connected: true, needKwh: null, starts: [], departure });
   assert.match(full.els.get('ems-view-plan').innerHTML, /Kein Netzladen nötig: Auto 97 %, Ziel 80 %/);
+  assert.doesNotMatch(full.els.get('ems-view-plan').innerHTML, /Heute aus|reicht nicht für das Ziel/);
+  // Ausgeschaltete Tage vor der Abfahrt: unter «Ausblick» und «Heute»
+  const base = { state: 'planned', soc: 40, connected: true, needKwh: 24, starts: [wed(1)], departure };
+  const off = await ui(car, { ...base, off: { today: true, from: wed(0), extra: 0 } });
+  assert.match(off.els.get('ems-view-plan').innerHTML, /Heute aus: Netzladen erst wieder ab 11\.11\.,? 00:00/);
+  assert.match(off.els.get('ems-view-main').innerHTML, /Heute aus: Netzladen erst wieder ab 11\.11\.,? 00:00/);
+  const extra = await ui(car, { ...base, off: { today: true, from: wed(0), extra: 3 } });
+  assert.match(extra.els.get('ems-view-plan').innerHTML, /Die Zeit ab 11\.11\.,? 00:00 reicht nicht für das Ziel/);
+  assert.doesNotMatch(extra.els.get('ems-view-plan').innerHTML, /Heute aus/);
 });
 
 test('carPlan: Abfahrt weit hinter den bekannten Preisen - nur den Anteil der bekannten Zeit belegen, Rest wenn neue Preise da sind', () => {
-  // Bekannt sind Di und Mi; Abfahrt erst Freitag 06:00 (nur Freitag aktiv)
-  const fri = { days: { fri: { on: true, time: '06:00', soc: 80 } } };
-  const known = slots().map((s) => ({ ...s, price: s.price === 10 ? 10 : 25 + ((s.start / Q) % 4) }));
-  const r = carPlan({ schedule: fri, nowMs: tue(8), tz: TZ, soc: 20, capacityKwh: 60, powerKw: 11, slots: known });
+  // Bekannt ist nur der Rest vom Dienstag; Abfahrt Mittwoch 18:00
+  const late = { days: { tue: { on: true, time: '08:00', soc: 80 }, wed: { on: true, time: '18:00', soc: 80 } } };
+  const known = slots().filter((s) => s.start < tue(24)).map((s) => ({ ...s, price: 25 + ((s.start / Q) % 4) }));
+  const r = carPlan({ schedule: late, nowMs: tue(19), tz: TZ, soc: 20, capacityKwh: 60, powerKw: 11, slots: known });
   assert.equal(r.state, 'planned');
   assert.ok(r.plan.patient);
   assert.ok(r.starts.length > 0 && r.starts.length < Math.ceil((36 / 11) * 4), 'nicht alles im Voraus');
-  assert.ok(r.starts.every((t) => known.find((s) => s.start === t).price === 10), 'nur die günstigen Nachtstunden');
+  assert.ok(r.starts.every((t) => known.find((s) => s.start === t).price === 25), 'nur die günstigsten bekannten');
   assert.match(r.reason, /Rest wenn neue Preise da sind/);
+  // Nur Freitag aktiv: an den ausgeschalteten Tagen davor wird nicht mehr geladen (Entscheid 27.12.2026, siehe ems-car-off-days.test.js)
+  const fri = { days: { fri: { on: true, time: '06:00', soc: 80 } } };
+  const off = carPlan({ schedule: fri, nowMs: tue(8), tz: TZ, soc: 20, capacityKwh: 60, powerKw: 11, slots: slots() });
+  assert.ok(off.starts.length && off.starts.every((t) => t >= tue(72)));
   // Abfahrt morgen früh (Lücke unter 12 h): normale Planung wie bisher
   const soon = carPlan({ schedule: weekdays(true), nowMs: tue(18), tz: TZ, soc: 40, capacityKwh: 60, powerKw: 11, slots: slots() });
   assert.ok(!soon.plan.patient);

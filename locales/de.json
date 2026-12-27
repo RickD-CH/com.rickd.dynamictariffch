@@ -163,7 +163,7 @@
     "dhwDelayed": "Verzögert bis {time} (PV zuerst)",
     "dhwStart": "Warmwasser jetzt bereiten",
     "carTomorrowOff": "Morgen nicht laden",
-    "carTomorrowOffHint": "An: morgen wird das Auto nicht geladen (zum Rückgängigmachen ausschalten).",
+    "carTomorrowOffHint": "An: morgen lädt das Auto nicht aus dem Netz, nur mit Sonne (zum Rückgängigmachen ausschalten).",
     "remoteOff": "Fernbedienung aus",
     "doorOpen": "Tür offen",
     "dhwSetpointWarn": "Soll nicht zurück: {actual} °C statt {expected} °C",

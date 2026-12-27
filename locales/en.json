@@ -163,7 +163,7 @@
     "dhwDelayed": "Delayed until {time} (PV first)",
     "dhwStart": "Heat hot water now",
     "carTomorrowOff": "No charging tomorrow",
-    "carTomorrowOffHint": "On: the car is not charged tomorrow (switch off to undo).",
+    "carTomorrowOffHint": "On: tomorrow the car does not charge from the grid, only with solar power (switch off to undo).",
     "remoteOff": "Remote control off",
     "doorOpen": "Door open",
     "dhwSetpointWarn": "Setpoint not restored: {actual} °C instead of {expected} °C",

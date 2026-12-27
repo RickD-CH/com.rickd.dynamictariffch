@@ -276,6 +276,12 @@ Das Formular schlägt Abfahrt und Ziel aus der Wochenvorlage des gewählten Tags
   nur mit angestecktem Auto. Ausserhalb gilt die Überschuss-Regel (Solarstrom). Ziel erreicht = kein Netzladen mehr; mit überschüssigem
   Solarstrom lädt das Auto auch darüber hinaus (bewusst so, 25.12.2026; der Hinweis steht bei den Ladezielen).
 - «Netz nachladen» aus: kein Plan, nur Solarstrom.
+- **Ausgeschaltete Tage (0.9.6, 27.12.2026):** Ist ein Tag aus (Wochenvorlage, Ferien, «Morgen nicht laden»), lädt das Auto von 00:00 bis 24:00 nicht aus dem Netz,
+  auch nicht für das Ziel eines späteren Tages. Sonnenüberschuss und «Sofort laden» gehen weiter. **Ausnahme:** Reicht die übrige Zeit bis zur Abfahrt nicht, kommt nur
+  der fehlende Rest in die günstigsten Viertelstunden des ausgeschalteten Tages davor. Der Planer rechnet, als gäbe es die gesperrte Zeit nicht; fehlende Preise schätzt
+  er mit dem letzten bekannten Tag zur gleichen Uhrzeit. Wird der Tag während des Ladens ausgeschaltet, stoppt es sofort. Vorher hiess «aus» nur «keine Abfahrt an
+  diesem Tag» (Anlass: Samstag und Sonntag aus, trotzdem 20 kWh in der Nacht auf Sonntag für Montag). Preis der Regel: Die App kann nicht mehr die günstigere von zwei
+  Nächten wählen, im Rückblick über sechs Nächte höchstens 1,5 Rp./kWh. Code: `offDays`, `planAroundOffDays`; Ergebnis `car.off`; Tests `test/ems-car-off-days.test.js`.
 - Anzeige: kurze Auto-Zeile unter «Heute»; unter «Ausblick» die Auto-Karte (Ladestand, nächstes Ziel, die geplanten Netzlade-Zeiten in einzelnen Blöcken bzw. warum keines nötig ist, «Heute oder morgen anders», Ferien), Zeile «E-Auto» im Plan. Die Wochenvorlage (Mo bis So mit eigenem Ziel je Tag, «Netz nachladen») steht unter «Einrichten» in der eigenen Zeile «E-Auto Ladeziele» und speichert sofort.
 - **Ladestand fortschreiben:** Seit der letzten neuen Meldung des Autos rechnet die App die an der Wallbox gemessene Energie dazu (10 % Ladeverlust, braucht die Batteriegrösse). Ziele und «Sofort laden bis X %» stoppen damit auch bei selten meldenden Autos. Ein neuer gemeldeter Wert gilt wieder, Abstecken setzt zurück.
 - Einrichten → EMS → E-Auto: Gerät, Ladestand-Wert, Batteriegrösse.
