@@ -18,7 +18,7 @@ const base = (o = {}) => ({
 test('Konfiguration: Standardwerte, Grenzen, ungültige Uhrzeit fällt zurück, standardmässig aus', () => {
   const d = normalizeDelay({});
   assert.equal(d.enabled, false);
-  assert.deepEqual([d.windowFrom, d.windowTo, d.releaseWeekday, d.releaseWeekend, d.releaseLow], ['05:00', '14:00', '16:00', '15:00', '10:00']);
+  assert.deepEqual([d.windowFrom, d.windowTo, d.releaseWeekday, d.releaseWeekend, d.releaseLow], ['05:00', '14:00', '16:00', '15:00', '12:15']);
   assert.deepEqual([d.minForecastKwh, d.comfortTemp, d.startMargin], [15, 32, 3]);
   const x = normalizeDelay({ windowFrom: 'kaputt', minForecastKwh: 999, comfortTemp: 1, startMargin: 50, releaseWeekday: '7:05' });
   assert.equal(x.windowFrom, '05:00');
@@ -63,11 +63,12 @@ test('Wenig Sonne mit Preisoptimierung: bis zur Freigabezeit warten, in den gün
   assert.match(decideDelay(base({ forecastKwh: 5, priceOn: true, nowMs: at(13, 16, 30), cfg: normalizeDelay({ enabled: true, windowTo: '18:00' }) })).reason, /Freigabezeit schon vorbei/);
 });
 
-test('Wenig Sonne ohne Preisoptimierung: feste Uhrzeit 10:00; danach nicht mehr verzögern', () => {
+test('Wenig Sonne ohne Preisoptimierung: feste Uhrzeit 12:15; danach nicht mehr verzögern', () => {
   const r = decideDelay(base({ forecastKwh: 5, priceOn: false }));
-  assert.equal(r.releaseAt, at(13, 10));
-  assert.match(decideDelay(base({ forecastKwh: 5, nowMs: at(13, 10, 30) })).reason, /Freigabezeit schon vorbei/);
-  assert.equal(decideDelay(base({ forecastKwh: null })).releaseAt, at(13, 10), 'Prognose unbekannt = wenig Sonne');
+  assert.equal(r.releaseAt, at(13, 12, 15));
+  assert.match(decideDelay(base({ forecastKwh: 5, nowMs: at(13, 12, 30) })).reason, /Freigabezeit schon vorbei/);
+  assert.equal(decideDelay(base({ forecastKwh: null })).releaseAt, at(13, 12, 15), 'Prognose unbekannt = wenig Sonne');
+  assert.equal(decideDelay(base({ forecastKwh: 20 })).releaseAt, at(13, 16), 'genug Sonne: diese Uhrzeit gilt nicht, SG-Ready hat Zeit bis 16:00');
 });
 
 test('Aktive Verzögerung: gibt frei bei Zeit, Komfortgrenze, SG-Ready, Pause, neuem Tag, nach 14 h; endet ohne Flow, wenn das Programm startet; sonst bleibt sie', () => {

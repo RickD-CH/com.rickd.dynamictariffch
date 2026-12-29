@@ -532,7 +532,7 @@ test('Warmwasser: das Verzögern gibt frei, wenn keine günstige Stunde mehr kom
   const cheap = await run(8.5, 12);
   assert.ok(cheap.heat >= 60, `Programm lief ${cheap.heat} min`);
   const past = await run(2, 3);
-  assert.equal(past.released, 10, 'Freigabe zur Zeit für wenig Sonne, nicht erst um 16:00');
+  assert.equal(past.released, 12.25, 'Freigabe zur Zeit für wenig Sonne, nicht erst um 16:00');
   // wartet auf eine günstige Stunde: ist die letzte vorbei, endet das Warten
   const waiting = { active: true, kind: 'price', since: march(8), day: '2027-03-10', releaseAt: march(16) };
   const at = (cheapAhead) => decideDelay({ cfg: normalizeDelay({ enabled: true }), st: waiting, nowMs: march(11), tempWW: 42, sollBase: 48, forecastKwh: 8, priceOn: true, cheapAhead }).action;

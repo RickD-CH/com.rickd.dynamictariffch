@@ -756,7 +756,9 @@ kurz zu takten und mittags nochmals. Fällt das Warmwasser im Zeitfenster (Stand
 Später übernimmt SG-Ready (Sonne) oder das Warmwasser-Programm (günstiger Block) das Aufheizen in einem Lauf.
 
 - **Bis wann:** Prognose >= 15 kWh: Freigabe Mo bis Fr 16:00, Wochenende 15:00. Wenig Sonne und Preisoptimierung aktiv: ebenfalls bis zur Freigabezeit; in den günstigen Stunden
-  startet das Warmwasser-Programm selbst (hebt den Soll an und beendet damit die Verzögerung), einen eigenen Preis-Block gibt es dafür nicht. Wenig Sonne ohne Preise: 10:00.
+  startet das Warmwasser-Programm selbst (hebt den Soll an und beendet damit die Verzögerung), einen eigenen Preis-Block gibt es dafür nicht. Wenig Sonne ohne Preise oder ohne
+  weitere günstige Stunde: 12:15 (bis 0.9.6 10:00). Grund: An 78 trüben Tagen 2026 (unter 15 kWh) war 12 Uhr im Schnitt am günstigsten, 10 Uhr 1.3 und 16 Uhr 5.4 ct/kWh teurer
+  (Börsenpreise AT; Tagesverlauf gegen AEW-Preise im Dezember: Korrelation 0.76). Bei genug Prognose gilt diese Uhrzeit nicht. Entschieden wird einmal, zu Beginn der Verzögerung.
 - **Freigabe sofort:** Komfortgrenze (32 °C) unterschritten, SG-Ready läuft, Modul pausiert oder ausgeschaltet, neuer Tag, nach 14 Stunden. Startet das Programm selbst, endet die Verzögerung ohne Flow.
 - **Einmal pro Tag.** Die Verzögerung übersteht einen Neustart der App (der Zustand wird gespeichert); die Basis des WW-Soll wird währenddessen nicht überschrieben.
 - Braucht entweder die **Aktionskarte** (siehe unten) oder die Flows «verzögern» und «zurück auf Normal». Standardmässig **aus**, im Trockenlauf wird nur simuliert.

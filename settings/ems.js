@@ -4003,7 +4003,7 @@
   }
   /** Warmwasser verzögern (Option) mit allen Einstellungen. */
   var DLY = {
-    enabled: false, flowDelay: { id: '', advanced: false, name: '' }, windowFrom: '05:00', windowTo: '14:00', minForecastKwh: 15, releaseWeekday: '16:00', releaseWeekend: '15:00', releaseLow: '10:00', comfortTemp: 32, startMargin: 3,
+    enabled: false, flowDelay: { id: '', advanced: false, name: '' }, windowFrom: '05:00', windowTo: '14:00', minForecastKwh: 15, releaseWeekday: '16:00', releaseWeekend: '15:00', releaseLow: '12:15', comfortTemp: 32, startMargin: 3,
   };
   function dlyCfg(d) { return Object.assign({}, DLY, d.delay || {}); }
   function delayBox(d) {
