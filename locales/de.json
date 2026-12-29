@@ -265,7 +265,9 @@
         "battery_priority": "Batterie hat Vorrang",
         "error": "Fehler",
         "session": "Geladen: {kwh} kWh, {pct} % Sonne, Netzkosten CHF {chf}",
-        "session_plain": "Geladen: {kwh} kWh, Netzkosten CHF {chf}"
+        "session_plain": "Geladen: {kwh} kWh, Netzkosten CHF {chf}",
+        "session_avg": "Geladen: {kwh} kWh, {pct} % Sonne, Netzkosten CHF {chf} (Ø {avg} Rp./kWh)",
+        "session_plain_avg": "Geladen: {kwh} kWh, Netzkosten CHF {chf} (Ø {avg} Rp./kWh)"
       }
     }
   },

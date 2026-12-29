@@ -265,7 +265,9 @@
         "battery_priority": "Battery first",
         "error": "Error",
         "session": "Charged: {kwh} kWh, {pct} % solar, grid cost CHF {chf}",
-        "session_plain": "Charged: {kwh} kWh, grid cost CHF {chf}"
+        "session_plain": "Charged: {kwh} kWh, grid cost CHF {chf}",
+        "session_avg": "Charged: {kwh} kWh, {pct} % solar, grid cost CHF {chf} (Ø {avg} Rp./kWh)",
+        "session_plain_avg": "Charged: {kwh} kWh, grid cost CHF {chf} (Ø {avg} Rp./kWh)"
       }
     }
   },

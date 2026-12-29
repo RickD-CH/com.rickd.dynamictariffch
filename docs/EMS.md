@@ -1163,7 +1163,7 @@ Freigabe beim Beenden der App, doppelte Batterie-Timer bei `putConfig` während 
 
 ## Ladeprotokoll (16.12.2026)
 
-`lib/ems/ChargeLog.js`: ein Vorgang läuft vom Anstecken bis zum Abstecken oder bis das Laden zu Ende ist (Ladeziel erreicht und 5 Minuten unter 500 W, sonst 30 Minuten unter 500 W; der Bericht kommt dann sofort mit dem Ende der Ladung als Endzeit, ein späteres Laden ist ein neuer Vorgang; 18.12.2026), auch wenn das EMS die Wallbox nicht steuert (nötig: EMS aktiv,
+`lib/ems/ChargeLog.js`: ein Vorgang läuft vom ersten Laden (ab 500 W; bis 0.9.6 vom Anstecken) bis zum Abstecken oder bis das Laden zu Ende ist (Ladeziel erreicht und 5 Minuten unter 500 W, sonst 30 Minuten unter 500 W; der Bericht kommt dann sofort mit dem Ende der Ladung als Endzeit, ein späteres Laden ist ein neuer Vorgang; 18.12.2026), auch wenn das EMS die Wallbox nicht steuert (nötig: EMS aktiv,
 Wallbox gewählt). Je Lauf (angesteckt höchstens alle 30 s, ausser bei festem Rhythmus) wird die Energie aufgeteilt: Netzbezug zuerst dem
 Auto, dann Batterie-Entladung, der Rest ist Sonne; ohne Netzmessung «unbekannt». Netzkosten zum Preis der Viertelstunde (inkl. MWST),
 entgangene Einspeisevergütung des Solaranteils separat. Gespeichert werden die letzten 200 Vorgänge (`chargeSessions`); ein Neustart
@@ -1173,6 +1173,13 @@ der Geräte-Auslöser «Ein Ladevorgang ist beendet» (kWh, Solaranteil, Netzkos
 Anzeige: Zeile je beendetem Vorgang im Protokoll (Widget und Einstellungen). Im Widget «Verbraucher» stehen beim Auto Leistung, Ampere und Phasen,
 der laufende Vorgang und die Monatssumme. In den Einstellungen beim Auto «Ladevorgänge» (Monatssumme, die letzten 20, «CSV kopieren» über
 `GET /ems/charge-log` mit allen gespeicherten). Ein eigenes Auto-Widget gibt es bewusst nicht (zu viel Überschneidung).
+
+**Geplante Pausen (0.9.7, 29.12.2026):** Enthält der Vorgang geplantes Netzladen (`planned`) und will der Plan bis zur Abfahrt noch weiterladen (`goalAt` aus `_chargeGoalAt`, Zustand `planned` oder `short`, nur wenn die App
+die Wallbox live steuert), beendet eine Pause den Vorgang nicht. Der Bericht kommt beim Ziel, nach der Abfahrtszeit (dann gelten wieder die 30 Minuten) oder beim
+Abstecken. Reines Laden mit Sonne bleibt ein eigener Vorgang (Ende nach 30 Minuten wie bisher), auch wenn für die Nacht noch Netzladen geplant ist oder es in einer
+geplanten Pause ab 30 Minuten beginnt. Liegen weniger als 30 Minuten dazwischen, ist es ein Vorgang. Anlass: In der Nacht auf den 29.12. pausierte der Plan
+03:00–03:30 (teurer), und es gab zwei Berichte für eine Ladung. Endet ein Vorgang nach einer Pause ab 5 Minuten, gilt das letzte Laden als Ende, nicht das Abstecken.
+Protokoll, Tabelle und CSV zeigen den Durchschnittspreis der Netzenergie (`avgRp`); bei Vorgängen ohne diesen Wert steht «–».
 
 Noch offen: Aufnahme in die Datensicherung.
 

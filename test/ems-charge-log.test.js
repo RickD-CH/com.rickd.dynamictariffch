@@ -16,7 +16,7 @@ const memStore = () => {
 /** minutes Minuten lang jede Minute ein Lauf mit denselben Werten. */
 function run(log, from, minutes, v) {
   for (let m = from; m <= from + minutes; m += 1) {
-    log.record({ nowMs: T0 + m * MIN, connected: true, powerW: 6000, gridW: 0, batteryW: 0, priceRp: 20, feedInRp: 10, ...v });
+    log.record({ nowMs: T0 + m * MIN, connected: true, powerW: 6000, gridW: 0, batteryW: 0, priceRp: 20, feedInRp: 10, planned: !!(v && v.goalAt), ...v });
   }
 }
 
@@ -176,7 +176,8 @@ test('Bericht: Ladedauer, Durchschnittspreis und Ladestand von/bis', () => {
   log.record({ nowMs: T0 + 63 * MIN, connected: false, powerW: 0, gridW: 0, batteryW: 0 });
   const s = done[0];
   assert.ok(s.chargeMin >= 30 && s.chargeMin <= 32, 'nur die Zeit mit Leistung: ' + s.chargeMin);
-  assert.ok(s.end - s.start >= 60 * MIN, 'Steckdauer bleibt länger');
+  assert.equal(s.start, T0 + 11 * MIN, 'Beginn = erstes Laden, nicht das Anstecken');
+  assert.equal(s.end, T0 + 41 * MIN, 'Ende = letztes Laden, nicht das Abstecken 22 Minuten später');
   assert.equal(s.avgRp, 20);
   assert.equal(s.socFrom, 62);
   assert.equal(s.socTo, 80);
@@ -186,4 +187,195 @@ test('Bericht: Ladedauer, Durchschnittspreis und Ladestand von/bis', () => {
   const t = done[done.length - 1];
   assert.equal(t.socFrom, null, 'ohne Ladestand');
   assert.equal(t.avgRp, null, 'ohne Netzenergie kein Durchschnittspreis');
+});
+
+// ---------------------------------------------------------------- geplante Pausen (0.9.7, Befund Nacht 29.12.2026: zwei Berichte für eine Ladung)
+
+const H = 60 * MIN;
+
+test('Geplante Pause: solange der Plan bis zur Abfahrt weiterladen will, bleibt es ein Vorgang', () => {
+  const done = [];
+  const log = new ChargeLog({ onFinished: (s) => done.push(s) });
+  const goalAt = T0 + 10 * H;
+  run(log, 0, 100, { powerW: 0, goalAt }); // angesteckt, wartet auf die günstige Zeit
+  run(log, 101, 30, { gridW: 6000, goalAt });
+  run(log, 132, 90, { powerW: 0, goalAt });
+  assert.equal(done.length, 0, '90 Minuten geplante Pause beenden nichts');
+  run(log, 223, 60, { gridW: 6000, goalAt });
+  run(log, 284, 10, { powerW: 0, targetReached: true });
+  assert.equal(done.length, 1, 'ein Bericht, sobald das Ziel erreicht ist');
+  assert.equal(done[0].start, T0 + 101 * MIN);
+  assert.equal(done[0].end, T0 + 283 * MIN);
+  assert.ok(done[0].kwh > 8.9 && done[0].kwh < 9.3, String(done[0].kwh));
+  assert.equal(done[0].avgRp, 20);
+});
+
+test('Ziel nicht erreicht: der Bericht kommt nach der Abfahrtszeit, auch wenn der Plan schon die nächste Abfahrt nennt', () => {
+  const done = [];
+  const log = new ChargeLog({ onFinished: (s) => done.push(s) });
+  const first = T0 + 3 * H;
+  const next = first + 24 * H;
+  run(log, 0, 60, { goalAt: first });
+  run(log, 61, 118, { powerW: 0, goalAt: first });
+  assert.equal(done.length, 0, 'vor der Abfahrt offen');
+  run(log, 180, 1, { powerW: 0, goalAt: next });
+  assert.equal(done.length, 1);
+  assert.equal(done[0].end, T0 + 60 * MIN);
+  // Das Auto bleibt angesteckt: die nächste Nacht ist ein eigener Vorgang, wieder mit Pause
+  run(log, 182, 600, { powerW: 0, goalAt: next });
+  run(log, 783, 30, { goalAt: next });
+  run(log, 814, 60, { powerW: 0, goalAt: next });
+  assert.equal(done.length, 1);
+  run(log, 875, 30, { goalAt: next });
+  run(log, 906, 6, { powerW: 0, targetReached: true });
+  assert.equal(done.length, 2);
+  assert.equal(done[1].start, T0 + 783 * MIN);
+});
+
+test('Lädt das Auto über die Abfahrt hinaus, gelten danach wieder die 30 Minuten', () => {
+  const done = [];
+  const log = new ChargeLog({ onFinished: (s) => done.push(s) });
+  const first = T0 + H;
+  run(log, 0, 59, { goalAt: first });
+  run(log, 60, 20, { goalAt: first + 24 * H });
+  run(log, 81, 28, { powerW: 0, goalAt: first + 24 * H });
+  assert.equal(done.length, 0);
+  run(log, 110, 2, { powerW: 0, goalAt: first + 24 * H });
+  assert.equal(done.length, 1);
+});
+
+test('Ziel während der Pause gelöscht oder Abfahrt verschoben: es gilt der neue Stand', () => {
+  const done = [];
+  const log = new ChargeLog({ onFinished: (s) => done.push(s) });
+  run(log, 0, 30, { goalAt: T0 + 2 * H });
+  run(log, 31, 60, { powerW: 0, goalAt: T0 + 5 * H }); // später abfahren
+  run(log, 92, 60, { powerW: 0, goalAt: T0 + 5 * H }); // über die alte Zeit hinaus
+  assert.equal(done.length, 0);
+  run(log, 153, 1, { powerW: 0, goalAt: null }); // kein Ziel mehr
+  assert.equal(done.length, 1);
+});
+
+test('In der geplanten Pause ausgesteckt: ein Bericht, Ende = letztes Laden; ein Neustart ändert nichts', () => {
+  const done = [];
+  const store = memStore();
+  const a = new ChargeLog({ store });
+  run(a, 0, 30, { goalAt: T0 + 9 * H });
+  run(a, 31, 20, { powerW: 0, goalAt: T0 + 9 * H });
+  const b = new ChargeLog({ store, onFinished: (s) => done.push(s) });
+  run(b, 52, 60, { powerW: 0, goalAt: T0 + 9 * H });
+  assert.equal(done.length, 0);
+  b.record({ nowMs: T0 + 113 * MIN, connected: false, powerW: 0, gridW: 0, batteryW: 0 });
+  assert.equal(done.length, 1);
+  assert.equal(done[0].start, T0);
+  assert.equal(done[0].end, T0 + 30 * MIN);
+});
+
+test('Vorgang aus der Zeit vor 0.9.7 (ohne firstLoad) behält seinen Beginn', () => {
+  const store = memStore();
+  store.set('chargeSessions', { sessions: [], current: { start: T0 - H, last: T0, lastLoad: T0, kwh: 4, grid: 4, pv: 0, bat: 0, unk: 0, rp: 80, feedRp: 0, noPrice: 0, chargeMs: H } });
+  const log = new ChargeLog({ store });
+  run(log, 1, 5, {});
+  assert.equal(log.state(T0 + 6 * MIN).current.start, T0 - H);
+});
+
+test('Sonne am Nachmittag und geplantes Netzladen in der Nacht: zwei Einträge, die Pausen der Nacht trennen nicht', () => {
+  const done = [];
+  const log = new ChargeLog({ onFinished: (s) => done.push(s) });
+  const goalAt = T0 + 15 * H;
+  run(log, 0, 60, { pvW: 7000, goalAt, planned: false }); // Sonne, der Plan will erst in der Nacht
+  run(log, 61, 20, { powerW: 0, goalAt, planned: false }); // Wolke
+  run(log, 82, 30, { pvW: 7000, goalAt, planned: false });
+  run(log, 113, 31, { powerW: 0, goalAt, planned: false });
+  assert.equal(done.length, 1, '30 Minuten nach der Sonne');
+  assert.equal(done[0].solarPct, 100);
+  assert.equal(done[0].avgRp, null);
+  assert.equal(done[0].chf, 0);
+  assert.equal(done[0].end, T0 + 112 * MIN);
+  run(log, 145, 400, { powerW: 0, goalAt, planned: false });
+  run(log, 546, 30, { gridW: 6000, goalAt });
+  log.record({ nowMs: T0 + 577 * MIN, connected: true, powerW: 6000, gridW: 6000, batteryW: 0, priceRp: 20, goalAt, planned: false }); // Ende der Viertelstunde, Strom fliesst noch
+  run(log, 578, 45, { powerW: 0, goalAt, planned: false });
+  run(log, 624, 30, { gridW: 6000, goalAt });
+  run(log, 655, 6, { powerW: 0, targetReached: true });
+  assert.equal(done.length, 2);
+  assert.equal(done[1].start, T0 + 546 * MIN);
+  assert.equal(done[1].solarPct, 0);
+  assert.equal(done[1].avgRp, 20);
+});
+
+test('Sonne in einer langen Pause des Netzladens ist ein eigener Eintrag, unter 30 Minuten Abstand gehört sie dazu', () => {
+  const done = [];
+  const log = new ChargeLog({ onFinished: (s) => done.push(s) });
+  const goalAt = T0 + 20 * H;
+  run(log, 0, 30, { gridW: 6000, goalAt });
+  run(log, 31, 10, { powerW: 0, goalAt, planned: false });
+  run(log, 42, 10, { pvW: 7000, goalAt, planned: false });
+  run(log, 53, 200, { powerW: 0, goalAt, planned: false });
+  assert.equal(done.length, 0, 'der Plan will noch laden');
+  run(log, 254, 30, { pvW: 7000, goalAt, planned: false });
+  assert.equal(done.length, 1);
+  assert.equal(done[0].end, T0 + 52 * MIN);
+  assert.ok(done[0].solarPct > 0 && done[0].solarPct < 50);
+  run(log, 285, 31, { powerW: 0, goalAt, planned: false });
+  assert.equal(done.length, 2);
+  assert.equal(done[1].start, T0 + 254 * MIN);
+  assert.equal(done[1].solarPct, 100);
+  const total = done[0].kwh + done[1].kwh;
+  assert.ok(total > 6.9 && total < 7.4, 'keine Energie doppelt oder verloren: ' + total);
+});
+
+/** Nacht auf den 29.12.2026 mit den echten Preisen: Laden 02:30–03:00, 03:30–04:45, 05:00–05:08. */
+async function night(charger) {
+  const start = Date.parse('2026-12-29T00:00:00+01:00');
+  const rp = [24.2, 21.08, 19.09, 17.6, 23.28, 18.12, 16.2, 14.92, 18.27, 15.54, 14.34, 13.11, 16.67, 15.7, 13.12, 12.08, 15.1, 13.41, 14.71, 16.63, 14.82, 16.62, 20.04, 26.98, 23.74, 26.62, 31.13, 33.87, 31.1, 35.38];
+  const slots = rp.map((price, n) => ({ start: start + n * 15 * MIN, end: start + (n + 1) * 15 * MIN, price }));
+  const day = { on: true, time: '06:30', soc: 90 };
+  const cfg = normalizeConfig({
+    enabled: true,
+    silent: false,
+    charger: { id: 'wb', enabled: true, live: true, maxAmps: 16, phases: 3, ...charger },
+    car: { deviceId: 'car', socCapability: 'measure_battery', capacityKwh: 54, schedule: { days: Object.fromEntries(['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].map((d) => [d, day])), gridCharge: true } },
+  });
+  const done = [];
+  let kwh = 0;
+  let powerW = 0;
+  const loads = [];
+  const runner = new EmsRunner({
+    getConfig: () => cfg,
+    prices: {
+      fetchedAt: start, refresh: async () => {}, getSlots: () => slots, range: (a, b) => slots.filter((s) => s.end > a && s.start < b),
+    },
+    pv: { fetchedAt: start, refresh: async () => {}, remainingTodayKwh: () => null, forecastKwh: () => null, kwAt: () => null, rawKwAt: () => null, isStale: () => true },
+    inputs: {
+      chargerInputs: async () => ({
+        gridW: powerW + 500, houseW: 500 + powerW, pvW: 0, batterySoc: 50, batteryW: 0, chargerRead: true, chargerConnected: true, chargerPowerW: powerW, carSoc: 58.4 + ((kwh * 0.9) / 54) * 100,
+      }),
+    },
+    shadowLog: { record: () => {} },
+    store: memStore(),
+    onChargeFinished: (s) => done.push(s),
+  });
+  for (let t = start; t < start + 7 * H; t += 30 * 1000) {
+    await runner.tickCharger(t);
+    const on = !!(runner.carCurrent && runner.carCurrent.wantOn); // die Wallbox folgt dem Plan
+    if (on !== (powerW > 0)) loads.push(t);
+    powerW = on ? 10000 : 0;
+    kwh += (powerW * 30) / 3600 / 1000;
+  }
+  return { done, loads };
+}
+
+test('Regler, Nacht 29.12.2026: Pausen im Plan, trotzdem ein einziger Bericht mit Beginn, Ende und Durchschnittspreis', async () => {
+  const { done, loads } = await night({});
+  assert.ok(loads.length >= 4, 'die Nacht hat mindestens eine Pause');
+  assert.equal(done.length, 1);
+  assert.equal(done[0].start - loads[0] <= MIN, true);
+  assert.ok(Math.abs(done[0].end - loads[loads.length - 1]) <= MIN);
+  assert.ok(done[0].kwh > 18 && done[0].kwh < 20, String(done[0].kwh));
+  assert.ok(done[0].avgRp > 13 && done[0].avgRp < 14.5, String(done[0].avgRp));
+});
+
+test('Regler: steuert die App die Wallbox nicht wirklich, zählt der gerechnete Plan nicht (30 Minuten wie bisher)', async () => {
+  const { done } = await night({ live: false });
+  assert.ok(done.length >= 2, String(done.length));
 });

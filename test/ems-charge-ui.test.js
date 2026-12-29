@@ -20,7 +20,7 @@ const lookup = (tree, key) => key.split('.').reduce((o, k) => (o && typeof o ===
 const session = (end, extra = {}) => ({
   start: end - 2 * H, end, kwh: 12.4, grid: 4.6, pv: 7.8, bat: 0, unk: 0, chf: 1.9, feedChf: 0.8, noPrice: 0, solarPct: 63, boost: false, ...extra,
 });
-const sessions = [session(NOW - H), session(NOW - 26 * H, { noPrice: 1, solarPct: null }), session(Date.UTC(2026, 10, 30, 12, 0))];
+const sessions = [session(NOW - H, { avgRp: 13.8 }), session(NOW - 26 * H, { noPrice: 1, solarPct: null }), session(Date.UTC(2026, 10, 30, 12, 0))];
 
 function shadow() {
   const log = new ChargeLog({ store: { get: () => ({ sessions: sessions.slice().reverse() }), set: () => {} } });
@@ -54,8 +54,9 @@ test('Widget-Daten: Leistung, laufende Ladung und Monat beim Auto; Protokoll mit
   const p = protocolWidget({ cfg: shadow().config, chargeSessions: sessions, tz: TZ, nowMs: NOW });
   const rows = p.rows.filter((r) => r.code.startsWith('car.session'));
   assert.equal(rows.length, 3);
-  assert.deepEqual([rows[0].code, rows[0].kwh, rows[0].pct, rows[0].chf, rows[0].sim, rows[0].reason], ['car.session', '12.4', 63, '1.90', false, '15:00–17:00']);
-  assert.deepEqual([rows[1].code, rows[1].chf], ['car.session_plain', '≥ 1.90']);
+  assert.deepEqual([rows[0].code, rows[0].kwh, rows[0].pct, rows[0].chf, rows[0].sim, rows[0].reason], ['car.session_avg', '12.4', 63, '1.90', false, '15:00–17:00']);
+  assert.equal(rows[0].avg, '13.8');
+  assert.deepEqual([rows[1].code, rows[1].chf, rows[1].avg], ['car.session_plain', '≥ 1.90', null], 'frühere Vorgänge ohne Durchschnittspreis');
 });
 
 async function runWidget(file, data, { lang = 'de' } = {}) {
@@ -83,6 +84,15 @@ test('Widget «Verbraucher»: Leistung, laufende Ladung und Monat in allen vier 
   }
   const de = await runWidget('widgets/consumers/public/index.html', d);
   for (const part of ['Lädt mit 11 kW · 16 A, 3-phasig', 'Diese Ladung (seit 17:00): 5.3 kWh · 43 % Sonne · Netz CHF 0.90', 'Dieser Monat: 2 Ladungen · 24.8 kWh', 'Netz CHF ≥ 3.80']) assert.ok(de.includes(part), part);
+});
+
+test('Widget «Protokoll»: Durchschnittspreis je Ladung in allen vier Sprachen, mit und ohne Solaranteil', async () => {
+  const d = protocolWidget({ cfg: shadow().config, chargeSessions: [session(NOW - H, { avgRp: 13.8 }), session(NOW - 3 * H, { avgRp: 9.5, solarPct: null })], tz: TZ, nowMs: NOW });
+  for (const lang of ['de', 'en', 'fr', 'it']) {
+    const out = await runWidget('widgets/protocol/public/index.html', d, { lang });
+    assert.ok(out.includes('(Ø 13.8 Rp./kWh)') && out.includes('(Ø 9.5 Rp./kWh)'), `${lang}: ${out}`);
+    assert.ok(!/protocolWidget\.|\{\w+\}|undefined|NaN/.test(out), `${lang}: ${out}`);
+  }
 });
 
 test('Einstellungen: Ladevorgänge beim Auto, Zeile im Protokoll und CSV mit allen Vorgängen', async () => {
@@ -113,12 +123,13 @@ test('Einstellungen: Ladevorgänge beim Auto, Zeile im Protokoll und CSV mit all
   assert.ok(main().includes('data-ems-adv="car-log"'));
   assert.ok(main().includes('Dieser Monat: 2 Ladungen, 24.8 kWh'), 'Monatssumme');
   assert.ok(/Läuft seit [^:]*17:00: 5\.3 kWh, 43 % Sonne/.test(main()), 'laufender Vorgang (an einem anderen Tag mit Datum)');
-  assert.ok(main().includes('Geladen: 12.4 kWh, 63 % Sonne, Netzkosten CHF 1.90'), 'Protokollzeile');
+  assert.ok(main().includes('Geladen: 12.4 kWh, 63 % Sonne, Netzkosten CHF 1.90 (Ø 13.8 Rp./kWh)'), 'Protokollzeile');
+  assert.ok(main().includes('<th>Ø Rp.</th>') && main().includes('<td>1.90</td><td>13.8</td>') && main().includes('<td>≥ 1.90</td><td>–</td>'), 'Tabelle');
   handlers['ems-view-main:click']({ target: { getAttribute: (n) => (n === 'data-ems-csv' ? '1' : null), parentNode: null } });
   await new Promise((r) => setTimeout(r, 10));
   const csv = main().slice(main().indexOf('<textarea id="ems-csv"'));
   assert.ok(csv.includes('Beginn;Ende;kWh;'), 'Kopfzeile');
-  assert.ok(csv.includes('16.12.2026 15:00;16.12.2026 17:00;12.4;4.6;7.8;0;0;63;1.9;0.8'), csv.slice(0, 400));
+  assert.ok(csv.includes('16.12.2026 15:00;16.12.2026 17:00;12.4;4.6;7.8;0;0;63;1.9;0.8;13.8'), csv.slice(0, 400));
   assert.equal(csv.slice(0, csv.indexOf('</textarea>')).split('\n').length, 4);
 });
 

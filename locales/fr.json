@@ -265,7 +265,9 @@
         "battery_priority": "Batterie d’abord",
         "error": "Erreur",
         "session": "Rechargé : {kwh} kWh, {pct} % solaire, coût réseau CHF {chf}",
-        "session_plain": "Rechargé : {kwh} kWh, coût réseau CHF {chf}"
+        "session_plain": "Rechargé : {kwh} kWh, coût réseau CHF {chf}",
+        "session_avg": "Rechargé : {kwh} kWh, {pct} % solaire, coût réseau CHF {chf} (Ø {avg} Rp./kWh)",
+        "session_plain_avg": "Rechargé : {kwh} kWh, coût réseau CHF {chf} (Ø {avg} Rp./kWh)"
       }
     }
   },
