@@ -205,15 +205,17 @@ const emsDev = (caps) => {
 };
 
 test('EMS-Gerät: fehlt ein Messwert länger als 5 Minuten, wird er leer; ausgeschaltet sofort', async (t) => {
-  t.mock.timers.enable({ apis: ['Date'], now: 1e12 });
+  // Eigene Uhr statt `t.mock.timers`: Node 18 (GitHub-Prüfung) kennt das noch nicht mit Date
+  let clock = 1e12;
+  t.mock.method(Date, 'now', () => clock);
   const { dev } = emsDev({ onoff: true, ems_mode: 'solar_ev', ems_grid_power: null, ems_price: null });
   const state = (o) => buildDeviceState({ enabled: true, charger: charger(o), priceRp: 28 });
   await dev.publish(state({ gridW: -4000 }));
   await dev.publish(state({ gridW: null }));
-  t.mock.timers.tick(4 * 60000);
+  clock += 4 * 60000;
   await dev.publish(state({ gridW: null }));
   assert.equal(dev.getCapabilityValue('ems_grid_power'), -4000, 'kurzer Aussetzer');
-  t.mock.timers.tick(2 * 60000);
+  clock += 2 * 60000;
   await dev.publish(state({ gridW: null }));
   assert.equal(dev.getCapabilityValue('ems_grid_power'), null);
   await dev.publish(state({ gridW: 100 }));
