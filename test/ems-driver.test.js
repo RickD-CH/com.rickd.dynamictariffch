@@ -65,7 +65,7 @@ test('DeviceState: ausgeschaltet, vor dem ersten Lauf, bekannter und unbekannter
     chargeNow: true, priceRp: 31.456, forecast: { todayKwh: 12.345, tomorrowKwh: 20.04, nowKw: 3.456 },
   });
   assert.deepEqual(s, {
-    enabled: true, mode: 'solar_ev', text: '16A/3ph', surplusW: 3250, pvW: 6401, houseW: 1200, gridW: -3250, batteryW: -45, releasedW: 3300,
+    enabled: true, mode: 'solar_ev', text: '16A/3ph', surplusW: 3205, pvW: 6401, houseW: 1200, gridW: -3250, batteryW: -45, releasedW: 3300,
     chargeNow: true, chargeMode: 'now', backupReserve: false, priceRp: 31.5, pvTodayKwh: 12.3, pvTomorrowKwh: 20, pvNowKw: 3.46,
   });
   assert.equal(buildDeviceState({
@@ -76,10 +76,11 @@ test('DeviceState: ausgeschaltet, vor dem ersten Lauf, bekannter und unbekannter
   assert.equal(partial.pvW, null);
   assert.equal(partial.pvTodayKwh, null);
   assert.equal(partial.priceRp, null);
-  // Ausgeschaltet: keine Messwerte, aber Preis und Prognose bleiben
+  // Ausgeschaltet: keine Messwerte, auch Preis und Prognose nicht (sie werden dann nicht mehr nachgeführt)
   const off = buildDeviceState({ enabled: false, charger: null, chargeNow: false, priceRp: 30, forecast: { todayKwh: 1, tomorrowKwh: 2, nowKw: 0.5 } });
   assert.equal(off.pvW, null);
-  assert.equal(off.priceRp, 30);
+  assert.equal(off.priceRp, null);
+  assert.equal(off.pvTomorrowKwh, null);
   assert.equal(buildDeviceState({ enabled: true, charger: { mine: { mode: 'quatsch', reason: 'x' }, gridW: 100 }, chargeNow: false }).mode, 'idle');
   assert.equal(buildDeviceState({ enabled: true, charger: { mine: { mode: 'error', reason: 'x' }, gridW: null }, chargeNow: false }).surplusW, 0);
   assert.equal(buildDeviceState({ enabled: true, charger: { mine: { mode: 'holding', reason: '' }, gridW: 400 }, chargeNow: false }).surplusW, 0, 'Netzbezug ist kein Überschuss');

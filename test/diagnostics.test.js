@@ -189,3 +189,9 @@ test('Bericht: Energiemanagement-Abschnitte - Zustand, Verweise, Befehle ohne Fl
   assert.match(evs[1], /Batterie charge/);
   assert.doesNotMatch(text, /Küche/);
 });
+
+test('Diagnose: der letzte Fehler des Preisabrufs steht mit Code da, nicht als «[object Object]»', async () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../api.js'), 'utf8');
+  assert.doesNotMatch(src, /\$\{p\.lastError\}/);
+  assert.match(src, /p\.lastError\.code/);
+});

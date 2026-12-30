@@ -1,7 +1,7 @@
 'use strict';
 
 const { localized } = require('./lib/ems/reasons');
-const { sanitizeRefPeriods } = require('./lib/CostTracker');
+const { sanitizeRefPeriods, MAX_CONSUMERS } = require('./lib/CostTracker');
 const { addPlan } = require('./lib/ShadowPlan');
 const { normalizeHourlyOutput, parseHourlyOutput } = require('./lib/HourlyOutput');
 const { normalizeHours, GRID_KINDS } = require('./lib/StatusRules');
@@ -44,7 +44,7 @@ async function emsDiag(homey) {
   try {
     const dev = firstDevice(homey);
     const p = dev && dev.getStatus ? (dev.getStatus() || {}).prices || {} : null;
-    if (p) out.state.push(`Preise: ${p.level || '?'}, heute ${p.todaySlots ?? '?'}/${p.todayExpected ?? '?'}, morgen ${p.tomorrowSlots ?? '?'}/${p.tomorrowExpected ?? '?'}, Fehler in Folge ${p.failures ?? 0}${p.lastError ? `, letzter Fehler ${p.lastError}` : ''}`);
+    if (p) out.state.push(`Preise: ${p.level || '?'}, heute ${p.todaySlots ?? '?'}/${p.todayExpected ?? '?'}, morgen ${p.tomorrowSlots ?? '?'}/${p.tomorrowExpected ?? '?'}, Fehler in Folge ${p.failures ?? 0}${p.lastError ? `, letzter Fehler ${p.lastError.code || '?'} (${n((Date.now() - p.lastError.at) / 60000, 0)} min)` : ''}`);
   } catch (err) { /* ohne Preis-Status */ }
   const cur = sh.current || {};
   const bc = sh.batteryControl || {};
@@ -403,7 +403,7 @@ module.exports = {
     }
     if (body && body.monitorConsumers !== undefined) {
       const list = body.monitorConsumers;
-      if (!Array.isArray(list) || list.length > 6 || !list.every((n) => typeof n === 'string' && n.length > 0 && n.length <= 30)) throw new Error('Invalid monitored consumers');
+      if (!Array.isArray(list) || list.length > MAX_CONSUMERS || !list.every((n) => typeof n === 'string' && n.length > 0 && n.length <= 30)) throw new Error('Invalid monitored consumers');
       homey.settings.set('monitor_consumers', list);
       out.monitorConsumers = list;
     }

@@ -118,7 +118,7 @@
           "it": "Numero del punto di misura"
         },
         "usernameHint": {
-          "en": "Must match this device's metering point - use device settings instead to switch to a different metering point.",
+          "en": "Must match this device's metering point - to use a different metering point, pair a new device instead.",
           "de": "Muss mit der Messpunktnummer dieses Geräts übereinstimmen - für einen anderen Messpunkt stattdessen neu koppeln.",
           "fr": "Doit correspondre au point de mesure de cet appareil – pour un autre point de mesure, couplez un nouvel appareil.",
           "it": "Deve corrispondere al punto di misura di questo dispositivo – per un altro punto di misura, associa un nuovo dispositivo."
@@ -213,10 +213,10 @@
             }
           ],
           "hint": {
-            "en": "Test uses the public InnoStrom test environment with sample prices (not your tariff), useful to verify the connection without a contract.",
-            "de": "Test verwendet die öffentliche InnoStrom-Testumgebung mit Beispielpreisen (nicht dein Tarif), nützlich um die Verbindung ohne Vertrag zu prüfen.",
-            "fr": "Le test utilise l'environnement de test public d'InnoStrom avec des prix d'exemple (pas votre tarif), utile pour vérifier la connexion sans contrat.",
-            "it": "Il test usa l'ambiente di test pubblico di InnoStrom con prezzi di esempio (non la tua tariffa), utile per verificare la connessione senza contratto."
+            "en": "Leave this on Production for your own metering point. Test is only for the public test metering point with sample prices; your own number is not known there. No effect if you signed in with your grid operator.",
+            "de": "Für deinen eigenen Messpunkt auf Produktiv lassen. Test ist nur für den öffentlichen Test-Messpunkt mit Beispielpreisen, deine eigene Nummer ist dort nicht bekannt. Ohne Wirkung, wenn du dich beim Netzbetreiber angemeldet hast.",
+            "fr": "Pour votre propre point de mesure, laissez Production. Test est réservé au point de mesure de test public avec des prix d'exemple ; votre numéro n'y est pas connu. Sans effet si vous vous êtes connecté auprès du gestionnaire de réseau.",
+            "it": "Per il tuo punto di misura lascia Produzione. Test vale solo per il punto di misura di prova pubblico con prezzi di esempio; il tuo numero lì non è conosciuto. Senza effetto se hai effettuato l'accesso presso il gestore di rete."
           }
         }
       ]
@@ -281,11 +281,12 @@
           },
           "value": 0,
           "min": 0,
+          "max": 2,
           "hint": {
-            "en": "Used when no price data is available (e.g. missing tomorrow prices). 0 = show nothing instead.",
-            "de": "Wird verwendet, wenn keine Preisdaten vorliegen (z. B. fehlende Preise für morgen). 0 = stattdessen nichts anzeigen.",
-            "fr": "Utilisé lorsqu'aucune donnée de prix n'est disponible (p. ex. prix de demain manquants). 0 = ne rien afficher.",
-            "it": "Usato quando non ci sono dati sui prezzi (ad es. prezzi di domani mancanti). 0 = non mostrare nulla."
+            "en": "Total price excluding VAT, in francs (e.g. 0.29); VAT is added. Used when no price data is available (e.g. missing tomorrow prices). 0 = show nothing instead.",
+            "de": "Gesamtpreis exkl. MWST in Franken (z. B. 0.29), die MWST wird dazugerechnet. Wird verwendet, wenn keine Preisdaten vorliegen (z. B. fehlende Preise für morgen). 0 = stattdessen nichts anzeigen.",
+            "fr": "Prix total hors TVA, en francs (p. ex. 0.29) ; la TVA est ajoutée. Utilisé lorsqu'aucune donnée de prix n'est disponible (p. ex. prix de demain manquants). 0 = ne rien afficher.",
+            "it": "Prezzo totale IVA esclusa, in franchi (ad es. 0.29); l'IVA viene aggiunta. Usato quando non ci sono dati sui prezzi (ad es. prezzi di domani mancanti). 0 = non mostrare nulla."
           }
         }
       ]

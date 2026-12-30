@@ -192,7 +192,7 @@ test('Anzeige: Puffer «Automatik (aktuell n %)» mit Messwert, ohne Messung der
   const waiting = await ui({}, { buffer: { mode: 'auto', pct: 3, kwh: 0.41, days: null, basis: null, measured: false }, current: { soc: 36, mine: { mode: 'normal', reason: 'x' } } });
   html = waiting.els.get('ems-view-devices').innerHTML;
   assert.match(html, /Automatik \(aktuell 3 %\)/);
-  assert.match(html, /Noch keine Messung \(0 von 5 Tagen\): bis dahin 3 % \(0\.4 kWh\)\./);
+  assert.match(html, /Noch zu wenig gemessen \(braucht 5 vollständige Tage\): bis dahin 3 % \(0\.4 kWh\)\./);
   waiting.el('ems-bp-bufmode').value = 'fixed';
   assert.equal(waiting.ctx.window.EmsUi._collect().ems.battery.bufferMode, 'fixed');
   const fixed = await ui({ bufferMode: 'fixed', bufferPct: 6 }, { buffer: { mode: 'fixed', pct: 6, kwh: 0.83, days: null, basis: null, measured: false }, current: { soc: 36, mine: { mode: 'normal', reason: 'x' } } });

@@ -1372,3 +1372,18 @@ Prüfung aller Sonderregeln mit nachgestellten Fällen. Tests: `test/ems-review-
   Geräte mit Programm-Automatik stehen nicht mehr unter «Auftrag planen» (der Auftrag lief dort ins Leere).
 - **Einstellungen:** «keines» und ein gelöschtes Datum wurden nicht gespeichert. Zahlen werden sichtbar auf die Grenzen gebracht, mit denen die App rechnet.
   Hinweise bei Werten, die sich widersprechen. Ein gewähltes Gerät, das gerade fehlt, bleibt gewählt.
+
+## Anzeigen der Geräte und Einstellungen (0.9.7, 30.12.2026)
+
+Prüfung beider Geräte und der Einstellungsseite. Tests: `test/device-review-0-9-7.test.js`, dazu `test/ems-ui.test.js`.
+
+- **Gerät «Energiemanagement»:** Fehlt ein Messwert, bleibt der letzte höchstens 5 Minuten stehen und wird dann leer. Ausgeschaltet werden alle Messwerte, der Preis und die
+  Prognose sofort leer. Bis zum ersten Lauf (Neustart, Einschalten) bleiben Modus und Überschuss unverändert, sonst löst der Zwischenstand den Auslöser für den Moduswechsel aus.
+- **Solar-Überschuss:** Einspeisung ohne den Strom, der gerade aus der Batterie kommt.
+- **Preis:** kommt aus den Preisen der laufenden Viertelstunde, auch ohne Batterie, und wird nach jedem Batterie-Lauf nachgeführt.
+- **Prognose morgen:** unbekannt ist leer, nicht 0 kWh. Die Einstellungen zeigen heute und morgen mit dem Korrekturfaktor, wie das Gerät.
+- **Modus und Text:** «Testmodus · …», wenn das Laden nur gerechnet ist. «Netzbezugsgrenze erreicht» ist `holding`. Ein Haushalt ohne Wallbox ist `idle`, kein Fehler.
+  Eine Notstrom-Reserve ohne aktive Batterie-Steuerung sagt «ohne Wirkung».
+- **Batterie-Effizienz (`lib/ShadowBattery.js`):** Das Maximum war zu tief, weil die Batterie nur in Schritten von 0.2 kWh entladen durfte (kleiner Hausverbrauch wurde nie
+  gedeckt). An 12 von 13 Tagen war die echte Batterie besser als «möglich». Jetzt darf sie je Viertelstunde genau den Bedarf decken oder genau den Überschuss aufnehmen.
+- **Optionale Werte am Strompreis-Gerät:** Auf «auto» werden sie nur ergänzt, nie von selbst entfernt (Flows und Verlauf).

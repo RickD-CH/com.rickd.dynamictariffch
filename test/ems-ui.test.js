@@ -159,6 +159,13 @@ test('Setup: Netzzähler gewählt ist "Bereit", ohne Batterie mit Hinweis, dass 
   assert.doesNotMatch(setup(withBat), /Ohne Hausbatterie läuft/);
 });
 
+test('Setup: Solarprognose zeigt heute und morgen mit dem Korrekturfaktor, wie das Gerät (Befund 30.12.: 5.2 gegen 2.2 kWh)', async () => {
+  const env = await start(scenario({ shadow: { pv: { source: 'homey', factor: 0.42, fetchedAt: Date.now(), stale: false, slots: 130, daily: { todayKwh: 7.69, tomorrowKwh: 5.19 } } } }));
+  assert.match(setup(env), /heute 3\.2 \/ morgen 2\.2 kWh/);
+  const half = await start(scenario({ shadow: { pv: { source: 'homey', factor: 1, fetchedAt: Date.now(), stale: false, slots: 48, daily: { todayKwh: 7.69, tomorrowKwh: null } } } }));
+  assert.match(setup(half), /heute 7\.7 \/ morgen - kWh/);
+});
+
 test('Setup: Strompreis kommt automatisch, Solarprognose zeigt das Einliefern', async () => {
   const env = await start(scenario({ shadow: { pv: { source: 'external', factor: 0.75, externalAt: Date.now() - 30 * 60000, stale: false, slots: 48 } }, cfg: { pv: { factor: 0.75 } } }));
   let html = setup(env);
@@ -446,6 +453,7 @@ test('Setup: Berechnung - Rechenintervall mit Auswirkung (Geräte, Abfragen pro 
   const body = env.ctx.window.EmsUi._collect().ems;
   assert.equal(body.refreshS, 30);
   assert.equal(body.tickMinutes, 5);
+  assert.match(env.ctx.document.getElementById('ems-savebtn').textContent, /Änderungen speichern/, 'die Änderung ist als offen markiert');
   assert.ok(put && before >= 0);
 });
 

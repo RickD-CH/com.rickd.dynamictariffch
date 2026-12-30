@@ -19,6 +19,9 @@ const CAPABILITIES = [
 // ems_charge_now (Schalter «Sofort laden») ist im Lademodus aufgegangen; die Flow-Karten dazu bleiben.
 const REMOVED = ['ems_charge_now'];
 
+// So lange bleibt ein Messwert ohne neue Meldung stehen (ein kurzer Aussetzer des Zählers soll keine Lücke geben), danach wird er leer
+const STALE_MS = 5 * 60 * 1000;
+
 class EmsDevice extends Homey.Device {
   async onInit() {
     for (const cap of CAPABILITIES) {
@@ -75,7 +78,9 @@ class EmsDevice extends Homey.Device {
   async publish(s) {
     await this._set('onoff', s.enabled);
     await this._set('ems_status_text', s.text || '');
-    await this._set('ems_surplus', s.surplusW);
+    // Nach einem Neustart oder dem Einschalten ist noch nichts gerechnet: Modus und Überschuss erst setzen, wenn sie bekannt sind
+    // (sonst löst der Zwischenstand «Bereit» den Auslöser für den Moduswechsel aus)
+    if (!s.pending) await this._set('ems_surplus', s.surplusW);
     await this._set('ems_backup_reserve', s.backupReserve);
     if (s.chargeMode) {
       const switched = !!this._lastChargeMode && this._lastChargeMode !== s.chargeMode;
@@ -83,7 +88,7 @@ class EmsDevice extends Homey.Device {
       await this._set('ems_charge_mode', s.chargeMode);
       if (switched) this._fireChargeMode(s.chargeMode);
     }
-    // Messwerte und Prognose: nur setzen, was gerade vorliegt
+    // Messwerte und Prognose: setzen, was vorliegt; was länger fehlt (oder bei ausgeschaltetem EMS sofort), wird leer statt veraltet
     const values = {
       ems_released: s.releasedW,
       ems_pv_power: s.pvW,
@@ -95,9 +100,18 @@ class EmsDevice extends Homey.Device {
       ems_pv_tomorrow: s.pvTomorrowKwh,
       ems_pv_now: s.pvNowKw,
     };
+    const now = Date.now();
+    this._missingSince = this._missingSince || {};
     for (const [cap, v] of Object.entries(values)) {
-      if (v !== null && v !== undefined) await this._set(cap, v);
+      if (v !== null && v !== undefined) {
+        delete this._missingSince[cap];
+        await this._set(cap, v);
+      } else {
+        if (!this._missingSince[cap]) this._missingSince[cap] = now;
+        if (!s.enabled || now - this._missingSince[cap] >= STALE_MS) await this._set(cap, null);
+      }
     }
+    if (s.pending) return;
     const changed = this._lastMode !== null && this._lastMode !== undefined && this._lastMode !== s.mode;
     await this._set('ems_mode', s.mode);
     this._lastMode = s.mode;

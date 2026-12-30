@@ -7,10 +7,10 @@
     "it": "Nessun prezzo per domani"
   },
   "desc": {
-    "en": "True when no prices for tomorrow are available yet (normally published by ~17:00).",
-    "de": "Wahr, wenn noch keine Preise für morgen vorliegen (normalerweise bis ca. 17:00 publiziert).",
-    "fr": "Vrai tant que les prix de demain ne sont pas encore disponibles (en général publiés vers 17 h 00).",
-    "it": "Vero finché i prezzi di domani non sono ancora disponibili (di norma pubblicati verso le 17:00)."
+    "en": "True when prices for tomorrow are still missing at 18:30 (normally published by ~17:00).",
+    "de": "Wahr, wenn um 18:30 noch Preise für morgen fehlen (normalerweise bis ca. 17:00 publiziert).",
+    "fr": "Vrai si les prix de demain manquent encore à 18 h 30 (en général publiés vers 17 h 00).",
+    "it": "Vero se alle 18:30 mancano ancora i prezzi di domani (di norma pubblicati verso le 17:00)."
   },
   "getable": true,
   "setable": false,

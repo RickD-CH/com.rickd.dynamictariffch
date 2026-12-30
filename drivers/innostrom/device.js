@@ -64,7 +64,7 @@ class InnostromDevice extends Homey.Device {
     this.tz = this.homey.clock.getTimezone() || 'Europe/Zurich';
     this._applySettings(this.getSettings());
 
-    this.priceStore = PriceStore.fromJSON(this.getStoreValue('slots') || [], { field: this._priceField, tz: this.tz });
+    this.priceStore = PriceStore.fromJSON(this.getStoreValue('slots') || [], { field: this._storeField, tz: this.tz });
 
     this.priceHistory = PriceHistory.fromJSON(this.getStoreValue('dayStats')); // Tagesliste (min/Mittel/max, Verteilung der Preisstufen) als Datenbasis
     try {
@@ -191,6 +191,8 @@ class InnostromDevice extends Homey.Device {
   _applySettings(settings) {
     this._environment = settings.environment === 'test' ? 'test' : 'production';
     this._priceField = ['integrated', 'electricity', 'grid'].includes(settings.price_field) ? settings.price_field : 'integrated';
+    // «Nur Netz (inkl. Abgaben)» ist der angezeigte Netzpreis (dso), nicht das Feld `grid` der API (dort fehlen die Abgaben)
+    this._storeField = this._priceField === 'grid' ? 'dso' : this._priceField;
     this._vatPercent = this._readVat(settings);
     this._fallbackPrice = Number(settings.fallback_price) > 0 ? Number(settings.fallback_price) : null;
     this._levelThresholds = {
@@ -297,15 +299,28 @@ class InnostromDevice extends Homey.Device {
     this._markCostDirty();
   }
 
+  /** Wirft eine übersetzte Meldung, wenn die neuen Einstellungen nicht zusammenpassen. */
+  _checkSettings(settings, changedKeys) {
+    if (!this.isOAuth && changedKeys.includes('token') && !String(settings.token || '').trim()) {
+      throw new Error(this.homey.__('device.errorTokenMissing'));
+    }
+    if (changedKeys.some((k) => k.startsWith('level_'))) {
+      const v = (k, d) => Number(settings[k]) || d;
+      if (v('level_very_cheap_percent', 75) > v('level_cheap_percent', 90)) throw new Error(this.homey.__('device.errorLevelCheap'));
+      if (v('level_very_expensive_percent', 125) < v('level_expensive_percent', 110)) throw new Error(this.homey.__('device.errorLevelExpensive'));
+    }
+  }
+
   async onSettings({ newSettings, changedKeys }) {
     const credentialsChanged = ['token', 'environment'].some((k) => changedKeys.includes(k));
+    this._checkSettings(newSettings, changedKeys); // zuerst prüfen: bei einem Fehler darf nichts halb übernommen sein
     this._applySettings(newSettings);
-    if (this.priceStore) this.priceStore.field = this._priceField;
+    if (this.priceStore) this.priceStore.field = this._storeField;
     // Andere Preisart: der letzte Preis ist nicht vergleichbar, sonst löst «fällt unter» allein durch das Umstellen aus
     if (changedKeys.includes('price_field')) this._previousDisplayPrice = null;
 
     if (changedKeys.some((k) => k === 'show_costs' || k === 'show_feedin' || k === 'show_battery')) {
-      await this._syncOptionalCapabilities(newSettings);
+      await this._syncOptionalCapabilities(newSettings, { changed: true });
     }
 
     if (credentialsChanged) {
@@ -323,7 +338,7 @@ class InnostromDevice extends Homey.Device {
    */
   async onCredentialsUpdated() {
     this._applySettings(this.getSettings());
-    if (this.priceStore) this.priceStore.field = this._priceField;
+    if (this.priceStore) this.priceStore.field = this._storeField;
     this._backoffIndex = 0;
     await this._initialFetch();
   }
@@ -478,7 +493,11 @@ class InnostromDevice extends Homey.Device {
     const mode = settings.show_battery || 'auto';
     if (mode === 'always') return true;
     if (mode === 'never') return false;
-    return Boolean(this.costTracker.counters.battery_charge || this.costTracker.counters.battery_discharge);
+    const t = this.costTracker;
+    if (t.counters.battery_charge || t.counters.battery_discharge) return true;
+    // «Zählerbasis zurücksetzen» leert die Zählerstände: mit erfassten Batterietagen bleiben die Werte am Gerät
+    // (Entfernen und Hinzufügen würde Flows und Verlauf stören)
+    return Object.values(t.days).some((d) => d && (d.bcAll > 0 || d.bdAll > 0));
   }
 
   async _updateBatteryCapabilities() {
@@ -490,18 +509,23 @@ class InnostromDevice extends Homey.Device {
     }
   }
 
-  /** Adds or removes the optional capability groups according to the device settings. */
-  async _syncOptionalCapabilities(settings = this.getSettings()) {
+  /**
+   * Adds or removes the optional capability groups according to the device settings.
+   * On «auto» a running device only ever gains values: removing one because data was deleted would break Flows and the
+   * history, although it comes back with the next meter report. `changed`: the owner just changed the setting, apply it fully.
+   */
+  async _syncOptionalCapabilities(settings = this.getSettings(), { changed = false } = {}) {
+    const keep = (mode) => !changed && (mode || 'auto') === 'auto';
     const groups = [
-      { wanted: this._wantCosts(settings), caps: ['cost_today', 'cost_ref_today', 'savings_today', 'savings_month', 'avg_import_price_today'] },
+      { wanted: this._wantCosts(settings), keep: keep(settings.show_costs), caps: ['cost_today', 'cost_ref_today', 'savings_today', 'savings_month', 'avg_import_price_today'] },
       { wanted: settings.show_feedin !== false, caps: ['price_feedin'] },
-      { wanted: this._wantBattery(settings), caps: ['battery_efficiency', 'grid_charge_value'] },
+      { wanted: this._wantBattery(settings), keep: keep(settings.show_battery), caps: ['battery_efficiency', 'grid_charge_value'] },
     ];
     for (const g of groups) {
       for (const id of g.caps) {
         if (g.wanted && !this.hasCapability(id)) {
           await this.addCapability(id).catch((err) => this.error(`Capability ${id} konnte nicht hinzugefügt werden:`, err));
-        } else if (!g.wanted && this.hasCapability(id)) {
+        } else if (!g.wanted && !g.keep && this.hasCapability(id)) {
           await this.removeCapability(id).catch((err) => this.error(`Capability ${id} konnte nicht entfernt werden:`, err));
         }
       }
@@ -514,8 +538,10 @@ class InnostromDevice extends Homey.Device {
     const refs = this._refPeriods();
     const today = this.costTracker.summary(todayKey, todayKey, refs);
     const month = this.costTracker.summary(`${todayKey.slice(0, 7)}-01`, todayKey, refs);
+    // Noch nie ein Zähler gemeldet (oder alles gelöscht): leer statt «0.00», das wäre eine Aussage über den Verbrauch
+    const measured = Object.keys(this.costTracker.days).length > 0 || Object.keys(this.costTracker.counters).length > 0;
     for (const [id, value] of Object.entries(DailyDigest.costValues(today, month))) {
-      if (this.hasCapability(id)) await this._setCapabilitySafe(id, value);
+      if (this.hasCapability(id)) await this._setCapabilitySafe(id, measured ? value : null);
     }
   }
 
@@ -664,7 +690,7 @@ class InnostromDevice extends Homey.Device {
     const backups = this._readBackups();
     return {
       level: StatusRules.overallLevel([prices.level, reports.level]),
-      environment: this._environment,
+      environment: this.isOAuth ? ((this.getStoreValue('oauth') || {}).environment || 'production') : this._environment,
       priceField: this._priceField,
       metering: this._meteringHint(),
       appVersion: this.homey.manifest.version,
@@ -784,11 +810,13 @@ class InnostromDevice extends Homey.Device {
 
     const total = this._toDisplay(cur ? cur.integrated : null);
     await this._setCapabilitySafe('measure_price_total', total);
-    await this._setCapabilitySafe('measure_price_energy', this._toDisplay(cur ? cur.electricity : null));
-    await this._setCapabilitySafe('measure_price_grid', this._toDisplay(cur ? cur.dso : null));
+    // Der Einheitstarif ist ein Gesamtpreis: ohne Preisdaten bleiben Energie- und Netzpreis leer
+    await this._setCapabilitySafe('measure_price_energy', cur ? this._toDisplay(cur.electricity) : null);
+    await this._setCapabilitySafe('measure_price_grid', cur ? this._toDisplay(cur.dso) : null);
     await this._setCapabilitySafe('measure_price_next', this._toDisplay(next ? next.integrated : null));
 
-    const stats = this.priceStore.dayStats(now);
+    // Wie der aktuelle Preis immer der Gesamtpreis; «Preis für Flows» gilt für Flows, Rang und Preisniveau
+    const stats = this.priceStore.dayStats(now, 'integrated');
     await this._setCapabilitySafe('measure_price_min_today', stats ? this._toDisplay(stats.min) : null);
     await this._setCapabilitySafe('measure_price_max_today', stats ? this._toDisplay(stats.max) : null);
     await this._setCapabilitySafe('measure_price_avg_today', stats ? this._toDisplay(stats.avg) : null);
@@ -1028,7 +1056,7 @@ class InnostromDevice extends Homey.Device {
     const hasTotal = slot && typeof slot.integrated === 'number' && Number.isFinite(slot.integrated);
     const dyn = hasTotal ? this._toDisplay(slot.integrated) : this._toDisplay(null);
     const feedIn = slot ? this._feedInRp(start, slot) : null;
-    const stats = slot ? this.priceStore.dayStats(start) : null;
+    const stats = slot ? this.priceStore.dayStats(start, 'integrated') : null;
     const dayAvg = stats ? this._toDisplay(stats.avg) : null;
     return { dyn, feedIn, dayAvg };
   }
@@ -1111,6 +1139,7 @@ class InnostromDevice extends Homey.Device {
       this.costTracker.resetBaselines();
       result.baselines = true;
     }
+    await this._updateCostCapabilities(new Date()); // Kachel sofort nachführen, nicht erst zur nächsten Viertelstunde
     await this._flushCost();
     return result;
   }
@@ -1199,7 +1228,9 @@ class InnostromDevice extends Homey.Device {
     const todayKey = localDateKey(new Date(), this.tz);
     const keys = this.costTracker.shadowDayKeys(todayKey).slice(-14);
     // The analysis is a dynamic program per day: only redo it when a day or a parameter changed.
-    const cacheKey = `${keys.join(',')}|${JSON.stringify(params)}|${keys.length ? Object.keys(this.costTracker.slots[keys[keys.length - 1]] || {}).length : 0}`;
+    // Preissumme: nach einer Änderung an MWST oder Einspeisung gelten andere Preise für dieselben Tage
+    const priceSum = keys.reduce((a, k) => a + this.costTracker.dayPrices[k].vals.reduce((x, v) => x + (v || 0), 0), 0);
+    const cacheKey = `${keys.join(',')}|${JSON.stringify(params)}|${keys.length ? Object.keys(this.costTracker.slots[keys[keys.length - 1]] || {}).length : 0}|${priceSum.toFixed(2)}`;
     if (this._shadowCache && this._shadowCache.key === cacheKey) return this._shadowCache.value;
     const days = keys.map((k) => analyzeDay(this.costTracker.shadowInputs(k), params));
     const total = days.reduce((a, d) => ({
@@ -1391,6 +1422,7 @@ class InnostromDevice extends Homey.Device {
 
   async resetCost() {
     this.costTracker.reset();
+    await this._updateCostCapabilities(new Date());
     await this._flushCost();
     return true;
   }

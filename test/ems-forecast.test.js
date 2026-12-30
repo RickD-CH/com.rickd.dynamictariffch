@@ -62,7 +62,7 @@ test('PvFeed.setDaily: heute und morgen, Faktor angewendet, Reste und Kennzahlen
   assert.equal(pv.setDaily({ todayKwh: null, tomorrowKwh: null }, NOW, TZ), false, 'ohne Werte nichts übernehmen');
   assert.equal(pv.source, 'homey');
   assert.equal(pv.setDaily({ todayKwh: 12, tomorrowKwh: null, source: 'device' }, NOW, TZ), true);
-  assert.equal(pv.tomorrowKwh(NOW, TZ), 0, 'nur heute: morgen leer');
+  assert.equal(pv.tomorrowKwh(NOW, TZ), null, 'nur heute: morgen unbekannt, nicht 0 kWh');
 });
 
 // ---------------------------------------------------------------- Quellen lesen
