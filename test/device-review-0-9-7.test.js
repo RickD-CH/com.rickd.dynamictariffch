@@ -34,7 +34,7 @@ Module._load = origLoad;
 
 const { PriceStore } = require('../lib/PriceStore');
 const { CostTracker, MAX_CONSUMERS } = require('../lib/CostTracker');
-const { optimalCost, noBatteryCost } = require('../lib/ShadowBattery');
+const { optimalCost, bestDayCost, noBatteryCost, analyzeDay } = require('../lib/ShadowBattery');
 const { buildDeviceState } = require('../lib/ems/DeviceState');
 const { EmsController } = require('../lib/ems/EmsController');
 const { PvFeed } = require('../lib/ems/PvFeed');
@@ -63,6 +63,19 @@ test('Batterie-Maximum: auch kleiner Hausverbrauch wird gedeckt (früher 0, daru
   const sun = r.map((v, i) => (i >= 40 && i < 60 ? -0.075 : v));
   const pv = noBatteryCost({ r: sun, p, f }) - optimalCost({ ...day, r: sun, allowGridCharge: false });
   assert.ok(pv > 30 && pv < 35, `1.5 kWh Überschuss: ${pv}`); // 1.5 × 0.9 × 36 − 1.5 × 10 = 33.6
+});
+
+test('Batterie-Maximum: der Ladestand um Mitternacht ist nicht auf 50 % festgelegt', () => {
+  const r = Array(96).fill(0.25); // 1 kW
+  const p = Array.from({ length: 96 }, (_, i) => (i < 24 ? 12 : 36));
+  const f = Array(96).fill(10);
+  const params = { capacityKwh: 13.8, powerKw: 7, roundTrip: 0.9, minFrac: 0.05, maxFrac: 0.9 };
+  const o = { r, p, f, ...params, allowGridCharge: true };
+  const half = optimalCost({ ...o, startFrac: 0.5 });
+  const best = bestDayCost(o);
+  assert.ok(half - best > 90, `leer beginnen und nachts füllen bringt mehr: ${half} gegen ${best}`);
+  for (const s of [0.05, 0.2, 0.35, 0.5, 0.7, 0.9]) assert.ok(best <= optimalCost({ ...o, startFrac: s }) + 1.5, String(s));
+  assert.equal(analyzeDay({ key: 'x', r, p, f, actual: 0 }, params).withGrid, best);
 });
 
 // ---------------------------------------------------------------- Strompreis-Gerät

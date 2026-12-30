@@ -1386,4 +1386,6 @@ Prüfung beider Geräte und der Einstellungsseite. Tests: `test/device-review-0-
   Eine Notstrom-Reserve ohne aktive Batterie-Steuerung sagt «ohne Wirkung».
 - **Batterie-Effizienz (`lib/ShadowBattery.js`):** Das Maximum war zu tief, weil die Batterie nur in Schritten von 0.2 kWh entladen durfte (kleiner Hausverbrauch wurde nie
   gedeckt). An 12 von 13 Tagen war die echte Batterie besser als «möglich». Jetzt darf sie je Viertelstunde genau den Bedarf decken oder genau den Überschuss aufnehmen.
+  Zweite Ursache: Jeder Tag musste mit 50 % beginnen und enden, eine echte Batterie ist um Mitternacht oft fast leer. Jetzt gilt der beste Ladestand für Mitternacht (`bestDayCost`),
+  der Tag muss weiter mindestens mit dem Anfangsstand enden. Gegenprobe mit 13 echten Tagen (17. bis 29.12.): Summe der Tage 39.8 CHF, am Stück gerechnet 39.3 bis 39.9 CHF, erreicht 37.7 CHF.
 - **Optionale Werte am Strompreis-Gerät:** Auf «auto» werden sie nur ergänzt, nie von selbst entfernt (Flows und Verlauf).

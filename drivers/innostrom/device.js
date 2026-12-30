@@ -1232,7 +1232,17 @@ class InnostromDevice extends Homey.Device {
     const priceSum = keys.reduce((a, k) => a + this.costTracker.dayPrices[k].vals.reduce((x, v) => x + (v || 0), 0), 0);
     const cacheKey = `${keys.join(',')}|${JSON.stringify(params)}|${keys.length ? Object.keys(this.costTracker.slots[keys[keys.length - 1]] || {}).length : 0}|${priceSum.toFixed(2)}`;
     if (this._shadowCache && this._shadowCache.key === cacheKey) return this._shadowCache.value;
-    const days = keys.map((k) => analyzeDay(this.costTracker.shadowInputs(k), params));
+    // Fertige Tage ändern sich nicht mehr: nur neue Tage rechnen, nicht jede Nacht alle 14
+    const old = this._shadowDays || new Map();
+    this._shadowDays = new Map();
+    const days = keys.map((k) => {
+      const input = this.costTracker.shadowInputs(k);
+      const dayKey = JSON.stringify([params, input]);
+      const hit = old.get(k);
+      const value = hit && hit.dayKey === dayKey ? hit.value : analyzeDay(input, params);
+      this._shadowDays.set(k, { dayKey, value });
+      return value;
+    });
     const total = days.reduce((a, d) => ({
       noBattery: a.noBattery + d.noBattery,
       actual: a.actual + d.actual,
