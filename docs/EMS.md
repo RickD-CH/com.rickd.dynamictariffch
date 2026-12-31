@@ -282,6 +282,10 @@ Das Formular schlägt Abfahrt und Ziel aus der Wochenvorlage des gewählten Tags
   er mit dem letzten bekannten Tag zur gleichen Uhrzeit. Wird der Tag während des Ladens ausgeschaltet, stoppt es sofort. Vorher hiess «aus» nur «keine Abfahrt an
   diesem Tag» (Anlass: Samstag und Sonntag aus, trotzdem 20 kWh in der Nacht auf Sonntag für Montag). Preis der Regel: Die App kann nicht mehr die günstigere von zwei
   Nächten wählen, im Rückblick über sechs Nächte höchstens 1,5 Rp./kWh. Code: `offDays`, `planAroundOffDays`; Ergebnis `car.off`; Tests `test/ems-car-off-days.test.js`.
+  **Ab 0.9.8 (31.12.2026)** gilt das auch, wenn heute an ist und erst ein Tag danach aus: Geladen wird nach dem letzten ausgeschalteten Tag, denn das Ziel von heute war
+  schon erreicht und bis dahin sind die Preise bekannt. Reicht die Zeit nicht, kommt der Rest zuerst heute dran (`off.early`), dann am ausgeschalteten Tag (`off.extra`).
+  Anlass: Donnerstag an, Freitag aus, Ziel Samstag, geplant waren drei Viertelstunden am Donnerstagabend. Im Rückblick über 14 Fälle (17.12. bis 1.1., Start mit 61, 40 und
+  20 %) im Mittel höchstens 1 Rappen Unterschied je Ladung, im schlechtesten Fall 16 Rappen teurer.
 - Anzeige: kurze Auto-Zeile unter «Heute»; unter «Ausblick» die Auto-Karte (Ladestand, nächstes Ziel, die geplanten Netzlade-Zeiten in einzelnen Blöcken bzw. warum keines nötig ist, «Heute oder morgen anders», Ferien), Zeile «E-Auto» im Plan. Die Wochenvorlage (Mo bis So mit eigenem Ziel je Tag, «Netz nachladen») steht unter «Einrichten» in der eigenen Zeile «E-Auto Ladeziele» und speichert sofort.
 - **Ladestand fortschreiben:** Seit der letzten neuen Meldung des Autos rechnet die App die an der Wallbox gemessene Energie dazu (10 % Ladeverlust, braucht die Batteriegrösse). Ziele und «Sofort laden bis X %» stoppen damit auch bei selten meldenden Autos. Ein neuer gemeldeter Wert gilt wieder, Abstecken setzt zurück.
 - Einrichten → EMS → E-Auto: Gerät, Ladestand-Wert, Batteriegrösse.

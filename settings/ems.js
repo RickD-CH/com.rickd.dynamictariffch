@@ -32,7 +32,7 @@
       planBat: 'Batterie (Plan)', planBatAdvice: 'Empfehlung, wird nicht gesteuert', planBatLive: 'gesteuert', planWallbox: 'Wallbox (Verlauf)', planWallboxCar: 'Wallbox und E-Auto (Verlauf und Plan)', planChError: 'Fehler', planTo: 'bis', planTest: 'simuliert', planPlanned: 'geplant',
       planCheap: 'günstig', planNormal: 'normal', planExp: 'teuer', planBatCharge: 'Netzladen', planBatHold: 'Halten (Entladung gesperrt)', planBatNormal: 'Normal', planOn: 'ein',
       planNote: 'Die Batterie zeigt den Plan des Planers (laufend neu gerechnet). Ausgeführt wird er nur, wenn die Batteriesteuerung eingeschaltet ist. Wallbox und Verbraucher regeln nach dem aktuellen Überschuss: hier siehst du, was sie getan haben. Im Testmodus ist alles nur Simulation.',
-      carOffHint: 'Ist ein Tag aus, lädt die App von 00:00 bis 24:00 nicht aus dem Netz, auch nicht für das Ziel des nächsten Tages. Solarstrom und «Sofort laden» gehen weiter. Reicht die Zeit danach nicht für das nächste Ziel, lädt sie nur den fehlenden Rest schon vorher.', carOffToday: 'Heute aus: Netzladen erst wieder ab {t}.', carOffExtra: 'Die Zeit ab {t} reicht nicht für das Ziel: Den fehlenden Rest lädt die App schon am ausgeschalteten Tag davor.',
+      carOffHint: 'Ist ein Tag aus, lädt die App von 00:00 bis 24:00 nicht aus dem Netz, auch nicht für das Ziel des nächsten Tages. Solarstrom und «Sofort laden» gehen weiter. Für das nächste Ziel lädt sie erst danach. Reicht diese Zeit nicht, lädt sie nur den fehlenden Rest schon vorher.', carOffToday: 'Heute aus: Netzladen erst wieder ab {t}.', carOffNext: 'Vor der Abfahrt ist ein Tag aus: Netzladen erst ab {t}.', carOffEarly: 'Die Zeit ab {t} reicht nicht für das Ziel: Den fehlenden Rest lädt die App schon heute.', carOffExtra: 'Die Zeit ab {t} reicht nicht für das Ziel: Den fehlenden Rest lädt die App schon am ausgeschalteten Tag davor.',
             carCal: 'Wochenvorlage (Mo bis So)', carCalHint: 'Gilt jede Woche. Ein Eintrag für «Heute» oder «Morgen» unter «Ausblick» übersteuert den Tag. Änderungen werden sofort gespeichert.', carCalSaving: 'speichert ...', carCalSaved: 'gespeichert', carSetupHint: 'Die Wochentage stellst du weiter unten unter «E-Auto Ladeziele» ein, «Heute/Morgen» unter «Ausblick».',
       carDays: { mon: 'Mo', tue: 'Di', wed: 'Mi', thu: 'Do', fri: 'Fr', sat: 'Sa', sun: 'So' }, carTime: 'Abfahrt', carSoc: 'Ziel %',
       carHoliday: 'Ferien: keine Ladeziele (Solar lädt weiter)', carHolidayOn: 'Ferien', carHolidayUntilShort: 'bis', carHolidayOpen: 'bis ausgeschaltet', carHolidayUntil: 'bis und mit (optional, leer = bis ausgeschaltet)', carGrid: 'Netz nachladen, wenn die Sonne bis zur Abfahrt nicht reicht', carGridHint: 'Ein: die App lädt in den günstigsten Viertelstunden bis zur Abfahrt. Aus: nur Solarstrom.',
@@ -293,7 +293,7 @@
       planBat: 'Battery (plan)', planBatAdvice: 'recommendation, not controlled', planBatLive: 'controlled', planWallbox: 'EV charger (history)', planWallboxCar: 'EV charger and EV (history and plan)', planChError: 'error', planTo: 'to', planTest: 'simulated', planPlanned: 'planned',
       planCheap: 'cheap', planNormal: 'normal', planExp: 'expensive', planBatCharge: 'Grid charging', planBatHold: 'Hold (discharge blocked)', planBatNormal: 'Normal', planOn: 'on',
       planNote: 'The battery shows the planner\'s plan (recalculated continuously). It is only executed when battery control is switched on. EV charger and consumers follow the current surplus: here you see what they did. In test mode everything is a simulation only.',
-      carOffHint: 'If a day is off, the app does not charge from the grid from 00:00 to 24:00, not even for the target of the next day. Solar power and "Charge now" still work. If the time after that is not enough for the next target, only the missing rest is charged before.', carOffToday: 'Off today: grid charging only from {t} on.', carOffExtra: 'The time from {t} on is not enough for the target: the app charges the missing rest on the switched-off day before.',
+      carOffHint: 'If a day is off, the app does not charge from the grid from 00:00 to 24:00, not even for the target of the next day. Solar power and "Charge now" still work. For the next target, it charges only after that. If this time is not enough, only the missing rest is charged before.', carOffToday: 'Off today: grid charging only from {t} on.', carOffNext: 'A day before the departure is off: grid charging only from {t} on.', carOffEarly: 'The time from {t} on is not enough for the target: the app charges the missing rest today.', carOffExtra: 'The time from {t} on is not enough for the target: the app charges the missing rest on the switched-off day before.',
             carCal: 'Weekly template (Mon to Sun)', carCalHint: 'Applies every week. An entry for "Today" or "Tomorrow" under "Outlook" overrides the day. Changes are saved right away.', carCalSaving: 'saving ...', carCalSaved: 'saved', carSetupHint: 'Set the weekdays further down under "EV charging targets", and "Today/Tomorrow" under "Outlook".',
       carDays: { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' }, carTime: 'Departure', carSoc: 'Target %',
       carHoliday: 'Holiday: no charging targets (solar keeps charging)', carHolidayOn: 'Holiday', carHolidayUntilShort: 'until', carHolidayOpen: 'until switched off', carHolidayUntil: 'until and including (optional, empty = until switched off)', carGrid: 'Charge from the grid if the sun is not enough by departure', carGridHint: 'On: the app charges in the cheapest quarter-hours before departure. Off: solar only.',
@@ -587,7 +587,7 @@
       planOn: 'activé',
       planNote: 'La batterie montre le plan du planificateur (recalculé en continu). Il n’est exécuté que si la commande de la batterie est activée. La wallbox et les consommateurs suivent le surplus actuel : vous voyez ici ce qu’ils ont fait. En mode test, tout n’est que simulation.',
       carCal: 'Modèle hebdomadaire (lun. à dim.)',
-      carOffHint: 'Si un jour est désactivé, l’application ne charge pas depuis le réseau de 00:00 à 24:00, même pas pour l’objectif du lendemain. Le solaire et « Charge immédiate » restent possibles. Si le temps restant ne suffit pas pour le prochain objectif, seul le complément est chargé avant.', carOffToday: 'Désactivé aujourd’hui : charge réseau seulement dès {t}.', carOffExtra: 'Le temps dès {t} ne suffit pas pour l’objectif : l’application charge le complément le jour désactivé précédent.',
+      carOffHint: 'Si un jour est désactivé, l’application ne charge pas depuis le réseau de 00:00 à 24:00, même pas pour l’objectif du lendemain. Le solaire et « Charge immédiate » restent possibles. Pour le prochain objectif, elle ne charge qu’après. Si ce temps ne suffit pas, seul le complément est chargé avant.', carOffToday: 'Désactivé aujourd’hui : charge réseau seulement dès {t}.', carOffNext: 'Un jour avant le départ est désactivé : charge réseau seulement dès {t}.', carOffEarly: 'Le temps dès {t} ne suffit pas pour l’objectif : l’application charge le complément aujourd’hui.', carOffExtra: 'Le temps dès {t} ne suffit pas pour l’objectif : l’application charge le complément le jour désactivé précédent.',
       carCalHint: 'S’applique chaque semaine. Une entrée « Aujourd’hui » ou « Demain » sous « Aperçu » remplace le jour. Les modifications sont enregistrées immédiatement.',
       carCalSaving: 'enregistrement …',
       carCalSaved: 'enregistré',
@@ -1534,7 +1534,7 @@
       planOn: 'attivo',
       planNote: 'La batteria mostra il piano del pianificatore (ricalcolato di continuo). Viene eseguito solo se il comando della batteria è attivo. Wallbox e consumatori seguono l’eccedenza attuale: qui vedi cosa hanno fatto. In modalità test è tutto solo simulazione.',
       carCal: 'Modello settimanale (lun.–dom.)',
-      carOffHint: 'Se un giorno è disattivato, l’app non carica dalla rete dalle 00:00 alle 24:00, nemmeno per l’obiettivo del giorno dopo. Il solare e «Carica immediata» restano possibili. Se il tempo restante non basta per il prossimo obiettivo, solo la parte mancante viene caricata prima.', carOffToday: 'Oggi disattivato: carica dalla rete solo da {t}.', carOffExtra: 'Il tempo da {t} non basta per l’obiettivo: l’app carica la parte mancante nel giorno disattivato precedente.',
+      carOffHint: 'Se un giorno è disattivato, l’app non carica dalla rete dalle 00:00 alle 24:00, nemmeno per l’obiettivo del giorno dopo. Il solare e «Carica immediata» restano possibili. Per il prossimo obiettivo carica solo dopo. Se questo tempo non basta, solo la parte mancante viene caricata prima.', carOffToday: 'Oggi disattivato: carica dalla rete solo da {t}.', carOffNext: 'Un giorno prima della partenza è disattivato: carica dalla rete solo da {t}.', carOffEarly: 'Il tempo da {t} non basta per l’obiettivo: l’app carica la parte mancante già oggi.', carOffExtra: 'Il tempo da {t} non basta per l’obiettivo: l’app carica la parte mancante nel giorno disattivato precedente.',
       carCalHint: 'Vale ogni settimana. Una voce per «Oggi» o «Domani» in «Previsione» sostituisce il giorno. Le modifiche vengono salvate subito.',
       carCalSaving: 'salvataggio …',
       carCalSaved: 'salvato',
@@ -4403,11 +4403,14 @@
     return car.departure && carPlanProvisional(car.departure.at) ? text + ' – ' + S.carProvisional : text;
   }
 
-  /** Ausgeschaltete Tage vor der Abfahrt: heute kein Netzladen, oder warum doch. '' wenn nichts zu sagen ist. */
+  /** Ausgeschaltete Tage vor der Abfahrt: ab wann das Netzladen beginnt, oder warum früher. '' wenn kein Tag aus ist. */
   function carOffText(car) {
     var off = car && car.off;
-    if (!off || !(off.extra > 0 || off.today)) return '';
-    return (off.extra > 0 ? S.carOffExtra : S.carOffToday).replace('{t}', time(off.from));
+    if (!off) return '';
+    var text = off.today ? S.carOffToday : S.carOffNext;
+    if (off.extra > 0) text = S.carOffExtra;
+    else if (off.early > 0) text = S.carOffEarly;
+    return text.replace('{t}', time(off.from));
   }
 
   /** Auto-Karte unter «Ausblick»: Status, was als Nächstes geladen wird, «Heute/Morgen» und Ferien. Die Wochenvorlage steht unter «Einrichten». */

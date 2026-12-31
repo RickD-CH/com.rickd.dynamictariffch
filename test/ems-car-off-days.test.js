@@ -53,7 +53,9 @@ test('Samstag und Sonntag aus: alles erst ab Montag 00:00, auch wenn die Nacht a
     assert.equal(r.starts.length, 14); // 33.8 kWh im Auto = 37.6 kWh an der Wallbox
     assert.ok(r.starts.every((t) => t >= MON && t < MON + 6.5 * H), 'nur in der Nacht auf Montag');
     assert.equal(r.state, 'planned');
-    assert.deepEqual(r.off, { today: true, from: MON, extra: 0 });
+    assert.deepEqual(r.off, {
+      today: true, from: MON, early: 0, extra: 0,
+    });
     assert.equal(r.reason, 'Auto-Ziel 90 % bis 28.12. 06:30 (33.8 kWh), heute aus: Netzladen ab 28.12.');
   }
 });
@@ -67,18 +69,42 @@ test('Nach Mitternacht wird normal geplant, mit den echten Preisen', () => {
   assert.doesNotMatch(r.reason, /aus/);
 });
 
-test('Nur der Tag davor ist aus: heute darf geladen werden, der ausgeschaltete Tag bleibt frei', () => {
-  // Samstag ist an (Abfahrt 09:00 vorbei), Sonntag aus, Ziel Montag
+test('Nur der Tag davor ist aus: heute wird nicht mehr geladen, wenn die Zeit danach reicht (Entscheid 31.12.2026)', () => {
+  // Samstag ist an (Abfahrt 09:00 vorbei), Sonntag aus, Ziel Montag: auch ein günstiger Samstagabend zählt nicht
   const cheapNow = known26.map((s) => (s.start >= SAT + 20 * H && s.start < SAT + 22 * H ? { ...s, price: 5 } : s));
-  const r = plan({ schedule: week(['sun']), slots: cheapNow });
-  assert.equal(r.off.today, false);
-  assert.equal(inside(r.starts, SAT + 20 * H, SAT + 22 * H), 8, 'die günstigen Stunden am Samstagabend');
+  for (const slots of [known26, cheapNow]) {
+    const r = plan({ schedule: week(['sun']), slots });
+    assert.equal(r.starts.length, 14);
+    assert.ok(r.starts.every((t) => t >= MON && t < MON + 6.5 * H), 'nur in der Nacht auf Montag');
+    assert.equal(r.state, 'planned');
+    assert.deepEqual(r.off, {
+      today: false, from: MON, early: 0, extra: 0,
+    });
+    assert.equal(r.reason, 'Auto-Ziel 90 % bis 28.12. 06:30 (33.8 kWh), Netzladen ab 28.12.');
+  }
+});
+
+test('Nur der Tag davor ist aus und die Zeit danach reicht nicht: der Rest kommt zuerst heute dran, dann erst am ausgeschalteten Tag', () => {
+  const r = plan({ schedule: week(['sun']), powerKw: 3.7 }); // 41 Viertelstunden, ab Montag 00:00 sind es 26, am Samstag ab 17:00 noch 28
+  assert.equal(r.starts.length, 41);
+  assert.equal(inside(r.starts, MON, MON + 6.5 * H), 26);
   assert.equal(inside(r.starts, SUN, MON), 0, 'am Sonntag nichts');
-  assert.equal(inside(r.starts, MON, MON + 7 * H), 6);
-  // mit den echten Preisen ist die Nacht günstiger als der Samstagabend: warten
-  const w = plan({ schedule: week(['sun']) });
-  assert.ok(w.starts.length === 14 && inside(w.starts, SAT, MON) <= 1, 'höchstens die eine Viertelstunde um 23:45 (13.4 Rp.)');
-  assert.match(w.reason, /Rest wenn neue Preise da sind$/);
+  const cheapest = P26.map((p, k) => [p, SAT + k * Q]).slice(68).sort((x, y) => x[0] - y[0]).slice(0, 15).map((x) => x[1]).sort((x, y) => x - y);
+  assert.deepEqual(r.starts.filter((t) => t < SUN), cheapest, 'die günstigsten Viertelstunden vom Samstag');
+  assert.equal(r.off.early, 15);
+  assert.equal(r.off.extra, 0);
+  assert.match(r.reason, /, lädt zum Teil schon heute, weil die Zeit ab 28\.12\. nicht reicht$/);
+  // reicht auch heute nicht, kommt der ausgeschaltete Tag dazu
+  const more = plan({ schedule: week(['sun']), powerKw: 1.4 }); // 108 = 26 + 28 + 54
+  assert.equal(more.starts.length, 108);
+  assert.equal(more.off.early, 28);
+  assert.equal(more.off.extra, 54);
+  assert.equal(inside(more.starts, SUN, MON), 54);
+  assert.match(more.reason, /ausgeschalteten Tag davor/);
+  // am letzten Abend spät eingesteckt: heute ist keine Zeit mehr
+  const late = plan({ schedule: week(['sun']), powerKw: 3.7, nowMs: SAT + 23 * H + 3 * Q });
+  assert.equal(late.off.early + late.off.extra, 15);
+  assert.equal(late.off.early, 1);
 });
 
 test('Ohne ausgeschaltete Tage ändert sich nichts', () => {
@@ -120,7 +146,7 @@ test('Ferien und «Morgen nicht laden» gelten gleich', () => {
   assert.ok(hol.starts.length === 14 && hol.starts.every((t) => t >= MON));
   const tom = plan({ schedule: week([], { override: { date: '2026-12-27', on: false } }) });
   assert.equal(tom.off.today, false);
-  assert.equal(inside(tom.starts, SUN, MON), 0);
+  assert.ok(tom.starts.length === 14 && tom.starts.every((t) => t >= MON));
   const only = plan({ schedule: week(['sat', 'sun', 'mon'], { override: { date: '2026-12-28', on: true, time: '06:30', soc: 100 } }) });
   assert.ok(only.starts.every((t) => t >= MON), 'ein einzelnes Ziel für morgen lädt ab Mitternacht');
 });
@@ -180,10 +206,10 @@ test('offDays: Zeitumstellung, der 25.10.2026 hat 25 Stunden', () => {
 });
 
 test('Die neuen Gründe sind übersetzt', () => {
-  for (const r of [plan({}), plan({ powerKw: 3.7 })]) {
+  for (const r of [plan({}), plan({ powerKw: 3.7 }), plan({ schedule: week(['sun']) }), plan({ schedule: week(['sun']), powerKw: 3.7 })]) {
     for (const lang of ['en', 'fr', 'it']) {
       const t = translate(r.reason, lang);
-      assert.doesNotMatch(t, /heute aus|lädt schon|Auto-Ziel/, `${lang}: ${t}`);
+      assert.doesNotMatch(t, /heute aus|lädt|Netzladen|reicht|Auto-Ziel/, `${lang}: ${t}`);
       assert.match(t, /28\.12\./);
     }
   }
@@ -229,6 +255,20 @@ test('Das Wochenende nachgespielt: bis Sonntag Mitternacht kein Netzladen, am Mo
   const x = await weekend();
   assert.equal(x.on.filter((t) => t < MON).length, 0);
   assert.ok(x.real >= 89.8, `${x.real.toFixed(1)} %`);
+});
+
+test('Nur Sonntag aus: am Samstagabend kein Netzladen, am Montag um 06:30 steht das Ziel', async () => {
+  const x = await weekend({ schedule: week(['sun']) });
+  assert.equal(x.on.filter((t) => t < MON).length, 0);
+  assert.ok(x.real >= 89.8, `${x.real.toFixed(1)} %`);
+});
+
+test('Langsame Wallbox, nur Sonntag aus: der Rest lädt am Samstagabend, am Sonntag nichts, und das Ziel stimmt', async () => {
+  const x = await weekend({ schedule: week(['sun']), phases: 1 });
+  const saturday = x.on.filter((t) => t < SUN).length / 60;
+  assert.ok(saturday > 3 && saturday <= 4.5, `${saturday.toFixed(2)} h am Samstag`);
+  assert.equal(x.on.filter((t) => t >= SUN && t < MON).length, 0);
+  assert.ok(x.real >= 89, `${x.real.toFixed(1)} %`);
 });
 
 test('Langsame Wallbox: die Ausnahme lädt am Sonntag nur den Rest, und das Ziel stimmt am Montag', async () => {
