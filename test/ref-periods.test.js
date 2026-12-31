@@ -104,3 +104,17 @@ test('Referenztarif: Seite prüft vor dem Speichern und entfernt erst beim zweit
   t.days = { '2026-12-02': {}, '2026-11-24': {} };
   assert.equal(t.firstDay(), '2026-11-24');
 });
+
+test('Rechner: Hinweis, wenn die Bestandteile nicht zum eingetragenen Preis passen (Befund 31.12.: 27.81 gegen 26.03)', () => {
+  const de = R.calcHint('de', 27.81, 26.03);
+  assert.match(de, /Eingetragen sind 27\.81 Rp\., die Bestandteile ergeben 26\.03 Rp\./);
+  assert.match(de, /«Übernehmen» ersetzt/);
+  assert.equal(R.calcHint('de', 27.81, 27.81), '');
+  assert.equal(R.calcHint('de', 27.8, 27.81), '', 'Rundung');
+  assert.notEqual(R.calcHint('de', 27.8, 27.85), '');
+  assert.equal(R.calcHint('de', 27.81, 0), '', 'keine Beträge erfasst');
+  assert.equal(R.calcHint('de', 0, 26.03), '', 'noch kein Preis eingetragen');
+  const all = ['de', 'en', 'fr', 'it'].map((l) => R.calcHint(l, 27.81, 26.03));
+  assert.equal(new Set(all).size, 4);
+  for (const x of all) assert.ok(x.includes('27.81') && x.includes('26.03') && !/[{}ß]/.test(x), x);
+});

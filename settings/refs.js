@@ -12,6 +12,7 @@
       gapOpen: 'Ab {a} gilt dann kein Referenztarif, der Vergleich bleibt leer.',
       moved: 'Der Zeitraum ab {a} beginnt dann erst am {b}. Die Tage dazwischen werden mit dem Tarif davor verglichen.',
       hint: 'Bei einer Tarifänderung den alten Zeitraum stehen lassen und «Zeitraum hinzufügen» verwenden.', anyway: 'Trotzdem speichern',
+      calcDiff: 'Eingetragen sind {p} Rp., die Bestandteile ergeben {s} Rp. Vielleicht stammen sie noch vom vorherigen Zeitraum. «Übernehmen» ersetzt den eingetragenen Preis.',
     },
     en: {
       range: '{a} to {b}', from: 'From {a}', until: 'Until {b}', always: 'Since the beginning', now: 'applies today', isNew: 'New period: enter a date', unused: 'no longer needed',
@@ -20,6 +21,7 @@
       gapOpen: 'No reference tariff will apply from {a}, so the comparison stays empty.',
       moved: 'The period from {a} will then only start on {b}. The days in between are compared with the tariff before it.',
       hint: 'When your tariff changes, keep the old period and use "Add period".', anyway: 'Save anyway',
+      calcDiff: 'The price entered is {p} Rp., but the components add up to {s} Rp. They may still be from the previous period. "Apply" replaces the price entered.',
     },
     fr: {
       range: '{a} au {b}', from: 'Dès le {a}', until: 'Jusqu’au {b}', always: 'Depuis le début', now: 'valable aujourd’hui', isNew: 'Nouvelle période : saisir une date', unused: 'plus nécessaire',
@@ -28,6 +30,7 @@
       gapOpen: 'Dès le {a}, aucun tarif de référence ne s’appliquera et la comparaison restera vide.',
       moved: 'La période dès le {a} ne commencera alors que le {b}. Les jours entre deux sont comparés avec le tarif précédent.',
       hint: 'Si votre tarif change, gardez l’ancienne période et utilisez « Ajouter une période ».', anyway: 'Enregistrer quand même',
+      calcDiff: 'Le prix saisi est de {p} Rp., mais les composantes donnent {s} Rp. Elles datent peut-être encore de la période précédente. « Appliquer » remplace le prix saisi.',
     },
     it: {
       range: '{a} fino al {b}', from: 'Dal {a}', until: 'Fino al {b}', always: 'Dall’inizio', now: 'valida oggi', isNew: 'Nuovo periodo: inserire una data', unused: 'non più necessario',
@@ -36,6 +39,7 @@
       gapOpen: 'Dal {a} non varrà alcuna tariffa di riferimento e il confronto resterà vuoto.',
       moved: 'Il periodo dal {a} inizierà allora solo il {b}. I giorni intermedi vengono confrontati con la tariffa precedente.',
       hint: 'Se la tariffa cambia, lascia il vecchio periodo e usa «Aggiungi periodo».', anyway: 'Salva comunque',
+      calcDiff: 'Il prezzo inserito è {p} Rp., ma i componenti danno {s} Rp. Forse sono ancora quelli del periodo precedente. «Applica» sostituisce il prezzo inserito.',
     },
   };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -158,7 +162,20 @@
     return moved ? { warn: fill(lang, x.moved, moved._orig, moved.from) + ' ' + x.hint } : null;
   }
 
+  /**
+   * Hinweis im Rechner, wenn Bestandteile und eingetragener Preis (Rp.) nicht zusammenpassen, sonst ''. Ein neuer Zeitraum übernimmt
+   * die Bestandteile des alten: Wer nur den Preis ändert, hätte ihn sonst mit «Übernehmen» unbemerkt überschrieben.
+   * Unter 0.05 Rp. ist es Rundung; ohne Preis oder ohne Beträge gibt es nichts zu vergleichen.
+   */
+  function calcHint(lang, price, sum) {
+    var p = Number(price) || 0;
+    var s = Number(sum) || 0;
+    if (!p || !s || Math.abs(p - s) < 0.0499) return '';
+    return t(lang).calcDiff.replace('{p}', p.toFixed(2)).replace('{s}', s.toFixed(2));
+  }
+
   window.RefPeriods = {
+    calcHint: calcHint,
     title: title, check: check, gap: gap, isPending: pending, arrange: arrange, isUnused: isUnused, unusedText: function (lang) { return t(lang).unused; }, anywayText: function (lang) { return t(lang).anyway; },
   };
 })();

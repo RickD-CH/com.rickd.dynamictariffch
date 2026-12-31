@@ -53,6 +53,35 @@ function banner(lang, prices) {
   return els['status-banner'].kids.join('');
 }
 
+// Status-Tabelle mit den echten Zeit-Funktionen der Seite
+function statusTable(lang, priceField, ageMin) {
+  const els = {};
+  const $ = (id) => { if (!els[id]) els[id] = { innerHTML: '', appendChild() {} }; return els[id]; };
+  const T = pageTable({ de: 'T_DE', en: 'T_EN', fr: 'T_FR', it: 'T_IT' }[lang]);
+  const st = {
+    paired: true, level: 'ok', environment: 'production', priceField,
+    reports: { monitored: true, thresholdHours: 0, kinds: [], consumers: [{ name: 'E-Auto', ageMin, level: 'ok' }] },
+    prices: { issues: [], lastOk: 1, lastOkAgeMin: 5, failures: 0, lastError: null, nextPlanned: null, todaySlots: 96, todayExpected: 96, tomorrowSlots: 0, tomorrowExpected: 96 },
+  };
+  const from = html.indexOf('    function agoPhrase(');
+  const ago = html.slice(from, html.indexOf('\n    }\n', from) + 7);
+  // eslint-disable-next-line no-new-func
+  new Function('$', 'T', 'escapeHtml', 'document', `var LOCALE="de-CH";${ago}\n${fnSource('ageText')}\n${fnSource('sinceText')}\n${fnSource('renderStatus')}\nrenderStatus(${JSON.stringify(st)});`)($, T, (x) => String(x), { createTextNode: (text) => ({ text }) });
+  return els['status-body'].innerHTML;
+}
+
+test('Status-Tabelle: «Preis für Flows» heisst wie in den Geräte-Einstellungen, ohne Meldung steht nicht «vor nie»', () => {
+  const setting = JSON.parse(fs.readFileSync(path.join(__dirname, '../drivers/innostrom/driver.compose.json'), 'utf8')).settings
+    .flatMap((g) => g.children || [g]).find((x) => x.id === 'price_field');
+  for (const lang of ['de', 'en', 'fr', 'it']) {
+    for (const v of setting.values) assert.ok(statusTable(lang, v.id, 5).includes(`${setting.label[lang]}: ${v.label[lang]}<`), `${lang} ${v.id}`);
+    const T = pageTable({ de: 'T_DE', en: 'T_EN', fr: 'T_FR', it: 'T_IT' }[lang]);
+    assert.ok(statusTable(lang, 'integrated', null).includes(`E-Auto: ${T.never}<`), lang);
+  }
+  assert.match(statusTable('de', 'integrated', null), /E-Auto: noch nie gemeldet</);
+  assert.match(statusTable('de', 'integrated', 4), /E-Auto: vor 4 min</);
+});
+
 test('Preis-Banner: «Kein Preis für jetzt» sagt, wann die App wieder fragt', () => {
   const t = banner('de', { issues: ['no_current_price'], todaySlots: 0, lastError: { code: 'NETWORK', message: 'x', at: 1 } });
   assert.match(t, /Kein Preis für jetzt vorhanden\. Die App fragt jede Viertelstunde und beim Öffnen der Einstellungen neu nach\./);
