@@ -147,6 +147,9 @@ test('Einstellungen: widersprüchliche Schwellen und ein leerer Token werden abg
     const d = JSON.parse(read(`locales/${l}.json`)).device;
     for (const k of ['errorLevelCheap', 'errorLevelExpensive', 'errorTokenMissing']) assert.ok(d[k], `${l} ${k}`);
     assert.match(d.errorConsumerLimit, new RegExp(`\\b${MAX_CONSUMERS}\\b`), l);
+    // Rückmeldung der Store-Prüfung zu 0.9.6: Texte nannten 6 statt 12; dieselbe Zahl steht im Hinweis der Flow-Karte
+    const { hint } = JSON.parse(read('.homeycompose/flow/actions/report_consumer.json'));
+    assert.match(hint[l], new RegExp(`\\b${MAX_CONSUMERS} (consumers|Verbraucher|consommateurs|consumatori)`), l);
   }
 });
 

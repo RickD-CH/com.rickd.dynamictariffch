@@ -3603,10 +3603,10 @@
           "it": "Comunica la lettura di [[name]]: [[kwh]] kWh"
         },
         "hint": {
-          "en": "Cumulative energy (kWh) of a single consumer such as an EV charger or heat pump. The cost tab then shows the average price it ran at, compared with the day average. Up to 6 consumers; report at least hourly.",
-          "de": "Kumulierte Energie (kWh) eines einzelnen Verbrauchers, z. B. E-Auto-Ladestation oder Wärmepumpe. Der Tab «Kosten» zeigt dann den Durchschnittspreis, zu dem er lief, im Vergleich zum Tagesmittel. Bis zu 6 Verbraucher; mindestens stündlich melden.",
-          "fr": "Énergie cumulée (kWh) d'un consommateur isolé, par exemple une borne de recharge ou une pompe à chaleur. L'onglet « Coûts » affiche alors le prix moyen auquel il a fonctionné, comparé à la moyenne du jour. Jusqu'à 6 consommateurs ; transmettre au moins toutes les heures.",
-          "it": "Energia cumulata (kWh) di un singolo consumatore, ad esempio una colonnina di ricarica o una pompa di calore. La scheda «Costi» mostra poi il prezzo medio a cui ha funzionato, confrontato con la media del giorno. Fino a 6 consumatori; comunicare almeno ogni ora."
+          "en": "Cumulative energy (kWh) of a single consumer such as an EV charger or heat pump. The cost tab then shows the average price it ran at, compared with the day average. Up to 12 consumers; report at least hourly.",
+          "de": "Kumulierte Energie (kWh) eines einzelnen Verbrauchers, z. B. E-Auto-Ladestation oder Wärmepumpe. Der Tab «Kosten» zeigt dann den Durchschnittspreis, zu dem er lief, im Vergleich zum Tagesmittel. Bis zu 12 Verbraucher; mindestens stündlich melden.",
+          "fr": "Énergie cumulée (kWh) d'un consommateur isolé, par exemple une borne de recharge ou une pompe à chaleur. L'onglet « Coûts » affiche alors le prix moyen auquel il a fonctionné, comparé à la moyenne du jour. Jusqu'à 12 consommateurs ; transmettre au moins toutes les heures.",
+          "it": "Energia cumulata (kWh) di un singolo consumatore, ad esempio una colonnina di ricarica o una pompa di calore. La scheda «Costi» mostra poi il prezzo medio a cui ha funzionato, confrontato con la media del giorno. Fino a 12 consumatori; comunicare almeno ogni ora."
         },
         "args": [
           {
