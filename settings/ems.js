@@ -58,7 +58,7 @@
       bufLabel: 'Puffer', bufAutoNow: 'Automatik (aktuell {pct} %)', bufFixed: 'fester Wert (%)', bufFixedNow: 'fester Wert', bufHint: 'Der Fahrplan hält so viel Ladung zusätzlich in Reserve, falls das Haus mehr braucht als erwartet. Mehr Puffer = sicherer, aber etwas mehr Netzladen.', bufInfoAuto: 'Aktuell {pct} % ({kwh} kWh): so viel mehr als erwartet brauchte das Haus {where} an 3 von 4 Tagen ({days} Tage gemessen).', bufInfoWait: 'Noch zu wenig gemessen (braucht {needed} vollständige Tage): bis dahin {pct} % ({kwh} kWh).', bufInfoFixed: 'Fest {pct} % ({kwh} kWh).', bufEvening: 'abends', bufMorning: 'morgens',
       bpBridge: 'Morgen überbrücken', bpLoad: 'Verbrauch bis die Sonne übernimmt', bpLoadSchedule: 'Hausverbrauch', bpDay1: '1 Tag', bpDays: '{n} Tage', bpEvening: 'abends {kw} kW', bpLoadAuto: 'automatisch (gelernt)', bpLoadFixed: 'fester Wert (kW)', bpFloor: 'Batterie nicht tiefer als (%)',
       backupTitle: 'Notstrom-Reserve', backupSoc: 'Reserve (%)',
-      backupHint: 'Hält mindestens diesen Ladestand, lädt dafür notfalls aus dem Netz nach - egal zu welchem Preis. Solange sie eingeschaltet ist, wird die Batterie nicht entladen, auch nicht über der Reserve. Ein- oder ausschalten über den Schalter bei «Heute» oder per Flow, nie automatisch.',
+      backupHint: 'Hält mindestens diesen Ladestand, lädt dafür notfalls aus dem Netz nach - egal zu welchem Preis. Über der Reserve lädt und entlädt die Batterie wie sonst, an der Reserve hält sie. Sinkt der Ladestand beim Halten zu weit ab (bei 20 % auf 15 %), lädt die App bis zur Reserve nach. Soll sie vor einem Ausfall voll sein, stell 100 % ein. Ein- oder ausschalten über den Schalter bei «Heute» oder per Flow, nie automatisch.',
       backupActive: 'Aktiv: hält mind. {soc} %, lädt notfalls nach',
       backupRow: 'Notstrom-Reserve', backupRowOn: 'Aktiv - hält mind. {soc} %', backupRowOff: 'Aus',
       bpLearned: 'Gelernt: {kw} kW am Morgen (Schnitt 05 bis 10 Uhr, {days}). Das EMS misst den Hausverbrauch laufend und merkt sich den Durchschnitt jeder Viertelstunde der letzten 7 Tage. Ein kalter Morgen mit Wärmepumpe zählt so automatisch mehr als ein milder.',
@@ -319,7 +319,7 @@
       bufLabel: 'Buffer', bufAutoNow: 'Automatic (now {pct} %)', bufFixed: 'fixed value (%)', bufFixedNow: 'fixed value', bufHint: 'The schedule keeps this much charge in reserve in case the house uses more than expected. More buffer = safer, but slightly more grid charging.', bufInfoAuto: 'Now {pct} % ({kwh} kWh): this much more than expected is what the house used {where} on 3 out of 4 days ({days} days measured).', bufInfoWait: 'Not enough measured yet (needs {needed} complete days): until then {pct} % ({kwh} kWh).', bufInfoFixed: 'Fixed {pct} % ({kwh} kWh).', bufEvening: 'in the evening', bufMorning: 'in the morning',
       bpBridge: 'Bridge the morning', bpLoad: 'Consumption until solar takes over', bpLoadSchedule: 'House consumption', bpDay1: '1 day', bpDays: '{n} days', bpEvening: 'evening {kw} kW', bpLoadAuto: 'automatic (learned)', bpLoadFixed: 'fixed value (kW)', bpFloor: 'Do not discharge below (%)',
       backupTitle: 'Backup reserve', backupSoc: 'Reserve (%)',
-      backupHint: 'Keeps at least this charge level, charging from the grid if needed - regardless of price. While it is on, the battery is not discharged, not even above the reserve. Turn on or off with the switch under "Today" or with a Flow, never automatically.',
+      backupHint: 'Keeps at least this charge level, charging from the grid if needed - regardless of price. Above the reserve, the battery charges and discharges as usual, at the reserve it holds. If the level drops too far while holding (from 20 % to 15 %), the app recharges up to the reserve. If it should be full before an outage, set 100 %. Turn on or off with the switch under "Today" or with a Flow, never automatically.',
       backupActive: 'Active: keeps at least {soc} %, charges from the grid if needed',
       backupRow: 'Backup reserve', backupRowOn: 'Active - keeps at least {soc} %', backupRowOff: 'Off',
       bpLearned: 'Learned: {kw} kW in the morning (average 05 to 10, {days}). The energy management measures the house consumption continuously and keeps the average of every quarter-hour of the last 7 days. A cold morning with the heat pump counts more than a mild one.',
@@ -694,7 +694,7 @@
       bpFloor: 'Ne pas décharger en dessous de (%)',
       backupTitle: 'Réserve de secours',
       backupSoc: 'Réserve (%)',
-      backupHint: 'Maintient au moins ce niveau de charge, en chargeant depuis le réseau si nécessaire, quel que soit le prix. Tant qu’elle est activée, la batterie n’est pas déchargée, même au-dessus de la réserve. À activer ou désactiver avec l’interrupteur sous « Aujourd’hui » ou avec un Flow, jamais automatiquement.',
+      backupHint: 'Maintient au moins ce niveau de charge, en chargeant depuis le réseau si nécessaire, quel que soit le prix. Au-dessus de la réserve, la batterie se charge et se décharge comme d’habitude ; à la réserve, elle est maintenue. Si le niveau baisse trop pendant ce temps (de 20 % à 15 %), l’application recharge jusqu’à la réserve. Pour qu’elle soit pleine avant une coupure, réglez 100 %. À activer ou désactiver avec l’interrupteur sous « Aujourd’hui » ou avec un Flow, jamais automatiquement.',
       backupActive: 'Actif : maintient au moins {soc} %, charge depuis le réseau si nécessaire',
       backupRow: 'Réserve de secours',
       backupRowOn: 'Actif – maintient au moins {soc} %',
@@ -1641,7 +1641,7 @@
       bpFloor: 'Non scaricare sotto (%)',
       backupTitle: 'Riserva di emergenza',
       backupSoc: 'Riserva (%)',
-      backupHint: 'Mantiene almeno questo livello di carica, caricando dalla rete se necessario, indipendentemente dal prezzo. Finché è attiva, la batteria non viene scaricata, nemmeno sopra la riserva. Si attiva o disattiva con l’interruttore sotto «Oggi» o con un Flow, mai automaticamente.',
+      backupHint: 'Mantiene almeno questo livello di carica, caricando dalla rete se necessario, indipendentemente dal prezzo. Sopra la riserva la batteria si carica e si scarica come al solito, alla riserva viene mantenuta. Se nel frattempo il livello scende troppo (dal 20 % al 15 %), l’app ricarica fino alla riserva. Se deve essere piena prima di un’interruzione, impostare 100 %. Si attiva o disattiva con l’interruttore sotto «Oggi» o con un Flow, mai automaticamente.',
       backupActive: 'Attiva: mantiene almeno {soc} %, carica dalla rete se necessario',
       backupRow: 'Riserva di emergenza',
       backupRowOn: 'Attiva – mantiene almeno {soc} %',
@@ -2793,7 +2793,7 @@
   }
   /** Notstrom-Reserve: nur die Reserve (%) ist hier einstellbar - ein/aus geht nur über «Heute» oder einen Flow. */
   function backupReserveHtml(b) {
-    var br = b.backupReserve || { active: false, soc: 50 };
+    var br = b.backupReserve || { active: false, soc: 20 };
     return '<div class="ems-box"><b>' + esc(S.backupTitle) + '</b>'
       + '<div class="ems-row">' + field(S.backupSoc, 'ems-bp-backupsoc', br.soc, 'number', ' step="5" min="0" max="100"') + '</div>'
       + '<p class="ems-why">' + esc(S.backupHint) + '</p>'
@@ -4732,7 +4732,7 @@
     }
     var backupItem = '';
     if (hasBattery()) {
-      var br = cfg.battery.backupReserve || { active: false, soc: 50 };
+      var br = cfg.battery.backupReserve || { active: false, soc: 20 };
       backupItem = '<div class="ems-item"><div class="ems-item-h" style="cursor:default"><span class="ems-ic" style="background:' + (br.active ? '#c0392b' : COLORS.bat) + '">' + icon('shield', 17) + '</span>'
         + '<span class="ems-item-t"><span class="ems-item-n">' + esc(S.backupRow) + '</span><span class="ems-item-s ems-muted">' + esc(br.active ? (backupWorks(cfg) ? fill(S.backupRowOn, { soc: br.soc }) : S.backupNoCtl) : S.backupRowOff) + '</span></span>'
         + '<span class="swt"><input class="sw" id="ems-backupreserve" type="checkbox" data-ems-backupreserve="1"' + (br.active ? ' checked' : '') + '><i></i></span></div></div>';
@@ -5215,7 +5215,7 @@
         if ($('ems-bp-gap')) bb.gapCloseRp = num('ems-bp-gap', bb.gapCloseRp);
         if ($('ems-bp-bufmode')) bb.bufferMode = String($('ems-bp-bufmode').value || 'auto') === 'fixed' ? 'fixed' : 'auto';
         if (bb.bufferMode === 'fixed' && $('ems-bp-buffer')) bb.bufferPct = num('ems-bp-buffer', bb.bufferPct);
-        if ($('ems-bp-backupsoc')) bb.backupReserve = Object.assign({ active: false, soc: 50 }, bb.backupReserve, { soc: num('ems-bp-backupsoc', (bb.backupReserve || {}).soc) });
+        if ($('ems-bp-backupsoc')) bb.backupReserve = Object.assign({ active: false, soc: 20 }, bb.backupReserve, { soc: num('ems-bp-backupsoc', (bb.backupReserve || {}).soc) });
       }
       if (s.key === 'bat' && state.open['src-bat'] && $('ems-bc-on')) {
         var bcc = state.cfg.battery.control = Object.assign({ enabled: false, live: false, normalDischargeW: 7000, repeatMin: 10 }, state.cfg.battery.control);
@@ -5335,7 +5335,7 @@
       battery: {
         deviceId: c.battery.deviceId, socCapability: c.battery.socCapability, targetSoc: c.battery.targetSoc, reserveHours: c.battery.reserveHours, solarLimitKwh: c.battery.solarLimitKwh, chargePowerKw: c.battery.chargePowerKw, bridge: c.battery.bridge !== false, bridgeLoadKw: c.battery.bridgeLoadKw, bridgeLoadMode: c.battery.bridgeLoadMode || 'auto', reserveMode: c.battery.reserveMode === 'fixed' ? 'fixed' : 'auto', floorSoc: c.battery.floorSoc, bufferMode: c.battery.bufferMode === 'fixed' ? 'fixed' : 'auto', bufferPct: c.battery.bufferPct !== undefined ? c.battery.bufferPct : 3, minSpreadRp: c.battery.minSpreadRp !== undefined ? c.battery.minSpreadRp : 5, gapCloseRp: c.battery.gapCloseRp !== undefined ? c.battery.gapCloseRp : 1,
         power: c.battery.power || undefined,
-        backupReserve: { soc: c.battery.backupReserve ? c.battery.backupReserve.soc : 50 }, // active geht nur über «Heute» oder einen Flow, nie über diesen Speichern-Knopf
+        backupReserve: { soc: c.battery.backupReserve ? c.battery.backupReserve.soc : 20 }, // active geht nur über «Heute» oder einen Flow, nie über diesen Speichern-Knopf
         control: { enabled: !!(c.battery.control && c.battery.control.enabled), normalDischargeW: c.battery.control ? c.battery.control.normalDischargeW : 7000, repeatMin: c.battery.control ? c.battery.control.repeatMin : 10 },
       },
       charger: { id: charger ? charger.deviceId : c.charger.id, costName: charger ? charger.name : c.charger.costName, maxAmps: charger ? charger.maxAmps : c.charger.maxAmps, stepHoldS: charger ? charger.stepHoldS : c.charger.stepHoldS, minAmps: charger ? charger.minAmps : c.charger.minAmps, phases: charger ? charger.phases : c.charger.phases, onePhase: (charger ? charger.onePhase : c.charger.onePhase) || 1, phaseSwitch: charger ? charger.phaseSwitch === true : c.charger.phaseSwitch === true, chargeNowAutoOff: charger ? charger.autoOff !== false : c.charger.chargeNowAutoOff !== false, plugLock: (charger ? charger.plugLock : c.charger.plugLock) !== false, stateCapability: c.charger.stateCapability, powerCapability: c.charger.powerCapability, phaseCapability: c.charger.phaseCapability },

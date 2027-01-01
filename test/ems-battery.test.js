@@ -136,13 +136,90 @@ test('Notstrom-Reserve: unter dem Ziel laden (egal zu welchem Preis), überstimm
   assert.equal(r.backupReserve, true);
 });
 
-test('Notstrom-Reserve: am oder über dem Ziel halten, nicht weiter entladen', () => {
-  const c = { ...cfg, backupReserve: { active: true, soc: 60 } };
-  const r = decideBattery({ cfg: c, soc: 60, slots: dayPrices(), nowMs: at(19) });
-  assert.equal(r.mode, 'hold');
-  assert.match(r.reason, /Notstrom-Reserve.*60/);
-  const above = decideBattery({ cfg: c, soc: 80, slots: dayPrices(), nowMs: at(19) });
-  assert.equal(above.mode, 'hold', 'auch deutlich darüber wird nicht entladen, solange aktiv');
+test('Notstrom-Reserve: untere Grenze, darüber gilt die normale Planung (ab 0.9.8)', () => {
+  for (const reserveMode of ['fixed', 'auto']) {
+    const c = { ...cfg, reserveMode, backupReserve: { active: true, soc: 60 } };
+    const at60 = decideBattery({ cfg: c, soc: 60, slots: dayPrices(), nowMs: at(19) });
+    assert.equal(at60.mode, 'hold', reserveMode);
+    assert.match(at60.reason, /60 %/);
+    const above = decideBattery({ cfg: c, soc: 80, slots: dayPrices(), nowMs: at(19) });
+    assert.equal(above.mode, 'normal', `${reserveMode}: teure Zeit, über der Reserve wird entladen`);
+    assert.equal(above.backupReserve, true);
+  }
+  // die eigene untere Grenze liegt höher: sie bleibt massgebend
+  const own = decideBattery({ cfg: { ...cfg, floorSoc: 30, backupReserve: { active: true, soc: 20 } }, soc: 30, slots: dayPrices(), nowMs: at(19) });
+  assert.equal(own.mode, 'hold');
+  assert.match(own.reason, /unterer Ladestand 30 %/);
+});
+
+test('Notstrom-Reserve: einmal erreicht, lösen kleine Verluste kein teures Nachladen aus', () => {
+  const c = { ...cfg, reserveMode: 'auto', backupReserve: { active: true, soc: 20 } };
+  const run = (soc, prev) => decideBattery({
+    cfg: c, soc, slots: dayPrices(), nowMs: at(19), prev,
+  });
+  assert.equal(run(19, null).mode, 'charge', 'beim Einschalten bis zur Reserve laden');
+  assert.equal(run(19, { mode: 'normal', reserve: false }).mode, 'charge');
+  assert.equal(run(19, { mode: 'hold', reserve: true }).mode, 'hold');
+  assert.equal(run(19, { mode: 'normal', reserve: true }).mode, 'hold', 'beim Entladen knapp darunter: halten');
+  assert.equal(run(16, { mode: 'hold', reserve: true }).mode, 'hold', 'Verlust beim Halten: noch nicht nachladen');
+  const low = run(15, { mode: 'hold', reserve: true });
+  assert.deepEqual([low.mode, low.targetEff, low.refill], ['charge', 20, true]);
+  assert.equal(run(19, {
+    mode: 'charge', reserve: true, refill: true, target: 20,
+  }).mode, 'charge', 'begonnenes Nachladen läuft bis zur Reserve');
+  assert.equal(run(19, { mode: 'charge', reserve: true, target: 19 }).mode, 'hold', 'ein Laden nach Plan wird nicht teuer verlängert');
+  // kleine Reserve: höchstens ein Viertel darunter
+  const small = (soc) => decideBattery({
+    cfg: { ...c, floorSoc: 5, backupReserve: { active: true, soc: 8 } }, soc, slots: dayPrices(), nowMs: at(19), prev: { mode: 'hold', reserve: true },
+  }).mode;
+  assert.deepEqual([small(7), small(6)], ['hold', 'charge']);
+  // eben nachgeladen: das eine Prozent darüber nicht gleich wieder als Puffer entladen; eine begonnene Entladung läuft bis zur Reserve
+  const buffer = (soc, prev) => decideBattery({
+    cfg: { ...c, capacityKwh: 13.8, bufferPct: 9 }, soc, slots: dayPrices(), nowMs: at(19), prev, pvKwAt: (t) => (t >= at(22) ? 5 : 0), loadKwAt: () => 1.5,
+  }).mode;
+  assert.equal(buffer(21, { mode: 'charge', reserve: true, target: 20 }), 'hold');
+  assert.equal(buffer(21, { mode: 'normal', reserve: true, buffer: true }), 'normal');
+  assert.equal(buffer(26, { mode: 'hold', reserve: true }), 'normal');
+});
+
+test('Notstrom-Reserve: ohne Preise und mit 100 %', () => {
+  const c = { ...cfg, backupReserve: { active: true, soc: 20 } };
+  assert.equal(decideBattery({ cfg: c, soc: 20, slots: [], nowMs: at(19) }).mode, 'hold', 'ohne Preise nie tiefer');
+  for (const reserveMode of ['fixed', 'auto']) {
+    const full = { ...cfg, reserveMode, targetSoc: 90, backupReserve: { active: true, soc: 100 } };
+    const r = decideBattery({ cfg: full, soc: 95, slots: dayPrices(), nowMs: at(19) });
+    assert.deepEqual([r.mode, r.targetEff], ['charge', 100], 'auch über das Lade-Ziel hinaus');
+    assert.equal(decideBattery({ cfg: full, soc: 100, slots: dayPrices(), nowMs: at(19) }).mode, 'hold');
+  }
+});
+
+test('Notstrom-Reserve: einen Tag durchgespielt, nie tiefer als die Reserve und kein ständiges Umschalten', () => {
+  const play = (active) => {
+    const c = {
+      ...cfg, reserveMode: 'auto', capacityKwh: 13.8, chargePowerKw: 5, floorSoc: 10, bufferPct: 9, backupReserve: { active, soc: 20 },
+    };
+    let soc = 70; let prev = null; let changes = 0; let min = 100; let out = 0;
+    for (let now = at(8); now < at(24); now += 5 * 60000) {
+      const r = decideBattery({
+        cfg: c, soc: Math.round(soc), slots: dayPrices(), nowMs: now, prev, pvKwAt: () => 0, loadKwAt: () => 1.5,
+      });
+      if (prev && prev.mode !== r.mode) changes += 1;
+      prev = {
+        mode: r.mode, slotStart: Math.floor(now / 900000) * 900000, target: Number.isFinite(r.targetEff) ? r.targetEff : null, atReserve: !!r.atReserve, buffer: !!r.buffer, reserve: !!r.backupReserve, refill: !!r.refill,
+      };
+      const kwh = r.mode === 'normal' ? -1.5 / 12 : (r.mode === 'charge' ? 5 / 12 : -0.003);
+      if (r.mode === 'normal') out -= kwh;
+      soc += (kwh / 13.8) * 100;
+      min = Math.min(min, soc);
+    }
+    return { min, changes, out };
+  };
+  const on = play(true);
+  const off = play(false);
+  assert.ok(on.min >= 18, `tiefster Stand ${on.min.toFixed(1)} %`);
+  assert.ok(off.min < on.min, 'ohne Reserve geht es tiefer');
+  assert.ok(on.out > 3, `es wird weiter entladen (${on.out.toFixed(1)} kWh)`);
+  assert.ok(on.changes <= off.changes + 3, `${on.changes} statt ${off.changes} Wechsel`);
 });
 
 test('Notstrom-Reserve: aus = normale Planung (Fahrplan oder feste Reserve) läuft wie bisher', () => {

@@ -220,7 +220,7 @@ test('Aktion/Bedingung «Notstrom-Reserve»: schaltet wie am Gerät, die eingest
   assert.deepEqual(ctrl.getConfig().battery.backupReserve, { active: false, soc: 65 });
   // Default ohne eigene Angabe
   settings.set('ems.config', normalizeConfig({}));
-  assert.deepEqual(ctrl.getConfig().battery.backupReserve, { active: false, soc: 50 });
+  assert.deepEqual(ctrl.getConfig().battery.backupReserve, { active: false, soc: 20 });
 });
 
 // ---------------------------------------------------------------- Karten vorhanden und registriert
