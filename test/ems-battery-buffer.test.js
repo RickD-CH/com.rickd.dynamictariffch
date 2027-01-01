@@ -46,7 +46,7 @@ test('Puffer: ohne Puffer unverändert, an der echten Untergrenze ist Schluss', 
   assert.equal(d(10, { c: { bufferPct: 0 } }).mode, 'hold');
   const r = d(10, { prev: { mode: 'normal', buffer: true } });
   assert.equal(r.mode, 'hold');
-  assert.equal(r.reason, 'Reserve erreicht (10 %), nächstes Laden um 02:00');
+  assert.equal(r.reason, 'unterer Ladestand erreicht (10 %), nächstes Laden um 02:00');
 });
 
 test('Puffer: kein Entladen, wenn der Strom nur wenig teurer ist als beim Nachladen', () => {

@@ -2,6 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { translate } = require('../lib/ems/reasons');
 const { decideBattery, effectiveTarget } = require('../lib/ems/planner/battery');
 const { selectCheapest, selectExpensive } = require('../lib/ems/planner/slots');
 const { sumKwh } = require('../lib/ems/PvFeed');
@@ -180,6 +181,25 @@ test('Notstrom-Reserve: einmal erreicht, lösen kleine Verluste kein teures Nach
   assert.equal(buffer(21, { mode: 'charge', reserve: true, target: 20 }), 'hold');
   assert.equal(buffer(21, { mode: 'normal', reserve: true, buffer: true }), 'normal');
   assert.equal(buffer(26, { mode: 'hold', reserve: true }), 'normal');
+});
+
+test('Grund beim Halten: Puffer, Notstrom-Reserve oder unterer Ladestand, in allen Sprachen', () => {
+  const why = (soc, active, prev = { mode: 'hold', atReserve: true, reserve: active }) => decideBattery({
+    cfg: {
+      // Mindestspanne 12 Rp.: um 01:00 (25 Rp.) lohnt es sich nicht, den Puffer zu entladen
+      ...cfg, reserveMode: 'auto', floorSoc: 10, bufferPct: 9, minSpreadRp: 12, backupReserve: { active, soc: 20 },
+    },
+    soc, slots: dayPrices(), nowMs: at(1), prev, pvKwAt: () => 0, loadKwAt: () => 1.5,
+  }).reason;
+  assert.equal(why(19, false), 'Puffer erreicht (19 %), nächstes Laden um 02:00');
+  assert.equal(why(10, false), 'unterer Ladestand erreicht (10 %), nächstes Laden um 02:00');
+  assert.equal(why(29, true), 'Puffer erreicht (29 %), nächstes Laden um 02:00');
+  assert.equal(why(20, true), 'Notstrom-Reserve erreicht (20 %), nächstes Laden um 02:00');
+  for (const lang of ['en', 'fr', 'it']) {
+    for (const text of [why(19, false), why(10, false), why(20, true), 'Puffer erreicht (19 %)', 'teure Zeit: entladen (Rest bis 19 %)']) {
+      assert.doesNotMatch(translate(text, lang), /erreicht|nächstes|Rest bis|teure/, `${lang}: ${text}`);
+    }
+  }
 });
 
 test('Notstrom-Reserve: ohne Preise und mit 100 %', () => {
