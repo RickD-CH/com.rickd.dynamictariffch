@@ -463,12 +463,21 @@ Warum: Solange das andere EMS die echte Batterie steuert, sieht unser Planer der
 
 ## Notstrom-Reserve (13.11.2026)
 
-- **Zweck:** vor einem erwarteten Stromausfall sicherstellen, dass die Hausbatterie mindestens einen eingestellten Ladestand hat.
+- **Zweck:** mindestens einen eingestellten Ladestand in der Hausbatterie behalten, zum Beispiel bei einer Sturmwarnung.
+- **Keine Notstromversorgung:** Ob und wie lange das Haus bei einem Netzausfall versorgt wird, hängt von Wechselrichter, Batterie und der nötigen Insellösung ab. Die App erkennt einen Ausfall
+  nicht. Ob eine Entladeleistung von 0 W («Halten») im Inselbetrieb noch gilt, ist nicht belegt und je Anlage verschieden. Der Hinweis steht in den Einstellungen, am Gerät und in den Flow-Karten.
+- **Nur ein Minimum (Entscheid 1.1.2027):** Über der Reserve lädt, entlädt und spart die App wie ohne Reserve. Geprüft und verworfen: über der Reserve nie sperren (12 Rp. je Tag teurer, mittlerer
+  Ladestand 48 statt 57 %). «Halten» zum Aufsparen gibt es also auch bei eingeschalteter Reserve.
 - **Ab 0.9.8 (1.1.2027) eine untere Grenze:** Liegt der Ladestand beim Einschalten darunter, wird sofort bis zur Reserve geladen, egal zu welchem Preis. Danach gilt die normale Planung, mit der
-  Reserve statt `floorSoc` als unterer Grenze (die höhere gilt, samt Puffer). Liegt sie über dem Lade-Ziel, gilt sie auch dafür; 100 % heisst also «voll laden und halten».
+  Reserve statt `floorSoc` als unterer Grenze (die höhere gilt). Der Puffer kommt nicht obendrauf: Planungs-Boden = der höhere Wert aus `floorSoc + bufferPct` und Reserve, nicht die Summe
+  (Nachrechnung 18.12.–1.1. mit echten Preisen und Verbrauch: gleich tiefer Stand, 1 bis 6 Rp. je Tag günstiger). Liegt sie über dem Lade-Ziel, gilt sie auch dafür; 100 % heisst also «voll laden und halten».
   An der Reserve wird gehalten (Entladen 0 W, die Sonne lädt weiter). Die Batterie verliert dabei etwas (gemessen 0.3 bis 0.7 Prozentpunkte je Stunde); nachgeladen wird erst 5 Prozentpunkte
   darunter, höchstens ein Viertel der Reserve (`refill`). Im Rückblick über 16 Preistage lud der normale Plan vorher günstig auf, tiefster Stand 18 %. Wirkt in beiden Modi (`reserveMode` auto/fixed). Code:
-  `decideBattery`, `backupSoc` in `lib/ems/planner/battery.js`. Vorher wurde auch weit über der Reserve gar nicht entladen; bei einer Sturmwarnung über Tage war das teuer.
+  `decideBattery`, `backupSoc` in `lib/ems/planner/battery.js`. Ohne lesbaren Ladestand wird mit Reserve nicht entladen (halten, bis er wieder da ist); ein laufendes
+  Nachladen endet an der Reserve und nicht erst am Ende der Viertelstunde; eine erhöhte Reserve zählt wie neu eingeschaltet (`prev.reserveSoc`). Vorher wurde auch weit über der Reserve gar nicht entladen; bei einer Sturmwarnung über Tage war das teuer.
+- **Reserve des Batteriesystems mitführen (freiwillig):** Befehle `reserve.on` (Tag `target_soc` = Reserve in %) und `reserve.off` über `ems_command`. Gesendet wird nur bei einer Änderung
+  (ein, aus, anderer Wert, Freigabe bei EMS aus oder Testmodus), nie als Wiederholung; gemerkt in `reserveSent`. War die Reserve nie ein, geht nichts raus. Bei «aus» legt der Flow den Wert
+  fest, damit eine dauerhaft eingestellte Reserve am Gerät nicht verloren geht. Die App hält die Reserve unabhängig davon ein. Code: `EmsRunner._syncReserve`.
 - **Nur per Klick oder Flow, nie automatisch.** Eigene Capability `ems_backup_reserve` (Schalter an der
   Geräte-Kachel), Flow-Aktion `ems_backup_reserve_set`, Flow-Bedingung `ems_backup_reserve_is_on`. Zusätzlich ein
   Schalter bei «Heute» im Abschnitt Hausbatterie. Die eigene Capability bekommt von Homey keine automatische
@@ -981,6 +990,7 @@ etwa 30 bis 40 Rp./kWh, überschätzt man ihn, nur etwa 6 Rp./kWh (die Ladung wi
 - **Fester Wert** (`bufferMode: 'fixed'`): `bufferPct` zwischen 0 und 15 %.
 - Anzeige: Einrichten > Hausbatterie > Fahrplan, «Puffer». Bei Automatik steht der aktuelle Wert in der Auswahl («Automatik (aktuell 4 %)») und
   darunter, woraus er sich ergibt. Der Zustand kommt als `buffer` im Shadow-Zustand (`EmsRunner.bufferInfo`).
+- Mit eingeschalteter Notstrom-Reserve kommt der Puffer nicht obendrauf: es gilt der höhere Wert (siehe «Notstrom-Reserve»).
 - Gilt nur im Modus «automatisch (Fahrplan)». Der Puffer fängt nur zu hohen Verbrauch ab, nicht zu wenig Sonne.
 - **Nutzung (17.12.2026):** Steht die Batterie am Planungs-Boden und das Haus braucht Strom, wird der Puffer bis zur echten Untergrenze
   entladen, wenn der Preis jetzt um mindestens die Mindestspanne über den Kosten des nächsten Nachladens liegt (Ladepreis / Wirkungsgrad).

@@ -8,7 +8,7 @@ const { normalizeConfig } = require('../lib/ems/Config');
 const ids = (cfg, l) => listCommands(cfg, l).map((c) => c.id);
 
 test('Befehle: Batterie und Wallbox gibt es immer, der Rest nur wenn er per Befehl läuft', () => {
-  assert.deepEqual(ids(normalizeConfig({})), ['battery.charge', 'battery.hold', 'battery.normal', 'charger.start', 'charger.set', 'charger.stop']);
+  assert.deepEqual(ids(normalizeConfig({})), ['battery.charge', 'battery.hold', 'battery.normal', 'reserve.on', 'reserve.off', 'charger.start', 'charger.set', 'charger.stop']);
   const cfg = normalizeConfig({
     consumers: [
       { id: 'flow:a', name: 'Entfeuchter', enabled: true, controlKind: 'flow' },

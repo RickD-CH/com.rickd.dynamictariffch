@@ -55,10 +55,12 @@
       gapHint: 'Würde das Laden nur kurz unterbrochen (laden, eine oder zwei Viertelstunden Pause, weiterladen), legt das EMS die Ladung zusammen, wenn das höchstens so viel mehr kostet. So wird weniger zwischen Laden und Halten umgeschaltet. Finanziell macht das wenig aus: bei 1 Rp. und 5 kW Ladeleistung rund 1 Rappen je verschobene Viertelstunde. 0 = aus, dann zählt nur der Preis.',
       spreadLabel: 'Mindest-Gewinn je kWh (Rp.)',
       spreadHint: 'Die Batterie lädt nur aus dem Netz, wenn jede geladene und später genutzte kWh mindestens so viel einspart. Darin steckt der Verschleiss der Batterie: Preis der Batterie ÷ (Kapazität × Zyklen), zum Beispiel 7000 CHF ÷ (13.8 kWh × 6000) = 8.5 Rp. Der Wirkungsgrad wird zusätzlich eingerechnet. Höher = lädt seltener, nur bei grossem Preisunterschied. 0 = Verschleiss wird nicht gerechnet.',
-      bufLabel: 'Puffer', bufAutoNow: 'Automatik (aktuell {pct} %)', bufFixed: 'fester Wert (%)', bufFixedNow: 'fester Wert', bufHint: 'Der Fahrplan hält so viel Ladung zusätzlich in Reserve, falls das Haus mehr braucht als erwartet. Mehr Puffer = sicherer, aber etwas mehr Netzladen.', bufInfoAuto: 'Aktuell {pct} % ({kwh} kWh): so viel mehr als erwartet brauchte das Haus {where} an 3 von 4 Tagen ({days} Tage gemessen).', bufInfoWait: 'Noch zu wenig gemessen (braucht {needed} vollständige Tage): bis dahin {pct} % ({kwh} kWh).', bufInfoFixed: 'Fest {pct} % ({kwh} kWh).', bufEvening: 'abends', bufMorning: 'morgens',
+      bufLabel: 'Puffer', bufAutoNow: 'Automatik (aktuell {pct} %)', bufFixed: 'fester Wert (%)', bufFixedNow: 'fester Wert', bufHint: 'Der Fahrplan hält so viel Ladung zusätzlich in Reserve, falls das Haus mehr braucht als erwartet. Mehr Puffer = sicherer, aber etwas mehr Netzladen. Ist die Notstrom-Reserve ein, gilt der höhere Wert: unterer Ladestand plus Puffer oder die Reserve, nicht beides zusammen.', bufInfoAuto: 'Aktuell {pct} % ({kwh} kWh): so viel mehr als erwartet brauchte das Haus {where} an 3 von 4 Tagen ({days} Tage gemessen).', bufInfoWait: 'Noch zu wenig gemessen (braucht {needed} vollständige Tage): bis dahin {pct} % ({kwh} kWh).', bufInfoFixed: 'Fest {pct} % ({kwh} kWh).', bufEvening: 'abends', bufMorning: 'morgens',
       bpBridge: 'Morgen überbrücken', bpLoad: 'Verbrauch bis die Sonne übernimmt', bpLoadSchedule: 'Hausverbrauch', bpDay1: '1 Tag', bpDays: '{n} Tage', bpEvening: 'abends {kw} kW', bpLoadAuto: 'automatisch (gelernt)', bpLoadFixed: 'fester Wert (kW)', bpFloor: 'Batterie nicht tiefer als (%)',
       backupTitle: 'Notstrom-Reserve', backupSoc: 'Reserve (%)',
       backupHint: 'Hält mindestens diesen Ladestand, lädt dafür notfalls aus dem Netz nach - egal zu welchem Preis. Über der Reserve lädt und entlädt die Batterie wie sonst, an der Reserve hält sie. Sinkt der Ladestand beim Halten zu weit ab (bei 20 % auf 15 %), lädt die App bis zur Reserve nach. Soll sie vor einem Ausfall voll sein, stell 100 % ein. Ein- oder ausschalten über den Schalter bei «Heute» oder per Flow, nie automatisch.',
+      backupWarn: 'Wichtig: Das ist keine Notstromversorgung. Ob und wie lange das Haus bei einem Stromausfall versorgt wird, hängt vom Wechselrichter, von der Batterie und von der nötigen Insellösung (Umschaltung auf Inselbetrieb) ab. Die App sperrt das Entladen zeitweise (an der Reserve und wenn sie Ladung für teure Stunden aufspart); ob diese Sperre bei einem Ausfall aufgehoben wird, entscheidet die Anlage. Das mit dem Installateur klären.',
+      resFlowHint: 'Freiwillig: Hat deine Batterie eine eigene Reserve-Einstellung (oft «Backup-SoC»), kann die App sie mitführen. Verbinde dazu diese zwei Befehle per Flow mit der Karte deiner Batterie. «Ein» liefert den Wert im Tag «Ziel-Ladestand (%)», bei «Aus» trägst du den Wert ein, der sonst gelten soll. Die App hält die Reserve auch ohne diese Verknüpfung selbst ein.', resFlowTitle: 'Verknüpfung mit deiner Batterie', resSumOk: 'Die Reserve wird auch an deine Batterie gesendet.', resSumNone: 'Nur die App hält die Reserve, die Batterie selbst erhält den Wert nicht.', resSumNoOff: '«Aus» ist nicht verknüpft: Der Wert bliebe nach dem Ausschalten in der Batterie stehen.', resSumBad: 'Die Batterie erhält die Reserve nicht zuverlässig: Ein Flow fehlt, ist ausgeschaltet, defekt oder ohne Karte deiner Batterie.', resOnLine: 'sendet den Wert: {soc} %', resOffLine: 'den Wert danach legst du im Flow fest', resToday: 'Verknüpfung prüfen',
       backupActive: 'Aktiv: hält mind. {soc} %, lädt notfalls nach',
       backupRow: 'Notstrom-Reserve', backupRowOn: 'Aktiv - hält mind. {soc} %', backupRowOff: 'Aus',
       bpLearned: 'Gelernt: {kw} kW am Morgen (Schnitt 05 bis 10 Uhr, {days}). Das EMS misst den Hausverbrauch laufend und merkt sich den Durchschnitt jeder Viertelstunde der letzten 7 Tage. Ein kalter Morgen mit Wärmepumpe zählt so automatisch mehr als ein milder.',
@@ -79,7 +81,7 @@
       srcCar: 'E-Auto', whyCar: 'Optional, empfohlen mit Wallbox. Mit dem Ladestand des Autos (aus der App deines Autos) kannst du Aufträge als «Ziel-Ladestand bis Uhrzeit» planen. Ohne läuft alles weiter, dann gibst du die Energie in kWh an.',
       carCap: 'Batteriegrösse des Autos (kWh)', carFallback: 'Ohne Ladestand: Energie je Abfahrt (kWh)', carFallbackH: 'Für Autos, die ihren Ladestand nicht an Homey melden. Die App lädt dann bis zu jeder Abfahrt aus der Wochenvorlage so viel Energie in den günstigsten Viertelstunden. Was seit dem Einstecken schon geladen wurde, wird abgezogen. Der Ziel-Ladestand in % gilt dann nicht. 0 = aus, dann lädt das Auto nur mit Solarstrom oder mit «Sofort laden». Liefert das Auto einen Ladestand, gilt immer der Ladestand.', carSocLbl: 'E-Auto', carNow: 'E-Auto jetzt', pvTargetSoc: 'Ziel-Ladestand (%, statt Energie)', pvNeedCarSoc: 'Der Ladestand des E-Autos ist unbekannt (Einrichten › EMS › E-Auto)', pvNeedCarCap: 'Batteriegrösse des E-Autos fehlt (Einrichten › EMS › E-Auto)',
       pvReachedAlready: 'Das Auto hat den Ziel-Ladestand schon erreicht', pvSocFrom: 'von', pvSocTo: 'auf', pvDayStrip: 'Vorschau im Tagesverlauf',
-      cmdT: { 'battery.charge': 'Batterie: aus dem Netz laden', 'battery.hold': 'Batterie: halten (nicht entladen)', 'battery.normal': 'Batterie: Normalbetrieb', 'charger.start': 'Wallbox: Laden starten', 'charger.set': 'Wallbox: Ladeleistung setzen', 'charger.stop': 'Wallbox: Laden stoppen', 'sgready.normal': 'SG-Ready: Normalbetrieb', 'sgready.boost': 'SG-Ready: Empfehlung (Boost)', 'sgready.forced': 'SG-Ready: Zwangsladung', 'dhw.program': 'Warmwasser: Programm ein', 'dhw.normal': 'Warmwasser: zurück auf Normal', 'dhw.delay': 'Warmwasser: verzögern' },
+      cmdT: { 'battery.charge': 'Batterie: aus dem Netz laden', 'battery.hold': 'Batterie: halten (nicht entladen)', 'battery.normal': 'Batterie: Normalbetrieb', 'reserve.on': 'Notstrom-Reserve: ein (Wert in %)', 'reserve.off': 'Notstrom-Reserve: aus', 'charger.start': 'Wallbox: Laden starten', 'charger.set': 'Wallbox: Ladeleistung setzen', 'charger.stop': 'Wallbox: Laden stoppen', 'sgready.normal': 'SG-Ready: Normalbetrieb', 'sgready.boost': 'SG-Ready: Empfehlung (Boost)', 'sgready.forced': 'SG-Ready: Zwangsladung', 'dhw.program': 'Warmwasser: Programm ein', 'dhw.normal': 'Warmwasser: zurück auf Normal', 'dhw.delay': 'Warmwasser: verzögern' },
       cmdTest: 'Testen', cmdTestFail: 'Befehl fehlgeschlagen:', cmdTestWhy: 'Mit «Testen» gibst du den Befehl einmal von Hand aus, auch im Testmodus, um deinen Flow zu prüfen (Werte vorsichtig: die Batterie bekommt keinen Ladeauftrag über den aktuellen Stand).',
       cmdLabel: 'Flow-Rezepte', cmdRow: 'Befehle der App an deine Geräte', cmdTagsLbl: 'Tags',
       cmdFlowOk: 'Flow vorhanden', cmdFlowMissing: 'Kein Flow', cmdFlowOff: 'Flow ist ausgeschaltet', cmdFlowBroken: 'Flow ist defekt', cmdFlowEmpty: 'Flow ohne Aktion',
@@ -316,10 +318,12 @@
       gapHint: 'If charging would only be interrupted briefly (charge, pause of one or two quarter hours, charge again), the energy manager joins the charging when this costs at most this much more. This means fewer switches between charging and holding. It makes little difference financially: at 1 Rp. and 5 kW charging power about 1 Rp. per moved quarter hour. 0 = off, only the price counts.',
       spreadLabel: 'Minimum gain per kWh (Rp.)',
       spreadHint: 'The battery only charges from the grid when each kWh charged and used later saves at least this much. This is where the battery wear goes: battery price ÷ (capacity × cycles), for example CHF 7000 ÷ (13.8 kWh × 6000) = 8.5 Rp. Efficiency is counted on top. Higher = charges less often, only with a large price difference. 0 = wear is not counted.',
-      bufLabel: 'Buffer', bufAutoNow: 'Automatic (now {pct} %)', bufFixed: 'fixed value (%)', bufFixedNow: 'fixed value', bufHint: 'The schedule keeps this much charge in reserve in case the house uses more than expected. More buffer = safer, but slightly more grid charging.', bufInfoAuto: 'Now {pct} % ({kwh} kWh): this much more than expected is what the house used {where} on 3 out of 4 days ({days} days measured).', bufInfoWait: 'Not enough measured yet (needs {needed} complete days): until then {pct} % ({kwh} kWh).', bufInfoFixed: 'Fixed {pct} % ({kwh} kWh).', bufEvening: 'in the evening', bufMorning: 'in the morning',
+      bufLabel: 'Buffer', bufAutoNow: 'Automatic (now {pct} %)', bufFixed: 'fixed value (%)', bufFixedNow: 'fixed value', bufHint: 'The schedule keeps this much charge in reserve in case the house uses more than expected. More buffer = safer, but slightly more grid charging. While the backup reserve is on, the higher value applies: lower level plus buffer, or the reserve, not both added together.', bufInfoAuto: 'Now {pct} % ({kwh} kWh): this much more than expected is what the house used {where} on 3 out of 4 days ({days} days measured).', bufInfoWait: 'Not enough measured yet (needs {needed} complete days): until then {pct} % ({kwh} kWh).', bufInfoFixed: 'Fixed {pct} % ({kwh} kWh).', bufEvening: 'in the evening', bufMorning: 'in the morning',
       bpBridge: 'Bridge the morning', bpLoad: 'Consumption until solar takes over', bpLoadSchedule: 'House consumption', bpDay1: '1 day', bpDays: '{n} days', bpEvening: 'evening {kw} kW', bpLoadAuto: 'automatic (learned)', bpLoadFixed: 'fixed value (kW)', bpFloor: 'Do not discharge below (%)',
       backupTitle: 'Backup reserve', backupSoc: 'Reserve (%)',
       backupHint: 'Keeps at least this charge level, charging from the grid if needed - regardless of price. Above the reserve, the battery charges and discharges as usual, at the reserve it holds. If the level drops too far while holding (from 20 % to 15 %), the app recharges up to the reserve. If it should be full before an outage, set 100 %. Turn on or off with the switch under "Today" or with a Flow, never automatically.',
+      backupWarn: 'Important: this is not a backup power supply. Whether and for how long the house is supplied during an outage depends on the inverter, the battery and the required off-grid equipment (switchover to island mode). At times the app blocks discharging (at the reserve and while it saves charge for expensive hours); whether this block is lifted during an outage is up to your system. Check this with your installer.',
+      resFlowHint: 'Optional: if your battery has its own reserve setting (often "backup SoC"), the app can keep it in step. Connect these two commands to your battery\'s card with a Flow. "On" provides the value in the tag "Target charge level (%)"; for "off", enter the value that should apply otherwise. The app keeps the reserve by itself even without this connection.', resFlowTitle: 'Connection to your battery', resSumOk: 'The reserve is also sent to your battery.', resSumNone: 'Only the app keeps the reserve, the battery itself does not receive the value.', resSumNoOff: '"Off" is not connected: the value would stay in the battery after switching off.', resSumBad: 'The battery does not reliably receive the reserve: a flow is missing, switched off, broken or has no card of your battery.', resOnLine: 'sends the value: {soc} %', resOffLine: 'you set the value afterwards in the flow', resToday: 'check connection',
       backupActive: 'Active: keeps at least {soc} %, charges from the grid if needed',
       backupRow: 'Backup reserve', backupRowOn: 'Active - keeps at least {soc} %', backupRowOff: 'Off',
       bpLearned: 'Learned: {kw} kW in the morning (average 05 to 10, {days}). The energy management measures the house consumption continuously and keeps the average of every quarter-hour of the last 7 days. A cold morning with the heat pump counts more than a mild one.',
@@ -340,7 +344,7 @@
       srcCar: 'EV', whyCar: 'Optional, recommended with a charger. With the car\'s state of charge (from your car\'s app) you can plan jobs as "target charge by time". Without it everything keeps working, then you enter the energy in kWh.',
       carCap: 'Car battery size (kWh)', carFallback: 'Without charge level: energy per departure (kWh)', carFallbackH: 'For cars that do not report their charge level to Homey. The app then charges this much energy in the cheapest quarter-hours before every departure from the weekly template. What has already been charged since plugging in is deducted. The target charge level in % does not apply then. 0 = off, then the car only charges with solar power or with "Charge now". If the car reports a charge level, the charge level always applies.', carSocLbl: 'EV', carNow: 'EV now', pvTargetSoc: 'Target charge (%, instead of energy)', pvNeedCarSoc: 'The EV charge level is unknown (Set up › EMS › EV)', pvNeedCarCap: 'Car battery size is missing (Set up › EMS › EV)',
       pvReachedAlready: 'The car has already reached the target charge', pvSocFrom: 'from', pvSocTo: 'to', pvDayStrip: 'Preview over the day',
-      cmdT: { 'battery.charge': 'Battery: charge from the grid', 'battery.hold': 'Battery: hold (do not discharge)', 'battery.normal': 'Battery: normal operation', 'charger.start': 'EV charger: start charging', 'charger.set': 'EV charger: set charging power', 'charger.stop': 'EV charger: stop charging', 'sgready.normal': 'SG Ready: normal operation', 'sgready.boost': 'SG Ready: recommendation (boost)', 'sgready.forced': 'SG Ready: forced charging', 'dhw.program': 'Hot water: program on', 'dhw.normal': 'Hot water: back to normal', 'dhw.delay': 'Hot water: delay' },
+      cmdT: { 'battery.charge': 'Battery: charge from the grid', 'battery.hold': 'Battery: hold (do not discharge)', 'battery.normal': 'Battery: normal operation', 'reserve.on': 'Backup reserve: on (value in %)', 'reserve.off': 'Backup reserve: off', 'charger.start': 'EV charger: start charging', 'charger.set': 'EV charger: set charging power', 'charger.stop': 'EV charger: stop charging', 'sgready.normal': 'SG Ready: normal operation', 'sgready.boost': 'SG Ready: recommendation (boost)', 'sgready.forced': 'SG Ready: forced charging', 'dhw.program': 'Hot water: program on', 'dhw.normal': 'Hot water: back to normal', 'dhw.delay': 'Hot water: delay' },
       cmdTest: 'Test', cmdTestFail: 'Command failed:', cmdTestWhy: 'With "Test" you give the command once by hand, also in test mode, to check your flow (careful values: the battery gets no charge order above the current level).',
       cmdLabel: 'Flow recipes', cmdRow: 'Commands of the app to your devices', cmdTagsLbl: 'Tags',
       cmdFlowOk: 'Flow found', cmdFlowMissing: 'No flow', cmdFlowOff: 'Flow is switched off', cmdFlowBroken: 'Flow is broken', cmdFlowEmpty: 'Flow without action',
@@ -676,7 +680,7 @@
       bufAutoNow: 'Automatique (actuellement {pct} %)',
       bufFixed: 'valeur fixe (%)',
       bufFixedNow: 'valeur fixe',
-      bufHint: 'Le planning garde cette quantité de charge en réserve au cas où la maison consommerait plus que prévu. Plus de marge = plus sûr, mais un peu plus de charge depuis le réseau.',
+      bufHint: 'Le planning garde cette quantité de charge en réserve au cas où la maison consommerait plus que prévu. Plus de marge = plus sûr, mais un peu plus de charge depuis le réseau. Si la réserve de secours est activée, la valeur la plus élevée s’applique : niveau inférieur plus marge ou la réserve, pas les deux additionnés.',
       bufInfoAuto: 'Actuellement {pct} % ({kwh} kWh) : c’est de combien la maison a consommé de plus que prévu {where} sur 3 jours sur 4 ({days} jours mesurés).',
       bufInfoWait: 'Pas encore assez de mesures ({needed} jours complets nécessaires) : d’ici là {pct} % ({kwh} kWh).',
       bufInfoFixed: 'Fixe {pct} % ({kwh} kWh).',
@@ -695,6 +699,8 @@
       backupTitle: 'Réserve de secours',
       backupSoc: 'Réserve (%)',
       backupHint: 'Maintient au moins ce niveau de charge, en chargeant depuis le réseau si nécessaire, quel que soit le prix. Au-dessus de la réserve, la batterie se charge et se décharge comme d’habitude ; à la réserve, elle est maintenue. Si le niveau baisse trop pendant ce temps (de 20 % à 15 %), l’application recharge jusqu’à la réserve. Pour qu’elle soit pleine avant une coupure, réglez 100 %. À activer ou désactiver avec l’interrupteur sous « Aujourd’hui » ou avec un Flow, jamais automatiquement.',
+      backupWarn: 'Important : ce n’est pas une alimentation de secours. L’alimentation de la maison lors d’une coupure, et sa durée, dépendent de l’onduleur, de la batterie et de l’équipement nécessaire au fonctionnement en îlotage. Par moments, l’application bloque la décharge (à la réserve et lorsqu’elle garde la charge pour les heures chères) ; c’est l’installation qui décide si ce blocage est levé lors d’une coupure. À clarifier avec l’installateur.',
+      resFlowHint: 'Facultatif : si votre batterie possède son propre réglage de réserve (souvent « Backup SoC »), l’application peut le suivre. Reliez ces deux commandes à la carte de votre batterie avec un Flow. « Activée » fournit la valeur dans le tag « Niveau de charge cible (%) » ; pour « désactivée », saisissez la valeur qui doit s’appliquer sinon. Même sans cette liaison, l’application respecte elle-même la réserve.', resFlowTitle: 'Liaison avec votre batterie', resSumOk: 'La réserve est aussi envoyée à votre batterie.', resSumNone: 'Seule l’application respecte la réserve, la batterie elle-même ne reçoit pas la valeur.', resSumNoOff: '« Désactivée » n’est pas relié : la valeur resterait dans la batterie après la désactivation.', resSumBad: 'La batterie ne reçoit pas la réserve de façon fiable : un Flow manque, est désactivé, défectueux ou sans carte de votre batterie.', resOnLine: 'envoie la valeur : {soc} %', resOffLine: 'vous définissez la valeur suivante dans le Flow', resToday: 'vérifier la liaison',
       backupActive: 'Actif : maintient au moins {soc} %, charge depuis le réseau si nécessaire',
       backupRow: 'Réserve de secours',
       backupRowOn: 'Actif – maintient au moins {soc} %',
@@ -782,6 +788,8 @@
         'battery.charge': 'Batterie : charger depuis le réseau',
         'battery.hold': 'Batterie : maintenir (ne pas décharger)',
         'battery.normal': 'Batterie : fonctionnement normal',
+        'reserve.on': 'Réserve de secours : activée (valeur en %)',
+        'reserve.off': 'Réserve de secours : désactivée',
         'charger.start': 'Wallbox : démarrer la charge',
         'charger.set': 'Wallbox : régler la puissance de charge',
         'charger.stop': 'Wallbox : arrêter la charge',
@@ -1623,7 +1631,7 @@
       bufAutoNow: 'Automatico (ora {pct} %)',
       bufFixed: 'valore fisso (%)',
       bufFixedNow: 'valore fisso',
-      bufHint: 'Il piano tiene in riserva questa quantità di carica nel caso in cui la casa consumi più del previsto. Più margine = più sicuro, ma un po’ più di carica dalla rete.',
+      bufHint: 'Il piano tiene in riserva questa quantità di carica nel caso in cui la casa consumi più del previsto. Più margine = più sicuro, ma un po’ più di carica dalla rete. Con la riserva di emergenza attiva vale il valore più alto: livello inferiore più margine oppure la riserva, non la somma dei due.',
       bufInfoAuto: 'Ora {pct} % ({kwh} kWh): è di quanto la casa ha consumato in più del previsto {where} in 3 giorni su 4 ({days} giorni misurati).',
       bufInfoWait: 'Ancora poche misure (servono {needed} giorni completi): nel frattempo {pct} % ({kwh} kWh).',
       bufInfoFixed: 'Fisso {pct} % ({kwh} kWh).',
@@ -1642,6 +1650,8 @@
       backupTitle: 'Riserva di emergenza',
       backupSoc: 'Riserva (%)',
       backupHint: 'Mantiene almeno questo livello di carica, caricando dalla rete se necessario, indipendentemente dal prezzo. Sopra la riserva la batteria si carica e si scarica come al solito, alla riserva viene mantenuta. Se nel frattempo il livello scende troppo (dal 20 % al 15 %), l’app ricarica fino alla riserva. Se deve essere piena prima di un’interruzione, impostare 100 %. Si attiva o disattiva con l’interruttore sotto «Oggi» o con un Flow, mai automaticamente.',
+      backupWarn: 'Importante: non è un’alimentazione di emergenza. Se e per quanto tempo la casa viene alimentata durante un’interruzione dipende dall’inverter, dalla batteria e dal sistema necessario per il funzionamento in isola. A volte l’app blocca la scarica (alla riserva e quando conserva la carica per le ore care); se questo blocco viene tolto durante un’interruzione dipende dall’impianto. Da chiarire con l’installatore.',
+      resFlowHint: 'Facoltativo: se la batteria ha una propria impostazione di riserva (spesso «Backup SoC»), l’app può aggiornarla. Collega questi due comandi alla card della tua batteria con un Flow. «Attiva» fornisce il valore nel tag «Livello di carica obiettivo (%)»; per «disattivata» inserisci il valore che deve valere altrimenti. Anche senza questo collegamento l’app rispetta da sola la riserva.', resFlowTitle: 'Collegamento con la tua batteria', resSumOk: 'La riserva viene inviata anche alla tua batteria.', resSumNone: 'Solo l’app rispetta la riserva, la batteria stessa non riceve il valore.', resSumNoOff: '«Disattivata» non è collegato: dopo lo spegnimento il valore resterebbe nella batteria.', resSumBad: 'La batteria non riceve la riserva in modo affidabile: un Flow manca, è disattivato, difettoso o senza la card della tua batteria.', resOnLine: 'invia il valore: {soc} %', resOffLine: 'il valore successivo lo imposti nel Flow', resToday: 'verificare il collegamento',
       backupActive: 'Attiva: mantiene almeno {soc} %, carica dalla rete se necessario',
       backupRow: 'Riserva di emergenza',
       backupRowOn: 'Attiva – mantiene almeno {soc} %',
@@ -1729,6 +1739,8 @@
         'battery.charge': 'Batteria: carica dalla rete',
         'battery.hold': 'Batteria: mantenere (non scaricare)',
         'battery.normal': 'Batteria: funzionamento normale',
+        'reserve.on': 'Riserva di emergenza: attiva (valore in %)',
+        'reserve.off': 'Riserva di emergenza: disattivata',
         'charger.start': 'Wallbox: avvia la carica',
         'charger.set': 'Wallbox: imposta la potenza di carica',
         'charger.stop': 'Wallbox: ferma la carica',
@@ -2791,12 +2803,37 @@
       + '<div class="ems-row">' + field(S.gapLabel, 'ems-bp-gap', b.gapCloseRp !== undefined ? b.gapCloseRp : 1, 'number', ' step="0.5" min="0" max="5"') + '</div>'
       + '<p class="ems-why">' + esc(S.gapHint) + '</p></details>';
   }
+  /** Sind die zwei Befehle der Notstrom-Reserve mit der Batterie verknüpft? ok | none (kein Flow) | nooff («aus» fehlt) | bad; null = noch nicht geprüft. */
+  function reserveLink() {
+    if (!state.cmdFlows) return null;
+    var of = function (id) { return (state.cmdFlows[id] && state.cmdFlows[id].state) || 'missing'; };
+    var on = of('reserve.on');
+    var off = of('reserve.off');
+    if (on === 'ok' && off === 'ok') return 'ok';
+    if (on === 'missing' && off === 'missing') return 'none';
+    return on === 'ok' && off === 'missing' ? 'nooff' : 'bad';
+  }
+  /** Verknüpfung der Notstrom-Reserve mit der eigenen Reserve der Batterie (freiwillig): Zustand, Prüfen und Testen. */
+  function reserveFlowHtml(br) {
+    var link = reserveLink();
+    var sum = { ok: S.resSumOk, none: S.resSumNone, nooff: S.resSumNoOff, bad: S.resSumBad }[link] || '';
+    var row = function (id, line) {
+      return '<li style="margin:6px 0"><b>' + esc(cmdName(id, '')) + '</b>' + cmdBadge(id) + ' <button class="btn" data-ems-cmdtest="' + id + '">' + esc(S.cmdTest) + '</button>' + cmdNoteHtml(id)
+        + '<div class="ems-why" style="margin:2px 0 0">' + esc(line) + '</div></li>';
+    };
+    return '<p class="ems-why" style="color:var(--st-text);margin-top:12px"><b>' + esc(S.resFlowTitle) + '</b> <button class="btn" data-ems-cmdcheck="1">' + esc(S.cmdCheck) + '</button>' + cmdNoteHtml('_check') + '</p>'
+      + (sum ? '<p class="ems-why ' + (link === 'ok' ? 'ems-ok' : 'ems-warn') + '">' + esc(sum) + '</p>' : '')
+      + '<ul style="margin:2px 0 4px 18px;padding:0">' + row('reserve.on', fill(S.resOnLine, { soc: br.soc })) + row('reserve.off', S.resOffLine) + '</ul>'
+      + '<p class="ems-why">' + esc(S.resFlowHint) + '</p>';
+  }
   /** Notstrom-Reserve: nur die Reserve (%) ist hier einstellbar - ein/aus geht nur über «Heute» oder einen Flow. */
   function backupReserveHtml(b) {
     var br = b.backupReserve || { active: false, soc: 20 };
     return '<div class="ems-box"><b>' + esc(S.backupTitle) + '</b>'
       + '<div class="ems-row">' + field(S.backupSoc, 'ems-bp-backupsoc', br.soc, 'number', ' step="5" min="0" max="100"') + '</div>'
       + '<p class="ems-why">' + esc(S.backupHint) + '</p>'
+      + '<p class="ems-why" style="color:var(--st-text)"><b>' + esc(S.backupWarn) + '</b></p>'
+      + ((b.control || {}).enabled ? reserveFlowHtml(br) : '')
       + (br.active ? '<p class="ems-why" style="color:var(--st-text)"><b>' + esc(backupWorks(state.cfg) ? fill(S.backupActive, { soc: br.soc }) : S.backupNoCtl) + '</b></p>' : '') + '</div>';
   }
   /** Die Reserve wirkt nur, wenn die App die Batterie wirklich steuert. */
@@ -3155,6 +3192,8 @@
   function cmdSummary() {
     var list = (state.shadow && state.shadow.commands) || [];
     if (!state.cmdFlows) return { text: list.length + '', cls: 'muted' };
+    // Freiwillige Befehle zählen nur, wenn es einen Flow dafür gibt
+    list = list.filter(function (c) { return !(/^reserve\./.test(c.id) && (state.cmdFlows[c.id] || {}).state === 'missing'); });
     var ok = list.filter(function (c) { return state.cmdFlows[c.id] && state.cmdFlows[c.id].state === 'ok'; }).length;
     return { text: S.cmdSummary.replace('{ok}', ok).replace('{n}', list.length), cls: ok === list.length ? 'ok' : 'warn' };
   }
@@ -4734,7 +4773,7 @@
     if (hasBattery()) {
       var br = cfg.battery.backupReserve || { active: false, soc: 20 };
       backupItem = '<div class="ems-item"><div class="ems-item-h" style="cursor:default"><span class="ems-ic" style="background:' + (br.active ? '#c0392b' : COLORS.bat) + '">' + icon('shield', 17) + '</span>'
-        + '<span class="ems-item-t"><span class="ems-item-n">' + esc(S.backupRow) + '</span><span class="ems-item-s ems-muted">' + esc(br.active ? (backupWorks(cfg) ? fill(S.backupRowOn, { soc: br.soc }) : S.backupNoCtl) : S.backupRowOff) + '</span></span>'
+        + '<span class="ems-item-t"><span class="ems-item-n">' + esc(S.backupRow) + '</span><span class="ems-item-s ems-muted">' + esc(br.active ? (backupWorks(cfg) ? fill(S.backupRowOn, { soc: br.soc }) + (reserveLink() && reserveLink() !== 'ok' ? ' · ' + S.resToday : '') : S.backupNoCtl) : S.backupRowOff) + '</span></span>'
         + '<span class="swt"><input class="sw" id="ems-backupreserve" type="checkbox" data-ems-backupreserve="1"' + (br.active ? ' checked' : '') + '><i></i></span></div></div>';
     }
     var silentTags = function (h) { return silentOn ? h.replace(/ - (gesteuert|nicht gesteuert|controlled|not controlled)<\/span>/g, ' - ' + esc(S.silentTag) + '</span>') : h; };

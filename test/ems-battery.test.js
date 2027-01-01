@@ -178,7 +178,7 @@ test('Notstrom-Reserve: einmal erreicht, lösen kleine Verluste kein teures Nach
   const buffer = (soc, prev) => decideBattery({
     cfg: { ...c, capacityKwh: 13.8, bufferPct: 9 }, soc, slots: dayPrices(), nowMs: at(19), prev, pvKwAt: (t) => (t >= at(22) ? 5 : 0), loadKwAt: () => 1.5,
   }).mode;
-  assert.equal(buffer(21, { mode: 'charge', reserve: true, target: 20 }), 'hold');
+  assert.equal(buffer(22, { mode: 'charge', reserve: true, refill: true, target: 20 }), 'hold');
   assert.equal(buffer(21, { mode: 'normal', reserve: true, buffer: true }), 'normal');
   assert.equal(buffer(26, { mode: 'hold', reserve: true }), 'normal');
 });
@@ -193,11 +193,42 @@ test('Grund beim Halten: Puffer, Notstrom-Reserve oder unterer Ladestand, in all
   }).reason;
   assert.equal(why(19, false), 'Puffer erreicht (19 %), nächstes Laden um 02:00');
   assert.equal(why(10, false), 'unterer Ladestand erreicht (10 %), nächstes Laden um 02:00');
-  assert.equal(why(29, true), 'Puffer erreicht (29 %), nächstes Laden um 02:00');
   assert.equal(why(20, true), 'Notstrom-Reserve erreicht (20 %), nächstes Laden um 02:00');
   for (const lang of ['en', 'fr', 'it']) {
     for (const text of [why(19, false), why(10, false), why(20, true), 'Puffer erreicht (19 %)', 'teure Zeit: entladen (Rest bis 19 %)']) {
       assert.doesNotMatch(translate(text, lang), /erreicht|nächstes|Rest bis|teure/, `${lang}: ${text}`);
+    }
+  }
+});
+
+test('Notstrom-Reserve: der Puffer kommt nicht obendrauf, es gilt der höhere Wert', () => {
+  const run = (soc, reserve, floorSoc = 10) => decideBattery({
+    cfg: {
+      ...cfg, reserveMode: 'auto', floorSoc, bufferPct: 9, minSpreadRp: 12, backupReserve: { active: reserve !== null, soc: reserve },
+    },
+    soc, slots: dayPrices(), nowMs: at(20), prev: { mode: 'normal', reserve: reserve !== null }, pvKwAt: () => 0, loadKwAt: () => 1.5,
+  });
+  assert.equal(run(24, 20).mode, 'normal', 'über 20 % wird in der teuren Zeit entladen');
+  assert.deepEqual([run(20, 20).mode, run(20, 20).reason], ['hold', 'Notstrom-Reserve erreicht (20 %)']);
+  assert.equal(run(54, 50).mode, 'normal', 'Reserve 50 %: bis 50 %, nicht bis 59 %');
+  assert.equal(run(50, 50).mode, 'hold');
+  // Untergrenze plus Puffer (19 %) liegt über der Reserve: der Puffer bleibt
+  assert.equal(run(19, 15).reason, 'Puffer erreicht (19 %)');
+  assert.equal(run(39, 20, 30).reason, 'Puffer erreicht (39 %)');
+  assert.equal(run(19, null).reason, 'Puffer erreicht (19 %)', 'ohne Reserve wie bisher');
+});
+
+test('Notstrom-Reserve: nur ein Minimum, über der Reserve entscheidet die App gleich wie ohne', () => {
+  for (const reserveMode of ['fixed', 'auto']) {
+    for (const soc of [45, 60, 89]) {
+      for (let h = 0; h < 24; h += 1) {
+        const run = (active) => decideBattery({
+          // eigene Untergrenze plus Puffer = Reserve: dann muss alles gleich sein
+          cfg: { ...cfg, reserveMode, floorSoc: active ? 10 : 20, bufferPct: 0, backupReserve: { active, soc: 20 } }, soc, slots: dayPrices(), nowMs: at(h), pvKwAt: () => 0, loadKwAt: () => 1.5,
+        });
+        const [on, off] = [run(true), run(false)];
+        assert.deepEqual([on.mode, on.targetEff, on.chargeSlots, on.reserveSlots], [off.mode, off.targetEff, off.chargeSlots, off.reserveSlots], `${reserveMode} ${soc} % ${h} Uhr`);
+      }
     }
   }
 });

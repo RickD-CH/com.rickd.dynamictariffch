@@ -173,3 +173,51 @@ test('Anzeige: «Testen» zeigt die Rückmeldung direkt neben dem Knopf (erfolgr
   await click('data-ems-cmdtest', 'battery.normal');
   assert.match(els.get('ems-view-devices').innerHTML, /<span class="ems-bad">✗ Befehl fehlgeschlagen: Gerät antwortet nicht<\/span>/);
 });
+
+test('Notstrom-Reserve: die Einstellungen zeigen, ob die zwei Flows verknüpft sind (alle Sprachen)', async () => {
+  /* eslint-disable global-require */
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const vm = require('node:vm');
+  const { normalizeConfig } = require('../lib/ems/Config');
+  /* eslint-enable global-require */
+  const emsJs = fs.readFileSync(path.join(__dirname, '../settings/ems.js'), 'utf8');
+  const show = async (on, off, lang = 'de') => {
+    const els = new Map();
+    const handlers = {};
+    const el = (id) => { if (!els.has(id)) els.set(id, { id, innerHTML: '', textContent: '', value: '', checked: false, hidden: false, classList: { contains: () => true, toggle() {} }, addEventListener: (t, f) => { handlers[`${id}:${t}`] = f; } }); return els.get(id); };
+    const ctx = { document: { getElementById: el }, window: {}, setInterval: () => 0, console, Object, Promise, Date, Number, isFinite, String, JSON, Math };
+    vm.createContext(ctx);
+    vm.runInContext(emsJs, ctx);
+    const config = normalizeConfig({
+      enabled: true, silent: false, devices: { meter: { id: 'em' } }, battery: { deviceId: 'bat', control: { enabled: true, live: true }, backupReserve: { active: true, soc: 25 } },
+    });
+    const st = (state) => ({ state, flows: state === 'missing' ? [] : [{ id: 'f', name: 'Mein Flow', advanced: true }] });
+    const res = {
+      'GET /ems/shadow': { enabled: true, deviceExists: true, shadow: true, config, pv: {}, current: null, charger: { current: null }, commands: [] },
+      'GET /ems/consumers': { current: [], events: [] },
+      'GET /ems/devices': { devices: [] }, 'GET /ems/flows': { flows: [] }, 'GET /meters': null,
+      'GET /ems/command-flows': { ok: true, status: { 'reserve.on': st(on), 'reserve.off': st(off) } },
+    };
+    await ctx.window.EmsUi.init((m, p) => Promise.resolve(res[`${m} ${p}`]), lang);
+    handlers['ems-view-devices:click']({ target: { getAttribute: (n) => (n === 'data-ems-open' ? 'src-bat' : null), parentNode: null } });
+    await new Promise((r) => setTimeout(r, 15));
+    return [...els.values()].map((e) => e.innerHTML).join('\n');
+  };
+  const sums = {
+    ok: /wird auch an deine Batterie gesendet/, none: /Nur die App hält die Reserve/, nooff: /«Aus» ist nicht verknüpft/, bad: /nicht zuverlässig/,
+  };
+  for (const [on, off, want] of [['ok', 'ok', 'ok'], ['missing', 'missing', 'none'], ['ok', 'missing', 'nooff'], ['off', 'off', 'bad'], ['empty', 'ok', 'bad'], ['missing', 'ok', 'bad'], ['broken', 'ok', 'bad']]) {
+    const html = await show(on, off);
+    for (const [k, re] of Object.entries(sums)) assert.equal(re.test(html), k === want, `${on}/${off}: ${k}`);
+    assert.equal(/ · Verknüpfung prüfen/.test(html), want !== 'ok', `${on}/${off}: Hinweis bei «Heute»`);
+    assert.match(html, /sendet den Wert: 25 %/);
+    assert.match(html, /data-ems-cmdtest="reserve\.on"/);
+    assert.match(html, /hängt vom Wechselrichter, von der Batterie und von der nötigen Insellösung/);
+  }
+  for (const lang of ['en', 'fr', 'it']) {
+    const html = await show('ok', 'missing', lang);
+    assert.doesNotMatch(html, /Notstrom|Verknüpf|undefined/, lang);
+    assert.match(html, / 25 %/, lang);
+  }
+});
