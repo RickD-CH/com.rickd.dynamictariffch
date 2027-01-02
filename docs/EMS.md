@@ -624,12 +624,18 @@ Ersetzt die früheren Regeln «Automatik bis Mitternacht» und «Zeitplan-Starts
   - Texte stehen einmal in `SwitchLog.js` (vier Sprachen) und kommen fertig zum Widget und zu den Einstellungen.
   - Knopf «mit Fehlern / nur Fehler / ohne Fehler» in Widget und Einstellungen, sichtbar sobald es Fehler gibt; Startwert im Widget über die Einstellung «Fehler».
 - **Gescheiterte Befehle (ab 0.9.9, nach Prüfung durch einen Subagenten):** Zustand, Protokoll, Auslöser und Anzeige folgen dem, was wirklich draussen ist.
-  - Wallbox: Scheitert `set`, sendet `_withSetRetry` im nächsten Lauf nochmals (`_setFailed`). Ein gelungenes `start` zählt schon als selbst geführtes Laden (`chargerSent`).
+  - Wallbox: Scheitert `set`, sendet `_withSetRetry` nach 1, 2 und dann alle 5 Minuten nochmals (`_setFail`), bei Überlast am Hausanschluss die
+    ersten drei Male sofort. Nur mit erreichbarer Wallbox, Auto und gemessener Ladeleistung, und nur wenn der Wert nicht doch ankam (`_openSet`).
+    Mehr Strom nur mit lesbarem Zähler und genug Überschuss, sonst rechnet die Planung wieder mit dem bestätigten Strom (`_setOk`). Ein gelungenes `start` zählt schon als selbst geführtes Laden (`chargerSent`).
   - SG-Ready und Warmwasser-Programm: `_hwResult` schreibt Protokoll und Anzeige erst nach der Ausgabe; `planned` ist der gewünschte Zustand.
-    `_sgStillOn` gibt auch frei, wenn nur die Ausgabe hängt. `dhwOut` merkt die letzte echte Ausgabe über einen Neustart.
-  - Warmwasser-Soll: Nicht gesendete Versuche zählen nicht, der selbst geschriebene Wert wird nie zum normalen Soll.
-  - Verbraucher: Läuft ein Gerät bis 5 Minuten nach einem gescheiterten «ein» (`onTriedAt`), gehört es der App.
-  - Freigabe: `releasePending` wird vor dem Senden gespeichert. `first` = noch kein Versuch beendet, dann gelten nach dem Neustart die Merker.
+    `_sgStillOn` gibt auch frei, wenn nur die Ausgabe hängt. `dhwOut` und `sgOut` merken die letzte echte Ausgabe
+    über einen Neustart; das Warmwasser wird nur live und höchstens 24 h später nachgeholt. Ein nicht lösbares Relais sperrt das Programm höchstens 30 Minuten.
+  - Warmwasser-Soll: Nicht gesendete Versuche zählen nicht, der selbst geschriebene Wert wird nie zum normalen Soll. Nach Fehlern gilt ein
+    anderer Wert als von Hand gestellt und bleibt.
+  - Verbraucher: Läuft ein Gerät bis 5 Minuten nach einem gescheiterten «ein» (`onTriedAt`), gehört es der App. Meldet es sich
+    nach einer Minute noch als aus, kam der Befehl nicht an: späteres Einschalten gilt als von Hand.
+  - Freigabe: `releasePending` wird vor dem Senden gespeichert. `first` = noch kein Versuch beendet, dann wird beim Start sofort
+    freigegeben, vor dem ersten Lauf (im Testmodus löscht der die Merker).
   - Batterie-Fehler stehen als Serie in `switchEvents` (`fail.battery_*`), nicht mehr in `batteryEvents`.
 - Tests: `test/widgets-protocol.test.js` (Datenfunktion, Seite mit Klicks, Texte in vier Sprachen), `test/ems-switch-log.test.js`, `test/ems-command-failures.test.js`.
 

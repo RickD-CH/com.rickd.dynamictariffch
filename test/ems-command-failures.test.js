@@ -104,12 +104,16 @@ async function controllerOf(config, settings = new Map([['ems.config', clone({ .
   h.ctl = new EmsController({ homey, log() {}, error() {} });
   const dev = { publish: async () => {} };
   for (const n of ['fireError', 'fireSgReady', 'fireDhw', 'fireFuse', 'fireConsumerSwitched', 'fireProgramExpired', 'fireCarTargetReached']) dev[n] = (...a) => h.fired.push([n, a[0]]);
+  // Ausgänge nachstellen, bevor der Start eine offene Freigabe nachholt
+  h.ctl._resumeRelease = () => {
+    h.runner = h.ctl.runner;
+    h.runner.actuators = actuators(h);
+    h.runner.inputs = inputsOf(h);
+    EmsController.prototype._resumeRelease.call(h.ctl);
+  };
   h.ctl.start();
   h.ctl.attachDevice(dev);
   await flush();
-  h.runner = h.ctl.runner;
-  h.runner.actuators = actuators(h);
-  h.runner.inputs = inputsOf(h);
   h.step = async (clock, ms = 30000) => {
     await h.runner.tickCharger();
     h.ctl._publish();
@@ -124,6 +128,7 @@ async function controllerOf(config, settings = new Map([['ems.config', clone({ .
 function wallbox(h, { pv = 0, house = 300, connected = true } = {}) {
   const w = { amps: 0, pv, houseA: null };
   h.onSent = (kind, id, v) => {
+    if (id === 'start' && !w.amps) w.amps = 16; // ohne Vorgabe lädt sie mit ihrem eigenen Wert
     if (id === 'set') w.amps = v;
     if (id === 'stop') w.amps = 0;
   };
@@ -154,17 +159,71 @@ test('Wallbox: scheitert «Strom einstellen» einmal, wird es im nächsten Lauf 
 }));
 
 test('Wallbox: bleibt der Fehler, steht es in der Anzeige, und der Stopp beendet die Wiederholung', () => withClock(async (clock) => {
-  const h = runnerOf({ charger: { ...WB, phases: 3, maxAmps: 16, chargeNow: true } });
-  wallbox(h);
+  const tries = [];
+  const h = runnerOf({ charger: { ...WB, phases: 3, maxAmps: 10, chargeNow: true } });
+  const w = wallbox(h);
   h.fail = (kind, id) => id === 'set';
-  for (let k = 0; k < 5; k++, clock.t += 15000) await h.runner.tickCharger(clock.t);
+  const t0 = clock.t;
+  for (let k = 0; k < 80; k++, clock.t += 15000) {
+    const n = h.sent.length;
+    await h.runner.tickCharger(clock.t);
+    for (const s of h.sent.slice(n)) if (s[1] === 'set') tries.push((clock.t - t0) / 60000);
+  }
+  // Ein hängender Flow hält den Lauf 30 s auf: darum nach 1, 2 und dann alle 5 Minuten
+  assert.deepEqual(tries.map((x) => x - tries[0]), [0, 1, 3, 8, 13, 18]);
   assert.match(h.runner.chargerCurrent.mine.reason, /Befehl fehlgeschlagen, wird wiederholt$/);
   assert.match(translate(h.runner.chargerCurrent.mine.reason, 'en'), /command failed, will be repeated$/);
   assert.equal(h.sent.filter((s) => s[1] === 'start').length, 1, 'nur der Strom wird wiederholt');
   // Gestartet, aber nie eingestellt: bei der Freigabe trotzdem stoppen
   assert.deepEqual(await h.runner.releaseAreas(h.cfg, ['charger']), ['charger']);
   assert.equal(h.sent.at(-1)[1], 'stop');
-  assert.equal(h.runner._setFailed, false);
+  assert.equal(h.runner._setFail, null);
+  assert.equal(w.amps, 0);
+}));
+
+test('Wallbox: kein Wiederholen, wenn von Hand gestoppt, abgesteckt, nicht erreichbar oder der Wert doch ankam', () => withClock(async (clock) => {
+  for (const what of ['manual', 'unplugged', 'away', 'arrived']) {
+    const h = runnerOf({ charger: { ...WB, phases: 3, maxAmps: 16 } });
+    const w = wallbox(h, { pv: 12500 });
+    const run = async (n) => {
+      for (let k = 0; k < n; k++, clock.t += 15000) await h.runner.tickCharger(clock.t);
+    };
+    await run(60);
+    h.fail = (kind, id) => id === 'set';
+    w.pv = 4800;
+    while (!h.runner._setFail) await run(1);
+    h.sent.length = 0;
+    const snap = h.snap;
+    if (what === 'manual') w.amps = 0;
+    if (what === 'arrived') w.amps = 6;
+    if (what === 'unplugged') h.snap = () => ({ ...snap(), chargerConnected: false, chargerPowerW: 0 });
+    if (what === 'away') h.snap = () => ({ ...snap(), chargerRead: false, chargerAway: true });
+    await run(what === 'manual' ? 6 : 80); // nach 90 s startet die Planung ein gestopptes Laden selbst neu (wie bisher)
+    assert.equal(h.sent.filter((s) => s[1] === 'set').length, 0, what);
+  }
+}));
+
+test('Wallbox: mehr Strom wird nicht wiederholt, wenn der Zähler ausfällt oder die Sonne schon wieder weg ist', () => withClock(async (clock) => {
+  for (const what of ['blind', 'clouds']) {
+    const h = runnerOf({ charger: { ...WB, phases: 3, maxAmps: 16, stepDownHoldS: 600 } });
+    const w = wallbox(h, { pv: 7000 });
+    const run = async (n) => {
+      for (let k = 0; k < n; k++, clock.t += 15000) await h.runner.tickCharger(clock.t);
+    };
+    await run(60);
+    const low = w.amps;
+    assert.ok(low >= 6 && low < 16);
+    h.fail = (kind, id) => id === 'set';
+    w.pv = 12500;
+    while (!h.runner._setFail) await run(1);
+    h.fail = null;
+    h.sent.length = 0;
+    const snap = h.snap;
+    if (what === 'blind') h.snap = () => ({ ...snap(), gridW: null });
+    else w.pv = 7000;
+    await run(what === 'blind' ? 3 : 20);
+    assert.deepEqual(h.sent.filter((s) => s[1] === 'set' && s[3] > low), [], what);
+  }
 }));
 
 test('Hausanschluss: eine gescheiterte Drosselung wird wiederholt, auch ohne Wallbox in der Abschaltliste', () => withClock(async (clock) => {
@@ -201,6 +260,9 @@ test('Hausanschluss: scheitert der Stopp der Wallbox, melden Protokoll und Ausl�
   const shed = h.runner.fuseEvents.filter((e) => e.action === 'shed');
   assert.deepEqual(shed.map((e) => [e.name, e.error]), [['Wallbox', 'Zeitüberschreitung']]);
   assert.match(h.runner.fuseCurrent.warning || '', /Wallbox lässt sich nicht ausschalten/);
+  // Eigener, späterer Zeitpunkt: sonst gälte er neben einem Ereignis desselben Laufs schon als gesehen und der Auslöser fiele aus
+  const others = h.runner.fuseEvents.filter((e) => e.action !== 'shed').map((e) => e.ts);
+  assert.ok(!others.includes(shed[0].ts));
   h.ctl.stop();
 }));
 
@@ -276,6 +338,24 @@ test('Verbraucher: direkt nach dem gescheiterten «ein» ausgeschaltet: die Frei
   assert.match(b.runner.consumerCurrent[0].reason, /von Hand eingeschaltet/);
 }));
 
+test('Verbraucher: nach einer Minute noch aus, dann von Hand eingeschaltet: bleibt an', () => withClock(async (clock) => {
+  const h = runnerOf({ consumers: [consumer()] });
+  let on = false;
+  h.snap = () => ({ gridW: -3000, pvW: 3000 });
+  h.devices = () => new Map([['d1', {
+    actualOn: on, powerW: 0, available: true, values: {},
+  }]]);
+  h.fail = (kind, id) => id === 'd1:on';
+  for (let k = 0; k < 2; k++, clock.t += 30000) await h.runner.tickCharger(clock.t);
+  h.snap = () => ({ gridW: 500, pvW: 0 });
+  for (let k = 0; k < 4; k++, clock.t += 30000) await h.runner.tickCharger(clock.t);
+  on = true;
+  h.sent.length = 0;
+  for (let k = 0; k < 60; k++, clock.t += 30000) await h.runner.tickCharger(clock.t);
+  assert.match(h.runner.consumerCurrent[0].reason, /von Hand eingeschaltet/);
+  assert.equal(h.sent.length, 0);
+}));
+
 test('Programm: drei Fehlversuche von Hand melden keine ausgeschaltete Automatik', () => withClock(async (clock) => {
   const h = runnerOf({ consumers: [consumer({ mode: 'program', program: { startCapability: 'prog', startValue: 'start', durationH: 2 } })] });
   h.devices = () => new Map([['d1', {
@@ -338,6 +418,26 @@ test('SG-Ready: «aus» scheitert, dann EMS aus: das Relais wird trotzdem gelös
   h.ctl.stop();
 }));
 
+test('SG-Ready: ein hängendes Relais wird auch nach einem Neustart erkannt und beim Ausschalten des Moduls gelöst', () => withClock(async (clock) => {
+  const h = await sgSetup(clock);
+  h.pv = 5000;
+  await h.step(clock);
+  h.pv = 0;
+  h.fail = () => true;
+  await h.step(clock);
+  h.ctl.stop();
+  const n = await controllerOf({}, h.settings);
+  n.fail = () => true;
+  await n.step(clock);
+  assert.equal(n.runner.sgReadyCurrent.state, 'boost', 'das Relais ist noch an');
+  n.fail = null;
+  n.sent.length = 0;
+  n.ctl.putConfig({ sgready: { enabled: false } });
+  await flush();
+  assert.deepEqual(n.sent.map((s) => s[1]), ['r1=false']);
+  n.ctl.stop();
+}));
+
 const DHW = {
   enabled: true, live: true, output: 'trigger', setpoint: { programC: 52, delayC: 30, normalC: 48 }, delay: { enabled: false },
 };
@@ -365,6 +465,60 @@ test('Warmwasser: «zurück auf Normal» scheitert und die App startet neu: der 
   await again.step(clock);
   assert.equal(again.sent.length, 0, 'danach nicht bei jedem Start');
   again.ctl.stop();
+}));
+
+test('Warmwasser: ein nicht schaltbares SG-Ready-Relais sperrt das Programm höchstens 30 Minuten', () => withClock(async (clock) => {
+  const h = await controllerOf({ sgready: SG, dhw: DHW });
+  h.pv = 0;
+  h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+  await h.step(clock);
+  await h.step(clock);
+  h.pv = 5000;
+  await h.step(clock);
+  h.pv = 0;
+  h.fail = (kind) => kind === 'program';
+  for (let k = 0; k < 20; k++) await h.step(clock);
+  h.runner.requestManualStart('dhw');
+  await h.step(clock);
+  assert.equal(h.runner.dhwCurrent.on, false, 'nach 10 Minuten noch gesperrt: die Wärmepumpe läuft ja noch auf Empfehlung');
+  for (let k = 0; k < 45; k++) await h.step(clock);
+  h.runner.requestManualStart('dhw');
+  await h.step(clock);
+  assert.equal(h.runner.dhwCurrent.on, true);
+  h.ctl.stop();
+}));
+
+test('Warmwasser: «zurück auf Normal» nur live und höchstens einen Tag lang nachholen', () => withClock(async (clock) => {
+  const start = (at0, over = {}) => controllerOf({}, new Map([['ems.config', clone({ ...BASE, dhw: DHW, ...over })], ['ems.dhwOut', { on: true, at: at0 }]]));
+  const test1 = await start(clock.t - 3600000, { silent: true });
+  await test1.step(clock);
+  await test1.step(clock);
+  assert.deepEqual([test1.runner.hwEvents.length, test1.sent.length], [0, 0], 'im Testmodus kein Eintrag');
+  test1.ctl.stop();
+  const old = await start(clock.t - 30 * 86400000);
+  await old.step(clock);
+  assert.equal(old.sent.length, 0);
+  old.ctl.stop();
+}));
+
+test('Warmwasser: ein von Hand gestellter Soll bleibt, wenn das Zurücksetzen vorher scheiterte', () => withClock(async (clock) => {
+  const h = runnerOf({ dhw: { ...DHW, targetSource: 'device', targetId: 'hp', targetCapability: 'soll' } }, mem({ dhwNormalCheck: { expectC: 48, since: at(12), tries: 0 } }));
+  h.num = { hp: 30 };
+  h.fail = () => true;
+  const run = async (n) => {
+    for (let k = 0; k < n; k++, clock.t += 60000) await h.runner.tickCharger(clock.t);
+  };
+  await run(40);
+  h.num.hp = 50;
+  h.fail = null;
+  h.sent.length = 0;
+  await run(30);
+  assert.equal(h.sent.length, 0);
+  assert.deepEqual([h.runner._dhwNormalCheck, h.runner._dhwSollBase], [null, 50]);
+  // Ohne Verzögern darf der normale Soll gleich dem (unbenutzten) abgesenkten Wert sein
+  h.runner._dhwSollBase = 45;
+  assert.equal(h.runner._normalSetpoint({ programC: 52, delayC: 45, normalC: 48 }, false), 45);
+  assert.equal(h.runner._normalSetpoint({ programC: 52, delayC: 45, normalC: 48 }, true), 48);
 }));
 
 test('Warmwasser verzögern: ein nicht zurückgesetzter Soll wird weiter versucht und nie zum normalen Soll', () => withClock(async (clock) => {
@@ -415,10 +569,8 @@ test('Freigabe: hält die App mitten drin an, holt der nächste Start sie nach',
   await flush();
   assert.equal(h.sent.length, 0);
   h.ctl.stop();
-  const n = await controllerOf({}, settings);
   clock.t += 60000;
-  n.ctl._releaseTimer.f();
-  await flush();
+  const n = await controllerOf({}, settings);
   assert.deepEqual(n.sent.map((s) => s[1]), ['battery.normal']);
   assert.equal(settings.get('ems.releasePending'), null);
   n.ctl.stop();
@@ -432,10 +584,49 @@ test('Freigabe nach einem Neustart: ein von Hand eingeschalteter Verbraucher ble
   await flush();
   h.ctl.stop();
   const n = await controllerOf({}, settings);
-  n.ctl._releaseTimer.f();
-  await flush();
   assert.equal(n.sent.length, 0);
+  assert.equal(settings.get('ems.releasePending'), null);
   n.ctl.stop();
+}));
+
+test('Freigabe in den Testmodus: beim Start sofort, bevor ein Testlauf die Merker löscht; scheitert sie, folgen weitere Versuche', () => withClock(async (clock) => {
+  const mk = () => new Map([['ems.config', clone({ ...BASE, consumers: [consumer()] })], ['ems.consumerStates', { d1: { isOn: true, byApp: true, startedAt: at(11) } }]]);
+  const interrupt = async (settings) => {
+    const h = await controllerOf({}, settings);
+    h.runner._queues.set('charger', new Promise(() => {}));
+    h.ctl.setSilent(true);
+    await flush();
+    assert.equal(h.sent.length, 0);
+    h.ctl.stop();
+  };
+  const a = mk();
+  await interrupt(a);
+  const n = await controllerOf({}, a);
+  assert.deepEqual(n.sent.map((s) => s[1]), ['d1:off']);
+  assert.equal(a.get('ems.releasePending'), null);
+  n.ctl.stop();
+
+  const b = mk();
+  await interrupt(b);
+  const real = EmsController.prototype._resumeRelease;
+  let m;
+  EmsController.prototype._resumeRelease = function resume() {
+    this.runner.actuators.consumer = async () => { throw new Error('weg'); };
+    real.call(this);
+  };
+  try {
+    m = await controllerOf({}, b);
+  } finally {
+    EmsController.prototype._resumeRelease = real;
+  }
+  assert.deepEqual(Object.keys(b.get('ems.releasePending').items), ['consumer:d1']);
+  m.runner.actuators = actuators(m);
+  await m.step(clock); // Testlauf dazwischen
+  m.ctl._releaseTimer.f();
+  await flush();
+  assert.deepEqual(m.sent.map((s) => s[1]), ['d1:off']);
+  assert.equal(b.get('ems.releasePending'), null);
+  m.ctl.stop();
 }));
 
 // ---------------------------------------------------------------- Anzeige
