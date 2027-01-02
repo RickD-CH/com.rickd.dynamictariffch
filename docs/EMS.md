@@ -614,7 +614,7 @@ Ersetzt die früheren Regeln «Automatik bis Mitternacht» und «Zeitplan-Starts
 - Im Testmodus steht der Chip «Testmodus» und der Hinweis, dass alle Einträge simuliert sind; sonst trägt nur ein nicht live gesendeter
   Eintrag «(simuliert)». API-Route `getProtocol`, Aktualisierung alle 30 s.
 - **Umschalten und Fehler (ab 0.9.9, 02.01.2027):** `lib/ems/SwitchLog.js` (Schlüssel `switchEvents`, höchstens 100) hält fest, was kein Entscheid der
-  Planung ist: `sw.*` = Schalter von Hand oder per Flow (EMS, Testmodus, «Befehle senden», Lademodus, Ziel, Wochenplan, Notstrom-Reserve, Pause),
+  Planung ist: `sw.*` = Schalter von Hand oder per Flow (EMS, Testmodus, «Befehle senden», Lademodus, Ziel, Wochenplan, Ferien, Notstrom-Reserve, Pause, Steuerung eines Bereichs),
   `sent.*` = Befehl zur Notstrom-Reserve, `fail.*` = fehlgeschlagener Befehl. Die Schalter kommen aus dem Vergleich der Konfiguration vor und nach
   `putConfig`/`setLive` (`diffConfig`), nur echte Änderungen. Ob ein Mensch oder ein Flow umgeschaltet hat, weiss die App nicht.
   - Ein fehlgeschlagener Verbraucher-Befehl ist kein `consumerEvent` mehr und löst «Verbraucher geschaltet» nicht aus.
@@ -623,7 +623,15 @@ Ersetzt die früheren Regeln «Automatik bis Mitternacht» und «Zeitplan-Starts
     Fehlerzeilen hintereinander zusammen (gleicher Bereich bzw. Gerät, gleicher Tag).
   - Texte stehen einmal in `SwitchLog.js` (vier Sprachen) und kommen fertig zum Widget und zu den Einstellungen.
   - Knopf «mit Fehlern / nur Fehler / ohne Fehler» in Widget und Einstellungen, sichtbar sobald es Fehler gibt; Startwert im Widget über die Einstellung «Fehler».
-- Tests: `test/widgets-protocol.test.js` (Datenfunktion, Seite mit Klicks, Texte in vier Sprachen), `test/ems-switch-log.test.js`.
+- **Gescheiterte Befehle (ab 0.9.9, nach Prüfung durch einen Subagenten):** Zustand, Protokoll, Auslöser und Anzeige folgen dem, was wirklich draussen ist.
+  - Wallbox: Scheitert `set`, sendet `_withSetRetry` im nächsten Lauf nochmals (`_setFailed`). Ein gelungenes `start` zählt schon als selbst geführtes Laden (`chargerSent`).
+  - SG-Ready und Warmwasser-Programm: `_hwResult` schreibt Protokoll und Anzeige erst nach der Ausgabe; `planned` ist der gewünschte Zustand.
+    `_sgStillOn` gibt auch frei, wenn nur die Ausgabe hängt. `dhwOut` merkt die letzte echte Ausgabe über einen Neustart.
+  - Warmwasser-Soll: Nicht gesendete Versuche zählen nicht, der selbst geschriebene Wert wird nie zum normalen Soll.
+  - Verbraucher: Läuft ein Gerät bis 5 Minuten nach einem gescheiterten «ein» (`onTriedAt`), gehört es der App.
+  - Freigabe: `releasePending` wird vor dem Senden gespeichert. `first` = noch kein Versuch beendet, dann gelten nach dem Neustart die Merker.
+  - Batterie-Fehler stehen als Serie in `switchEvents` (`fail.battery_*`), nicht mehr in `batteryEvents`.
+- Tests: `test/widgets-protocol.test.js` (Datenfunktion, Seite mit Klicks, Texte in vier Sprachen), `test/ems-switch-log.test.js`, `test/ems-command-failures.test.js`.
 
 ## Programm starten: Abkühlpause statt Tages-Limit (13.11.2026)
 

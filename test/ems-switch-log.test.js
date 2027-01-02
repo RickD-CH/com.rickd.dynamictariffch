@@ -54,6 +54,15 @@ test('Umschalten: jeder Schalter ergibt genau einen Eintrag, gleiche Konfigurati
     kind: 'cons', code: 'sw.live_off', id: 'e', name: 'eBike',
   }]);
   assert.deepEqual(codes(b, cfg({ car: { deviceId: 'auto', schedule: { ...BASE.car.schedule, gridCharge: false } } })), ['sw.mode_surplus']);
+  // Ganze Bereiche und Ferien
+  assert.deepEqual(codes(b, cfg({ charger: { id: 'wb', live: true, enabled: false } })), ['sw.ctl_off']);
+  assert.deepEqual(codes(b, cfg({ battery: { ...BASE.battery, control: { enabled: false, live: true } } })), ['sw.ctl_off']);
+  assert.deepEqual(codes(b, cfg({ consumers: [{ ...BASE.consumers[0], enabled: false }] })), ['sw.ctl_off']);
+  const fuse = (enabled, live) => cfg({ fuse: { enabled, live } });
+  assert.deepEqual(codes(fuse(false, false), fuse(true, true)), ['sw.ctl_on', 'sw.live_on']);
+  assert.deepEqual(codes(fuse(true, true), fuse(true, false)), ['sw.live_off']);
+  assert.deepEqual(codes(fuse(true, true), fuse(false, false)), ['sw.ctl_off'], 'nur ein Eintrag');
+  assert.deepEqual(codes(b, cfg({ car: { deviceId: 'auto', schedule: { ...BASE.car.schedule, holiday: true } } })), ['sw.holiday_on']);
   // Eine gewöhnliche Einstellung ist kein Schalter
   assert.deepEqual(codes(b, cfg({ battery: { ...BASE.battery, targetSoc: 80 } })), []);
 });

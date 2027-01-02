@@ -244,6 +244,7 @@ test('Gerät löschen gibt alle Bereiche frei, die die App gerade steuert', () =
   ctl.runner = { releaseAreas: async (old, areas) => { released.push(...areas); return areas; } };
   ctl.app = { log() {}, error() {} };
   ctl._reschedule = () => {};
+  ctl._saveRelease = () => {};
   ctl.deleteDevice(device);
   assert.deepEqual(released.sort(), ['consumer:a', 'sgready']);
   assert.equal(ctl.emsDevice, null);

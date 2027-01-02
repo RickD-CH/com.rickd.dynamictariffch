@@ -4613,7 +4613,7 @@
       r.since = r.since || r.ts;
       var area = r.kind + '|' + (r.dev || '');
       var p = latest[area];
-      if (r.bad && p && p.bad && p.text === r.text && dayLabel(p.ts) === dayLabel(r.ts)) {
+      if (r.bad && p && p.bad && p.text === r.text && dayLabel(p.ts) === dayLabel(r.ts) && (!r.sw || p.reason === r.reason)) {
         p.n += r.n;
         p.since = r.since;
         return false;
@@ -4642,7 +4642,7 @@
       // Wiederholungen (alle 10 min) und Neustarts melden denselben Modus nochmals: nur Wechsel zeigen, Fehler immer
       var key = e.mode + '|' + !!e.locked + '|' + !!e.live;
       if (key === prevBat && !e.error) return;
-      prevBat = key;
+      if (!e.error) prevBat = key; // ein Fehler hat nichts geschaltet: der Erfolg danach ist ein eigener Eintrag
       rows.push({ kind: 'bat', icon: 'battery', cmd: true, ts: e.ts, text: (e.locked ? S.logBatLocked : batModeLabel(e.mode)) + tag(e.live) + (e.error ? ' - ' + S.error : ''), reason: e.reason + (e.error ? ' · ' + e.error : ''), bad: !!e.error });
     });
     (state.hwEvents || []).forEach(function (e) {
@@ -4657,7 +4657,7 @@
     });
     (state.fuseEvents || []).forEach(function (e) {
       var what = e.action === 'over' ? S.fuseEvOver : (e.action === 'shed' ? (e.name + ' ' + (e.error ? S.fuseEvShedFail : S.fuseEvShed)) : (e.action === 'throttle' ? S.fuseEvThrottle + ' ' + e.capAmps + ' A' : (e.action === 'throttle_end' ? S.fuseEvThrottleEnd : S.fuseEvRelease)));
-      rows.push({ kind: 'fuse', icon: 'bolt', cmd: e.action !== 'over', bad: !!e.error, ts: e.ts, text: what + tag(e.live) + (e.error ? ' - ' + S.error : ''), reason: e.maxA !== null && e.maxA !== undefined ? S.fusePhase + ' ' + e.phase + ': ' + e.maxA + ' A' : '' });
+      rows.push({ kind: 'fuse', icon: 'bolt', dev: e.name || '', cmd: e.action !== 'over', bad: !!e.error, ts: e.ts, text: what + tag(e.live) + (e.error ? ' - ' + S.error : ''), reason: e.maxA !== null && e.maxA !== undefined ? S.fusePhase + ' ' + e.phase + ': ' + e.maxA + ' A' : '' });
     });
     (state.sunEvents || []).forEach(function (e) {
       rows.push({ kind: 'pv', icon: 'sun', cmd: false, ts: e.ts, text: S.logPvNow.replace('{pct}', Math.round(e.ratio * 100)), reason: S.logPvRest.replace('{from}', e.restBase).replace('{to}', e.restNow) });
@@ -4665,7 +4665,7 @@
     // Umschalten von Hand oder per Flow und fehlgeschlagene Befehle: Text kommt fertig in der Sprache des Nutzers (lib/ems/SwitchLog.js)
     (state.switchEvents || []).forEach(function (e) {
       rows.push({
-        kind: e.kind, icon: e.kind === 'cons' ? consumerIconById(e.id, e.dev) : (e.kind === 'car' && !hasCar ? 'charger' : e.icon), dev: e.dev || undefined, cmd: !!e.cmd, bad: !!e.bad, ts: e.ts, n: e.n || 1, since: e.since || e.ts, text: e.text, reason: e.reason,
+        sw: true, kind: e.kind, icon: e.kind === 'cons' ? consumerIconById(e.id, e.dev) : (e.kind === 'car' && !hasCar ? 'charger' : e.icon), dev: e.dev || undefined, cmd: !!e.cmd, bad: !!e.bad, ts: e.ts, n: e.n || 1, since: e.since || e.ts, text: e.text, reason: e.reason,
       });
     });
     // Beendete Ladevorgänge (Messwerte, darum ohne «Test»)
@@ -4728,7 +4728,7 @@
         var d = dayLabel(x.ts);
         var headRow = d !== lastDay ? '<tr class="log-day"><td colspan="2">' + esc(d) + '</td></tr>' : '';
         lastDay = d;
-        return headRow + '<tr><td class="pl-time">' + esc(hm(x.ts)) + '</td><td class="pl-what' + (x.bad ? ' log-bad' : '') + '" title="' + esc(x.text + ' - ' + (x.reason || '')) + '">' + (x.icon ? '<span class="log-ic">' + icon(x.icon, 13) + '</span>' : '') + (x.bad ? '<span class="ems-bad">' : '') + esc(x.text + (x.n > 1 ? ' (' + fill(S.logTimes, { n: x.n, since: hm(x.since) }) + ')' : '')) + (x.bad ? '</span>' : '') + ' <span class="ems-muted">' + esc(x.reason || '') + '</span></td></tr>';
+        return headRow + '<tr><td class="pl-time">' + esc(hm(x.ts)) + '</td><td class="pl-what' + (x.bad ? ' log-bad' : '') + '" title="' + esc(x.text + ' - ' + (x.reason || '')) + '">' + (x.icon ? '<span class="log-ic">' + icon(x.icon, 13) + '</span>' : '') + (x.bad ? '<span class="ems-bad">' : '') + esc(x.text + (x.n > 1 ? ' (' + fill(S.logTimes, { n: x.n, since: (dayKey(x.since) === dayKey(x.ts) ? '' : dayKey(x.since).slice(0, 6) + ' ') + hm(x.since) }) + ')' : '')) + (x.bad ? '</span>' : '') + ' <span class="ems-muted">' + esc(x.reason || '') + '</span></td></tr>';
       }).join('') + '</tbody></table>';
       if (shown.length > 12) body += '<p style="margin:6px 0 0"><button class="btn" data-ems-logmore="1">' + esc(state.logMore ? S.logLess : S.logMore) + ' (' + Math.min(shown.length, 60) + ')</button></p>';
     }

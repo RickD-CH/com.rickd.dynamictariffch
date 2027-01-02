@@ -90,6 +90,7 @@ test('Controller: Silent an gibt frei; Silent an, wenn schon Silent, nicht; «Be
     runner: { releaseAreas: async (cfg, areas) => { calls.push(areas); return []; } },
     app: { log() {}, error() {} },
     _liveAreas: (c) => EmsController.prototype._liveAreas.call(f, c),
+    _saveRelease() {},
   };
   const run = (b, a) => EmsController.prototype._releaseTransitions.call(f, normalizeConfig(b), normalizeConfig(a));
   const live = { enabled: true, silent: false, battery: { deviceId: 'bat', control: { enabled: true, live: true } }, sgready: { enabled: true, live: true }, dhw: { enabled: true, live: true } };

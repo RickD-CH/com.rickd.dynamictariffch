@@ -158,7 +158,9 @@ test('Runner: ein fehlgeschlagener Befehl wird protokolliert und beim nächsten 
   runner.actuators._fire = async (id, tokens) => { if (fail) throw new Error('Gerät antwortet nicht'); sent.push([id, tokens]); };
   await runner.tick(at(3));
   await runner.tick(at(3, 5));
-  assert.match(runner.batteryEvents[0].error, /antwortet nicht/);
+  assert.equal(runner.batteryEvents.length, 0, 'nichts geschaltet: kein Batterie-Eintrag');
+  assert.deepEqual(runner.switchLog.events.map((e) => [e.code, e.error]), [['fail.battery_charge', 'Gerät antwortet nicht']], 'der erste Lauf beobachtet nur, der zweite sendet');
+  assert.match(runner.batteryControl.error, /antwortet nicht/);
   fail = false;
   await runner.tick(at(3, 10));
   assert.equal(sent.length, 1, 'nochmals gesendet, weil der Wechsel nicht als gesendet gilt');
