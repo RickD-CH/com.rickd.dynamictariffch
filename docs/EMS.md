@@ -613,7 +613,17 @@ Ersetzt die früheren Regeln «Automatik bis Mitternacht» und «Zeitplan-Starts
   Der Stand für «Schaltung» (`cmd`) wird über ausgeblendete Wechsel hinweg nachgeführt.
 - Im Testmodus steht der Chip «Testmodus» und der Hinweis, dass alle Einträge simuliert sind; sonst trägt nur ein nicht live gesendeter
   Eintrag «(simuliert)». API-Route `getProtocol`, Aktualisierung alle 30 s.
-- Tests: `test/widgets-protocol.test.js` (Datenfunktion, Seite mit Klicks, Texte in vier Sprachen).
+- **Umschalten und Fehler (ab 0.9.9, 02.01.2027):** `lib/ems/SwitchLog.js` (Schlüssel `switchEvents`, höchstens 100) hält fest, was kein Entscheid der
+  Planung ist: `sw.*` = Schalter von Hand oder per Flow (EMS, Testmodus, «Befehle senden», Lademodus, Ziel, Wochenplan, Notstrom-Reserve, Pause),
+  `sent.*` = Befehl zur Notstrom-Reserve, `fail.*` = fehlgeschlagener Befehl. Die Schalter kommen aus dem Vergleich der Konfiguration vor und nach
+  `putConfig`/`setLive` (`diffConfig`), nur echte Änderungen. Ob ein Mensch oder ein Flow umgeschaltet hat, weiss die App nicht.
+  - Ein fehlgeschlagener Verbraucher-Befehl ist kein `consumerEvent` mehr und löst «Verbraucher geschaltet» nicht aus.
+  - «Fehlgeschlagen» heisst: Der Auslöser oder das Schreiben der Capability scheiterte. Scheitert erst eine Karte im Flow des Nutzers, erfährt die App das nicht.
+  - Derselbe Fehler nochmals zählt den offenen Eintrag hoch (`n`, `last`), bis der Befehl klappt. Bei der Anzeige fasst `mergeErrors` zusätzlich gleiche
+    Fehlerzeilen hintereinander zusammen (gleicher Bereich bzw. Gerät, gleicher Tag).
+  - Texte stehen einmal in `SwitchLog.js` (vier Sprachen) und kommen fertig zum Widget und zu den Einstellungen.
+  - Knopf «mit Fehlern / nur Fehler / ohne Fehler» in Widget und Einstellungen, sichtbar sobald es Fehler gibt; Startwert im Widget über die Einstellung «Fehler».
+- Tests: `test/widgets-protocol.test.js` (Datenfunktion, Seite mit Klicks, Texte in vier Sprachen), `test/ems-switch-log.test.js`.
 
 ## Programm starten: Abkühlpause statt Tages-Limit (13.11.2026)
 

@@ -75,7 +75,7 @@
       secCar: 'E-AUTO', secWallbox: 'WALLBOX', secBat: 'HAUSBATTERIE',
       carWaiting: 'Daten folgen mit dem nächsten Lauf', autoCharge: 'Automatisch laden', autoChargeOff: 'Aus: die Wallbox läuft wie bisher (eigene App oder Flows)', autoChargeNoCar: 'Kein Auto angesteckt',
       cnLimit: 'Grenze', cnNone: 'bis zum Abstecken', cnNoneManual: 'bis ausgeschaltet', cnSoc: 'bis Ladestand (%)', cnKwh: 'bis Energie (kWh)', cnUntil: 'bis', cnNow: 'jetzt', cnLoaded: 'geladen', cnHint: 'Sofort laden lädt mit voller Leistung, egal zu welchem Preis, und geht bei der Grenze von selbst aus.',
-      logCmdOnly: 'nur Schaltungen', logAllSim: 'Testmodus: Schaltungen sind nur simuliert.',
+      logCmdOnly: 'nur Schaltungen', logErrShow: 'mit Fehlern', logErrOnly: 'nur Fehler', logErrHide: 'ohne Fehler', logTimes: '{n}×, seit {since}', logEms: 'EMS', logAllSim: 'Testmodus: Schaltungen sind nur simuliert.',
       logSession: 'Geladen: {kwh} kWh, {pct} % Sonne, Netzkosten CHF {chf}', logSessionPlain: 'Geladen: {kwh} kWh, Netzkosten CHF {chf}', chTitle: 'Ladevorgänge', chNone: 'Noch keine. Aufgezeichnet wird ab dem nächsten Anstecken (Energiemanagement aktiv, Wallbox gewählt).', chRunning: 'Läuft seit {time}: {kwh} kWh, {pct} Sonne, Netzkosten CHF {chf}', chMonth: 'Dieser Monat: {n} Ladungen, {kwh} kWh, {pct} Sonne, Netzkosten CHF {chf}', chCols: 'Datum|Zeit|kWh|Sonne|CHF|Ø Rp.', chHint: 'Netzkosten: Netzbezug zum Preis der Viertelstunde, inkl. MWST. Netzbezug zählt zuerst dem Auto, «≥» heisst, für einen Teil fehlte der Preis. Ø Rp.: Durchschnittspreis pro kWh aus dem Netz.', chCsv: 'CSV kopieren', chCopied: 'Kopiert.', chCopyManual: 'Text markieren und kopieren.', chCsvHead: 'Beginn;Ende;kWh;Netz kWh;Sonne kWh;Batterie kWh;Unbekannt kWh;Solaranteil %;Netzkosten CHF;Entgangene Vergütung CHF;Durchschnittspreis Netz Rp./kWh', logOnWord: 'ein', logOffWord: 'aus', logStartWord: 'gestartet', logTestTag: 'simuliert',
             maxConsumers: 'Höchstens 8 gesteuerte Verbraucher. Entferne einen oder führe weitere als reine Kostenzähler (ohne Gerät zum Schalten).',
       srcCar: 'E-Auto', whyCar: 'Optional, empfohlen mit Wallbox. Mit dem Ladestand des Autos (aus der App deines Autos) kannst du Aufträge als «Ziel-Ladestand bis Uhrzeit» planen. Ohne läuft alles weiter, dann gibst du die Energie in kWh an.',
@@ -338,7 +338,7 @@
       secCar: 'EV', secWallbox: 'EV CHARGER', secBat: 'HOME BATTERY',
       carWaiting: 'Data follows with the next run', autoCharge: 'Charge automatically', autoChargeOff: 'Off: the charger works as before (own app or flows)', autoChargeNoCar: 'No car plugged in',
       cnLimit: 'Limit', cnNone: 'until unplugged', cnNoneManual: 'until switched off', cnSoc: 'up to charge level (%)', cnKwh: 'up to energy (kWh)', cnUntil: 'up to', cnNow: 'now', cnLoaded: 'charged', cnHint: 'Charge now charges at full power regardless of the price and switches itself off at the limit.',
-      logCmdOnly: 'switching only', logAllSim: 'Test mode: switching is only simulated.',
+      logCmdOnly: 'switching only', logErrShow: 'with errors', logErrOnly: 'errors only', logErrHide: 'without errors', logTimes: '{n}×, since {since}', logEms: 'EMS', logAllSim: 'Test mode: switching is only simulated.',
       logSession: 'Charged: {kwh} kWh, {pct} % solar, grid cost CHF {chf}', logSessionPlain: 'Charged: {kwh} kWh, grid cost CHF {chf}', chTitle: 'Charging sessions', chNone: 'None yet. Recording starts at the next plug-in (energy management on, charger selected).', chRunning: 'Running since {time}: {kwh} kWh, {pct} solar, grid cost CHF {chf}', chMonth: 'This month: {n} sessions, {kwh} kWh, {pct} solar, grid cost CHF {chf}', chCols: 'Date|Time|kWh|Solar|CHF|Avg Rp.', chHint: 'Grid cost: grid energy at the quarter-hour price, incl. VAT. Grid import is counted for the car first; "≥" means the price was missing for part of it. Avg Rp.: average price per kWh from the grid.', chCsv: 'Copy CSV', chCopied: 'Copied.', chCopyManual: 'Select the text and copy it.', chCsvHead: 'Start;End;kWh;Grid kWh;Solar kWh;Battery kWh;Unknown kWh;Solar share %;Grid cost CHF;Forgone feed-in CHF;Average grid price Rp./kWh', logOnWord: 'on', logOffWord: 'off', logStartWord: 'started', logTestTag: 'simulated',
             maxConsumers: 'At most 8 controlled consumers. Remove one or keep further ones as cost meters only (without a device to switch).',
       srcCar: 'EV', whyCar: 'Optional, recommended with a charger. With the car\'s state of charge (from your car\'s app) you can plan jobs as "target charge by time". Without it everything keeps working, then you enter the energy in kWh.',
@@ -764,7 +764,7 @@
       cnNow: 'maintenant',
       cnLoaded: 'chargé',
       cnHint: 'La charge immédiate charge à pleine puissance quel que soit le prix et s’arrête d’elle-même à la limite.',
-      logCmdOnly: 'commutations uniquement',
+      logCmdOnly: 'commutations uniquement', logErrShow: 'avec erreurs', logErrOnly: 'erreurs uniquement', logErrHide: 'sans erreurs', logTimes: '{n}×, depuis {since}', logEms: 'EMS',
       logAllSim: 'Mode test : les commutations sont seulement simulées.',
       logSession: 'Rechargé : {kwh} kWh, {pct} % solaire, coût réseau CHF {chf}', logSessionPlain: 'Rechargé : {kwh} kWh, coût réseau CHF {chf}', chTitle: 'Recharges', chNone: 'Aucune pour l’instant. L’enregistrement commence au prochain branchement (gestion d’énergie active, borne choisie).', chRunning: 'En cours depuis {time} : {kwh} kWh, {pct} solaire, coût réseau CHF {chf}', chMonth: 'Ce mois : {n} recharges, {kwh} kWh, {pct} solaire, coût réseau CHF {chf}', chCols: 'Date|Heure|kWh|Solaire|CHF|Ø Rp.', chHint: 'Coût réseau : énergie du réseau au prix du quart d’heure, TVA incluse. Le prélèvement réseau est attribué d’abord à la voiture ; « ≥ » : le prix manquait pour une partie. Ø Rp. : prix moyen par kWh du réseau.', chCsv: 'Copier le CSV', chCopied: 'Copié.', chCopyManual: 'Sélectionner le texte et le copier.', chCsvHead: 'Début;Fin;kWh;Réseau kWh;Solaire kWh;Batterie kWh;Inconnu kWh;Part solaire %;Coût réseau CHF;Rétribution manquée CHF;Prix moyen réseau Rp./kWh',
       logOnWord: 'marche',
@@ -1715,7 +1715,7 @@
       cnNow: 'adesso',
       cnLoaded: 'caricato',
       cnHint: 'La carica immediata carica a piena potenza indipendentemente dal prezzo e si spegne da sola al limite.',
-      logCmdOnly: 'solo commutazioni',
+      logCmdOnly: 'solo commutazioni', logErrShow: 'con errori', logErrOnly: 'solo errori', logErrHide: 'senza errori', logTimes: '{n}×, dalle {since}', logEms: 'EMS',
       logAllSim: 'Modalità test: le commutazioni sono solo simulate.',
       logSession: 'Ricaricato: {kwh} kWh, {pct} % solare, costo di rete CHF {chf}', logSessionPlain: 'Ricaricato: {kwh} kWh, costo di rete CHF {chf}', chTitle: 'Ricariche', chNone: 'Ancora nessuna. La registrazione inizia al prossimo collegamento (gestione energia attiva, wallbox scelta).', chRunning: 'In corso dalle {time}: {kwh} kWh, {pct} solare, costo di rete CHF {chf}', chMonth: 'Questo mese: {n} ricariche, {kwh} kWh, {pct} solare, costo di rete CHF {chf}', chCols: 'Data|Ora|kWh|Solare|CHF|Ø Rp.', chHint: 'Costo di rete: energia dalla rete al prezzo del quarto d’ora, IVA inclusa. Il prelievo dalla rete è attribuito prima all’auto; «≥» indica che per una parte mancava il prezzo. Ø Rp.: prezzo medio per kWh dalla rete.', chCsv: 'Copia CSV', chCopied: 'Copiato.', chCopyManual: 'Selezionare il testo e copiarlo.', chCsvHead: 'Inizio;Fine;kWh;Rete kWh;Solare kWh;Batteria kWh;Sconosciuto kWh;Quota solare %;Costo di rete CHF;Rimunerazione mancata CHF;Prezzo medio rete Rp./kWh',
       logOnWord: 'acceso',
@@ -2476,6 +2476,7 @@
     chevron: 'M6 9l6 6 6-6',
     check: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6',
     warn: 'M12 3 2 20h20zM12 10v5M12 17.5v.5',
+    sliders: 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3M15 4v4M9 10v4M15 16v4',
     shield: 'M12 21s7-3.5 7-9V6l-7-3-7 3v6c0 5.5 7 9 7 9z',
   };
   var COLORS = { grid: '#378add', pv: '#e08a1e', house: '#534ab7', bat: '#3b9d4a', price: '#8a6a4a', fc: '#2e9fd6', charger: '#7f77dd', generic: '#6b7280', dehumidifier: '#1d9e75' };
@@ -2485,7 +2486,7 @@
   var LANG = 'en';
   function LOCALE() { return { de: 'de-CH', fr: 'fr-CH', it: 'it-CH' }[LANG] || 'en-GB'; }
   var state = {
-    cfg: null, shadow: null, meters: null, plan: null, flows: [], batteryCards: null, batteryEvents: [], planDay: 'today', preview: null, jobs: [], draft: { target: 'charger', time: '07:00', targetSoc: '', amount: '', powerKw: '', maxPrice: '', contiguous: true, repeat: 'once' }, devices: [], consumersState: [], events: [], rows: [], open: {},
+    cfg: null, shadow: null, meters: null, plan: null, flows: [], batteryCards: null, batteryEvents: [], switchEvents: [], logErr: 'show', planDay: 'today', preview: null, jobs: [], draft: { target: 'charger', time: '07:00', targetSoc: '', amount: '', powerKw: '', maxPrice: '', contiguous: true, repeat: 'once' }, devices: [], consumersState: [], events: [], rows: [], open: {},
     msg: '', built: false, renderedNoDevice: null, timer: null,
   };
 
@@ -4284,7 +4285,7 @@
       + '.pl-blk{fill:var(--st-accent);opacity:.2}.pl-pv{fill:var(--st-muted);opacity:.45}.pl-trk{fill:var(--st-seg-bg)}'
       + '.pl-dot{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:0}.pl-dot.pl-c{background:var(--st-cheap)}.pl-dot.pl-n{background:var(--st-normal)}.pl-dot.pl-e{background:var(--st-expensive)}'
       + '.pl-pva{stroke:#e08a1e;stroke-width:2}'
-      + '.pl-tab{table-layout:auto;width:100%}.pl-tab td{white-space:nowrap}.pl-tab td.pl-what{max-width:0;width:100%;overflow:hidden;text-overflow:ellipsis}.pl-tab td.pl-avg{text-align:right}'
+      + '.pl-tab{table-layout:auto;width:100%}.pl-tab td{white-space:nowrap}.pl-tab td.pl-what{max-width:0;width:100%;overflow:hidden;text-overflow:ellipsis}.pl-tab td.pl-avg{text-align:right}.pl-tab td.pl-what.log-bad{white-space:normal;overflow-wrap:anywhere}'
       + '.car-cal td{padding:2px 6px}.car-cal input[type=time]{font:inherit;padding:3px 5px;border:1px solid var(--st-border);border-radius:6px;background:var(--st-bg);color:var(--st-text)}.car-cal input[type=number]{font:inherit;padding:3px 5px;border:1px solid var(--st-border);border-radius:6px;background:var(--st-bg);color:var(--st-text)}'
       + '.pl-chip{display:inline;white-space:nowrap;background:var(--st-chip-bg);border:1px solid transparent;border-radius:999px;padding:1px 7px;font-size:11px}.pl-chip-plan{background:transparent;border:1px dashed var(--st-muted)}.pl-cur td{background:var(--st-lv-normal-bg)}.pl-pastrow{opacity:.55}.pl-tab th{color:var(--st-muted);font-weight:500}'
       + '.fuse-phs{display:flex;gap:16px;margin:10px 0 0 40px}.fuse-ph{flex:1;min-width:0;font-size:13px;white-space:nowrap}.fuse-kw{font-size:11px;margin-top:2px}.fuse-bar{height:4px;border-radius:2px;background:var(--st-seg-bg);margin:4px 0 0;overflow:hidden}.fuse-bar i{display:block;height:100%;border-radius:2px}.car-badge{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:1px;white-space:nowrap}.pl-pricechart .chart{margin-top:0;padding-left:0;padding-right:0;height:110px}.pl-pricechart .chart-labels{display:none}.pl-pvwrap{position:relative}.pl-scale{position:absolute;left:6px;top:3px;bottom:3px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:var(--st-muted);pointer-events:none}.pl-scale span{background:var(--st-chip-bg);padding:0 3px;border-radius:3px;opacity:.88}.ems-c span:not(.swt){text-transform:none !important;font-size:13px !important;letter-spacing:normal !important;font-weight:400 !important;color:var(--st-text) !important}.ems-f > span{text-transform:none !important;letter-spacing:normal !important}.ems-tip{font-style:normal;cursor:pointer;color:var(--st-accent);margin-left:4px;font-size:13px;user-select:none}.ems-tiptext{display:block;flex-basis:100%;font-size:11.5px;line-height:1.4;color:var(--st-muted);text-transform:none;letter-spacing:normal;margin:0 0 2px}.ems-tiptext[hidden]{display:none !important}.ic-pick{display:inline-flex !important;align-items:center;justify-content:center;width:32px !important;height:32px !important;min-width:0 !important;padding:0 !important;margin:0 !important;border-radius:8px !important;border:1px solid var(--st-border) !important;background:var(--st-bg) !important;color:var(--st-text) !important;box-shadow:none !important;cursor:pointer}.ic-pick.on{background:var(--st-accent) !important;border-color:var(--st-accent) !important;color:#fff !important}.log-ic{display:inline-flex;vertical-align:-2px;margin-right:5px;color:var(--st-muted)}.log-f{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.log-f .log-chip{font:inherit !important;font-size:12px !important;line-height:1.4 !important;height:auto !important;min-height:0 !important;min-width:0 !important;width:auto !important;margin:0 !important;padding:3px 10px !important;border-radius:999px !important;border:1px solid var(--st-border) !important;background:var(--st-bg) !important;color:var(--st-text) !important;box-shadow:none !important;cursor:pointer}.log-f .log-chip.on{background:var(--st-accent) !important;border-color:var(--st-accent) !important;color:#fff !important}.log-day td{font-size:11px;color:var(--st-muted);letter-spacing:.04em;padding-top:8px;border-bottom:none}'
@@ -4604,6 +4605,24 @@
     });
   }
 
+  /** Gleiche Fehler hintereinander (gleicher Bereich bzw. Gerät, gleicher Tag) als eine Zeile mit Anzahl, wie im Widget (WidgetData.mergeErrors). Neueste zuerst. */
+  function mergeErrors(rows) {
+    var latest = {};
+    return rows.filter(function (r) {
+      r.n = r.n || 1;
+      r.since = r.since || r.ts;
+      var area = r.kind + '|' + (r.dev || '');
+      var p = latest[area];
+      if (r.bad && p && p.bad && p.text === r.text && dayLabel(p.ts) === dayLabel(r.ts)) {
+        p.n += r.n;
+        p.since = r.since;
+        return false;
+      }
+      latest[area] = r;
+      return true;
+    });
+  }
+
   /** Protokoll: Filter nach Bereich, nach Tagen gruppiert, 12 Einträge oder mehr. */
   function protocolHtml() {
     var rows = [];
@@ -4617,14 +4636,14 @@
     (state.batteryEvents || []).slice().sort(function (a, b) { return a.ts - b.ts; }).forEach(function (e) {
       // Wirkungsprüfung (folgt die Batterie dem Befehl?): eigene Zeile, kein Befehl, ohne den Wechsel-Filter
       if (e.follow) {
-        rows.push({ kind: 'bat', icon: 'battery', cmd: false, ts: e.ts, text: (e.follow === 'deviates' ? S.logBatFollow : S.logBatFollowOk) + tag(e.live), reason: e.reason });
+        rows.push({ kind: 'bat', icon: 'battery', cmd: false, ts: e.ts, text: (e.follow === 'deviates' ? S.logBatFollow : S.logBatFollowOk) + tag(e.live), reason: e.reason, bad: e.follow === 'deviates' });
         return;
       }
       // Wiederholungen (alle 10 min) und Neustarts melden denselben Modus nochmals: nur Wechsel zeigen, Fehler immer
       var key = e.mode + '|' + !!e.locked + '|' + !!e.live;
       if (key === prevBat && !e.error) return;
       prevBat = key;
-      rows.push({ kind: 'bat', icon: 'battery', cmd: true, ts: e.ts, text: (e.locked ? S.logBatLocked : batModeLabel(e.mode)) + tag(e.live) + (e.error ? ' - ' + S.error : ''), reason: e.reason });
+      rows.push({ kind: 'bat', icon: 'battery', cmd: true, ts: e.ts, text: (e.locked ? S.logBatLocked : batModeLabel(e.mode)) + tag(e.live) + (e.error ? ' - ' + S.error : ''), reason: e.reason + (e.error ? ' · ' + e.error : ''), bad: !!e.error });
     });
     (state.hwEvents || []).forEach(function (e) {
       var delayLabels = { start: S.logDelayStart, end: S.logDelayEnd, back: S.logDelayBack, retry: S.logDelayRetry, error: S.logDelayErr };
@@ -4634,14 +4653,20 @@
         if (e.temp !== null && e.temp !== undefined) extra.push(S.logWw + ' ' + e.temp + ' °C');
         if (e.target !== null && e.target !== undefined) extra.push(S.logTarget + ' ' + e.target + ' °C');
       } else if (e.minutes !== null && e.minutes !== undefined) extra.push(e.minutes + ' ' + S.logMin);
-      rows.push({ kind: 'hw', icon: 'heatpump', cmd: true, ts: e.ts, text: label + tag(e.live), reason: (e.reason || '') + (extra.length ? ' · ' + extra.join(', ') : '') });
+      rows.push({ kind: 'hw', icon: 'heatpump', cmd: true, bad: e.src === 'delay' && (e.state === 'error' || !delayLabels[e.state]), ts: e.ts, text: label + tag(e.live), reason: (e.reason || '') + (extra.length ? ' · ' + extra.join(', ') : '') });
     });
     (state.fuseEvents || []).forEach(function (e) {
       var what = e.action === 'over' ? S.fuseEvOver : (e.action === 'shed' ? (e.name + ' ' + (e.error ? S.fuseEvShedFail : S.fuseEvShed)) : (e.action === 'throttle' ? S.fuseEvThrottle + ' ' + e.capAmps + ' A' : (e.action === 'throttle_end' ? S.fuseEvThrottleEnd : S.fuseEvRelease)));
-      rows.push({ kind: 'fuse', icon: 'bolt', cmd: e.action !== 'over', ts: e.ts, text: what + tag(e.live) + (e.error ? ' - ' + S.error : ''), reason: e.maxA !== null && e.maxA !== undefined ? S.fusePhase + ' ' + e.phase + ': ' + e.maxA + ' A' : '' });
+      rows.push({ kind: 'fuse', icon: 'bolt', cmd: e.action !== 'over', bad: !!e.error, ts: e.ts, text: what + tag(e.live) + (e.error ? ' - ' + S.error : ''), reason: e.maxA !== null && e.maxA !== undefined ? S.fusePhase + ' ' + e.phase + ': ' + e.maxA + ' A' : '' });
     });
     (state.sunEvents || []).forEach(function (e) {
       rows.push({ kind: 'pv', icon: 'sun', cmd: false, ts: e.ts, text: S.logPvNow.replace('{pct}', Math.round(e.ratio * 100)), reason: S.logPvRest.replace('{from}', e.restBase).replace('{to}', e.restNow) });
+    });
+    // Umschalten von Hand oder per Flow und fehlgeschlagene Befehle: Text kommt fertig in der Sprache des Nutzers (lib/ems/SwitchLog.js)
+    (state.switchEvents || []).forEach(function (e) {
+      rows.push({
+        kind: e.kind, icon: e.kind === 'cons' ? consumerIconById(e.id, e.dev) : (e.kind === 'car' && !hasCar ? 'charger' : e.icon), dev: e.dev || undefined, cmd: !!e.cmd, bad: !!e.bad, ts: e.ts, n: e.n || 1, since: e.since || e.ts, text: e.text, reason: e.reason,
+      });
     });
     // Beendete Ladevorgänge (Messwerte, darum ohne «Test»)
     ((state.shadow && state.shadow.chargeLog && state.shadow.chargeLog.sessions) || []).forEach(function (s) {
@@ -4662,11 +4687,12 @@
         var now = charging(e.mine);
         // Wartezustand ohne angestecktes Auto (oder ohne Angabe, ältere Einträge) sagt nichts aus: kein Eintrag (Stand wird trotzdem nachgeführt)
         if (e.connected !== true && (e.mine === 'idle' || e.mine === 'holding' || e.mine === 'battery_priority')) { prev = now; return; }
-        rows.push({ kind: 'car', icon: hasCar ? 'car' : 'charger', cmd: prev === null ? now : now !== prev, ts: e.ts, text: modeLabel(e.mine) + tag(chargerLive), reason: e.reason });
+        rows.push({ kind: 'car', icon: hasCar ? 'car' : 'charger', cmd: prev === null ? now : now !== prev, bad: e.mine === 'error', ts: e.ts, text: modeLabel(e.mine) + tag(chargerLive), reason: e.reason });
         prev = now;
       });
     }
-    var kinds = [['all', S.logAll], ['car', hasCar ? S.logCar : S.logWallbox], ['bat', S.logBat], ['cons', S.logCons], ['hw', S.logHw], ['fuse', S.logFuse], ['pv', S.logPv]]
+    rows = mergeErrors(rows.sort(function (a, b) { return b.ts - a.ts; }));
+    var kinds = [['all', S.logAll], ['car', hasCar ? S.logCar : S.logWallbox], ['bat', S.logBat], ['cons', S.logCons], ['hw', S.logHw], ['fuse', S.logFuse], ['pv', S.logPv], ['ems', S.logEms]]
       .filter(function (k) {
         var c = state.cfg || {};
         var configured = { car: !!(c.charger && c.charger.id), bat: batteryControlled(), cons: !!(c.consumers && c.consumers.length), fuse: !!(c.fuse && c.fuse.enabled), hw: !!((c.sgready && c.sgready.enabled) || (c.dhw && c.dhw.enabled)), pv: false };
@@ -4675,16 +4701,20 @@
     var f = state.logFilter || 'all';
     if (!kinds.some(function (k) { return k[0] === f; })) f = 'all';
     var devs = [];
-    rows.forEach(function (x) { if (x.kind === 'cons' && devs.indexOf(x.dev) < 0) devs.push(x.dev); });
+    rows.forEach(function (x) { if (x.kind === 'cons' && x.dev && devs.indexOf(x.dev) < 0) devs.push(x.dev); });
     var dv = f === 'cons' && devs.indexOf(state.logDev) >= 0 ? state.logDev : '';
-    var shown = rows.filter(function (x) {
-      return (f === 'all' || x.kind === f) && (!state.logCmdOnly || x.cmd) && (!dv || x.dev === dv);
-    }).sort(function (a, b) { return b.ts - a.ts; });
+    var isBad = function (x) { return !!x.bad; };
+    var errMode = state.logErr || 'show';
+    var inArea = rows.filter(function (x) { return (f === 'all' || x.kind === f) && (!dv || x.dev === dv); });
+    var shown = inArea.filter(function (x) {
+      return (!state.logCmdOnly || x.cmd) && (errMode === 'show' || (errMode === 'only') === isBad(x));
+    });
     if (!shown.length && !(state.cfg && state.cfg.enabled)) return ''; // nichts zu zeigen und nichts am Laufen
     var limit = state.logMore ? 60 : 12;
     var chips = rows.length || kinds.length > 1 ? '<div class="log-f">' + kinds.map(function (k) {
       return '<button class="log-chip' + (k[0] === f ? ' on' : '') + '" data-ems-logf="' + k[0] + '">' + esc(k[1]) + '</button>';
-    }).join('') + '<button class="log-chip' + (state.logCmdOnly ? ' on' : '') + '" data-ems-logcmd="1">' + esc(S.logCmdOnly) + '</button></div>' : '';
+    }).join('') + '<button class="log-chip' + (state.logCmdOnly ? ' on' : '') + '" data-ems-logcmd="1">' + esc(S.logCmdOnly) + '</button>'
+      + (errMode !== 'show' || rows.some(isBad) ? '<button class="log-chip' + (errMode !== 'show' ? ' on' : '') + '" data-ems-logerr="1">' + esc({ show: S.logErrShow, only: S.logErrOnly, hide: S.logErrHide }[errMode]) + ' (' + inArea.filter(isBad).length + ')</button>' : '') + '</div>' : '';
     if (f === 'cons' && devs.length > 1) {
       chips += '<div class="log-f">' + [''].concat(devs).map(function (d) {
         return '<button class="log-chip' + (d === dv ? ' on' : '') + '" data-ems-logdev="' + esc(d || '*') + '">' + esc(d || S.logAll) + '</button>';
@@ -4698,7 +4728,7 @@
         var d = dayLabel(x.ts);
         var headRow = d !== lastDay ? '<tr class="log-day"><td colspan="2">' + esc(d) + '</td></tr>' : '';
         lastDay = d;
-        return headRow + '<tr><td class="pl-time">' + esc(hm(x.ts)) + '</td><td class="pl-what" title="' + esc(x.text + ' - ' + (x.reason || '')) + '">' + (x.icon ? '<span class="log-ic">' + icon(x.icon, 13) + '</span>' : '') + esc(x.text) + ' <span class="ems-muted">' + esc(x.reason || '') + '</span></td></tr>';
+        return headRow + '<tr><td class="pl-time">' + esc(hm(x.ts)) + '</td><td class="pl-what' + (x.bad ? ' log-bad' : '') + '" title="' + esc(x.text + ' - ' + (x.reason || '')) + '">' + (x.icon ? '<span class="log-ic">' + icon(x.icon, 13) + '</span>' : '') + (x.bad ? '<span class="ems-bad">' : '') + esc(x.text + (x.n > 1 ? ' (' + fill(S.logTimes, { n: x.n, since: hm(x.since) }) + ')' : '')) + (x.bad ? '</span>' : '') + ' <span class="ems-muted">' + esc(x.reason || '') + '</span></td></tr>';
       }).join('') + '</tbody></table>';
       if (shown.length > 12) body += '<p style="margin:6px 0 0"><button class="btn" data-ems-logmore="1">' + esc(state.logMore ? S.logLess : S.logMore) + ' (' + Math.min(shown.length, 60) + ')</button></p>';
     }
@@ -5444,6 +5474,7 @@
       state.fuseEvents = r[1].fuseEvents || [];
       state.hwEvents = r[1].hwEvents || [];
       state.sunEvents = r[1].sunEvents || [];
+      state.switchEvents = r[1].switchEvents || [];
       state.meters = r[2];
       if (!state.cfg) state.cfg = JSON.parse(JSON.stringify(r[0].config)); // eigene Kopie: Formularänderungen dürfen die Serverantwort nicht verändern
       if (!state.built) { buildRows(); state.built = true; }
@@ -5677,6 +5708,7 @@
     if (up(t, 'data-ems-cnopen')) { state.cnOpen = !state.cnOpen; return; }
     var logF = up(t, 'data-ems-logf');
     if (logF) { state.logFilter = logF; state.logDev = ''; renderMain(); return; }
+    if (up(t, 'data-ems-logerr')) { state.logErr = { show: 'only', only: 'hide', hide: 'show' }[state.logErr] || 'show'; renderMain(); return; }
     if (up(t, 'data-ems-logcmd')) { state.logCmdOnly = !state.logCmdOnly; renderMain(); return; }
     var logDev = up(t, 'data-ems-logdev');
     if (logDev) { state.logDev = logDev === '*' ? '' : logDev; renderMain(); return; }

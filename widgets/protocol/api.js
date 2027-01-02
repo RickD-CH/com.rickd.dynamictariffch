@@ -1,6 +1,7 @@
 'use strict';
 
-const { localized } = require('../../lib/ems/reasons');
+const { localized, userLang } = require('../../lib/ems/reasons');
+const { switchRows } = require('../../lib/ems/SwitchLog');
 const { protocolWidget } = require('../../lib/WidgetData');
 
 module.exports = {
@@ -17,6 +18,7 @@ module.exports = {
         hwEvents: r ? r.hwEvents : [],
         fuseEvents: r ? r.fuseEvents : [],
         sunEvents: r ? r.sunEvents : [],
+        switchEvents: r && r.switchLog ? switchRows(r.switchLog.events, userLang(homey)) : [],
         chargerEvents: ems.chargerLog ? ems.chargerLog.events : [],
         chargeSessions: r && r.chargeLog ? r.chargeLog.sessions.slice(-40) : [],
         tz: homey.clock.getTimezone(),

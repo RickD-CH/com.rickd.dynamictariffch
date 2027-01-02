@@ -211,8 +211,15 @@
     "hw": "Warmwasser",
     "fuse": "Hausanschluss",
     "pv": "Sonne",
+    "ems": "EMS",
     "pvRest": "Rest des Tages {from} → {to} kWh",
     "cmdOnly": "nur Schaltungen",
+    "err": {
+      "show": "mit Fehlern",
+      "only": "nur Fehler",
+      "hide": "ohne Fehler"
+    },
+    "times": "{n}×, seit {since}",
     "more": "Mehr anzeigen",
     "less": "Weniger anzeigen",
     "today": "Heute",

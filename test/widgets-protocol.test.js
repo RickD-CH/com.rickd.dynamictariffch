@@ -313,7 +313,7 @@ test('Protokoll-Widget: jede Kennung, die die Datenfunktion liefern kann, hat in
 
 test('Protokoll-Widget: Einstellung «Beginnen mit» hat alle vier Sprachen und deckt jeden Bereich ab', () => {
   const c = JSON.parse(fs.readFileSync(path.join(root, 'widgets/protocol/widget.compose.json'), 'utf8'));
-  assert.deepEqual(c.settings[0].values.map((v) => v.id), ['all', 'car', 'bat', 'cons', 'hw', 'fuse', 'pv']);
+  assert.deepEqual(c.settings[0].values.map((v) => v.id), ['all', 'car', 'bat', 'cons', 'hw', 'fuse', 'pv', 'ems']);
   for (const l of ['de', 'en', 'fr', 'it']) {
     assert.ok(c.name[l] && c.settings[0].title[l], l);
     for (const v of c.settings[0].values) assert.ok(v.label[l], `${l} ${v.id}`);

@@ -24,7 +24,24 @@
         { "id": "cons", "label": { "en": "Devices", "de": "Verbraucher", "fr": "Appareils", "it": "Dispositivi" } },
         { "id": "hw", "label": { "en": "Hot water", "de": "Warmwasser", "fr": "Eau chaude", "it": "Acqua calda" } },
         { "id": "fuse", "label": { "en": "House connection", "de": "Hausanschluss", "fr": "Raccordement", "it": "Allacciamento" } },
-        { "id": "pv", "label": { "en": "Sun", "de": "Sonne", "fr": "Soleil", "it": "Sole" } }
+        { "id": "pv", "label": { "en": "Sun", "de": "Sonne", "fr": "Soleil", "it": "Sole" } },
+        { "id": "ems", "label": { "en": "EMS", "de": "EMS", "fr": "EMS", "it": "EMS" } }
+      ]
+    },
+    {
+      "id": "errors",
+      "type": "dropdown",
+      "value": "show",
+      "title": {
+        "en": "Errors",
+        "de": "Fehler",
+        "fr": "Erreurs",
+        "it": "Errori"
+      },
+      "values": [
+        { "id": "show", "label": { "en": "Show", "de": "Anzeigen", "fr": "Afficher", "it": "Mostra" } },
+        { "id": "hide", "label": { "en": "Hide", "de": "Ausblenden", "fr": "Masquer", "it": "Nascondi" } },
+        { "id": "only", "label": { "en": "Errors only", "de": "Nur Fehler", "fr": "Erreurs uniquement", "it": "Solo errori" } }
       ]
     }
   ],

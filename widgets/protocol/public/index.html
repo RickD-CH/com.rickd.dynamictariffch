@@ -54,6 +54,7 @@
   <script type="text/javascript">
     var ICONS = {
       bolt: 'M13 3 4 14h7l-1 7 9-11h-7z',
+      sliders: 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3M15 4v4M9 10v4M15 16v4',
       sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
       car: 'M5 17H3v-5l2-5h14l2 5v5h-2M9 17h6M3 12h18M7 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM17 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
       battery: 'M4 8h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM21 11v2M8 11v2',
@@ -83,7 +84,8 @@
     var lastJson = null;
     var lastData = null;
     var HomeyRef = null;
-    var ui = { filter: 'all', cmdOnly: false, dev: '', more: false };
+    var ui = { filter: 'all', cmdOnly: false, err: 'show', dev: '', more: false };
+    var ERR_NEXT = { show: 'only', only: 'hide', hide: 'show' }; // Fehler: mitzeigen, nur Fehler, ausblenden
 
     function esc(str) {
       return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
@@ -107,8 +109,9 @@
 
     function rowText(Homey, r) {
       var code = r.code || '';
-      var what = fill(label(Homey, 'protocolWidget.ev.' + code, code.split('.').pop()), { name: r.dev, a: r.amps, pct: r.pct, kwh: r.kwh, chf: r.chf, avg: r.avg });
+      var what = r.text ? r.text : fill(label(Homey, 'protocolWidget.ev.' + code, code.split('.').pop()), { name: r.dev, a: r.amps, pct: r.pct, kwh: r.kwh, chf: r.chf, avg: r.avg });
       if (r.error) what += ' - ' + Homey.__('protocolWidget.error');
+      if (r.n > 1 && r.since) what += ' (' + fill(Homey.__('protocolWidget.times'), { n: r.n, since: r.since }) + ')';
       if (r.sim) what += ' (' + Homey.__('protocolWidget.sim') + ')';
       var why = [];
       if (r.reason) why.push(r.reason);
@@ -137,12 +140,17 @@
       var f = kinds.some(function (k) { return k[0] === ui.filter; }) ? ui.filter : 'all';
       var devs = d.devices || [];
       var dv = f === 'cons' && devs.indexOf(ui.dev) >= 0 ? ui.dev : '';
-      var shown = (d.rows || []).filter(function (r) {
-        return (f === 'all' || r.kind === f) && (!ui.cmdOnly || r.cmd) && (!dv || r.dev === dv);
+      var area = (d.rows || []).filter(function (r) { return (f === 'all' || r.kind === f) && (!dv || r.dev === dv); });
+      var shown = area.filter(function (r) {
+        return (!ui.cmdOnly || r.cmd) && (ui.err === 'show' || (ui.err === 'only') === !!r.bad);
       });
+      var isBad = function (r) { return r.bad; };
+      // Der Knopf erscheint nur, wenn es Fehler gibt oder gerade danach gefiltert wird
+      var errChip = ui.err !== 'show' || (d.rows || []).some(isBad)
+        ? '<button class="chip' + (ui.err !== 'show' ? ' on' : '') + '" data-err="1">' + esc(Homey.__('protocolWidget.err.' + ui.err)) + ' (' + area.filter(isBad).length + ')</button>' : '';
       var html = '<div class="fl">' + kinds.map(function (k) {
         return '<button class="chip' + (k[0] === f ? ' on' : '') + '" data-f="' + esc(k[0]) + '">' + esc(k[1]) + '</button>';
-      }).join('') + '<button class="chip' + (ui.cmdOnly ? ' on' : '') + '" data-cmd="1">' + esc(Homey.__('protocolWidget.cmdOnly')) + '</button>'
+      }).join('') + '<button class="chip' + (ui.cmdOnly ? ' on' : '') + '" data-cmd="1">' + esc(Homey.__('protocolWidget.cmdOnly')) + '</button>' + errChip
         + (d.silent ? '<span class="chip test">' + esc(Homey.__('protocolWidget.test')) + '</span>' : '') + '</div>';
       if (f === 'cons' && devs.length > 1) {
         html += '<div class="fl">' + [''].concat(devs).map(function (n) {
@@ -160,7 +168,7 @@
           last = r.day;
           var t = rowText(Homey, r);
           return head + '<tr><td class="t">' + esc(r.time) + '</td><td class="w"><span class="ic">' + icon(r.icon) + '</span>'
-            + '<span class="' + (r.error ? 'bad' : '') + '">' + esc(t.what) + '</span>' + (t.why ? ' <span class="why">' + esc(t.why) + '</span>' : '') + '</td></tr>';
+            + '<span class="' + (r.bad ? 'bad' : '') + '">' + esc(t.what) + '</span>' + (t.why ? ' <span class="why">' + esc(t.why) + '</span>' : '') + '</td></tr>';
         }).join('') + '</tbody></table>';
         if (shown.length > LIMIT) {
           html += '<div class="more"><button class="chip" data-more="1">' + esc(Homey.__(ui.more ? 'protocolWidget.less' : 'protocolWidget.more')) + ' (' + Math.min(shown.length, MAX) + ')</button></div>';
@@ -172,10 +180,11 @@
 
     function onClick(Homey, ev) {
       var t = ev && ev.target;
-      while (t && t.getAttribute && !(t.getAttribute('data-f') || t.getAttribute('data-cmd') || t.getAttribute('data-dev') || t.getAttribute('data-more'))) t = t.parentNode;
+      while (t && t.getAttribute && !(t.getAttribute('data-f') || t.getAttribute('data-cmd') || t.getAttribute('data-err') || t.getAttribute('data-dev') || t.getAttribute('data-more'))) t = t.parentNode;
       if (!t || !t.getAttribute) return;
       if (t.getAttribute('data-f')) { ui.filter = t.getAttribute('data-f'); ui.dev = ''; ui.more = false; }
       else if (t.getAttribute('data-cmd')) { ui.cmdOnly = !ui.cmdOnly; ui.more = false; }
+      else if (t.getAttribute('data-err')) { ui.err = ERR_NEXT[ui.err]; ui.more = false; }
       else if (t.getAttribute('data-dev')) { var v = t.getAttribute('data-dev'); ui.dev = v === '*' ? '' : v; ui.more = false; }
       else if (t.getAttribute('data-more')) ui.more = !ui.more;
       if (lastData) render(Homey, lastData);
@@ -204,6 +213,7 @@
         try {
           var s = Homey.getSettings && Homey.getSettings();
           if (s && typeof s.filter === 'string') ui.filter = s.filter;
+          if (s && ERR_NEXT[s.errors]) ui.err = s.errors;
         } catch (e) { /* Einstellung nicht lesbar: «Alle» */ }
         document.getElementById('root').innerHTML = '<div class="msg">' + esc(Homey.__('protocolWidget.loading')) + '</div>';
         Homey.ready({ height: 320 });

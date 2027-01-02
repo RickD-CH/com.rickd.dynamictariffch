@@ -211,8 +211,15 @@
     "hw": "Hot water",
     "fuse": "House connection",
     "pv": "Sun",
+    "ems": "EMS",
     "pvRest": "Rest of the day {from} → {to} kWh",
     "cmdOnly": "switching only",
+    "err": {
+      "show": "with errors",
+      "only": "errors only",
+      "hide": "without errors"
+    },
+    "times": "{n}×, since {since}",
     "more": "Show more",
     "less": "Show less",
     "today": "Today",

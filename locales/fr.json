@@ -211,8 +211,15 @@
     "hw": "Eau chaude",
     "fuse": "Raccordement",
     "pv": "Soleil",
+    "ems": "EMS",
     "pvRest": "Reste de la journée {from} → {to} kWh",
     "cmdOnly": "commutations uniquement",
+    "err": {
+      "show": "avec erreurs",
+      "only": "erreurs uniquement",
+      "hide": "sans erreurs"
+    },
+    "times": "{n}×, depuis {since}",
     "more": "Afficher plus",
     "less": "Afficher moins",
     "today": "Aujourd’hui",
