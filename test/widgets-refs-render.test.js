@@ -126,6 +126,9 @@ test('Texte der Verweisprüfung gibt es für jeden Bereich, jedes Feld und jedes
   });
   const sg2 = collectRefs({ ...cfg, sgready: { ...cfg.sgready, output: 'relays', allowForced: true, recommendRelay: { deviceId: 'r', capability: 'onoff' }, forceRelay: { deviceId: 'w', capability: 'onoff' } } });
   const refs = [...collectRefs(cfg), ...sg2.filter((r) => r.area === 'sgready')];
+  // Das Zwangs-Relais auch ohne «Zwang erlaubt»: war es an, geht die Empfehlung erst nach ihm aus, ein gelöschtes Gerät muss man entfernen können
+  const sg3 = collectRefs({ ...cfg, sgready: { ...cfg.sgready, output: 'relays', allowForced: false, recommendRelay: { deviceId: 'r', capability: 'onoff' }, forceRelay: { deviceId: 'w', capability: 'onoff' } } });
+  assert.ok(sg3.some((r) => r.key === 'sgready.forceRelay'));
   assert.ok(refs.length > 25, `genug Verweise erfasst (${refs.length})`);
   for (const lang of [de, en]) {
     for (const r of refs) {

@@ -627,15 +627,31 @@ Ersetzt die früheren Regeln «Automatik bis Mitternacht» und «Zeitplan-Starts
   - Wallbox: Scheitert `set`, sendet `_withSetRetry` nochmals (`_setFail`, `_openSet`), nur mit erreichbarer Wallbox und ladendem Auto:
     - Hausanschluss überlastet und Strom gedrosselt: in jedem Lauf, bis die Grenze eingehalten ist, ohne aus der Ladeleistung zu schätzen, ob der
       Befehl ankam (ein einphasiges Auto zieht auch mit zu hohem Strom weniger, als die Planung für drei Phasen rechnet).
-    - Sonst nach 1, 2 und dann alle 5 Minuten, solange die Wallbox mehr zieht als geplant oder ein höherer Strom noch aussteht.
+    - Sonst nach 1, 2 und dann alle 5 Minuten, solange die Wallbox mehr oder weniger zieht als geplant.
     - Mehr Strom nur mit lesbarem Zähler und genug Überschuss, sonst rechnet die Planung wieder mit dem bestätigten Strom (`_setOk`). Wirkt der
       höhere Strom verspätet doch noch, wird der tiefere gesendet.
-    - Zwei Minuten nach dem Befehl auf dem geplanten Wert: er kam doch an.
+    - Zwei Minuten nach dem Befehl auf dem geplanten Wert: er kam doch an. Lag die Leistung schon beim Senden dort (`blind`, das Auto zog von sich
+      aus so wenig), bleibt der Fehler vorgemerkt und wird nachgeholt, sobald die Leistung abweicht;
+      stand sie danach zwei Minuten auf dem geplanten Wert (`seen`), nur noch, wenn die Wallbox mehr zieht.
+    - Zieht das Auto weniger als geplant, folgen nach fünf Wiederholungen nur noch Versuche alle 30 Minuten.
+    - Bei Überlast wartet die App nur 10 statt 30 s auf die Wallbox (`CHARGER_OVER_TIMEOUT_MS`), damit das Abschalten der anderen Geräte
+      nicht aufgehalten wird. Braucht der Flow länger, zählt der Befehl als gescheitert und wird wiederholt (gleicher Wert, schadet nicht).
     Ein gelungenes `start` zählt schon als selbst geführtes Laden (`chargerSent`).
   - SG-Ready und Warmwasser-Programm: `_hwResult` schreibt Protokoll und Anzeige erst nach der Ausgabe; `planned` ist der gewünschte Zustand.
     `_sgStillOn` gibt auch frei, wenn nur die Ausgabe hängt. `dhwOut` und `sgOut` merken die letzte echte Ausgabe
     über einen Neustart; das Warmwasser wird nur live und höchstens 24 h später nachgeholt. Ein nicht lösbares Relais sperrt das Programm höchstens 30 Minuten.
-    Solange es hängt, gilt der erhöhte Soll der Wärmepumpe nie als normaler Soll.
+    Solange es hängt, gilt der erhöhte Soll der Wärmepumpe nie als normaler Soll, auch bei ausgeschaltetem Modul.
+    Ist das Modul aus, folgen weitere Versuche nur noch alle 5, nach einer Stunde alle 30 Minuten und enden nach einem Tag (`_sgOffRetry`, `sgOff`).
+    Im Testmodus oder ohne «Befehle senden» geht nichts raus; das Relais wird gelöst, sobald wieder echt geschaltet wird. Nach einem Tag
+    lernt das Warmwasser den normalen Soll trotzdem wieder.
+    Was `_sgReadyRelay`/`_sgReadyFlowState` im Testmodus merken, zählt live nicht (`_sgMemLive` in `_sgOutput`).
+    `sgOut` ist der einzige Merker dafür, ob die Wärmepumpe noch auf Empfehlung oder Zwang steht (`_sgStillOn`): «boost»/«forced» steht schon vor dem
+    Senden drin, «off» erst nach dem gelungenen Befehl, der Testmodus ändert ihn nie.
+    Ein gescheiterter Befehl kann trotzdem angekommen sein: der Zustand des Relais gilt als unbekannt, der nächste wird in jedem Fall gesendet.
+    Zwangs-Relais: `_sgForceMaybe` merkt, dass es an sein könnte. Es geht dann immer vor der Empfehlung aus, auch wenn «Zwang erlaubt» inzwischen
+    ausgeschaltet ist: allein geschlossen wäre es die EVU-Sperre (1:0). Gibt es das Gerät nicht mehr, meldet `refCheck` den Verweis
+    (bei ausgeschaltetem Modul, solange `sgOut` «forced» ist); nach «Verweis entfernen» geht auch die Empfehlung aus.
+    Ein «ein» an ein Gerät, das es laut Homey nicht gibt, zählt nicht als angekommen (`notFound`, `_sgGone`).
   - Warmwasser-Soll: Nicht gesendete Versuche zählen nicht, der selbst geschriebene Wert wird nie zum normalen Soll. Nach Fehlern gilt ein
     anderer Wert als von Hand gestellt und bleibt.
   - Verbraucher: Läuft ein Gerät bis 5 Minuten nach einem gescheiterten «ein» (`onTriedAt`), gehört es der App. Meldet es sich

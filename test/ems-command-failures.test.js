@@ -6,6 +6,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { EmsRunner } = require('../lib/ems/EmsRunner');
+const { Actuators } = require('../lib/ems/Actuators');
+const { collectRefs } = require('../lib/ems/refCheck');
 const { EmsController } = require('../lib/ems/EmsController');
 const { ShadowLog } = require('../lib/ems/ShadowLog');
 const { PriceFeed } = require('../lib/ems/PriceFeed');
@@ -39,13 +41,13 @@ async function withClock(fn) {
   }
 }
 
-/** Ausgänge, die auf Wunsch scheitern: h.fail(kind, id) => true. sent = [kind, id, geklappt, Wert] */
+/** Ausgänge, die auf Wunsch scheitern: h.fail(kind, id, live) => true (live = false: nur Testmodus). sent = [kind, id, geklappt, Wert] */
 function actuators(h) {
-  const go = (kind, id, value) => {
-    const bad = !!h.fail && h.fail(kind, id);
+  const go = (kind, id, value, live = true) => {
+    const bad = !!h.fail && h.fail(kind, id, live);
     h.sent.push([kind, id, !bad, value]);
-    if (bad) throw new Error('Zeitüberschreitung');
-    if (h.onSent) h.onSent(kind, id, value);
+    if (bad) throw new Error(typeof bad === 'string' ? bad : 'Zeitüberschreitung');
+    if (h.onSent) h.onSent(kind, id, value, live);
     return { cmd: id, live: true };
   };
   return {
@@ -53,7 +55,7 @@ function actuators(h) {
     command: async (id, v) => go('command', id, v),
     charger: async (id, cmd) => go('charger', cmd.type, cmd.amps),
     consumer: async (id, on, { command }) => go('consumer', command || `${id}:${on ? 'on' : 'off'}`),
-    program: async (id, cap, val) => go('program', `${id}=${val}`),
+    program: async (id, cap, val, { live } = {}) => go('program', `${id}=${val}`, undefined, live),
     trigger: async (n, t) => go('trigger', t.kind, t.setpoint),
     shed: async (id) => (h.noSwitch ? { cmd: 'off', live: true, via: 'none', skipped: true } : go('shed', id)),
   };
@@ -323,6 +325,150 @@ test('Wallbox: nach zwei Minuten auf dem geplanten Wert gilt ein gescheiterter B
   assert.deepEqual(h.sent, []);
 }));
 
+test('Wallbox: «weniger Strom» geht verloren, während das Auto von sich aus so wenig zieht: danach wird es nachgeholt', () => withClock(async (clock) => {
+  const h = runnerOf({ charger: { ...WB, phases: 3, maxAmps: 16 } });
+  const w = wallbox(h, { pv: 11900 });
+  let limit = 99; // das Auto begrenzt selbst
+  h.snap = () => {
+    const p = Math.min(w.amps, limit) * 690;
+    return {
+      gridW: 690 + p - w.pv, houseW: 690, pvW: w.pv, chargerRead: true, chargerConnected: true, chargerPowerW: p, chargerState: 'x', chargerPhases: 3,
+    };
+  };
+  const run = async (n) => {
+    for (let k = 0; k < n; k++, clock.t += 15000) await h.runner.tickCharger(clock.t);
+  };
+  await run(40);
+  assert.equal(w.amps, 16);
+  limit = 8;
+  await run(8);
+  h.fail = (kind, id) => id === 'set';
+  w.pv = 6300;
+  for (let k = 0; k < 40 && !h.runner._setFail; k++) await run(1);
+  h.fail = null;
+  const plan = h.runner.chargerSt.currentAmps;
+  assert.equal(plan, 8);
+  await run(20); // fünf Minuten lang sieht es aus, als wäre der Befehl angekommen
+  assert.equal(w.amps, 16);
+  limit = 99;
+  await run(2);
+  assert.equal(w.amps, 8);
+}));
+
+test('Wallbox: bleibt der Strom nach mehreren Fehlern unter dem geplanten, wird weiter versucht', () => withClock(async (clock) => {
+  const h = runnerOf({ charger: { ...WB, phases: 3, maxAmps: 16 } });
+  const w = wallbox(h, { pv: 7000 });
+  const run = async (n) => {
+    for (let k = 0; k < n; k++, clock.t += 15000) await h.runner.tickCharger(clock.t);
+  };
+  await run(60);
+  const low = w.amps;
+  h.fail = (kind, id) => id === 'set';
+  w.pv = 13000;
+  for (let k = 0; k < 40 && !(h.runner._setFail && h.runner.chargerSt.currentAmps === 16); k++) await run(1);
+  assert.equal(h.runner.chargerSt.currentAmps, 16);
+  w.amps = low + 2; // ein früherer Befehl wirkte verspätet: weder der bestätigte noch der geplante Strom
+  h.fail = null;
+  await run(6);
+  assert.equal(w.amps, 16);
+}));
+
+for (const mode of ['immer', 'einmal']) test(`Hausanschluss: hängt die Wallbox 30 Sekunden (${mode}), gehen nur so viele andere Geräte aus wie nötig, und zügig`, () => withClock(async (clock) => {
+  const ids = ['d0', 'd1', 'd2', 'd3'];
+  const h = runnerOf({
+    charger: { ...WB, phases: 3, maxAmps: 16, chargeNow: true },
+    fuse: {
+      enabled: true, live: true, amps: 25, reservePct: 90, holdS: 10, throttle: true, shed: ids.map((id) => ({ kind: 'device', id, name: id })),
+    },
+  });
+  const w = wallbox(h);
+  const on = new Set();
+  const load = () => 2 + on.size * 2.5;
+  h.snap = () => {
+    const p = w.amps * 690;
+    return {
+      gridW: load() * 690 + p, houseW: load() * 690, pvW: 0, chargerRead: true, chargerConnected: true, chargerPowerW: p, chargerState: 'x', chargerPhases: 3, phaseA: [1, 2, 3].map(() => load() + w.amps),
+    };
+  };
+  h.runner.inputs.shedStates = async () => new Map(ids.map((id) => [id, {
+    on: on.has(id), off: !on.has(id), available: true, powerW: on.has(id) ? 1000 : 0,
+  }]));
+  for (let k = 0; k < 20; k++, clock.t += 15000) await h.runner.tickCharger(clock.t);
+  assert.equal(w.amps, 16);
+  const org = h.runner.actuators.charger;
+  let hung = 0;
+  let broken = true;
+  h.runner.actuators.charger = async (id, cmd, o) => {
+    if (!broken) return org(id, cmd, o);
+    hung += 1;
+    if (mode === 'einmal') broken = false;
+    clock.t += Math.min(30000, o.timeoutMs || 30000);
+    throw new Error('Zeitüberschreitung');
+  };
+  h.onSent = ((prev) => (kind, id, v) => {
+    if (kind === 'shed') on.delete(id);
+    else if (prev) prev(kind, id, v);
+  })(h.onSent);
+  ids.forEach((id) => on.add(id));
+  const t0 = clock.t;
+  const step = async () => {
+    const t = clock.t;
+    h.runner._snapshot = null;
+    await h.runner.tickCharger(t);
+    clock.t += 5000;
+  };
+  if (mode === 'einmal') {
+    for (let k = 0; k < 20; k++) await step();
+    assert.equal(on.size, 3, 'die Wallbox geht wieder: nur das erste Gerät musste weichen');
+    assert.ok(w.amps < 16);
+    assert.equal(h.runner.fuseCurrent.over, false);
+    return;
+  }
+  while (on.size > 1 && clock.t - t0 < 600000) await step();
+  assert.ok(hung <= 4);
+  assert.ok(clock.t - t0 <= 60000, `${(clock.t - t0) / 1000} s`);
+  // Ist niemand mehr abzuschalten, geht wieder ein echter Befehl an die Wallbox
+  broken = false;
+  for (let k = 0; k < 40; k++) await step();
+  assert.equal(h.runner.fuseCurrent.over, false);
+  assert.equal(h.runner._setFail, null);
+  assert.equal(w.amps, h.runner.chargerSt.currentAmps);
+}));
+
+test('Hausanschluss: bei Überlast wartet die App nur kurz auf die Wallbox', async () => {
+  const a = new Actuators({ i18n: { getLanguage: () => 'de' }, flow: { getTriggerCard: () => ({ trigger: () => new Promise(() => {}) }) } });
+  const t0 = Date.now();
+  await assert.rejects(a.charger('wb', { type: 'set', amps: 6, phases: 3 }, { live: true, timeoutMs: 30 }), /Zeitüberschreitung/);
+  assert.ok(Date.now() - t0 < 5000);
+  // Ohne Überlast gilt die übliche Wartezeit
+  const h = runnerOf({ charger: { ...WB, chargeNow: true } });
+  const seen = [];
+  h.runner.actuators.charger = async (id, cmd, o) => { seen.push(o.timeoutMs); };
+  await h.runner._execCharger('wb', [{ type: 'stop' }]);
+  h.runner.fuseLive = true;
+  h.runner.fuseCurrent = { over: true };
+  await h.runner._execCharger('wb', [{ type: 'stop' }]);
+  assert.deepEqual(seen, [undefined, 10000]);
+});
+
+test('Wallbox: kam das gescheiterte Einstellen beim Ladestart doch an, redet die App bei einer Änderung von Hand nicht drein', () => withClock(async (clock) => {
+  const h = runnerOf({ charger: { ...WB, phases: 3, maxAmps: 16, chargeNow: true } });
+  const w = wallbox(h);
+  let bad = 0;
+  h.fail = (kind, id) => {
+    if (id !== 'set' || bad) return false;
+    bad += 1;
+    w.amps = 16; // kommt an, nur die Bestätigung nicht
+    return true;
+  };
+  for (let k = 0; k < 40; k++, clock.t += 15000) await h.runner.tickCharger(clock.t);
+  assert.equal(bad, 1);
+  h.sent.length = 0;
+  w.amps = 8; // von Hand
+  for (let k = 0; k < 40; k++, clock.t += 15000) await h.runner.tickCharger(clock.t);
+  assert.deepEqual(h.sent, []);
+}));
+
 test('Hausanschluss: scheitert der Stopp der Wallbox, melden Protokoll und Auslöser das sofort', () => withClock(async (clock) => {
   const h = await controllerOf({ charger: WB, fuse: { enabled: true, live: true, amps: 40, holdS: 10 } });
   const w = wallbox(h, { pv: 40000 });
@@ -536,6 +682,409 @@ test('SG-Ready: das hängende Relais geht auch dann aus, wenn das Modul rund um 
     assert.equal(n.settings.get('ems.sgOut'), 'off');
     n.ctl.stop();
   }
+}));
+
+test('SG-Ready: ein totes Relais wird bei ausgeschaltetem Modul nur mit Pausen und höchstens einen Tag lang versucht', () => withClock(async (clock) => {
+  const h = await sgSetup(clock);
+  h.pv = 5000;
+  await h.step(clock);
+  h.pv = 0;
+  h.fail = () => true;
+  await h.step(clock);
+  h.ctl.stop();
+  h.settings.set('ems.config', { ...h.settings.get('ems.config'), sgready: { ...h.settings.get('ems.config').sgready, enabled: false } });
+  const n = await controllerOf({}, h.settings);
+  n.fail = () => true;
+  const t0 = clock.t;
+  const run = async (until) => {
+    for (; clock.t < until; clock.t += 60000) await n.runner.tickCharger(clock.t);
+  };
+  await run(t0 + 3600000);
+  assert.equal(n.sent.length, 12, 'in der ersten Stunde alle fünf Minuten');
+  assert.equal(n.runner._sgStillOn(), true);
+  await run(t0 + 25 * 3600000);
+  assert.equal(n.sent.length, 59, 'danach alle 30 Minuten, der letzte Versuch nach einem Tag');
+  assert.equal(n.settings.get('ems.sgOut'), 'off');
+  assert.equal(n.runner._sgStillOn(), false);
+  const rows = switchRows(n.runner.switchLog.events);
+  assert.equal(rows.length, 1, 'eine Serie im Protokoll');
+  n.ctl.stop();
+}));
+
+test('SG-Ready: Modul während des Laufs ausgeschaltet und das Relais hängt: auch nach den Freigabe-Versuchen wird es noch gelöst', () => withClock(async (clock) => {
+  const h = await sgSetup(clock);
+  h.pv = 5000;
+  await h.step(clock);
+  h.fail = () => true;
+  h.ctl.putConfig({ sgready: { enabled: false } });
+  await flush();
+  for (let k = 0; k < 5 && h.ctl._release; k++) { // alle geplanten Versuche der Freigabe scheitern
+    clock.t += 60000;
+    h.ctl._releaseTimer.f();
+    await flush();
+    assert.equal(h.runner._sgStillOn(), true);
+    await h.runner.tickCharger(clock.t);
+  }
+  assert.equal(h.ctl._release, null);
+  h.fail = null;
+  h.sent.length = 0;
+  for (let k = 0; k < 10; k++, clock.t += 60000) await h.runner.tickCharger(clock.t);
+  assert.deepEqual(h.sent.map((s) => s[1]), ['r1=false']);
+  assert.equal(h.runner._sgStillOn(), false);
+  h.ctl.stop();
+}));
+
+const SG2 = {
+  ...SG, forceRelay: { deviceId: 'r2', capability: 'onoff' }, allowForced: true, forcedMinSolarW: 3000,
+};
+
+test('SG-Ready: das Zwangs-Relais geht immer vor der Empfehlung aus, auch nach einem Neustart oder wenn sein «ein» scheinbar scheiterte', () => withClock(async (clock) => {
+  for (const when of ['restart', 'failedOn', 'failedOnRestart']) {
+    const real = { r1: false, r2: false };
+    const locks = [];
+    const wire = (h) => {
+      h.onSent = (kind, id) => {
+        const m = /^(r[12])=(true|false)$/.exec(id);
+        if (m) real[m[1]] = m[2] === 'true';
+        if (real.r2 && !real.r1) locks.push(id);
+      };
+      h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+    };
+    let h = await controllerOf({ sgready: SG2 });
+    wire(h);
+    h.pv = 0;
+    await h.step(clock);
+    if (when !== 'restart') {
+      h.fail = (kind, id) => {
+        if (id !== 'r2=true') return false;
+        real.r2 = true; // kommt an, nur die Bestätigung nicht
+        return true;
+      };
+    }
+    h.pv = 9000;
+    for (let k = 0; k < 6; k++) await h.step(clock);
+    assert.deepEqual(real, { r1: true, r2: true }, when);
+    if (when !== 'failedOn') {
+      h.ctl.stop();
+      h = await controllerOf({}, h.settings);
+      wire(h);
+      h.pv = 9000;
+    }
+    h.fail = null;
+    h.ctl.putConfig({ sgready: { allowForced: false } }); // vor dem ersten Lauf
+    await flush();
+    for (let k = 0; k < 3; k++) await h.step(clock);
+    h.pv = 0;
+    for (let k = 0; k < 4; k++) await h.step(clock);
+    assert.deepEqual([real, locks], [{ r1: false, r2: false }, []], when);
+    h.ctl.stop();
+  }
+}));
+
+test('SG-Ready: kam «ein» trotz Fehlermeldung an, wird beim Ende «aus» gesendet', () => withClock(async (clock) => {
+  for (const output of ['relays', 'flows']) {
+    const h = await controllerOf({ sgready: { ...SG, output } });
+    h.pv = 0;
+    h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+    await h.step(clock);
+    await h.step(clock);
+    h.fail = () => true;
+    h.pv = 5000;
+    await h.step(clock);
+    h.fail = null;
+    h.sent.length = 0;
+    h.pv = 0;
+    for (let k = 0; k < 3; k++) await h.step(clock);
+    assert.deepEqual(h.sent.map((s) => s[1]), [output === 'flows' ? 'sgready.normal' : 'r1=false'], output);
+    h.ctl.stop();
+  }
+}));
+
+test('SG-Ready: kam das «aus» der Empfehlung trotz Fehler an, geht sie vor dem Zwang wieder ein', () => withClock(async (clock) => {
+  const real = { r1: false, r2: false };
+  const locks = [];
+  const note = (id) => {
+    const m = /^(r[12])=(true|false)$/.exec(id);
+    if (m) real[m[1]] = m[2] === 'true';
+    if (real.r2 && !real.r1) locks.push(id);
+  };
+  const h = await controllerOf({ sgready: SG2 });
+  h.onSent = (kind, id) => note(id);
+  h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+  h.pv = 0;
+  await h.step(clock);
+  h.pv = 2000;
+  for (let k = 0; k < 3; k++) await h.step(clock);
+  assert.deepEqual(real, { r1: true, r2: false });
+  h.fail = (kind, id) => {
+    if (id !== 'r1=false') return false;
+    note(id);
+    return true;
+  };
+  h.pv = 0;
+  await h.step(clock);
+  assert.equal(h.runner._sgStillOn(), true, 'gilt weiter als nicht gelöst');
+  h.pv = 9000;
+  for (let k = 0; k < 6; k++) await h.step(clock);
+  assert.deepEqual([real, locks], [{ r1: true, r2: true }, []]);
+  h.ctl.stop();
+}));
+
+test('SG-Ready: ging nur die Empfehlung ein und der zweite Schritt nicht, weiss das auch ein Neustart', () => withClock(async (clock) => {
+  const h = await controllerOf({ sgready: SG2 });
+  h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+  h.fail = (kind, id) => id === 'r2=false';
+  h.pv = 2000;
+  for (let k = 0; k < 3; k++) await h.step(clock);
+  assert.ok(h.sent.some((s) => s[1] === 'r1=true' && s[2]));
+  h.ctl.putConfig({ sgready: { enabled: false } });
+  await flush();
+  h.ctl.stop();
+  h.settings.set('ems.releasePending', null); // die Freigabe hat schon aufgegeben
+  const n = await controllerOf({}, h.settings);
+  for (let k = 0; k < 2; k++) await n.step(clock);
+  assert.deepEqual(n.sent.map((s) => s[1]), ['r2=false', 'r1=false']);
+  n.ctl.stop();
+}));
+
+test('SG-Ready: Relais hängt, Modul aus und Testmodus: danach live wird es trotzdem noch gelöst', () => withClock(async (clock) => {
+  for (const output of ['relays', 'flows']) {
+    for (const moduleOn of [true, false]) {
+      const off = output === 'flows' ? 'sgready.normal' : 'r1=false';
+      const h = await controllerOf({ sgready: { ...SG, output } });
+      h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+      h.pv = 5000;
+      await h.step(clock);
+      await h.step(clock);
+      h.fail = (kind, id) => id === off;
+      h.ctl.putConfig({ sgready: { enabled: false } });
+      await flush();
+      await h.step(clock);
+      h.ctl.putConfig({ silent: true });
+      await flush();
+      for (let k = 0; k < 5; k++) await h.step(clock);
+      assert.equal(h.runner._sgStillOn(), true);
+      h.fail = null;
+      h.pv = 0;
+      h.sent.length = 0;
+      h.ctl.putConfig({ silent: false, sgready: { enabled: moduleOn, live: true } });
+      await flush();
+      for (let k = 0; k < 15; k++) await h.step(clock);
+      assert.deepEqual(h.sent.map((s) => s[1]), [off], `${output} ${moduleOn}`);
+      assert.equal(h.runner._sgStillOn(), false);
+      h.ctl.stop();
+    }
+  }
+}));
+
+test('SG-Ready: scheitert das Abschalten des Zwangs-Relais durch den Hausanschluss-Schutz, wird es nachgeholt (keine Sperre)', () => withClock(async (clock) => {
+  const h = await controllerOf({
+    sgready: SG2,
+    fuse: {
+      enabled: true, live: true, amps: 25, reservePct: 90, holdS: 10, restoreMin: 5, throttle: false, shed: [{ kind: 'device', id: 'r2', name: 'Zwang' }],
+    },
+  });
+  const real = { r1: false, r2: false };
+  let house = 5;
+  h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv, phaseA: [house, house, house] });
+  h.runner.inputs.shedStates = async () => new Map([['r2', {
+    on: real.r2, off: !real.r2, available: true, powerW: null,
+  }]]);
+  h.onSent = (kind, id) => {
+    const m = /^(r[12])=(true|false)$/.exec(id);
+    if (m) real[m[1]] = m[2] === 'true';
+    if (kind === 'shed') real[id] = false;
+  };
+  h.pv = 9000;
+  for (let k = 0; k < 6; k++) await h.step(clock);
+  assert.deepEqual(real, { r1: true, r2: true });
+  house = 30;
+  h.fail = (kind, id) => /^r2/.test(id);
+  for (let k = 0; k < 6 && !h.runner.fuseSt.failed['d:r2']; k++) await h.step(clock);
+  assert.ok(h.runner.fuseSt.failed['d:r2']);
+  h.fail = null;
+  house = 5;
+  h.pv = 0;
+  for (let k = 0; k < 10; k++) await h.step(clock);
+  assert.deepEqual(real, { r1: false, r2: false });
+  h.ctl.stop();
+}));
+
+test('SG-Ready: ein gelöschtes Zwangs-Relais hält die Empfehlung nicht fest', () => withClock(async (clock) => {
+  const h = await controllerOf({ sgready: SG2 });
+  h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+  h.fail = (kind, id) => /^r2/.test(id) && 'Not Found: Device';
+  h.pv = 9000;
+  for (let k = 0; k < 6; k++) await h.step(clock);
+  assert.ok(h.sent.some((s) => s[1] === 'r2=true' && !s[2]));
+  assert.equal(h.settings.get('ems.sgOut'), 'boost', 'ein fehlendes Gerät kann nicht angegangen sein');
+  h.ctl.putConfig({ sgready: { allowForced: false } });
+  h.pv = 0;
+  for (let k = 0; k < 4; k++) await h.step(clock);
+  assert.equal(h.sent.at(-1)[1], 'r1=false');
+  assert.equal(h.runner._sgStillOn(), false);
+  h.ctl.stop();
+}));
+
+test('SG-Ready: was im Testmodus «geschaltet» wurde, zählt beim späteren Lösen nicht (keine Sperre, nichts bleibt an)', () => withClock(async (clock) => {
+  for (const pvTest of [0, 2000]) {
+    const real = { r1: false, r2: false };
+    let locked = false;
+    const h = await controllerOf({ sgready: SG2 });
+    h.onSent = (kind, id, v, live) => {
+      const m = live && /^(r[12])=(true|false)$/.exec(id);
+      if (m) real[m[1]] = m[2] === 'true';
+      locked = locked || (real.r2 && !real.r1);
+    };
+    h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+    h.pv = 9000;
+    for (let k = 0; k < 6; k++) await h.step(clock);
+    assert.deepEqual(real, { r1: true, r2: true });
+    h.fail = (kind, id, live) => live && /^r[12]/.test(id);
+    h.ctl.putConfig({ silent: true });
+    await flush();
+    for (let k = 0; k < 5 && h.ctl._release; k++) { // alle Versuche der Freigabe scheitern
+      clock.t += 60000;
+      h.ctl._releaseTimer.f();
+      await flush();
+    }
+    h.pv = pvTest;
+    for (let k = 0; k < 60; k++) await h.step(clock);
+    h.ctl.putConfig({ sgready: { enabled: false } });
+    await flush();
+    for (let k = 0; k < 3; k++) await h.step(clock);
+    h.fail = null;
+    h.pv = 0;
+    h.ctl.putConfig({ silent: false });
+    await flush();
+    for (let k = 0; k < 30; k++) await h.step(clock);
+    assert.deepEqual([real, locked], [{ r1: false, r2: false }, false], `Sonne im Testmodus ${pvTest}`);
+    assert.equal(h.settings.get('ems.sgOut'), 'off');
+    h.ctl.stop();
+  }
+}));
+
+test('SG-Ready: aufgegeben mit totem Relais: nach einem Tag gilt der Soll wieder als normal, auch über einen Neustart; gelöst wird es trotzdem noch', () => withClock(async (clock) => {
+  const h = await controllerOf({ sgready: SG });
+  h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+  h.pv = 5000;
+  await h.step(clock);
+  await h.step(clock);
+  h.fail = () => true;
+  h.ctl.putConfig({ sgready: { enabled: false, live: false } });
+  await flush();
+  h.ctl._release = null;
+  const t0 = clock.t;
+  for (let k = 0; k < 13; k++, clock.t += 3600000) await h.runner.tickCharger(clock.t);
+  assert.equal(h.runner._sgOff.since, t0);
+  h.ctl.stop();
+  h.settings.set('ems.releasePending', null);
+  const n = await controllerOf({}, h.settings);
+  for (let k = 0; k < 13; k++, clock.t += 3600000) await n.runner.tickCharger(clock.t);
+  assert.equal(n.runner._sgOff.since, t0, 'die Frist läuft über den Neustart weiter');
+  assert.ok(clock.t - n.runner._sgOff.since >= 24 * 3600000);
+  assert.equal(n.runner._sgStillOn(), true);
+  n.sent.length = 0;
+  n.ctl.putConfig({ sgready: { enabled: false, live: true } });
+  await flush();
+  for (let k = 0; k < 3; k++) await n.step(clock);
+  assert.deepEqual(n.sent.map((s) => s[1]), ['r1=false']);
+  assert.equal(n.runner._sgStillOn(), false);
+  n.ctl.stop();
+}));
+
+test('SG-Ready: war die App lange aus oder sprang die Uhr zurück, wird ein hängendes Relais danach trotzdem weiter versucht', () => withClock(async (clock) => {
+  for (const jump of [30 * 3600000, -5 * 3600000]) {
+    const h = await controllerOf({ sgready: SG });
+    h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+    h.pv = 5000;
+    await h.step(clock);
+    await h.step(clock);
+    h.fail = () => true;
+    h.ctl.putConfig({ sgready: { enabled: false } });
+    await flush();
+    h.ctl._release = null;
+    await h.step(clock);
+    assert.equal(h.runner._sgOff.live, true);
+    h.ctl.stop();
+    h.settings.set('ems.releasePending', null);
+    clock.t += jump;
+    const n = await controllerOf({}, h.settings);
+    n.fail = () => true;
+    await n.step(clock);
+    assert.deepEqual(n.sent.map((s) => s[1]), ['r1=false']);
+    assert.equal(n.runner._sgStillOn(), true, 'noch nicht aufgegeben');
+    n.fail = null;
+    clock.t += 300000;
+    await n.step(clock);
+    assert.equal(n.sent.length, 2);
+    assert.equal(n.settings.get('ems.sgOut'), 'off');
+    n.ctl.stop();
+  }
+}));
+
+test('Warmwasser: der normale Soll wird wieder gelernt, wenn ein aufgegebenes SG-Ready-Relais seit einem Tag hängt', () => withClock(async (clock) => {
+  const h = await controllerOf({
+    sgready: SG, dhw: { ...DHW, targetSource: 'device', targetId: 'hp', targetCapability: 'soll' },
+  });
+  h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+  h.runner.inputs.readNumber = async (id) => (id === 'hp' ? 50 : null);
+  h.pv = 5000;
+  await h.step(clock);
+  await h.step(clock);
+  h.runner._dhwSollBase = null;
+  h.fail = (kind, id) => /^r1/.test(id);
+  h.ctl.putConfig({ sgready: { enabled: false, live: false } });
+  await flush();
+  h.pv = 0;
+  for (let k = 0; k < 23; k++, clock.t += 3600000) await h.runner.tickCharger(clock.t);
+  assert.equal(h.runner._dhwSollBase, null);
+  for (let k = 0; k < 3; k++, clock.t += 3600000) await h.runner.tickCharger(clock.t);
+  assert.equal(h.runner._dhwSollBase, 50);
+  h.ctl.stop();
+}));
+
+test('SG-Ready: ein gelöschtes Zwangs-Relais schreibt nicht bei jedem Lauf in den Speicher; kommt es wieder, wird es gemerkt', () => withClock(async (clock) => {
+  const h = await controllerOf({ sgready: SG2 });
+  let writes = 0;
+  const { set } = h.settings;
+  h.settings.set = function count(k, v) {
+    if (k === 'ems.sgOut') writes += 1;
+    return set.call(this, k, v);
+  };
+  h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+  h.fail = (kind, id) => /^r2/.test(id) && 'Not Found: Device';
+  h.pv = 9000;
+  for (let k = 0; k < 40; k++) await h.step(clock);
+  assert.ok(h.sent.filter((s) => s[1] === 'r2=true').length > 20);
+  assert.ok(writes <= 4, `${writes} Schreibvorgänge`);
+  h.fail = (kind, id) => /^r2/.test(id); // wieder da, aber ohne Bestätigung: könnte an sein
+  await h.step(clock);
+  assert.equal(h.settings.get('ems.sgOut'), 'forced');
+  h.ctl.stop();
+}));
+
+test('SG-Ready: Zwangs-Relais während des Zwangs gelöscht und Modul aus: der Verweis wird gemeldet, nach «Verweis entfernen» geht die Empfehlung aus', () => withClock(async (clock) => {
+  const h = await controllerOf({ sgready: SG2 });
+  h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+  h.pv = 9000;
+  for (let k = 0; k < 6; k++) await h.step(clock);
+  assert.equal(h.settings.get('ems.sgOut'), 'forced');
+  h.fail = (kind, id) => /^r2/.test(id) && 'Not Found: Device';
+  h.ctl.putConfig({ sgready: { enabled: false } });
+  await flush();
+  for (let k = 0; k < 3; k++) await h.step(clock);
+  const refs = collectRefs(h.ctl.getConfig(), h.ctl._refOpts());
+  assert.ok(refs.some((r) => r.key === 'sgready.forceRelay' && r.id === 'r2'));
+  assert.ok(!collectRefs(h.ctl.getConfig()).some((r) => r.area === 'sgready'), 'sonst nur eingeschaltete Module');
+  h.ctl.checkRefs = async () => ({});
+  await h.ctl.clearRef('sgready.forceRelay');
+  await flush();
+  h.sent.length = 0;
+  for (let k = 0; k < 70; k++) await h.step(clock);
+  assert.deepEqual(h.sent.map((s) => s[1]), ['r1=false']);
+  assert.equal(h.settings.get('ems.sgOut'), 'off');
+  h.ctl.stop();
 }));
 
 const DHW = {
@@ -752,6 +1301,27 @@ test('Freigabe in den Testmodus: beim Start sofort, bevor ein Testlauf die Merke
   m.ctl.stop();
 }));
 
+test('Warmwasser: SG-Ready ausgeschaltet, das Relais hängt: dessen erhöhter Soll wird nicht zum normalen', () => withClock(async (clock) => {
+  const h = await controllerOf({ sgready: SG, dhw: { ...DHW, targetSource: 'device', targetId: 'hp', targetCapability: 'soll' } });
+  h.num = { hp: 48 };
+  h.pv = 0;
+  h.snap = () => ({ gridW: 500 - h.pv, pvW: h.pv });
+  await h.step(clock);
+  await h.step(clock);
+  h.pv = 5000;
+  await h.step(clock);
+  h.num.hp = 60;
+  h.pv = 0;
+  h.fail = (kind) => kind === 'program';
+  await h.step(clock);
+  h.ctl.putConfig({ sgready: { enabled: false } });
+  await flush();
+  for (let k = 0; k < 20; k++) await h.step(clock);
+  assert.equal(h.runner.sgReadyCurrent, null);
+  assert.equal(h.runner._dhwSollBase, 48);
+  h.ctl.stop();
+}));
+
 // ---------------------------------------------------------------- Anzeige
 
 test('Freigabe: EMS-Gerät gelöscht und App sofort angehalten: von Hand Eingeschaltetes bleibt an', () => withClock(async () => {
@@ -769,6 +1339,28 @@ test('Freigabe: EMS-Gerät gelöscht und App sofort angehalten: von Hand Eingesc
   n.ctl._releaseTimer.f();
   await flush();
   assert.equal(n.sent.length, 0);
+  assert.equal(settings.get('ems.releasePending'), null);
+  n.ctl.stop();
+}));
+
+test('Freigabe: scheitert vor dem ersten Versuch eine andere, bleibt von Hand Eingeschaltetes trotzdem an', () => withClock(async () => {
+  const battery = { deviceId: 'bat', control: { enabled: true, live: true } };
+  const settings = new Map([['ems.config', clone({ ...BASE, battery, consumers: [consumer()] })], ['ems.batterySent', 'hold']]);
+  const h = await controllerOf({}, settings);
+  const cfg = h.ctl.getConfig();
+  h.ctl.stop();
+  settings.set('ems.releasePending', clone({ items: { 'consumer:d1': cfg }, first: ['consumer:d1'] }));
+  const n = await controllerOf({}, settings);
+  n.ctl.isActive = () => false;
+  n.fail = (kind) => kind === 'battery' || kind === 'command';
+  n.ctl.putConfig({ battery: { control: { live: false } } });
+  await flush();
+  assert.ok(n.ctl._release.items.battery, 'die Freigabe der Batterie ist offen');
+  assert.deepEqual(settings.get('ems.releasePending').first, ['consumer:d1']);
+  n.fail = null;
+  n.ctl._releaseTimer.f();
+  await flush();
+  assert.equal(n.sent.filter((s) => s[0] === 'consumer').length, 0);
   assert.equal(settings.get('ems.releasePending'), null);
   n.ctl.stop();
 }));
